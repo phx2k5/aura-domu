@@ -5,6 +5,7 @@ heating_page:
   source: climate.salon            # główny termostat: hvac_action „heating” = kocioł grzeje
   source_name: Termostat
   boiler_name: Kocioł
+  # system: rooms                       # mieszkanie bez kotła: same pokoje, bez karty kotła (boiler | rooms | auto)
   # boiler: binary_sensor.kociol_pali    # encja samego kotła (on / heating / > 0); bez niej stan kotła wynika z termostatu
   # boiler_on_power: 30                  # gdy boiler to czujnik mocy (np. Shelly 1PM): grzeje dopiero powyżej tylu W
   # pump: binary_sensor.pompa_obiegowa    # encja pompy obiegowej (opcjonalnie)
