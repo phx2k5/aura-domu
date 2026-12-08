@@ -1031,7 +1031,7 @@
     "Film": "Film",
     "Dzień": "Tag",
     "Wyjście": "Weggehen",
-    "Ciepło": "Wärme",
+    "Ciepło": "Warm",
     "Ogród": "Garten",
     "Start": "Start",
     "Najprościej: wskaż czujniki kosztu z Home Assistant, np. koszt miesiąca z opustem albo prognozę rachunku. Zapis: Twoje konto HA.": "Am einfachsten: Kostensensoren aus Home Assistant wählen, z. B. Monatskosten mit Rabatt oder eine Rechnungsprognose. Gespeichert in deinem HA-Konto.",
@@ -1131,9 +1131,6 @@
     "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "Zum Beispiel ein HA-Template-Sensor, der alle beim Namen begrüßt. Praktisch auf einem Tablet mit eigenem Konto.",
     "Nie grzeje": "Heizt nicht",
     "nie grzeje": "heizt nicht",
-    "Auto: termostaty wracają do swoich harmonogramów.": "Auto: Alle Thermostate folgen wieder ihrem Zeitplan.",
-    "Komfort: wszystkie pokoje {b}°.": "Komfort: alle Räume auf {b}°.",
-    "Eco: wszystkie pokoje {b}°.": "Eco: alle Räume auf {b}°.",
     "Przegląd": "Übersicht",
     "średnia temperatura pokoi": "Durchschnitt aller Räume",
     "Średnia zadana": "Soll im Durchschnitt",
@@ -1150,7 +1147,16 @@
     "niedostępne: {n}": "nicht erreichbar: {n}",
     "Ogrzewanie i klimatyzacja": "Heizung und Klimaanlage",
     "Klimatyzacja": "Klimaanlage",
-    "Ustawia wszystkie pokoje: Komfort {a}°, Eco {b}°, Boost +{c}°.": "Stellt alle Räume ein: Komfort {a}°, Eco {b}°, Boost +{c}°.",
-    "Brak świateł. Przełącznik ścienny oznaczysz jako „Światło” w oknie urządzenia.": "Keine Lichter erkannt. Einen Wandschalter kannst du im Gerätefenster als „Licht“ einstufen."
+    "Brak świateł. Przełącznik ścienny oznaczysz jako „Światło” w oknie urządzenia.": "Keine Lichter erkannt. Einen Wandschalter kannst du im Gerätefenster als „Licht“ einstufen.",
+    "Harmonogram": "Zeitplan",
+    "Oszczędnie": "Sparen",
+    "Dogrzej": "Aufheizen",
+    "Harmonogram: termostaty wracają do swoich harmonogramów.": "Zeitplan: Die Thermostate folgen wieder ihrem eigenen Zeitplan.",
+    "Ciepło: wszystkie pokoje {b}°.": "Warm: alle Räume auf {b}°.",
+    "Oszczędnie: wszystkie pokoje {b}°.": "Sparen: alle Räume auf {b}°.",
+    "Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.": "Aufheizen: alle Räume {b}° wärmer als jetzt, ohne automatisches Zurückstellen.",
+    "Za chwilę wszystkie pokoje dostaną {t}°.": "Gleich werden alle Räume auf {t}° gestellt.",
+    "Przyciski ustawiają od razu wszystkie pokoje (dwa stuknięcia). Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.": "Die Tasten stellen alle Räume auf einmal ein (zweimal antippen). Mit Plus und Minus änderst du die Temperatur in allen Räumen gleichzeitig.",
+    "Wszystkie pokoje: {t}°": "Alle Räume: {t}°"
   }
 }
