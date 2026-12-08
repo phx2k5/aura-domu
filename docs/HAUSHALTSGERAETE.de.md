@@ -11,6 +11,16 @@ Voraussetzung: Das Gerät ist in Home Assistant einem **Bereich** zugeordnet (Ei
 - **Programmende/Restzeit/Fortschritt** ebenfalls über den Übersetzungsschlüssel (`program_finish_time`, `program_progress`) oder deutsche Namen.
 - Den Statustext übersetzt Home Assistant selbst („Läuft“, „Bereit“ …).
 
+## Was die Karte zeigt (je nachdem, was das Gerät liefert)
+
+- **Status** groß, während eines Programms hervorgehoben
+- **Start**, **Dauer**, **Endet**, **Verbleibend**, **Fortschritt**: nur während ein Programm läuft. Im Standby sind diese Werte bei Home Connect „nicht verfügbar“ und werden ausgeblendet
+- **Tür** offen/geschlossen
+- **Programm wählen** und **Start**: Bei Home Connect startet Aura das gewählte Programm. Das funktioniert nur, wenn an der Maschine **Fernstart** aktiviert ist, sonst zeigt die Karte einen Hinweis. Bei anderen Herstellern nutzt Aura deren Start-Taste, falls vorhanden
+- **Stopp** (und Pause/Fortsetzen, falls vorhanden), solange ein Programm läuft
+
+Die Erkennung ist herstellerunabhängig: Home Connect (Bosch, Siemens, Neff, Gaggenau), Miele, SmartThings (Samsung), LG ThinQ und ähnliche Integrationen werden über Übersetzungsschlüssel, Zustände und Namen (Deutsch, Englisch, Polnisch) erkannt. Fehlende Werte blendet die Karte einfach aus.
+
 ## Manuell (YAML), falls etwas nicht erkannt wird
 
 ```yaml

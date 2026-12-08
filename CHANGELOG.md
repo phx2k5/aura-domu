@@ -9,6 +9,8 @@
 
 - PL: **AGD w każdym języku:** zmywarki, pralki i suszarki z Home Connect, Miele i podobnych integracji są rozpoznawane po kluczu tłumaczenia albo stanach cyklu, także przy niemieckich identyfikatorach encji; nowe typy `coffee` (ekspres do kawy) i `oven` (piekarnik); stan tłumaczony przez HA; zdarzenie po końcu programu.
 - EN: **Appliances in any language:** dishwashers, washers and dryers from Home Connect, Miele and similar integrations are recognised by translation key or cycle states, also with German entity IDs; new types `coffee` and `oven`; status text translated by HA; an event when a programme ends.
+- EN: Appliance cards also show door, start time, duration, a programme picker with Start (respecting remote start), and Stop/Pause while running; empty rows are hidden while idle.
+- DE: Gerätekarten zeigen zusätzlich Tür, Startzeit, Dauer, Programmauswahl mit Start (mit Fernstart-Prüfung) sowie Stopp/Pause im Betrieb; leere Werte im Standby werden ausgeblendet.
 - DE: **Haushaltsgeräte in jeder Sprache:** Spülmaschinen, Waschmaschinen und Trockner aus Home Connect, Miele & Co. werden über Übersetzungsschlüssel oder Programmzustände erkannt, auch mit deutschen Entitäts-IDs; neue Typen `coffee` (Kaffeevollautomat) und `oven` (Backofen); Statustext von HA übersetzt; Ereignis bei Programmende.
 
 ## 0.19.2
