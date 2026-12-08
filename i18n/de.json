@@ -1147,11 +1147,11 @@
     "Zakładka Ogrzewanie ma ten sam układ. Dom: kocioł i czas pracy kotła. Mieszkanie: przegląd pokoi i czas grzania zamiast kotła.": "Der Tab „Heizung“ sieht in beiden Fällen gleich aus. Haus: Heizkessel und Kessellaufzeit. Wohnung: Raumübersicht und Heizdauer statt Heizkessel.",
     "Ogrzewanie dziś": "Heizdauer heute",
     "gdy grzeje choć jeden pokój": "solange mindestens ein Raum heizt",
-    "Brak świateł": "Keine Lichter",
     "Światła niedostępne": "Lichter nicht erreichbar",
     "niedostępne: {n}": "nicht erreichbar: {n}",
     "Ogrzewanie i klimatyzacja": "Heizung und Klimaanlage",
     "Klimatyzacja": "Klimaanlage",
-    "Ustawia wszystkie pokoje: Komfort {a}°, Eco {b}°, Boost +{c}°.": "Stellt alle Räume ein: Komfort {a}°, Eco {b}°, Boost +{c}°."
+    "Ustawia wszystkie pokoje: Komfort {a}°, Eco {b}°, Boost +{c}°.": "Stellt alle Räume ein: Komfort {a}°, Eco {b}°, Boost +{c}°.",
+    "Brak świateł. Przełącznik ścienny oznaczysz jako „Światło” w oknie urządzenia.": "Keine Lichter erkannt. Einen Wandschalter kannst du im Gerätefenster als „Licht“ einstufen."
   }
 }
