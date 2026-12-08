@@ -450,7 +450,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .cards .tile{min-height:180px;justify-content:flex-start}
 .cards .card-body{justify-content:flex-start}
 .device-program{display:flex;gap:8px;align-items:center;width:100%;position:relative;z-index:1;margin-top:4px}
-.device-program select{flex:1;min-width:0;height:36px;border-radius:12px;padding:0 10px;background:var(--concave);border:1px solid var(--edge);box-shadow:var(--sunken-sm);color:var(--ink)}
+.device-program .pick{flex:1;min-width:0}
 .device-rows{display:grid;gap:5px;width:100%;position:relative;z-index:1;margin-top:4px}
 .device-rows div{display:flex;justify-content:space-between;gap:10px;font-size:12px;border-bottom:1px solid color-mix(in srgb,var(--muted) 14%,transparent);padding-bottom:4px}
 .device-rows span{color:var(--muted)}
@@ -2331,7 +2331,6 @@ class AuraDomu extends HTMLElement {
       if (this.editMode && this.ui.page === 'room') return;
       if (ev.target.matches('.dim')) void this.dim(ev.target.dataset.id,Number(ev.target.value));
       if (ev.target.matches('.cover-pos')) this.coverPos(ev.target.dataset.id,Number(ev.target.value));
-      if (ev.target.matches('.dev-program') && ev.target.value) void this.call(ev.target.dataset.id,'select','select_option',{entity_id:ev.target.dataset.id,option:ev.target.value},'Nie udało się zmienić trybu.');
     });
     this.root.addEventListener('pointerdown',ev => { if (ev.target.matches?.('.dim, .cover-pos')) this.dragging = true; });
     this.root.addEventListener('pointermove',ev => this.lightTile(ev),{passive:true});
@@ -2586,6 +2585,12 @@ class AuraDomu extends HTMLElement {
   }
   // {title, value, options:[[wartość, nazwa]]}; nazwy kodujemy dopiero przy wyświetlaniu
   pickOptions(kind,id) {
+    // program AGD: lista z encji select (np. Home Connect), nazwy przetłumaczone przez Home Assistant
+    if (kind === 'program') {
+      const sel = this.row(id), list = sel && available(sel) && Array.isArray(sel.attrs.options) ? sel.attrs.options.map(String) : [];
+      if (!list.length) return null;
+      return {title:T('Program'),value:list.includes(sel.state) ? sel.state : '',options:[...(list.includes(sel.state) ? [] : [['',T('Wybierz program')]]),...list.map(o=>[o,this.programLabel(sel,o)])]};
+    }
     if (kind === 'lang') return {title:T('Język'),value:this.langPref(),options:[['auto',T('Jak w Home Assistant')],...langCodes().map(k=>[k,langName(k)])]};
     if (kind === 'media') {
       const row = this.row(id);
@@ -2709,6 +2714,7 @@ class AuraDomu extends HTMLElement {
       // zmiana języka buduje kartę od nowa: fokus wraca na przycisk języka
       setTimeout(()=>{ if (this.isConnected && this.ui.page === 'settings' && !this.shadowRoot.activeElement) this.$('.lang-pick')?.focus({preventScroll:true}); },120);
     }
+    if (pick.kind === 'program' && val) void this.call(pick.id,'select','select_option',{entity_id:pick.id,option:val},'Nie udało się zmienić trybu.');
     if (pick.kind === 'room') this.editEntity(pick.id,o=>{ if (val) o.room = val; else delete o.room; });
     if (pick.kind === 'media') {
       this.editEntity(pick.id,o=>{
@@ -4650,13 +4656,17 @@ class AuraDomu extends HTMLElement {
   }
   // wybór programu i start (Home Connect: wybór w „wybranym programie”, start = ten sam program w „aktywnym programie”);
   // start tylko przy włączonym na urządzeniu zdalnym starcie (Fernstart), inaczej podpowiedź
+  programLabel(sel,o) {
+    const st = this._hass?.states?.[sel.id];
+    try { const t = typeof this._hass?.formatEntityState === 'function' && st ? this._hass.formatEntityState(st,o) : ''; if (typeof t === 'string' && t.trim() && t !== o) return t; } catch {}
+    return cap(this.displayText(String(o).replace(/^.*_program_/,'').replace(/_/g,' ')));
+  }
   programPicker(device) {
     const sel = this.row(device.program), start = this.row(device.start), remote = this.row(device.remote_start);
     const list = sel && available(sel) && Array.isArray(sel.attrs.options) && sel.attrs.options.length ? sel.attrs.options : null;
     if (!list && !start) return '';
-    const st = sel && this._hass?.states?.[sel.id], label = o => { try { const t = typeof this._hass?.formatEntityState === 'function' && st ? this._hass.formatEntityState(st,o) : ''; return typeof t === 'string' && t.trim() ? t : this.displayText(String(o).replace(/^.*_program_/,'').replace(/_/g,' ')); } catch { return String(o); } };
     const chosen = list ? list.includes(sel.state) : true;
-    const pick = list ? `<select class="dev-program" data-id="${escapeHTML(sel.id)}" aria-label="${escapeHTML(T('Program'))}" ${this.pending.has(sel.id) ? 'disabled' : ''}>${chosen ? '' : `<option value="" selected disabled>${escapeHTML(T('Wybierz program'))}</option>`}${list.map(o=>`<option value="${escapeHTML(o)}"${o === sel.state ? ' selected' : ''}>${escapeHTML(label(o))}</option>`).join('')}</select>` : '';
+    const pick = list ? this.pickButton('program','dev-program-pick',sel.id) : '';
     const allowed = !remote || remote.state === 'on', off = !start || start.state === 'unavailable' || this.pending.has(start.id) || !allowed;
     // Home Connect: start = ten sam program w „aktywnym programie”; inne integracje: przycisk startu
     const go = !start ? '' : start.domain === 'select'

@@ -85,7 +85,12 @@ test('zmywarka w spoczynku: bez niedostępnych wierszy, wybór programu, start d
   let html = c.deviceCard(dw());
   assert.doesNotMatch(html, /Endet|Fortschritt|Nicht verfügbar/);
   assert.match(html, /Tür<\/span><b>Geschlossen/);
-  assert.match(html, /<option value="dishcare_dishwasher_program_eco_50" selected>Eco 50°<\/option>/);
+  assert.match(html, /data-pick="program" data-id="select\.geschirrspuler_ausgewahltes_programm".*<span>Eco 50°<\/span>/s);
+  assert.deepEqual(plain(c.pickOptions('program','select.geschirrspuler_ausgewahltes_programm').options.map(o=>o[1])), ['Auto 45-65°','Eco 50°','Speed 45°']);
+  const calls = []; hass.callService = async (...a) => { calls.push(a); };
+  c.picking = {kind:'program', id:'select.geschirrspuler_ausgewahltes_programm'}; c.closePicker = () => {}; c.queue = () => {};
+  c.choosePicked('dishcare_dishwasher_program_quick_45');
+  assert.deepEqual(plain(calls[0]), ['select','select_option',{entity_id:'select.geschirrspuler_ausgewahltes_programm', option:'dishcare_dishwasher_program_quick_45'}]);
   assert.match(html, /data-act="select" data-id="select\.geschirrspuler_aktives_programm" data-option="dishcare_dishwasher_program_eco_50" disabled/);
   assert.match(html, /Fernstart am Gerät aktivieren/);
   assert.doesNotMatch(html, /programm_stoppen/);
@@ -101,7 +106,7 @@ test('zmywarka w spoczynku: bez niedostępnych wierszy, wybór programu, start d
   html = c.deviceCard(dw());
   assert.match(html, /Fortschritt.*40 %/s);
   assert.match(html, /data-act="press" data-id="button\.geschirrspuler_programm_stoppen"/);
-  assert.doesNotMatch(html, /dev-program/);
+  assert.doesNotMatch(html, /device-program/);
 });
 
 test('inne integracje (np. SmartThings / LG): stan, koniec, pozostały czas, przycisk startu i stop z nazw', () => {
