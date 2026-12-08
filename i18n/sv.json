@@ -1102,7 +1102,18 @@
     "rzeczy": "varor",
     "Powitanie": "Hälsning",
     "pora dnia i imię": "tid på dygnet och namn",
-    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "T.ex. en HA-mallsensor som hälsar på alla med namn. Praktiskt på en surfplatta med ett tekniskt konto."
+    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "T.ex. en HA-mallsensor som hälsar på alla med namn. Praktiskt på en surfplatta med ett tekniskt konto.",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Helskärm (utan Home Assistants list och sidomeny)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Home Assistant-menyn kommer tillbaka med ”Visa HA-menyn” i rutan Instrumentpanel.",
+    "Wygaszacz ekranu": "Skärmsläckare",
+    "Wyłączony": "Av",
+    "{n} s": "{n} s",
+    "{n} min": "{n} min",
+    "Zegar i pogoda": "Klocka och väder",
+    "Czarny ekran": "Svart skärm",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Efter så lång tid utan beröring visas en klocka eller en svart skärm. Tryck för att gå tillbaka. Dörrklockan och larm stänger den också.",
+    "Pokaż teraz": "Visa nu",
+    "Stuknij, aby wrócić": "Tryck för att gå tillbaka"
   },
   "countries": {
     "Australia": "Australien",

@@ -1130,6 +1130,17 @@
     "rzeczy": "ชิ้น",
     "Powitanie": "คำทักทาย",
     "pora dnia i imię": "ช่วงเวลาของวันและชื่อ",
-    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "เช่น เซนเซอร์เทมเพลตใน HA ที่ทักทายสมาชิกในบ้านด้วยชื่อ เหมาะกับแท็บเล็ตที่ใช้บัญชีทางเทคนิค"
+    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "เช่น เซนเซอร์เทมเพลตใน HA ที่ทักทายสมาชิกในบ้านด้วยชื่อ เหมาะกับแท็บเล็ตที่ใช้บัญชีทางเทคนิค",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "เต็มหน้าจอ (ไม่มีแถบและเมนูด้านข้างของ Home Assistant)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "เมนูของ Home Assistant กลับมาได้ด้วยปุ่ม “แสดงเมนู HA” ในไทล์แดชบอร์ด",
+    "Wygaszacz ekranu": "โปรแกรมรักษาหน้าจอ",
+    "Wyłączony": "ปิด",
+    "{n} s": "{n} วินาที",
+    "{n} min": "{n} นาที",
+    "Zegar i pogoda": "นาฬิกาและสภาพอากาศ",
+    "Czarny ekran": "หน้าจอสีดำ",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "เมื่อไม่มีการแตะตามเวลานี้ จะแสดงนาฬิกาหรือหน้าจอสีดำ แตะเพื่อกลับ กริ่งประตูและสัญญาณเตือนก็ปิดได้เช่นกัน",
+    "Pokaż teraz": "แสดงตอนนี้",
+    "Stuknij, aby wrócić": "แตะเพื่อกลับ"
   }
 }

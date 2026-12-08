@@ -1102,6 +1102,17 @@
     "rzeczy": "είδη",
     "Powitanie": "Χαιρετισμός",
     "pora dnia i imię": "ώρα της ημέρας και όνομα",
-    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "Π.χ. αισθητήρας προτύπου του HA που χαιρετά τα μέλη του σπιτιού με το όνομά τους. Χρήσιμο σε tablet με τεχνικό λογαριασμό."
+    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "Π.χ. αισθητήρας προτύπου του HA που χαιρετά τα μέλη του σπιτιού με το όνομά τους. Χρήσιμο σε tablet με τεχνικό λογαριασμό.",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Πλήρης οθόνη (χωρίς τη γραμμή και το πλαϊνό μενού του Home Assistant)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Το μενού του Home Assistant επιστρέφει με το «Εμφάνιση μενού HA» στο πλακίδιο Πίνακας ελέγχου.",
+    "Wygaszacz ekranu": "Προφύλαξη οθόνης",
+    "Wyłączony": "Ανενεργή",
+    "{n} s": "{n} δευτ.",
+    "{n} min": "{n} λεπ.",
+    "Zegar i pogoda": "Ρολόι και καιρός",
+    "Czarny ekran": "Μαύρη οθόνη",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Μετά από αυτόν τον χρόνο χωρίς άγγιγμα εμφανίζεται ρολόι ή μαύρη οθόνη. Αγγίξτε για επιστροφή. Το κουδούνι και ο συναγερμός την κλείνουν επίσης.",
+    "Pokaż teraz": "Εμφάνιση τώρα",
+    "Stuknij, aby wrócić": "Αγγίξτε για επιστροφή"
   }
 }

@@ -1110,6 +1110,17 @@
     "Ogień": "Fire",
     "Gotowanie": "Cooking",
     "Kąpiel": "Bath",
-    "Pranie": "Laundry"
+    "Pranie": "Laundry",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Full screen (no Home Assistant header or sidebar)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "The Home Assistant menu comes back with “Show HA menu” in the Dashboard tile.",
+    "Wygaszacz ekranu": "Screensaver",
+    "Wyłączony": "Off",
+    "{n} s": "{n} s",
+    "{n} min": "{n} min",
+    "Zegar i pogoda": "Clock and weather",
+    "Czarny ekran": "Black screen",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "After this time without touch, a clock or a black screen appears. Tap to return. The doorbell and alarms close it too.",
+    "Pokaż teraz": "Show now",
+    "Stuknij, aby wrócić": "Tap to return"
   }
 }

@@ -1130,6 +1130,17 @@
     "rzeczy": "položek",
     "Powitanie": "Pozdrav",
     "pora dnia i imię": "denní doba a jméno",
-    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "Např. šablonový senzor z HA, který zdraví členy domácnosti jménem. Hodí se na tabletu s technickým účtem."
+    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "Např. šablonový senzor z HA, který zdraví členy domácnosti jménem. Hodí se na tabletu s technickým účtem.",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Celá obrazovka (bez lišty a postranního menu Home Assistantu)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Menu Home Assistantu vrátíte tlačítkem „Zobrazit menu HA“ na dlaždici Ovládací panel.",
+    "Wygaszacz ekranu": "Spořič obrazovky",
+    "Wyłączony": "Vypnuto",
+    "{n} s": "{n} s",
+    "{n} min": "{n} min",
+    "Zegar i pogoda": "Hodiny a počasí",
+    "Czarny ekran": "Černá obrazovka",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Po této době bez dotyku se zobrazí hodiny nebo černá obrazovka. Klepnutím se vrátíte. Zavře ho i zvonek a alarm.",
+    "Pokaż teraz": "Zobrazit hned",
+    "Stuknij, aby wrócić": "Klepnutím se vrátíte"
   }
 }

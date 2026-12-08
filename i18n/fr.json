@@ -1102,6 +1102,17 @@
     "rzeczy": "articles",
     "Powitanie": "Salutation",
     "pora dnia i imię": "moment de la journée et nom",
-    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "Par exemple un capteur modèle HA qui salue chacun par son prénom. Pratique sur une tablette avec un compte technique."
+    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "Par exemple un capteur modèle HA qui salue chacun par son prénom. Pratique sur une tablette avec un compte technique.",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Plein écran (sans l’en-tête ni la barre latérale de Home Assistant)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Le menu de Home Assistant revient avec « Afficher le menu HA » dans la tuile Tableau de bord.",
+    "Wygaszacz ekranu": "Économiseur d’écran",
+    "Wyłączony": "Désactivé",
+    "{n} s": "{n} s",
+    "{n} min": "{n} min",
+    "Zegar i pogoda": "Horloge et météo",
+    "Czarny ekran": "Écran noir",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Après ce délai sans toucher, une horloge ou un écran noir apparaît. Touchez pour revenir. La sonnette et les alarmes le ferment aussi.",
+    "Pokaż teraz": "Afficher maintenant",
+    "Stuknij, aby wrócić": "Touchez pour revenir"
   }
 }

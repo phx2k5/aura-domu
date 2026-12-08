@@ -1128,6 +1128,17 @@
     "rzeczy": "Artikel",
     "Powitanie": "Begrüßung",
     "pora dnia i imię": "Tageszeit und Name",
-    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "Zum Beispiel ein HA-Template-Sensor, der alle beim Namen begrüßt. Praktisch auf einem Tablet mit eigenem Konto."
+    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "Zum Beispiel ein HA-Template-Sensor, der alle beim Namen begrüßt. Praktisch auf einem Tablet mit eigenem Konto.",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Vollbild (ohne Kopfzeile und Seitenleiste von Home Assistant)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Das Home-Assistant-Menü holst du mit „HA-Menü anzeigen“ in der Kachel Dashboard zurück.",
+    "Wygaszacz ekranu": "Bildschirmschoner",
+    "Wyłączony": "Aus",
+    "{n} s": "{n} Sek.",
+    "{n} min": "{n} Min.",
+    "Zegar i pogoda": "Uhr und Wetter",
+    "Czarny ekran": "Schwarzer Bildschirm",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Wenn so lange niemand den Bildschirm berührt, erscheint eine Uhr oder ein schwarzer Bildschirm. Zum Zurückkehren einfach antippen. Türklingel und Alarm beenden ihn ebenfalls.",
+    "Pokaż teraz": "Jetzt anzeigen",
+    "Stuknij, aby wrócić": "Zum Zurückkehren antippen"
   }
 }
