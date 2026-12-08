@@ -1186,6 +1186,7 @@
     "Włącz plan": "Plan einschalten",
     "Nie udało się przełączyć planu.": "Der Plan konnte nicht umgeschaltet werden.",
     "Ciepło od": "Warm ab",
-    "Oszczędnie od": "Sparen ab"
+    "Oszczędnie od": "Sparen ab",
+    "Termostaty ogrzewania: {n} · sterowanie w zakładce {t}": "Heizungsthermostate: {n} · steuern im Reiter {t}"
   }
 }

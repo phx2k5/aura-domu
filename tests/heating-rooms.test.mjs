@@ -223,10 +223,16 @@ function renderClimate(c) {
 }
 
 test('Klimat w mieszkaniu wygląda jak w domu: bez trybów ogrzewania; bez klimatyzacji tytuł „Termostaty”', () => {
-  const body = renderClimate(cardWith(apartment('de'), {}));
+  const c = cardWith(apartment('de'), {});
+  const body = renderClimate(c);
   assert.doesNotMatch(body, /data-act="heat-mode"/);
-  assert.match(body, />Thermostate</);
-  assert.doesNotMatch(body, /Thermostate und Klimaanlagen/);
+  // Thermostate stehen im Reiter Heizung, Klima verweist nur dorthin (keine Doppelung)
+  assert.doesNotMatch(body, />Thermostate</);
+  assert.match(body, /data-go="heating"[^>]*>.*Heizungsthermostate: 2 · steuern im Reiter Heizung/);
+  // Reiter Heizung ausgeblendet: Thermostate wieder in Klima wie im Original
+  c.toggleTab('heating');
+  const hidden = renderClimate(c);
+  assert.match(hidden, />Thermostate</); assert.doesNotMatch(hidden, /heat-link/);
 });
 
 test('Klimat w domu z kotłem: bez trybów; sama klimatyzacja: tytuł „Klimatyzacja”', () => {
@@ -241,11 +247,12 @@ test('tytuły: pokój i Klimat według urządzeń (termostat, klimatyzacja, oba)
   const t = trv('climate.trv', null, {}, {area:'wohn'});
   const titles = ents => { const c = cardWith(makeHass({language:'de', areas, entities:ents}), {}); return [c.climateTitle(ents.map(e => ({entity:e.id}))), renderClimate(c)]; };
   let [room, tab] = titles([t]);
-  assert.equal(room, 'Ogrzewanie'); assert.match(tab, />Thermostate</);
+  assert.equal(room, 'Ogrzewanie'); assert.match(tab, /Heizungsthermostate: 1/);
   [room, tab] = titles([ac]);
   assert.equal(room, 'Klimatyzacja'); assert.match(tab, />Klimaanlage</);
   [room, tab] = titles([t, ac]);
-  assert.equal(room, 'Ogrzewanie i klimatyzacja'); assert.match(tab, />Thermostate und Klimaanlagen</);
+  // Klimaanlage bleibt in Klima, der Heizungsthermostat steht im Reiter Heizung
+  assert.equal(room, 'Ogrzewanie i klimatyzacja'); assert.match(tab, />Klimaanlage</); assert.match(tab, /Heizungsthermostate: 1/);
 });
 
 test('mieszkanie: pokój o ponad 1° cieplejszy od zadanej nie liczy się jako grzejący; nieznany tryb bez chipa „Heizmodus: —”', () => {
