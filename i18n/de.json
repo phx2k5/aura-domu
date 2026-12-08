@@ -1151,6 +1151,7 @@
     "Światła niedostępne": "Lichter nicht erreichbar",
     "niedostępne: {n}": "nicht erreichbar: {n}",
     "Ogrzewanie i klimatyzacja": "Heizung und Klimaanlage",
-    "Klimatyzacja": "Klimaanlage"
+    "Klimatyzacja": "Klimaanlage",
+    "Ustawia wszystkie pokoje: Komfort {a}°, Eco {b}°, Boost +{c}°.": "Stellt alle Räume ein: Komfort {a}°, Eco {b}°, Boost +{c}°."
   }
 }
