@@ -850,6 +850,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 @media(max-width:950px){.bin-rows{grid-template-columns:1fr}.bins-next{grid-template-columns:1fr}}
 
 /* ---------- zakładka Ogrzewanie ---------- */
+#heating[data-system=rooms] .boiler-part{display:none}#heating[data-system=rooms] .radiator-part{transform:translateX(-150px)}
 .heat-top{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .heat-grid{display:grid;grid-template-columns:minmax(250px,.85fr) 1.7fr;gap:17px;align-items:start}
 .boiler{justify-content:flex-start}
@@ -1878,14 +1879,14 @@ const tabIllustrations = {
 
   heating: {light:[351,136,108],art:`
     <path class="far" d="M76 229h714m-625 0-28 37m545-37 42 37M212 229V55h463v174"/>
-    <rect class="surface" x="271" y="51" width="155" height="139" rx="13"/>
+    <g class="boiler-part"><rect class="surface" x="271" y="51" width="155" height="139" rx="13"/>
     <rect class="plane" x="298" y="68" width="100" height="25" rx="5"/>
     <path d="M314 80h28m34 0h7m-74-29V38h25v13m58 0V34h12v17"/>
     <path class="tint" d="M351 153c-17-1-23-15-12-27 1 7 7 7 9 1 1-4 3-12 2-17 14 14 23 33 1 43Z"/>
-    <path d="M303 190v54h216v-53m-188-1v40h172v-43m-144 3v19h116v-22"/>
-    <rect class="surface" x="493" y="119" width="185" height="75" rx="9"/>
+    <path d="M303 190v54h216v-53m-188-1v40h172v-43m-144 3v19h116v-22"/></g>
+    <g class="radiator-part"><rect class="surface" x="493" y="119" width="185" height="75" rx="9"/>
     <path d="M514 133v46m21-46v46m21-46v46m21-46v46m21-46v46m21-46v46m21-46v46m19-46v46m-145 15v17m144-17v17"/>
-    <path class="far" d="M522 105q-8-10 0-21m24 21q-8-10 0-21m24 21q-8-10 0-21m24 21q-8-10 0-21"/>
+    <path class="far" d="M522 105q-8-10 0-21m24 21q-8-10 0-21m24 21q-8-10 0-21m24 21q-8-10 0-21"/></g>
     <path class="tint" d="M256 263h339l49 20H205Z"/>
     <path d="M267 271h312m-326 6h346"/>`},
   covers: {light:[452,157,143],art:`
@@ -7076,8 +7077,11 @@ class AuraDomu extends HTMLElement {
     const valve = this.heatValve(r,row);
     // bez kotła każdy pokój grzeje sam: zawór otwarty albo termostat podaje „heating”
     if (rooms) {
-      const wants = Boolean(row) && available(row) && row.state !== 'off' && (a.hvac_action === 'heating' || valve > 0), v = valve != null ? `${valve}% ` : '';
-      const reached = Number.isFinite(Number(a.current_temperature)) && Number.isFinite(Number(a.temperature)) && a.current_temperature !== null && a.temperature !== null && Number(a.current_temperature) >= Number(a.temperature);
+      const cur = a.current_temperature, set = a.temperature, num = v => v != null && v !== '' && Number.isFinite(Number(v));
+      const reached = num(cur) && num(set) && Number(cur) >= Number(set);
+      // grzejnik w pokoju o ponad 1° cieplejszym od zadanej nie grzeje, nawet gdy głowica zgłasza otwarcie (np. nastawa zaworu)
+      const warm = num(cur) && num(set) && Number(cur) >= Number(set) + 1;
+      const wants = Boolean(row) && available(row) && row.state !== 'off' && !warm && (a.hvac_action === 'heating' || valve > 0), v = valve != null ? `${valve}% ` : '';
       const note = !available(row) ? T('brak połączenia') : row.state === 'off' ? T('wyłączone') : wants ? (valve != null ? T('zawór {v}otwarty – grzeje',{v}) : T('grzeje'))
         : reached ? T('temperatura osiągnięta') : valve != null ? T('zawór zamknięty') : T('nie grzeje');
       return {row,main,wants,flow:wants,note,valve};
@@ -7184,6 +7188,9 @@ class AuraDomu extends HTMLElement {
   }
 
   renderHeating() {
+    // bez kotła obrazek na górze pokazuje sam grzejnik
+    const sec = this.$('#heating');
+    if (sec?.dataset) { if (this.heatSystem() === 'rooms') sec.dataset.system = 'rooms'; else delete sec.dataset.system; }
     if (this.heatSystem() === 'rooms') return this.renderHeatingRooms();
     const unk = this.heatUnknown();
     const p = this.heatCfg(), on = this.heatOn(), src = this.row(p.source), sa = src?.attrs || {}, srcN = this.displayText(p.source_name || src?.name || T('Termostat'));
@@ -7276,7 +7283,7 @@ class AuraDomu extends HTMLElement {
       <article class="tile"><span class="label">${icon('fire')}${T('Gaz dziś')}</span><div class="card-body"><span class="big-value">${gasKwh ? escapeHTML(this.stateText(gasKwh)) : '—'}</span>${gasCost ? `<small>${T('koszt')} ${escapeHTML(money(gasCost))}</small>` : ''}</div></article>
       ${this.heatModesTile()}
       <article class="tile"><span class="label">${icon('clock')}${T('Ogrzewanie dziś')}</span><div class="card-body"><span class="big-value">${m == null ? '—' : `${Math.floor(m / 60)} h ${m % 60} min`}</span><small>${T('gdy grzeje choć jeden pokój')}</small></div></article></div>`;
-    const top = `<div class="heat-top">${chip('weather',`${T('Na zewnątrz')} ${out != null && Number.isFinite(out) ? format(out,unit) : '—'}`)}${chip('thermo',`${T('Tryb ogrzewania')}: ${modeName}`)}${chip('fire',`${T('Pokoje grzeją')}: ${share}`)}</div>`;
+    const top = `<div class="heat-top">${chip('weather',`${T('Na zewnątrz')} ${out != null && Number.isFinite(out) ? format(out,unit) : '—'}`)}${mk ? chip('thermo',`${T('Tryb ogrzewania')}: ${modeName}`) : ''}${chip('fire',`${T('Pokoje grzeją')}: ${share}`)}</div>`;
     this.setHTML('#heating-body',`${top}<div class="heat-grid">${summary}<div class="heat-rooms">${roomTiles}</div></div>${foot}`);
   }
 
