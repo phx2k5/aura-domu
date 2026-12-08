@@ -128,3 +128,78 @@ test('inne integracje (np. SmartThings / LG): stan, koniec, pozostały czas, prz
   assert.equal(d.stop, 'button.washer_stop');
   assert.equal(d.remote_start, 'binary_sensor.washer_remote_control');
 });
+
+// realistyczne zestawy encji innych urządzeń i integracji (bez sprzętu do testu: sprawdzamy rozpoznanie i kartę)
+const one = (dev, entities, area = 'room', language = 'de') => {
+  const hass = makeHass({language, areas:[{id:area, name:'Raum'}], devices:[{area, ...dev}], entities:entities.map(e=>({device:dev.id, ...e}))});
+  const c = cardWith(hass);
+  return {c, hass, d:plain(c.getModel().roomsCfg.find(r=>r.id === area)?.devices?.[0] || null)};
+};
+const hcSet = (obj, extra = []) => [
+  {id:`sensor.${obj}_betriebszustand`, platform:'home_connect', tkey:'operation_state', state:'run', attrs:{device_class:'enum', options:HC}},
+  {id:`sensor.${obj}_programm_endzeit`, platform:'home_connect', tkey:'program_finish_time', state:'2099-01-01T12:00:00+00:00', attrs:{device_class:'timestamp'}},
+  {id:`sensor.${obj}_programm_fortschritt`, platform:'home_connect', tkey:'program_progress', state:'10', attrs:{unit_of_measurement:'%'}},
+  {id:`select.${obj}_ausgewahltes_programm`, platform:'home_connect', tkey:'selected_program', state:'x_program_a', attrs:{options:['x_program_a','x_program_b']}},
+  {id:`select.${obj}_aktives_programm`, platform:'home_connect', tkey:'active_program', state:'x_program_a', attrs:{options:['x_program_a','x_program_b']}},
+  {id:`button.${obj}_programm_stoppen`, platform:'home_connect', tkey:'stop_program', state:'unknown'},
+  {id:`binary_sensor.${obj}_fernstart`, platform:'home_connect', tkey:'remote_start', state:'on'},
+  {id:`binary_sensor.${obj}_tur`, platform:'home_connect', tkey:'door', state:'off', attrs:{device_class:'door'}},
+  ...extra];
+
+test('Home Connect: pralka, suszarka, ekspres i piekarnik mają ten sam zestaw (stan, koniec, postęp, program, start, stop, drzwi)', () => {
+  for (const [name, model, type, extra] of [
+    ['Waschmaschine', 'WM14N2G0', 'washer', []],
+    ['Trockner', 'WT45W4A1', 'dryer', []],
+    ['Kaffeevollautomat', 'TI9575X1DE', 'coffee', []],
+    ['Backofen', 'HB678GBS6', 'oven', [{id:'sensor.x_aktuelle_temperatur', platform:'home_connect', state:'180', attrs:{device_class:'temperature', unit_of_measurement:'°C'}}]],
+  ]) {
+    const {c, d} = one({id:'x', name, manufacturer:'Siemens', model}, hcSet('x', extra));
+    assert.equal(d?.type, type, name);
+    for (const k of ['status','end_time','progress','program','start','stop','remote_start','door']) assert.ok(d[k], `${name}: ${k}`);
+    if (type === 'oven') assert.equal(d.temperature, 'sensor.x_aktuelle_temperatur');
+    const html = c.deviceCard(d);
+    assert.match(html, /class="tile active"/, name);
+    assert.match(html, /data-act="press" data-id="button\.x_programm_stoppen"/, name);
+  }
+});
+
+test('Home Connect: typ z kodu modelu, gdy nazwa nic nie mówi (Siemens iQ700)', () => {
+  for (const [model, type] of [['WM14N2G0', 'washer'], ['WT45W4A1', 'dryer'], ['TI9575X1DE', 'coffee'], ['HB678GBS6', 'oven'], ['SN63EX14CE', 'dishwasher']])
+    assert.equal(one({id:'x', name:'Siemens iQ700', manufacturer:'Siemens', model}, hcSet('x')).d?.type, type, model);
+});
+
+test('Miele: pralka w użyciu, potem gotowa („on” to nie praca), start i stop jako przyciski', () => {
+  const ents = state => [
+    {id:'sensor.waschmaschine_status', platform:'miele', tkey:'status', state, attrs:{device_class:'enum', options:['off','on','programmed','waiting_to_start','in_use','pause','program_ended','failure']}},
+    {id:'sensor.waschmaschine_restzeit', platform:'miele', tkey:'remaining_time', state:'42', attrs:{device_class:'duration', unit_of_measurement:'min'}},
+    {id:'sensor.waschmaschine_programm', platform:'miele', tkey:'program_id', state:'cottons'},
+    {id:'button.waschmaschine_start', platform:'miele', tkey:'start', state:'unknown'},
+    {id:'button.waschmaschine_stopp', platform:'miele', tkey:'stop', state:'unknown'},
+  ];
+  let {c, d} = one({id:'m', name:'Waschmaschine', manufacturer:'Miele', model:'WWD 320'}, ents('in_use'));
+  assert.equal(d.type, 'washer');
+  assert.equal(d.status, 'sensor.waschmaschine_status');
+  assert.equal(d.remaining, 'sensor.waschmaschine_restzeit');
+  assert.equal(d.start, 'button.waschmaschine_start');
+  assert.equal(d.stop, 'button.waschmaschine_stopp');
+  assert.match(c.deviceCard(d), /class="tile active"/);
+  ({c, d} = one({id:'m', name:'Waschmaschine', manufacturer:'Miele', model:'WWD 320'}, ents('on')));
+  const idle = c.deviceCard(d);
+  assert.doesNotMatch(idle, /class="tile active"/);
+  assert.match(idle, /data-act="press" data-id="button\.waschmaschine_start"/);
+  assert.doesNotMatch(idle, /button\.waschmaschine_stopp/);
+});
+
+test('LG ThinQ: suszarka po angielsku (current_status, remaining_time, remote_control_enabled)', () => {
+  const {c, d} = one({id:'lg', name:'Dryer', manufacturer:'LG', model:'RH90V9'}, [
+    {id:'sensor.dryer_current_status', platform:'lg_thinq', tkey:'current_status', state:'drying', attrs:{device_class:'enum', options:['power_off','initial','running','drying','end','pause']}},
+    {id:'sensor.dryer_remaining_time', platform:'lg_thinq', tkey:'remaining_time', state:'35', attrs:{device_class:'duration', unit_of_measurement:'min'}},
+    {id:'sensor.dryer_total_time', platform:'lg_thinq', tkey:'total_time', state:'90', attrs:{device_class:'duration', unit_of_measurement:'min'}},
+    {id:'binary_sensor.dryer_remote_control_enabled', platform:'lg_thinq', tkey:'remote_control_enabled', state:'off'},
+  ], 'room', 'en');
+  assert.equal(d.type, 'dryer');
+  assert.equal(d.remaining, 'sensor.dryer_remaining_time');
+  assert.equal(d.duration, 'sensor.dryer_total_time');
+  assert.equal(d.remote_start, 'binary_sensor.dryer_remote_control_enabled');
+  assert.match(c.deviceCard(d), /class="tile active"/);
+});

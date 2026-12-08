@@ -21,6 +21,8 @@ Voraussetzung: Das Gerät ist in Home Assistant einem **Bereich** zugeordnet (Ei
 
 Die Erkennung ist herstellerunabhängig: Home Connect (Bosch, Siemens, Neff, Gaggenau), Miele, SmartThings (Samsung), LG ThinQ und ähnliche Integrationen werden über Übersetzungsschlüssel, Zustände und Namen (Deutsch, Englisch, Polnisch) erkannt. Fehlende Werte blendet die Karte einfach aus.
 
+**Teststand:** Auf echter Hardware getestet mit einer Siemens-Spülmaschine (Home Connect). Waschmaschine, Trockner, Kaffeevollautomat, Backofen sowie Miele, SmartThings (Samsung) und LG ThinQ sind mit realistischen Entitäts-Sets in automatischen Tests abgedeckt, aber noch nicht an echten Geräten ausprobiert. Rückmeldungen sind willkommen.
+
 ## Manuell (YAML), falls etwas nicht erkannt wird
 
 ```yaml
