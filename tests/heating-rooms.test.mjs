@@ -91,7 +91,7 @@ test('mieszkanie: „Ogrzewanie dziś” z historii termostatów pokoi, nakłada
   const {body} = render(c);
   assert.match(body, /Ogrzewanie dziś/);
   assert.match(body, /3 h 0 min/);
-  assert.match(body, /Gaz dziś/);
+  assert.doesNotMatch(body, /Gaz dziś/);
 });
 
 test('mieszkanie po niemiecku: Übersicht, bez Heizkessel', () => {
@@ -172,8 +172,11 @@ test('mieszkanie: zakładka Ogrzewanie widoczna jak w domu (ten sam układ), prz
   assert.equal(c.tabVisible('heating'), false);
   const {body} = render(cardWith(apartment(), {}));
   assert.match(body, /class="heat-grid"/);
-  assert.match(body, /class="heat-foot"/);
-  assert.equal((body.match(/<article class="tile"><span class="label">/g) || []).length, 3);
+  assert.match(body, /class="heat-foot no-gas"/);
+  assert.equal((body.match(/<article class="tile"><span class="label">/g) || []).length, 2); // bez licznika gazu: tryby i czas grzania
+  assert.doesNotMatch(body, /Gas heute|Gaz dziś/);
+  assert.match(body, /Ustawia wszystkie pokoje: Komfort 21°, Eco 18°, Boost \+1°/);
+  assert.match(render(cardWith(apartment('pl', [{id:'sensor.gas', state:'3.2', platform:'mqtt', attrs:{unit_of_measurement:'kWh', device_class:'gas'}}]), {heating_page:{source:'climate.wohn', system:'rooms', gas_kwh:'sensor.gas', rooms:[{name:'W', climate:'climate.wohn'}]}})).body, /Gaz dziś/);
 });
 
 test('Ustawienia „Rodzaj domu”: Mieszkanie wygrywa z własnym `heating_page` bez `system`, Dom wygrywa z automatem; `system` w YAML ma pierwszeństwo', () => {
