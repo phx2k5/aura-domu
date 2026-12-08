@@ -5,6 +5,11 @@
 - PL: **Zakładka Osoby** (opcjonalna): imię, strefa i od kiedy, bateria telefonu z ładowaniem i aktualny adres z aplikacji Home Assistant; czujniki wykrywane same z `device_trackers` osoby. Opcjonalne odczyty zdrowia (`health`). Konfiguracja `persons:`, ukrycie `hidden_tabs: [persons]` albo `persons: false`.
 - EN: **People tab** (optional): name, zone and since when, phone battery with charging state and the current address from the Home Assistant Companion app; sensors are detected from each person's `device_trackers`. Optional health readings (`health`). Configure with `persons:`, hide with `hidden_tabs: [persons]` or `persons: false`.
 - DE: **Reiter Personen** (optional): Name, Zone und seit wann, Handy-Akku mit Ladezustand und aktuelle Adresse aus der Home-Assistant-Companion-App; Sensoren werden über die `device_trackers` der Person automatisch erkannt. Optionale Gesundheitswerte (`health`). Konfiguration über `persons:`, ausblenden mit `hidden_tabs: [persons]` oder `persons: false`.
+## Unreleased (fork): household appliances
+
+- PL: **AGD w każdym języku:** zmywarki, pralki i suszarki z Home Connect, Miele i podobnych integracji są rozpoznawane po kluczu tłumaczenia albo stanach cyklu, także przy niemieckich identyfikatorach encji; nowe typy `coffee` (ekspres do kawy) i `oven` (piekarnik); stan tłumaczony przez HA; zdarzenie po końcu programu.
+- EN: **Appliances in any language:** dishwashers, washers and dryers from Home Connect, Miele and similar integrations are recognised by translation key or cycle states, also with German entity IDs; new types `coffee` and `oven`; status text translated by HA; an event when a programme ends.
+- DE: **Haushaltsgeräte in jeder Sprache:** Spülmaschinen, Waschmaschinen und Trockner aus Home Connect, Miele & Co. werden über Übersetzungsschlüssel oder Programmzustände erkannt, auch mit deutschen Entitäts-IDs; neue Typen `coffee` (Kaffeevollautomat) und `oven` (Backofen); Statustext von HA übersetzt; Ereignis bei Programmende.
 
 ## 0.19.2
 

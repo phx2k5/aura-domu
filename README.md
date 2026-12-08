@@ -147,7 +147,7 @@ views:
 
 | What | From |
 |---|---|
-| **Rooms** | Each area: lights (and switches with "light / lamp / LED" in the name, except outlets and names that point to another device, such as a kettle or a fan), fans, thermostats, media players, **cameras** (with a live snapshot), window and door sensors, leak, motion and CO sensors, air purifiers; room temperature and humidity from a room sensor. Diagnostic and hidden entities are skipped.; robot vacuums, and washers, dryers and dishwashers that report a status sensor. |
+| **Rooms** | Each area: lights (and switches with "light / lamp / LED" in the name, except outlets and names that point to another device, such as a kettle or a fan), fans, thermostats, media players, **cameras** (with a live snapshot), window and door sensors, leak, motion and CO sensors, air purifiers; room temperature and humidity from a room sensor. Diagnostic and hidden entities are skipped.; robot vacuums, and washers, dryers, dishwashers, coffee machines and ovens that report a status sensor. Detection works in any language: Home Connect, Miele & Co. are recognised by the sensor's translation key or its cycle states (`run`, `finished`…), Polish, English and German device names are understood, and Bosch/Siemens models without a telling name are recognised by their model code. Status text comes translated from Home Assistant, and the end of a programme shows an event (*Dishwasher finished*, *Coffee is ready*…). |
 | **Security** | Windows, leaks, CO, motion, cameras and alarm from all areas, plus the batteries of those sensors.; locks, gates and garage doors; household members (`person`). |
 | **Heating** | Heating thermostats (air conditioners excluded), one circuit per room, floor heating separately; the main thermostat is recognised by integration (Nest, Ecobee, Tado…). |
 | **Weather, Calendar, Bins, F1** | When you have a weather entity, a calendar, Waste Collection Schedule (or your own `bins.schedule`) or F1 Sensor. |
@@ -280,7 +280,7 @@ With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboa
 | `floor` | Floor name for grouping on the Rooms tab (zero-config: taken from the HA area's floor). |
 | `cameras` | `{entity, name}` — camera snapshot (refreshed every 30 s); tap for the live view. Also in `security_page.cameras` as `entity`. |
 | `sensors` | `{entity, name, type}` — `type`: `window`, `leak`, `motion`, `co`, `battery`, `pm`, `aq`. |
-| `devices` | `{type, name, status, …}` — `type`: `washer`, `dryer`, `dishwasher`, `vacuum`, `printer`, `purifier`, `pet_feeder`, `litter_box` (`vacuum` takes the `vacuum.*` entity and shows Clean / Pause / Dock as the robot supports them); any other entity fields (`remaining`, `progress`, `filter`…) are shown as rows; `switches`, `problems` and buttons (`pause`, `resume`, `stop`, `feed`, `clean`, `power`, `light`). |
+| `devices` | `{type, name, status, …}` — `type`: `washer`, `dryer`, `dishwasher`, `coffee`, `oven`, `vacuum`, `printer`, `purifier`, `pet_feeder`, `litter_box` (`vacuum` takes the `vacuum.*` entity and shows Clean / Pause / Dock as the robot supports them); any other entity fields (`remaining`, `progress`, `filter`…) are shown as rows; `switches`, `problems` and buttons (`pause`, `resume`, `stop`, `feed`, `clean`, `power`, `light`). |
 
 ## Full-screen dashboard
 No HA header or sidebar, as in the screenshots: install [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) and add at the top of the dashboard YAML:

@@ -1056,7 +1056,11 @@
     "Brak czujnika lokalizacji": "Kein Standort-Sensor",
     "Włącz w aplikacji HA: {s}": "In der HA-App aktivieren: {s}",
     "W domu: {n}": "Zuhause: {n}",
-    "Poza domem: {n}": "Unterwegs: {n}"
+    "Poza domem: {n}": "Unterwegs: {n}",
+    "Ekspres do kawy": "Kaffeevollautomat",
+    "Piekarnik": "Backofen",
+    "Kawa gotowa": "Kaffee ist fertig",
+    "Pieczenie zakończone": "Backen beendet"
   },
   "Wszystkie światła zgaszone": "Alle Lichter aus",
   "Średnia temperatura": "Durchschnittstemperatur",
