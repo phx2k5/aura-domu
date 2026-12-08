@@ -173,7 +173,8 @@ test('mieszkanie: zakładka Ogrzewanie widoczna jak w domu (ten sam układ), prz
   const {body} = render(cardWith(apartment(), {}));
   assert.match(body, /class="heat-grid"/);
   assert.match(body, /class="heat-foot no-gas"/);
-  assert.equal((body.match(/<article class="tile"><span class="label">/g) || []).length, 2); // bez licznika gazu: tryby i czas grzania
+  const foot = body.slice(body.indexOf('class="heat-foot'), body.indexOf('class="heat-plan"'));
+  assert.equal((foot.match(/<article class="tile"><span class="label">/g) || []).length, 2); // bez licznika gazu: tryby i czas grzania
   assert.doesNotMatch(body, /Gas heute|Gaz dziś/);
   assert.match(body, /Ciepło 21°/); assert.match(body, /Oszczędnie 18°/); assert.match(body, /Dogrzej \+1°/);
   assert.match(body, /Wszystkie pokoje<\/span><span class="ac-step">.*data-act="heat-all"/);
@@ -288,4 +289,107 @@ test('dom z kotłem: tryby Komfort/Eco/Boost jak w oryginale, bez „Wszystkie p
   const tile = c.heatModesTile();
   assert.match(tile, />Komfort</); assert.match(tile, />Eco</); assert.match(tile, />Boost</);
   assert.doesNotMatch(tile, /heat-all|Ciepło/);
+});
+
+// plan ogrzewania: Aura zapisuje w HA pomocnika „Harmonogram” i automatyzację, które przełączają termostaty bez panelu
+function planHass(c, admin = true) {
+  const ws = [], api = [];
+  c._hass.user = {is_admin:admin};
+  c._hass.callWS = async msg => {
+    ws.push(plain(msg));
+    if (msg.type === 'schedule/create') return {id:'sch1', name:msg.name};
+    if (msg.type === 'config/entity_registry/list') return [{platform:'schedule', unique_id:'sch1', entity_id:'schedule.aura_heizplan'}];
+    return {};
+  };
+  c._hass.callApi = async (method, path, body) => { api.push([method, path, plain(body ?? null)]); return {result:'ok'}; };
+  c.toast = () => {}; c.queue = () => {}; c.$ = () => null; c.openEditor = () => {};
+  return {ws, api};
+}
+
+test('plan ogrzewania: bez planu kafelek zaprasza do ustawienia (tylko administrator), w domu i w mieszkaniu', () => {
+  const c = cardWith(apartment('de'), {});
+  planHass(c, true);
+  assert.match(c.hpTile(), /Heizplan/); assert.match(c.hpTile(), /Kein Plan/); assert.match(c.hpTile(), /data-act="hp-open"/);
+  assert.match(render(c).body, /class="heat-plan"/);
+  const u = cardWith(apartment('de'), {});
+  planHass(u, false);
+  assert.doesNotMatch(u.hpTile(), /hp-open/); assert.match(u.hpTile(), /Einrichten kann nur ein HA-Administrator/);
+  const h = cardWith(apartment('pl', [{id:'binary_sensor.heizkessel_brenner', name:'Heizkessel Brenner', state:'off', platform:'mqtt'}]), {});
+  planHass(h, true);
+  assert.equal(h.heatSystem(), 'boiler');
+  assert.match(render(h).body, /class="heat-plan"/);
+});
+
+test('plan ogrzewania: zapis tworzy Harmonogram (codziennie 6:00–22:00) i automatyzację dla wszystkich termostatów', async () => {
+  const c = cardWith(apartment('de'), {});
+  const {ws, api} = planHass(c);
+  c.hpOpen();
+  assert.deepEqual(plain(c.hpDraft), {from:'06:00', to:'22:00', tw:21, ts:18});
+  c.hpStep('tw', 0.5); c.hpStep('ts', -0.5);
+  c.hpDraft.from = '06:30';
+  await c.hpSave(c.hpDraft);
+  const create = ws.find(m => m.type === 'schedule/create');
+  assert.equal(create.name, 'Aura Heizplan');
+  for (const d of ['monday','tuesday','wednesday','thursday','friday','saturday','sunday']) assert.deepEqual(create[d], [{from:'06:30:00', to:'22:00:00'}]);
+  const [method, path, cfg] = api[0];
+  assert.equal(method, 'POST'); assert.equal(path, 'config/automation/config/aura_domu_heating_plan');
+  assert.equal(cfg.alias, 'Aura Heizplan');
+  assert.deepEqual(cfg.triggers, [{trigger:'state', entity_id:'schedule.aura_heizplan', to:['on','off'], not_from:['unavailable','unknown']}]);
+  const warm = cfg.actions[0].choose[0], save = cfg.actions[0].default;
+  assert.deepEqual(warm.conditions, [{condition:'state', entity_id:'schedule.aura_heizplan', state:'on'}]);
+  assert.deepEqual(warm.sequence.map(a => [a.action, a.target.entity_id, a.data.temperature]), [['climate.set_temperature', ['climate.schlaf','climate.wohn'], 21.5]]);
+  assert.deepEqual(save.map(a => [a.action, a.target.entity_id, a.data.temperature]), [['climate.set_temperature', ['climate.schlaf','climate.wohn'], 17.5]]);
+  const hp = plain(c.hpPrefs());
+  assert.deepEqual(hp, {from:'06:30', to:'22:00', tw:21.5, ts:17.5, sid:'sch1', eid:'schedule.aura_heizplan', ids:'climate.schlaf,climate.wohn'});
+  // Warm/Sparen z planu to też wartości przycisków
+  assert.equal(c.heatModesCfg().comfort.rooms, 21.5); assert.equal(c.heatModesCfg().eco.rooms, 17.5);
+  // drugi zapis aktualizuje ten sam Harmonogram zamiast tworzyć nowy
+  c._hass.states['schedule.aura_heizplan'] = {entity_id:'schedule.aura_heizplan', state:'off', attributes:{friendly_name:'Aura Heizplan'}};
+  c.hpOpen(); c.hpDraft.to = '23:00';
+  await c.hpSave(c.hpDraft);
+  assert.equal(ws.filter(m => m.type === 'schedule/create').length, 1);
+  assert.deepEqual(ws.find(m => m.type === 'schedule/update').monday, [{from:'06:30:00', to:'23:00:00'}]);
+});
+
+test('plan ogrzewania: okres przez północ to dwa bloki, równe godziny odrzucone, kafelek pokazuje stan i następną zmianę', async () => {
+  const c = cardWith(apartment('de'), {});
+  const {ws} = planHass(c);
+  assert.deepEqual(plain(c.hpBlocks('22:00','06:00')), [{from:'00:00:00', to:'06:00:00'}, {from:'22:00:00', to:'24:00:00'}]);
+  assert.deepEqual(plain(c.hpBlocks('07:00','07:00')), []);
+  await c.hpSave({from:'07:00', to:'07:00', tw:21, ts:18});
+  assert.equal(ws.length, 0);
+  // stan z HA: automatyzacja włączona, Harmonogram wyłączony → teraz Sparen, następna zmiana z next_event
+  await c.hpSave({from:'06:00', to:'22:00', tw:21, ts:18});
+  const next = new Date(); next.setHours(6, 0, 0, 0);
+  c._hass.states['schedule.aura_heizplan'] = {entity_id:'schedule.aura_heizplan', state:'off', attributes:{friendly_name:'Aura Heizplan', next_event:next.toISOString()}};
+  c._hass.states['automation.aura_heizplan'] = {entity_id:'automation.aura_heizplan', state:'on', attributes:{id:'aura_domu_heating_plan', friendly_name:'Aura Heizplan'}};
+  c.invalidate?.();
+  const tile = c.hpTile();
+  assert.match(tile, /Jetzt Sparen · ab 06:00 Warm/);
+  assert.match(tile, /06:00–22:00: Warm 21°, sonst Sparen 18°/);
+  assert.match(tile, /data-act="hp-toggle" aria-pressed="true"/);
+  assert.match(tile, /Plan ändern/);
+  c._hass.states['automation.aura_heizplan'].state = 'off';
+  c.invalidate?.();
+  assert.match(c.hpTile(), /Pausiert/);
+});
+
+test('plan ogrzewania: nowy termostat dopisywany do automatyzacji, usuwanie czyści HA', async () => {
+  const c = cardWith(apartment('de'), {});
+  const {api, ws} = planHass(c);
+  await c.hpSave({from:'06:00', to:'22:00', tw:21, ts:18});
+  c._hass.states['automation.aura_heizplan'] = {entity_id:'automation.aura_heizplan', state:'on', attributes:{id:'aura_domu_heating_plan'}};
+  c._hass.states['schedule.aura_heizplan'] = {entity_id:'schedule.aura_heizplan', state:'on', attributes:{}};
+  c.invalidate?.();
+  api.length = 0;
+  c.hpSync();
+  assert.equal(api.length, 0); // bez zmian w termostatach nic nie zapisuje
+  c.hpTargets = () => ({src:null, ids:['climate.bad','climate.schlaf','climate.wohn']});
+  c.hpSync(); c.hpSync();
+  assert.equal(api.length, 1);
+  assert.deepEqual(api[0][2].actions[0].default[0].target.entity_id, ['climate.bad','climate.schlaf','climate.wohn']);
+  await c.hpDelete();
+  assert.ok(api.some(([m, p]) => m === 'DELETE' && p === 'config/automation/config/aura_domu_heating_plan'));
+  assert.ok(ws.some(m => m.type === 'schedule/delete' && m.schedule_id === 'sch1'));
+  assert.deepEqual(plain(c.hpPrefs()), {});
 });
