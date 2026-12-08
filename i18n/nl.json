@@ -1130,6 +1130,17 @@
     "rzeczy": "items",
     "Powitanie": "Begroeting",
     "pora dnia i imię": "tijd van de dag en naam",
-    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "Bijvoorbeeld een HA-templatesensor die iedereen bij naam begroet. Handig op een tablet met een technisch account."
+    "Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.": "Bijvoorbeeld een HA-templatesensor die iedereen bij naam begroet. Handig op een tablet met een technisch account.",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Volledig scherm (zonder balk en zijmenu van Home Assistant)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Het Home Assistant-menu komt terug met „HA-menu tonen” in de tegel Dashboard.",
+    "Wygaszacz ekranu": "Schermbeveiliging",
+    "Wyłączony": "Uit",
+    "{n} s": "{n} s",
+    "{n} min": "{n} min",
+    "Zegar i pogoda": "Klok en weer",
+    "Czarny ekran": "Zwart scherm",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Na deze tijd zonder aanraking verschijnt een klok of een zwart scherm. Tik om terug te gaan. De deurbel en alarmen sluiten het ook.",
+    "Pokaż teraz": "Nu tonen",
+    "Stuknij, aby wrócić": "Tik om terug te gaan"
   }
 }

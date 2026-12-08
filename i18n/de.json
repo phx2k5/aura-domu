@@ -1187,6 +1187,17 @@
     "Nie udało się przełączyć planu.": "Der Plan konnte nicht umgeschaltet werden.",
     "Ciepło od": "Warm ab",
     "Oszczędnie od": "Sparen ab",
-    "Termostaty ogrzewania: {n} · sterowanie w zakładce {t}": "Heizungsthermostate: {n} · steuern im Reiter {t}"
+    "Termostaty ogrzewania: {n} · sterowanie w zakładce {t}": "Heizungsthermostate: {n} · steuern im Reiter {t}",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Vollbild (ohne Kopfzeile und Seitenleiste von Home Assistant)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Das Home-Assistant-Menü holst du mit „HA-Menü anzeigen“ in der Kachel Dashboard zurück.",
+    "Wygaszacz ekranu": "Bildschirmschoner",
+    "Wyłączony": "Aus",
+    "{n} s": "{n} Sek.",
+    "{n} min": "{n} Min.",
+    "Zegar i pogoda": "Uhr und Wetter",
+    "Czarny ekran": "Schwarzer Bildschirm",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Wenn so lange niemand den Bildschirm berührt, erscheint eine Uhr oder ein schwarzer Bildschirm. Zum Zurückkehren einfach antippen. Türklingel und Alarm beenden ihn ebenfalls.",
+    "Pokaż teraz": "Jetzt anzeigen",
+    "Stuknij, aby wrócić": "Zum Zurückkehren antippen"
   }
 }
