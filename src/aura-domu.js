@@ -3451,7 +3451,7 @@ class AuraDomu extends HTMLElement {
         const tk = r => String(registry[r.id]?.translation_key || '');
         const sens = list.filter(r=>r.domain === 'sensor');
         const pick = re => sens.find(r=>re.test(fold(`${r.id.split('.')[1]} ${tk(r)} ${r.name}`)));
-        const cycle = r => Array.isArray(r.attrs.options) && r.attrs.options.some(o=>/^(run|running|finished|end|program_ended|delayedstart|delayed_start)$/.test(fold(o)));
+        const cycle = r => Array.isArray(r.attrs.options) && r.attrs.options.some(o=>/^(run|running|in_use|finished|end|program_ended|delayedstart|delayed_start)$/.test(fold(o)));
         const status = sens.find(r=>APPLIANCE_STATUS_KEYS.test(tk(r))) || sens.find(cycle)
           || pick(/operation_state|machine_state|machine_status|job_state|program_phase|betriebszustand|(^|[_. ])(status|state|stan|phase|faza|operation|zustand)([_. ]|$)/) || pick(/program_progress/);
         if (!status) continue;
@@ -4805,8 +4805,10 @@ class AuraDomu extends HTMLElement {
     if (device.type === 'vacuum') return this.vacuumCard(device);
     const status = this.row(device.status) || this.row(device.entity);
     const main = this.row(device.entity);
-    const busy = status && available(status) && !/^(off|idle|standby|finished|zakonczony|gotowa|gotowy|ready|none|unknown|inactive|program_ended|end|delayedstart|delayed_start|stop|stopped|power_off|poweroff)$/i.test(fold(status.state));
     const appliance = ['washer','dryer','dishwasher','coffee','oven'].includes(device.type);
+    // AGD: „on” (Miele), „programmed”, „initial” (LG) itp. to gotowość, nie praca
+    const busy = status && available(status) && !/^(off|idle|standby|finished|zakonczony|gotowa|gotowy|ready|none|unknown|inactive|program_ended|end|delayedstart|delayed_start|stop|stopped|power_off|poweroff)$/i.test(fold(status.state))
+      && !(appliance && /^(on|programmed|waiting_to_start|initial|reservation|not_connected|failure|service|program_interrupted)$/.test(fold(status.state)));
     const rowsHTML = Object.entries(device).filter(([key,value])=>!deviceSkip.has(key) && key !== 'status' && key !== 'entity' && !deviceActions[key] && typeof value === 'string').map(([key,id])=>{
       const row = this.row(id);
       if (!row || ['button','switch','light','select'].includes(row.domain)) return '';
