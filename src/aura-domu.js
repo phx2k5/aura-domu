@@ -1260,7 +1260,7 @@ const EN = {
   'pobór z sieci':'importing','oddawanie do sieci':'exporting','Pobrano dziś':'Imported today','Oddano dziś':'Exported today','Instalacje':'Arrays','Moc':'Power',
   'rozładowanie':'discharging','ładowanie':'charging','Naładowano dziś':'Charged today','Oddano z magazynu dziś':'Discharged today','PV':'Solar','magazyn':'battery','Pobór domu':'Home use',
   'Dostosuj':'Customise','Zakończ':'Done','Stuknij urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. Zmiany działają tylko w Aura domu.':'Tap a device to hide it or change its name, category or room. Changes only apply in Aura domu.',
-  'Czujnik temperatury':'Temperature sensor','Czujnik wilgotności':'Humidity sensor','Automatycznie':'Automatic','Ukryte w tym pokoju':'Hidden in this room',
+  'Czujnik temperatury':'Temperature sensor','Czujnik wilgotności':'Humidity sensor','Automatycznie':'Automatic','Waluta':'Currency','Ukryte w tym pokoju':'Hidden in this room',
   'Ukryj w Aura domu':'Hide in Aura domu','Pokaż w Aura domu':'Show in Aura domu','Nazwa w Aura domu':'Name in Aura domu','Kategoria':'Category','Pokój':'Room',
   'Roleta / zasłona':'Blind / curtain','Markiza':'Awning','Okno':'Window','Brama':'Gate','Drzwi':'Door','Przepustnica':'Damper','Inne':'Other','Samochód':'Car',
   'To nie jest samochód':'Not a car','To jest samochód':'This is a car','Strumień kamery':'Camera stream','Przywróć automat':'Reset to automatic','Szczegóły w Home Assistant':'Details in Home Assistant',
@@ -1573,6 +1573,13 @@ const CHARGER_PLATFORMS = /^(easee|wallbox|myenergi|ohme|goecharger|go_e|tesla_w
 const COVER_KINDS = ['shade','awning','window','gate','door','damper','other'];
 let number = new Intl.NumberFormat('pl-PL',{maximumFractionDigits:1});
 let rateNumber = new Intl.NumberFormat('pl-PL',{maximumFractionDigits:4});
+// przyciski jednostek ceny prądu w Ustawieniach, według waluty (inne waluty: jednostka z czujnika)
+const RATE_UNITS = Object.freeze({
+  PLN:{key:'rate_pln',def:'auto',options:[['major','PLN/kWh'],['minor','gr/kWh'],['auto','auto']]},
+  GBP:{key:'rate_gbp',def:'minor',options:[['major','GBP/kWh'],['minor','p/kWh']]},
+  EUR:{key:'rate_eur',def:'auto',options:[['major','EUR/kWh'],['minor','ct/kWh'],['auto','auto']]},
+});
+const rateUnitsOf = code => typeof code === 'string' && Object.hasOwn(RATE_UNITS,code) ? RATE_UNITS[code] : null;
 const collator = new Intl.Collator('pl',{numeric:true,sensitivity:'base'});
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 const icon = key => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[key] || glyphs.device}"/></svg>`;
@@ -3772,6 +3779,21 @@ class AuraDomu extends HTMLElement {
   }
   roomLights(room) { return room.rows.filter(row=>(!room.lightIds || room.lightIds.has(row.id)) && this.isLight(row) && available(row)); }
 
+  // waluta cen prądu: ręczny wybór z Ustawień, inaczej waluta z Home Assistant (Ustawienia → System → Ogólne)
+  haCurrency() { const x = String(this._hass?.config?.currency || '').trim().toUpperCase(); return /^[A-Z]{3}$/.test(x) ? x : 'EUR'; }
+  rateCurrency() { const own = this.prefs().energy.rate_currency; return rateUnitsOf(own) ? own : this.haCurrency(); }
+  rateOptionsHTML() {
+    const E = this.prefs().energy, cur = this.rateCurrency(), ha = this.haCurrency();
+    const chip = (act,key,val,on,label) => `<button class="preset" data-act="${act}" data-key="${key}" data-val="${escapeHTML(val)}" aria-pressed="${on}">${escapeHTML(label)}</button>`;
+    const own = rateUnitsOf(E.rate_currency) ? E.rate_currency : null;
+    const currencies = `<div class="chips">${chip('rate-currency','','auto',!own,`${T('Automatycznie')} (${ha})`)}${Object.keys(RATE_UNITS).filter(x=>x !== ha).map(x=>chip('rate-currency','',x,own === x,x)).join('')}</div>`;
+    // jednostki dla wybranej waluty, a także dla waluty z zapisanym wcześniej wyborem (nic nie znika bez śladu)
+    const shown = Object.keys(RATE_UNITS).filter(x=>x === cur || E[RATE_UNITS[x].key]);
+    const units = shown.map(x=>{ const def = RATE_UNITS[x], val = E[def.key] || def.def;
+      return `<div class="chips">${def.options.map(([mode,label])=>chip('rate-unit',def.key,mode,val === mode,label === 'auto' ? T('Automatycznie') : label)).join('')}</div>`; }).join('');
+    return `<p class="note-line">${T('Waluta')}</p>${currencies}${units}`;
+  }
+
   energyRate(row) {
     if (!available(row) || row.state == null || String(row.state).trim() === '') return null;
     let value = Number(row.state), unit = String(row.attrs.unit_of_measurement ?? '').trim();
@@ -3779,10 +3801,15 @@ class AuraDomu extends HTMLElement {
     // złotówki za MWh (np. RCE z PSE) przeliczone na kWh, jak taryfa; inne waluty zostają w jednostce z HA
     const perMWh = unit.match(/^(PLN|zł)\s*\/\s*MWh$/i);
     if (perMWh) { value /= 1000; unit = `${perMWh[1]}/kWh`; }
+    const prefs = this.prefs().energy;
+    // euro: przeliczane tylko po wyborze EUR/kWh albo ct/kWh w Ustawieniach (domyślnie jednostka z HA)
+    if (prefs.rate_eur === 'major' || prefs.rate_eur === 'minor') {
+      const euro = /^(EUR|€)\s*\/\s*kWh$/i.test(unit) ? value : /^(EUR|€)\s*\/\s*MWh$/i.test(unit) ? value / 1000 : /^(ct|cent|cents)\s*\/\s*kWh$/i.test(unit) ? value / 100 : null;
+      if (euro != null) return prefs.rate_eur === 'major' ? {text:`${rateNumber.format(euro)} EUR/kWh`,pence:null} : {text:`${rateNumber.format(euro * 100)} ct/kWh`,pence:null};
+    }
     const british = /^(GBP|£)\s*\/\s*kWh$/.test(unit);
     const pennies = /^(GBp|p|pence)\s*\/\s*kWh$/.test(unit);
     const pence = british ? value * 100 : pennies ? value : null;
-    const prefs = this.prefs().energy;
     const zloty = /^(PLN|zł)\s*\/\s*kWh$/i.test(unit);
     const grosz = /^(gr\.?|grosz|grosze|groszy)\s*\/\s*kWh$/i.test(unit);
     if (pence != null && prefs.rate_gbp === 'major') return {text:`${rateNumber.format(pence / 100)} GBP/kWh`,pence};
@@ -7198,11 +7225,7 @@ class AuraDomu extends HTMLElement {
       const note = def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : '';
       return `<div class="energy-key">${icon(def.glyph)}<div><b>${escapeHTML(T(def.label))}</b>${items || `<small>—</small>`}${note}</div>${def.multi || own.length < def.max ? `<button class="mini" data-act="energy-add" data-key="${key}" aria-haspopup="dialog">${def.multi && own.length ? T('Edytuj') : `+ ${T('Dodaj')}`}</button>` : ''}</div>`;
     }).join('');
-    const rateOptions = ['pln','gbp'].map(currency=>{
-      const key = `rate_${currency}`;
-      const options = currency === 'pln' ? [['major','PLN/kWh'],['minor','gr/kWh'],['auto',T('Automatycznie')]] : [['major','GBP/kWh'],['minor','p/kWh']];
-      return `<div class="chips">${options.map(([mode,label])=>`<button class="preset" data-act="rate-unit" data-key="${key}" data-val="${mode}" aria-pressed="${(E[key] || (currency === 'pln' ? 'auto' : 'minor')) === mode}">${escapeHTML(label)}</button>`).join('')}</div>`;
-    }).join('');
+    const rateOptions = this.rateOptionsHTML();
     const energyTile = `<article class="tile wide-tile"><span class="label">${icon('bolt')}${T('Czujniki energii')}</span><div class="card-body"><p class="note-line">${T('Wybierz czujniki mocy, gdy panel Energia w HA ich nie ma. Możesz dodać kilka instalacji PV i magazynów. Zapis: Twoje konto HA.')}</p><p class="note-line">${T('Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.')}</p><div class="card-list">${energyRows}</div><p>${T('Cena prądu')}</p>${rateOptions}<p>${T('Wykres cen prądu')}</p><p class="note-line">${T('Ceny na dziś i jutro z Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber i podobnych integracji. Wykres pojawia się na zakładce Energia.')}</p>${this.pickButton('price','price-pick')}</div></article>`;
     const flat = (this.allRooms || []).map(c=>({id:String(c.id),name:c.name || c.id,cfg:c})).filter(r=>r.id !== '__unassigned');
     const floorKeys = [...new Set(flat.map(r=>String(r.cfg?.floor ?? '')))];
@@ -7720,8 +7743,11 @@ class AuraDomu extends HTMLElement {
       else { this.lockArm = null; clearTimeout(this.lockArmTimer); this.setCostSince(Date.now()); }
     }
     if (act === 'cost-reset-undo') this.setCostSince(null);
-    if (act === 'rate-unit' && ['rate_pln','rate_gbp'].includes(button.dataset.key) && ['major','minor','auto'].includes(button.dataset.val)) {
+    if (act === 'rate-unit' && ['rate_pln','rate_gbp','rate_eur'].includes(button.dataset.key) && ['major','minor','auto'].includes(button.dataset.val)) {
       this.setPrefs(p=>{ p.energy[button.dataset.key] = button.dataset.val; });
+    }
+    if (act === 'rate-currency' && (button.dataset.val === 'auto' || rateUnitsOf(button.dataset.val))) {
+      this.setPrefs(p=>{ if (button.dataset.val === 'auto') delete p.energy.rate_currency; else p.energy.rate_currency = button.dataset.val; });
     }
     if (act === 'energy-add') this.openPicker('energy',button.dataset.key);
     if (act === 'energy-del') { const key = button.dataset.key, eid = button.dataset.id; this.setPrefs(p=>{ const rest = strList(p.energy[key]).filter(x=>x !== eid); if (rest.length) p.energy[key] = rest; else delete p.energy[key]; }); }
