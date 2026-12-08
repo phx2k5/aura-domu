@@ -1237,9 +1237,10 @@ const EN = {
   'Aktywne obiegi':'Active circuits','Pompa obiegowa':'Circulation pump','pracuje':'running','stop':'stopped','grzejnik':'radiator','Podłogówka':'Floor heating','włączona':'on','wył.':'off','Dodaj pokoje w „heating_page → rooms”.':'Add rooms under “heating_page → rooms”.',
   'Stuknij ponownie, aby ustawić.':'Tap again to apply.','Tryb zmienia termostaty dopiero po drugim stuknięciu.':'A mode changes the thermostats only on the second tap.','koszt':'cost','Tryb ogrzewania':'Heating mode','Praca kotła dziś':'Boiler runtime today','według kotła':'from the boiler',
   'według żądań termostatu':'from thermostat demand','pokoje proszą o ciepło':'rooms calling for heat','Pokoje proszą o ciepło':'Rooms calling for heat','stan wg: {s}':'status from: {s}','Tryb systemu':'System mode','czuwa':'standby',
-  'Nie grzeje':'Not heating','nie grzeje':'not heating','Auto: termostaty wracają do swoich harmonogramów.':'Auto: the thermostats return to their own schedules.','Komfort: wszystkie pokoje {b}°.':'Comfort: all rooms {b}°.','Eco: wszystkie pokoje {b}°.':'Eco: all rooms {b}°.',
+  'Harmonogram':'Schedule','Oszczędnie':'Save','Dogrzej':'Heat up','Harmonogram: termostaty wracają do swoich harmonogramów.':'Schedule: the thermostats return to their own schedules.','Ciepło: wszystkie pokoje {b}°.':'Warm: all rooms {b}°.','Oszczędnie: wszystkie pokoje {b}°.':'Save: all rooms {b}°.','Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.':'Heat up: every room {b}° warmer than now, no automatic return.','Za chwilę wszystkie pokoje dostaną {t}°.':'All rooms get {t}° in a moment.','Przyciski ustawiają od razu wszystkie pokoje (dwa stuknięcia). Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.':'The buttons set every room at once (tap twice). Plus and minus change the temperature in all rooms together.','Wszystkie pokoje: {t}°':'All rooms: {t}°',
+  'Nie grzeje':'Not heating','nie grzeje':'not heating',
   'Rodzaj domu':'Home type','Dom z kotłem':'House with boiler','Mieszkanie bez kotła':'Flat without boiler','Zakładka Ogrzewanie ma ten sam układ. Dom: kocioł i czas pracy kotła. Mieszkanie: przegląd pokoi i czas grzania zamiast kotła.':'The Heating tab keeps the same layout. House: boiler and boiler run time. Flat: room overview and heating time instead of the boiler.','Ogrzewanie dziś':'Heating today','gdy grzeje choć jeden pokój':'while at least one room heats',
-  'Termostaty':'Thermostats','Ustawia wszystkie pokoje: Komfort {a}°, Eco {b}°, Boost +{c}°.':'Sets every room: Comfort {a}°, Eco {b}°, Boost +{c}°.','Ogrzewanie i klimatyzacja':'Heating and air conditioning','Klimatyzacja':'Air conditioning','Brak świateł. Przełącznik ścienny oznaczysz jako „Światło” w oknie urządzenia.':'No lights. You can mark a wall switch as “Light” in its device window.','Światła niedostępne':'Lights unavailable','niedostępne: {n}':'unavailable: {n}','Pokoje grzeją':'Rooms heating','Przegląd':'Overview','średnia temperatura pokoi':'average room temperature','Średnia zadana':'Average target','Najchłodniej':'Coldest',
+  'Termostaty':'Thermostats','Ogrzewanie i klimatyzacja':'Heating and air conditioning','Klimatyzacja':'Air conditioning','Brak świateł. Przełącznik ścienny oznaczysz jako „Światło” w oknie urządzenia.':'No lights. You can mark a wall switch as “Light” in its device window.','Światła niedostępne':'Lights unavailable','niedostępne: {n}':'unavailable: {n}','Pokoje grzeją':'Rooms heating','Przegląd':'Overview','średnia temperatura pokoi':'average room temperature','Średnia zadana':'Average target','Najchłodniej':'Coldest',
   // ustawienia
   'Jasny':'Light','Ciemny':'Dark','Jak w systemie':'System','Ten ekran':'This screen','Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.':'These settings are remembered on this device. Other screens keep their own choice.','Język':'Language','Jakość powietrza':'Air quality','jakość powietrza':'air quality','Bardzo dobra':'Very good','Dobra':'Good','Umiarkowana':'Moderate','Dostateczna':'Sufficient','Zła':'Poor','Bardzo zła':'Very poor','Indeks':'Index','Menu':'Menu','Górne':'Top','Boczne':'Side','Dolne':'Bottom','Więcej':'More','Zwiń':'Close','Animacje':'Animations','Zawsze':'Always','Stop po {n} min bez dotyku':'Stop after {n} min without touch','Stop po {n} s bez dotyku':'Stop after {n} s without touch','Wyłączone':'Off','Jak w Home Assistant':'Same as Home Assistant','Pulpit':'Dashboard',
   'Pokoje i urządzenia zmieniasz w konfiguracji karty (lista „rooms”).':'Rooms and devices are set in the card configuration (the “rooms” list).','Pulpit może zmieniać tylko administrator.':'Only an administrator can change the dashboard.','Edytuj pulpit':'Edit dashboard','Pokaż menu HA':'Show HA menu',
@@ -7114,7 +7115,8 @@ class AuraDomu extends HTMLElement {
   heatModes() {
     if (this.heatSystem() === 'rooms') {
       const rows = this.heatRooms().map(r=>this.row(r.climate)).filter(Boolean), sched = rows.length > 0 && rows.every(row=>['none','eco'].every(m=>(row.attrs.preset_modes || []).includes(m)));
-      return [['auto','Auto','clock'],['comfort','Komfort','sun'],['eco','Eco','moon'],['boost','Boost','fire']].filter(([k])=>k !== 'auto' || sched);
+      // bez kotła nazwy mówią, co się stanie (z temperaturą na przycisku), bo „Komfort” czy „Boost” nic laikowi nie mówią
+      return [['auto','Harmonogram','clock'],['comfort','Ciepło','sun'],['eco','Oszczędnie','moon'],['boost','Dogrzej','fire']].filter(([k])=>k !== 'auto' || sched);
     }
     const pr = this.heatPresets(this.heatCfg().source);
     return [['auto','Auto','clock'],['comfort','Komfort','sun'],['eco','Eco','moon'],['boost','Boost','fire']].filter(([k])=>k !== 'auto' || (pr.includes('none') && pr.includes('eco')));
@@ -7150,9 +7152,10 @@ class AuraDomu extends HTMLElement {
       // bez kotła nie ma termostatu głównego: każdy pokój dostaje tę samą nastawę (Eco: preset „eco”, jeśli go ma)
       const ids = [...new Set(this.heatRooms().map(r=>r.climate).filter(id=>this.row(id)))], has = (id,m) => this.heatPresets(id).includes(m);
       const off = id => has(id,'none') && this.row(id)?.attrs.preset_mode && this.row(id).attrs.preset_mode !== 'none' ? [['set_preset_mode',{entity_id:id,preset_mode:'none'}]] : [];
-      if (k === 'auto') return [T('Auto: termostaty wracają do swoich harmonogramów.'),ids.map(id=>['set_preset_mode',{entity_id:id,preset_mode:'none'}])];
-      if (k === 'comfort') return [T('Komfort: wszystkie pokoje {b}°.',{b:M.comfort.rooms}),ids.flatMap(id=>[...off(id),set(id,M.comfort.rooms)])];
-      if (k === 'eco') return [T('Eco: wszystkie pokoje {b}°.',{b:M.eco.rooms}),ids.map(id=>has(id,'eco') ? ['set_preset_mode',{entity_id:id,preset_mode:'eco'}] : set(id,M.eco.rooms))];
+      if (k === 'auto') return [T('Harmonogram: termostaty wracają do swoich harmonogramów.'),ids.map(id=>['set_preset_mode',{entity_id:id,preset_mode:'none'}])];
+      if (k === 'comfort') return [T('Ciepło: wszystkie pokoje {b}°.',{b:M.comfort.rooms}),ids.flatMap(id=>[...off(id),set(id,M.comfort.rooms)])];
+      if (k === 'eco') return [T('Oszczędnie: wszystkie pokoje {b}°.',{b:M.eco.rooms}),ids.map(id=>has(id,'eco') ? ['set_preset_mode',{entity_id:id,preset_mode:'eco'}] : set(id,M.eco.rooms))];
+      return [T('Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.',{b:M.boost}),ids.flatMap(id=>{ const t = this.row(id)?.attrs.temperature; return t != null ? [...off(id),set(id,Math.round((Number(t) + M.boost) * 2) / 2)] : []; })];
     }
     if (k === 'auto') return [T('Auto: {s} wraca do swojego harmonogramu. Pokoje bez zmian.',{s:srcN}),none];
     if (k === 'comfort') return [T('Komfort: {s} {a}°, pozostałe pokoje {b}°.',{s:srcN,a:M.comfort.main,b:M.comfort.rooms}),[...none,set(src,M.comfort.main),...others.map(r=>set(r.climate,M.comfort.rooms))]];
@@ -7253,12 +7256,48 @@ class AuraDomu extends HTMLElement {
 
   // tryby Komfort / Eco / Boost dla wszystkich pokoi (zakładka Ogrzewanie bez kotła)
   heatModesTile() {
-    const mk = this.heatCurrent();
-    const modes = this.heatModes().map(([k,n,g])=>`<button class="preset${this.heatArm === k ? ' arm' : ''}" data-act="heat-mode" data-mode="${k}" aria-pressed="${mk === k}" ${this.pending.has(`heat:${k}`) ? 'disabled' : ''}>${icon(g)}${T(n)}</button>`).join('');
-    // bez kotła tryby to gotowe nastawy Aury dla wszystkich termostatów, a nie tryb sterownika ogrzewania — mówimy to wprost
-    const M = this.heatModesCfg(), what = this.heatSystem() === 'rooms' ? `${T('Ustawia wszystkie pokoje: Komfort {a}°, Eco {b}°, Boost +{c}°.',{a:M.comfort.rooms,b:M.eco.rooms,c:M.boost})} ` : '';
-    const note = this.heatArm ? `${this.heatPlan(this.heatArm)[0]} ${T('Stuknij ponownie, aby ustawić.')}` : `${what}${T('Tryb zmienia termostaty dopiero po drugim stuknięciu.')}`;
-    return `<article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div><p class="note-line">${escapeHTML(note)}</p></div></article>`;
+    const mk = this.heatCurrent(), rooms = this.heatSystem() === 'rooms', M = this.heatModesCfg();
+    const deg = {comfort:` ${M.comfort.rooms}°`,eco:` ${M.eco.rooms}°`,boost:` +${M.boost}°`};
+    const modes = this.heatModes().map(([k,n,g])=>`<button class="preset${this.heatArm === k ? ' arm' : ''}" data-act="heat-mode" data-mode="${k}" aria-pressed="${mk === k}" ${this.pending.has(`heat:${k}`) ? 'disabled' : ''}>${icon(g)}${T(n)}${rooms ? deg[k] || '' : ''}</button>`).join('');
+    if (!rooms) {
+      const note = this.heatArm ? `${this.heatPlan(this.heatArm)[0]} ${T('Stuknij ponownie, aby ustawić.')}` : T('Tryb zmienia termostaty dopiero po drugim stuknięciu.');
+      return `<article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div><p class="note-line">${escapeHTML(note)}</p></div></article>`;
+    }
+    // bez kotła: przyciski to gotowe nastawy Aury dla wszystkich termostatów, a strzałki ustawiają jedną temperaturę wszędzie
+    const t = this.heatAllT ?? this.heatAllNow(), busy = this.pending.has('heat:all') || t == null;
+    const step = `<div class="ac-row heat-all"><span>${escapeHTML(T('Wszystkie pokoje'))}</span><span class="ac-step"><button class="round" data-act="heat-all" data-d="-0.5" aria-label="${escapeHTML(T('Chłodniej'))}" ${busy ? 'disabled' : ''}>−</button><b>${t == null ? '—' : escapeHTML(format(t,this.tempUnit()))}</b><button class="round" data-act="heat-all" data-d="0.5" aria-label="${escapeHTML(T('Cieplej'))}" ${busy ? 'disabled' : ''}>+</button></span></div>`;
+    const note = this.heatArm ? `${this.heatPlan(this.heatArm)[0]} ${T('Stuknij ponownie, aby ustawić.')}`
+      : this.heatAllT != null ? T('Za chwilę wszystkie pokoje dostaną {t}°.',{t:format(this.heatAllT)})
+      : T('Przyciski ustawiają od razu wszystkie pokoje (dwa stuknięcia). Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.');
+    return `<article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div>${step}<p class="note-line">${escapeHTML(note)}</p></div></article>`;
+  }
+  // wspólna nastawa wszystkich termostatów: średnia obecnych nastaw, zaokrąglona do 0,5°
+  heatAllIds() { return [...new Set(this.heatRooms().map(r=>r.climate).filter(id=>available(this.row(id))))]; }
+  heatAllNow() {
+    const t = this.heatAllIds().map(id=>this.row(id)).filter(row=>row.state !== 'off').map(row=>Number(row.attrs.temperature)).filter(Number.isFinite);
+    return t.length ? Math.round(t.reduce((a,b)=>a + b,0) / t.length * 2) / 2 : null;
+  }
+  heatAllStep(d) {
+    const rows = this.heatAllIds().map(id=>this.row(id)), base = this.heatAllT ?? this.heatAllNow();
+    if (base == null || !rows.length) return;
+    const lo = Math.max(...rows.map(r=>Number(r.attrs.min_temp) || 5)), hi = Math.min(...rows.map(r=>Number(r.attrs.max_temp) || 30));
+    this.heatAllT = Math.min(hi,Math.max(lo,Math.round((base + d) * 2) / 2));
+    clearTimeout(this.heatAllTimer);
+    this.heatAllTimer = setTimeout(()=>void this.heatAllApply(),1500);
+    this.queue();
+  }
+  async heatAllApply() {
+    const t = this.heatAllT;
+    if (t == null) return;
+    let ok = true;
+    for (const id of this.heatAllIds()) {
+      const a = this.row(id)?.attrs || {};
+      if ((a.preset_modes || []).includes('none') && a.preset_mode && a.preset_mode !== 'none') ok = await this.call('heat:all','climate','set_preset_mode',{entity_id:id,preset_mode:'none'},'Termostat nie przyjął zmiany.') && ok;
+      ok = await this.call('heat:all','climate','set_temperature',{entity_id:id,temperature:t},'Termostat nie przyjął zmiany.') && ok;
+    }
+    this.heatAllT = null;
+    if (ok) this.toast(T('Wszystkie pokoje: {t}°',{t:format(t)}));
+    this.queue();
   }
   // zakładka Ogrzewanie bez kotła (`system: rooms`): przegląd pokoi zamiast kotła, bez pompy i czasu pracy kotła
   renderHeatingRooms() {
@@ -7840,6 +7879,7 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'ha-nav') this.haNav(button.dataset.to);
     if (act === 'heat-mode') void this.heatMode(button.dataset.mode);
+    if (act === 'heat-all') this.heatAllStep(Number(button.dataset.d));
     if (act === 'gen-toggle') { this.showGen = !this.showGen; this.queue(); }
     if (act === 'gen-copy') void this.copyText(this.genYaml);
     if (act === 'prefs-export') { this.prefsPanel = this.prefsPanel === 'export' ? null : 'export'; if (this.prefsPanel) void this.copyText(this.prefsExport || '{}','Skopiowano kopię ustawień do schowka',()=>{}); this.queue(); }

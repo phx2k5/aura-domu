@@ -175,7 +175,8 @@ test('mieszkanie: zakładka Ogrzewanie widoczna jak w domu (ten sam układ), prz
   assert.match(body, /class="heat-foot no-gas"/);
   assert.equal((body.match(/<article class="tile"><span class="label">/g) || []).length, 2); // bez licznika gazu: tryby i czas grzania
   assert.doesNotMatch(body, /Gas heute|Gaz dziś/);
-  assert.match(body, /Ustawia wszystkie pokoje: Komfort 21°, Eco 18°, Boost \+1°/);
+  assert.match(body, /Ciepło 21°/); assert.match(body, /Oszczędnie 18°/); assert.match(body, /Dogrzej \+1°/);
+  assert.match(body, /Wszystkie pokoje<\/span><span class="ac-step">.*data-act="heat-all"/);
   assert.match(render(cardWith(apartment('pl', [{id:'sensor.gas', state:'3.2', platform:'mqtt', attrs:{unit_of_measurement:'kWh', device_class:'gas'}}]), {heating_page:{source:'climate.wohn', system:'rooms', gas_kwh:'sensor.gas', rooms:[{name:'W', climate:'climate.wohn'}]}})).body, /Gaz dziś/);
 });
 
@@ -253,4 +254,38 @@ test('mieszkanie: pokój o ponad 1° cieplejszy od zadanej nie liczy się jako g
   assert.deepEqual(plain(Object.fromEntries(st)), {'climate.wohn':false, 'climate.schlaf':true});
   const {body} = render(c);
   assert.doesNotMatch(body, /Heizmodus: —/);
+});
+
+test('mieszkanie: przyciski z temperaturą, „Wszystkie pokoje” plus/minus ustawia jedną nastawę wszędzie, dom bez zmian', async () => {
+  const c = cardWith(apartment('de'), {});
+  const {body} = render(c);
+  assert.match(body, /Warm 21°/); assert.match(body, /Sparen 18°/); assert.match(body, /Aufheizen \+1°/);
+  assert.match(body, /Alle Räume/); assert.doesNotMatch(body, /Komfort|Boost/);
+  // średnia nastaw 21 i 18 → 19,5; plus o pół stopnia → 20
+  assert.equal(c.heatAllNow(), 19.5);
+  const calls = [];
+  c.call = async (key, domain, service, data) => { calls.push([key, domain, service, plain(data)]); return true; };
+  c.toast = () => {}; c.queue = () => {};
+  c.heatAllStep(0.5); c.heatAllStep(0.5);
+  assert.equal(c.heatAllT, 20.5);
+  clearTimeout(c.heatAllTimer);
+  await c.heatAllApply();
+  assert.deepEqual(calls.map(x => [x[2], x[3].entity_id, x[3].temperature]).sort(), [['set_temperature','climate.schlaf',20.5], ['set_temperature','climate.wohn',20.5]]);
+  assert.equal(c.heatAllT, null);
+  // granice termostatu
+  const lim = cardWith(apartment('pl', []), {});
+  lim.queue = () => {};
+  for (let i = 0; i < 40; i++) lim.heatAllStep(0.5);
+  clearTimeout(lim.heatAllTimer);
+  assert.equal(lim.heatAllT, 30);
+  // Dogrzej w mieszkaniu: każdy pokój o 1° wyżej
+  assert.deepEqual(plain(c.heatPlan('boost')[1].map(([, d]) => [d.entity_id, d.temperature])).sort(), [['climate.schlaf',19], ['climate.wohn',22]]);
+});
+
+test('dom z kotłem: tryby Komfort/Eco/Boost jak w oryginale, bez „Wszystkie pokoje”', () => {
+  const c = cardWith(apartment('pl', [{id:'binary_sensor.heizkessel_brenner', name:'Heizkessel Brenner', state:'off', platform:'mqtt'}]), {});
+  assert.equal(c.heatSystem(), 'boiler');
+  const tile = c.heatModesTile();
+  assert.match(tile, />Komfort</); assert.match(tile, />Eco</); assert.match(tile, />Boost</);
+  assert.doesNotMatch(tile, /heat-all|Ciepło/);
 });
