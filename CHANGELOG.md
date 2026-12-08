@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (fork): household appliances
+
+- PL: **AGD w każdym języku:** zmywarki, pralki i suszarki z Home Connect, Miele i podobnych integracji są rozpoznawane po kluczu tłumaczenia albo stanach cyklu, także przy niemieckich identyfikatorach encji; nowe typy `coffee` (ekspres do kawy) i `oven` (piekarnik); stan tłumaczony przez HA; zdarzenie po końcu programu.
+- EN: **Appliances in any language:** dishwashers, washers and dryers from Home Connect, Miele and similar integrations are recognised by translation key or cycle states, also with German entity IDs; new types `coffee` and `oven`; status text translated by HA; an event when a programme ends.
+- DE: **Haushaltsgeräte in jeder Sprache:** Spülmaschinen, Waschmaschinen und Trockner aus Home Connect, Miele & Co. werden über Übersetzungsschlüssel oder Programmzustände erkannt, auch mit deutschen Entitäts-IDs; neue Typen `coffee` (Kaffeevollautomat) und `oven` (Backofen); Statustext von HA übersetzt; Ereignis bei Programmende.
+
 ## 0.19.2
 
 - PL: **Zegar 12 / 24 h.** Domyślnie jak w profilu użytkownika HA; w Ustawieniach → Ten ekran można wybrać 24 h albo 12 h (AM/PM) na danym urządzeniu. Dotyczy zegara i wszystkich godzin w Aurze.
