@@ -242,3 +242,12 @@ test('tytuły: pokój i Klimat według urządzeń (termostat, klimatyzacja, oba)
   [room, tab] = titles([t, ac]);
   assert.equal(room, 'Ogrzewanie i klimatyzacja'); assert.match(tab, />Thermostate und Klimaanlagen</);
 });
+
+test('mieszkanie: pokój o ponad 1° cieplejszy od zadanej nie liczy się jako grzejący; nieznany tryb bez chipa „Heizmodus: —”', () => {
+  const hass = makeHass({language:'de', areas, devices:trvDevices, entities:[trv('climate.wohn', 'd1', {hvac_action:'heating', current_temperature:20.4, temperature:16, valve_open_percent:40}), trv('climate.schlaf', 'd2', {hvac_action:'heating', current_temperature:16.2, temperature:16})]});
+  const c = cardWith(hass, {});
+  const st = [...c.heatRooms()].map(r => [r.climate, c.heatRoomState(r).wants]);
+  assert.deepEqual(plain(Object.fromEntries(st)), {'climate.wohn':false, 'climate.schlaf':true});
+  const {body} = render(c);
+  assert.doesNotMatch(body, /Heizmodus: —/);
+});
