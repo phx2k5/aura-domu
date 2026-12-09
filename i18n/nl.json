@@ -1200,6 +1200,13 @@
     "od {n} min": "al {n} min",
     "od {n} godz.": "al {n} uur",
     "Usuń komunikat: {n}": "Melding verwijderen: {n}",
-    "Nie udało się usunąć komunikatu.": "Kon de melding niet verwijderen."
+    "Nie udało się usunąć komunikatu.": "Kon de melding niet verwijderen.",
+    "Zapisz jako plik": "Opslaan als bestand",
+    "Wczytaj z pliku": "Laden uit bestand",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Home Assistant-back-ups (Instellingen → Systeem → Back-ups) bevatten deze instellingen ook, dus automatische HA-back-ups beschermen ze zonder extra instellingen.",
+    "Kopie zapasowe HA": "HA-back-ups",
+    "Zapisano plik z kopią ustawień.": "Back-upbestand opgeslagen.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Kon het bestand niet opslaan. Gebruik ‘Back-up van instellingen’.",
+    "Nie udało się odczytać pliku.": "Kon het bestand niet lezen."
   }
 }

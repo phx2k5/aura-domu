@@ -1174,6 +1174,13 @@
     "od {n} min": "depuis {n} min",
     "od {n} godz.": "depuis {n} h",
     "Usuń komunikat: {n}": "Supprimer la notification : {n}",
-    "Nie udało się usunąć komunikatu.": "Impossible de supprimer la notification."
+    "Nie udało się usunąć komunikatu.": "Impossible de supprimer la notification.",
+    "Zapisz jako plik": "Enregistrer en fichier",
+    "Wczytaj z pliku": "Restaurer depuis un fichier",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Les sauvegardes de Home Assistant (Paramètres → Système → Sauvegardes) contiennent aussi ces réglages : les sauvegardes automatiques de HA les protègent sans configuration supplémentaire.",
+    "Kopie zapasowe HA": "Sauvegardes HA",
+    "Zapisano plik z kopią ustawień.": "Fichier de sauvegarde enregistré.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Impossible d’enregistrer le fichier. Utilisez « Sauvegarder les réglages ».",
+    "Nie udało się odczytać pliku.": "Impossible de lire le fichier."
   }
 }

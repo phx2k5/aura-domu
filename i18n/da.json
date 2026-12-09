@@ -1174,6 +1174,13 @@
     "od {n} min": "i {n} min",
     "od {n} godz.": "i {n} t",
     "Usuń komunikat: {n}": "Fjern meddelelse: {n}",
-    "Nie udało się usunąć komunikatu.": "Meddelelsen kunne ikke fjernes."
+    "Nie udało się usunąć komunikatu.": "Meddelelsen kunne ikke fjernes.",
+    "Zapisz jako plik": "Gem som fil",
+    "Wczytaj z pliku": "Gendan fra fil",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Home Assistant-sikkerhedskopier (Indstillinger → System → Sikkerhedskopier) indeholder også disse indstillinger, så automatiske HA-sikkerhedskopier beskytter dem uden ekstra opsætning.",
+    "Kopie zapasowe HA": "HA-sikkerhedskopier",
+    "Zapisano plik z kopią ustawień.": "Sikkerhedskopifilen er gemt.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Filen kunne ikke gemmes. Brug “Sikkerhedskopiér indstillinger”.",
+    "Nie udało się odczytać pliku.": "Filen kunne ikke læses."
   }
 }

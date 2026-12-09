@@ -1174,7 +1174,14 @@
     "od {n} min": "i {n} min",
     "od {n} godz.": "i {n} h",
     "Usuń komunikat: {n}": "Ta bort avisering: {n}",
-    "Nie udało się usunąć komunikatu.": "Det gick inte att ta bort aviseringen."
+    "Nie udało się usunąć komunikatu.": "Det gick inte att ta bort aviseringen.",
+    "Zapisz jako plik": "Spara som fil",
+    "Wczytaj z pliku": "Läs in från fil",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Säkerhetskopior i Home Assistant (Inställningar → System → Säkerhetskopior) innehåller också dessa inställningar, så automatiska HA-säkerhetskopior skyddar dem utan extra inställningar.",
+    "Kopie zapasowe HA": "HA-säkerhetskopior",
+    "Zapisano plik z kopią ustawień.": "Säkerhetskopian sparades som fil.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Det gick inte att spara filen. Använd ”Säkerhetskopiera inställningar”.",
+    "Nie udało się odczytać pliku.": "Det gick inte att läsa filen."
   },
   "countries": {
     "Australia": "Australien",

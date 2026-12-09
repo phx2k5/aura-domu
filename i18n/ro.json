@@ -1201,7 +1201,14 @@
     "od {n} min": "de {n} min",
     "od {n} godz.": "de {n} h",
     "Usuń komunikat: {n}": "Șterge notificarea: {n}",
-    "Nie udało się usunąć komunikatu.": "Notificarea nu a putut fi ștearsă."
+    "Nie udało się usunąć komunikatu.": "Notificarea nu a putut fi ștearsă.",
+    "Zapisz jako plik": "Salvează ca fișier",
+    "Wczytaj z pliku": "Restaurează din fișier",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Backupurile Home Assistant (Setări → Sistem → Backupuri) includ și aceste setări, deci backupurile automate HA le protejează fără configurare suplimentară.",
+    "Kopie zapasowe HA": "Backupuri HA",
+    "Zapisano plik z kopią ustawień.": "Fișierul de backup a fost salvat.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Fișierul nu a putut fi salvat. Folosește „Creează o copie de rezervă”.",
+    "Nie udało się odczytać pliku.": "Fișierul nu a putut fi citit."
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

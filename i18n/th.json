@@ -1202,6 +1202,13 @@
     "od {n} min": "มา {n} นาที",
     "od {n} godz.": "มา {n} ชม.",
     "Usuń komunikat: {n}": "ลบการแจ้งเตือน: {n}",
-    "Nie udało się usunąć komunikatu.": "ลบการแจ้งเตือนไม่สำเร็จ"
+    "Nie udało się usunąć komunikatu.": "ลบการแจ้งเตือนไม่สำเร็จ",
+    "Zapisz jako plik": "บันทึกเป็นไฟล์",
+    "Wczytaj z pliku": "กู้คืนจากไฟล์",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "ข้อมูลสำรองของ Home Assistant (การตั้งค่า → ระบบ → ข้อมูลสำรอง) มีการตั้งค่าเหล่านี้ด้วย การสำรองอัตโนมัติของ HA จึงปกป้องได้โดยไม่ต้องตั้งค่าเพิ่ม",
+    "Kopie zapasowe HA": "ข้อมูลสำรอง HA",
+    "Zapisano plik z kopią ustawień.": "บันทึกไฟล์สำรองแล้ว",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "บันทึกไฟล์ไม่สำเร็จ ใช้ “สำรองการตั้งค่า” แทน",
+    "Nie udało się odczytać pliku.": "อ่านไฟล์ไม่สำเร็จ"
   }
 }

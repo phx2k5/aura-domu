@@ -1174,6 +1174,13 @@
     "od {n} min": "εδώ και {n} λεπτά",
     "od {n} godz.": "εδώ και {n} ώρες",
     "Usuń komunikat: {n}": "Διαγραφή ειδοποίησης: {n}",
-    "Nie udało się usunąć komunikatu.": "Δεν ήταν δυνατή η διαγραφή της ειδοποίησης."
+    "Nie udało się usunąć komunikatu.": "Δεν ήταν δυνατή η διαγραφή της ειδοποίησης.",
+    "Zapisz jako plik": "Αποθήκευση ως αρχείο",
+    "Wczytaj z pliku": "Επαναφορά από αρχείο",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Τα αντίγραφα ασφαλείας του Home Assistant (Ρυθμίσεις → Σύστημα → Αντίγραφα ασφαλείας) περιέχουν και αυτές τις ρυθμίσεις, οπότε τα αυτόματα αντίγραφα του HA τις προστατεύουν χωρίς επιπλέον ρύθμιση.",
+    "Kopie zapasowe HA": "Αντίγραφα ασφαλείας HA",
+    "Zapisano plik z kopią ustawień.": "Το αρχείο αντιγράφου αποθηκεύτηκε.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Δεν ήταν δυνατή η αποθήκευση του αρχείου. Χρησιμοποιήστε «Αντίγραφο ασφαλείας ρυθμίσεων».",
+    "Nie udało się odczytać pliku.": "Δεν ήταν δυνατή η ανάγνωση του αρχείου."
   }
 }
