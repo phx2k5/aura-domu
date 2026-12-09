@@ -1140,9 +1140,6 @@
     "Mieszkanie bez kotła": "Wohnung ohne Heizkessel",
     "Termostaty": "Thermostate",
     "Pokoje grzeją": "Heizende Räume",
-    "Zakładka Ogrzewanie ma ten sam układ. Dom: kocioł i czas pracy kotła. Mieszkanie: przegląd pokoi i czas grzania zamiast kotła.": "Der Tab „Heizung“ sieht in beiden Fällen gleich aus. Haus: Heizkessel und Kessellaufzeit. Wohnung: Raumübersicht und Heizdauer statt Heizkessel.",
-    "Ogrzewanie dziś": "Heizdauer heute",
-    "gdy grzeje choć jeden pokój": "solange mindestens ein Raum heizt",
     "Światła niedostępne": "Lichter nicht erreichbar",
     "niedostępne: {n}": "nicht erreichbar: {n}",
     "Ogrzewanie i klimatyzacja": "Heizung und Klimaanlage",
@@ -1158,6 +1155,7 @@
     "Za chwilę wszystkie pokoje dostaną {t}°.": "Gleich werden alle Räume auf {t}° gestellt.",
     "Przyciski ustawiają od razu wszystkie pokoje (dwa stuknięcia). Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.": "Die Tasten stellen alle Räume auf einmal ein (zweimal antippen). Mit Plus und Minus änderst du die Temperatur in allen Räumen gleichzeitig.",
     "Wszystkie pokoje: {t}°": "Alle Räume: {t}°",
-    "żaden": "keiner"
+    "żaden": "keiner",
+    "Zakładka Ogrzewanie ma ten sam układ. Dom: kocioł i czas pracy kotła. Mieszkanie: przegląd pokoi zamiast kotła.": "Der Tab „Heizung“ sieht in beiden Fällen gleich aus. Haus: Heizkessel und Kessellaufzeit. Wohnung: Raumübersicht statt Heizkessel."
   }
 }
