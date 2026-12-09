@@ -385,7 +385,7 @@ Do ustawień HA wchodzisz wtedy z zakładki **Ustawienia** karty. Żeby edytowa�
 
 **Pogoda pokazuje „pochmurno”, a pada.** Integracje pogody (np. met.no) to prognoza, nie pomiar. Karta bierze opady z prognozy na bieżącą godzinę, ale czujnik deszczu dałby dokładny stan.
 
-**Czy karta coś zmienia w HA sama?** Nie. Steruje tylko tym, co klikniesz. Zmiana trybu ogrzewania wymaga drugiego stuknięcia. Karta nigdy nie zmienia konfiguracji Twojego pulpitu.
+**Czy karta coś zmienia w HA sama?** Nie. Steruje tylko tym, co klikniesz. Otwarcie bramy, drzwi lub zamka oraz start i stop urządzenia AGD wymagają drugiego stuknięcia. Karta nigdy nie zmienia konfiguracji Twojego pulpitu.
 
 ## Opinie i propozycje
 To wersja beta — każda uwaga pomaga: [zgłoś błąd albo zaproponuj zmianę](../../issues/new/choose). Przy błędzie dołącz wersję karty (konsola przeglądarki pokazuje `AURA-DOMU v…`), wersję HA i fragment konfiguracji — bez haseł i tokenów.
