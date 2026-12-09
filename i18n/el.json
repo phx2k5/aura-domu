@@ -1143,6 +1143,21 @@
     "Pokaż na mapie": "Εμφάνιση στον χάρτη",
     "Wybierz zwierzęta": "Επιλογή κατοικίδιων",
     "Widoczne": "Ορατά",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Ιχνηλάτης GPS ή πορτάκι γάτας, εμφανίζεται στην καρτέλα Άτομα σαν μέλος του σπιτιού. Χωρίς επιλογή: ιχνηλάτες κατοικίδιων που βρέθηκαν στο HA."
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Ιχνηλάτης GPS ή πορτάκι γάτας, εμφανίζεται στην καρτέλα Άτομα σαν μέλος του σπιτιού. Χωρίς επιλογή: ιχνηλάτες κατοικίδιων που βρέθηκαν στο HA.",
+    "Szybka konfiguracja": "Γρήγορη ρύθμιση",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Εντοπίστηκε: {a} και {b}. Είναι σωστό;",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Εντοπίστηκε: {a}. Είναι σωστό;",
+    "mieszkanie bez kotła": "διαμέρισμα χωρίς λέβητα",
+    "dom z kotłem": "σπίτι με λέβητα",
+    "klimatyzacja jest": "υπάρχει κλιματισμός",
+    "brak klimatyzacji": "δεν υπάρχει κλιματισμός",
+    "Tak, zgadza się": "Ναι, είναι σωστό",
+    "Popraw": "Αλλαγή",
+    "Później": "Αργότερα",
+    "Zmienisz to później w Ustawieniach.": "Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.",
+    "Klimatyzacja w domu": "Κλιματισμός στο σπίτι",
+    "Jest": "Υπάρχει",
+    "Uruchom ponownie": "Εκτέλεση ξανά",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Ρωτά για τον τύπο κατοικίας και τον κλιματισμό. Αποθηκεύεται στον λογαριασμό σας HA."
   }
 }

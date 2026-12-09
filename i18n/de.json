@@ -1230,6 +1230,21 @@
     "Pokaż na mapie": "Auf der Karte zeigen",
     "Wybierz zwierzęta": "Haustiere wählen",
     "Widoczne": "Sichtbar",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS-Tracker oder Katzenklappe, im Reiter Personen wie ein Mitbewohner angezeigt. Ohne Auswahl: Tier-Tracker, die HA kennt."
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS-Tracker oder Katzenklappe, im Reiter Personen wie ein Mitbewohner angezeigt. Ohne Auswahl: Tier-Tracker, die HA kennt.",
+    "Szybka konfiguracja": "Schnelle Einrichtung",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Erkannt: {a} und {b}. Stimmt das?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Erkannt: {a}. Stimmt das?",
+    "mieszkanie bez kotła": "Wohnung ohne Heizkessel",
+    "dom z kotłem": "Haus mit Heizkessel",
+    "klimatyzacja jest": "Klimaanlage vorhanden",
+    "brak klimatyzacji": "keine Klimaanlage",
+    "Tak, zgadza się": "Ja, stimmt",
+    "Popraw": "Ändern",
+    "Później": "Später",
+    "Zmienisz to później w Ustawieniach.": "Du kannst das später in den Einstellungen ändern.",
+    "Klimatyzacja w domu": "Klimaanlage im Haushalt",
+    "Jest": "Vorhanden",
+    "Uruchom ponownie": "Erneut starten",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Fragt nach Wohnart und Klimaanlage. Gespeichert in deinem HA-Konto."
   }
 }

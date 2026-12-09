@@ -1143,6 +1143,21 @@
     "Pokaż na mapie": "Voir sur la carte",
     "Wybierz zwierzęta": "Choisir les animaux",
     "Widoczne": "Affichés",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Traceur GPS ou chatière, affiché dans l’onglet Personnes comme un membre du foyer. Sans choix : traceurs d’animaux trouvés dans HA."
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Traceur GPS ou chatière, affiché dans l’onglet Personnes comme un membre du foyer. Sans choix : traceurs d’animaux trouvés dans HA.",
+    "Szybka konfiguracja": "Configuration rapide",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Détecté : {a} et {b}. Est-ce correct ?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Détecté : {a}. Est-ce correct ?",
+    "mieszkanie bez kotła": "appartement sans chaudière",
+    "dom z kotłem": "maison avec chaudière",
+    "klimatyzacja jest": "climatisation présente",
+    "brak klimatyzacji": "pas de climatisation",
+    "Tak, zgadza się": "Oui, c’est correct",
+    "Popraw": "Modifier",
+    "Później": "Plus tard",
+    "Zmienisz to później w Ustawieniach.": "Vous pourrez le modifier plus tard dans les Réglages.",
+    "Klimatyzacja w domu": "Climatisation à la maison",
+    "Jest": "Présente",
+    "Uruchom ponownie": "Relancer",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Demande le type de logement et la climatisation. Enregistré sur votre compte HA."
   }
 }

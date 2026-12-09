@@ -1143,7 +1143,22 @@
     "Pokaż na mapie": "Visa på karta",
     "Wybierz zwierzęta": "Välj husdjur",
     "Widoczne": "Synliga",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS-spårare eller kattlucka, visas på fliken Personer som en i hushållet. Utan val: djurspårare som finns i HA."
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS-spårare eller kattlucka, visas på fliken Personer som en i hushållet. Utan val: djurspårare som finns i HA.",
+    "Szybka konfiguracja": "Snabbinställning",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Hittade: {a} och {b}. Stämmer det?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Hittade: {a}. Stämmer det?",
+    "mieszkanie bez kotła": "lägenhet utan värmepanna",
+    "dom z kotłem": "hus med värmepanna",
+    "klimatyzacja jest": "luftkonditionering finns",
+    "brak klimatyzacji": "ingen luftkonditionering",
+    "Tak, zgadza się": "Ja, det stämmer",
+    "Popraw": "Ändra",
+    "Później": "Senare",
+    "Zmienisz to później w Ustawieniach.": "Du kan ändra detta senare i Inställningar.",
+    "Klimatyzacja w domu": "Luftkonditionering hemma",
+    "Jest": "Finns",
+    "Uruchom ponownie": "Kör igen",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Frågar om boendetyp och luftkonditionering. Sparas på ditt HA-konto."
   },
   "countries": {
     "Australia": "Australien",

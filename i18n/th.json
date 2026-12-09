@@ -1171,6 +1171,21 @@
     "Pokaż na mapie": "แสดงบนแผนที่",
     "Wybierz zwierzęta": "เลือกสัตว์เลี้ยง",
     "Widoczne": "แสดง",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "ตัวติดตาม GPS หรือประตูแมว แสดงในแท็บบุคคลเหมือนสมาชิกในบ้าน หากไม่เลือก: ตัวติดตามสัตว์เลี้ยงที่พบใน HA"
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "ตัวติดตาม GPS หรือประตูแมว แสดงในแท็บบุคคลเหมือนสมาชิกในบ้าน หากไม่เลือก: ตัวติดตามสัตว์เลี้ยงที่พบใน HA",
+    "Szybka konfiguracja": "ตั้งค่าอย่างรวดเร็ว",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "ตรวจพบ: {a} และ {b} ถูกต้องไหม",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "ตรวจพบ: {a} ถูกต้องไหม",
+    "mieszkanie bez kotła": "อพาร์ตเมนต์ที่ไม่มีหม้อต้มน้ำร้อน",
+    "dom z kotłem": "บ้านที่มีหม้อต้มน้ำร้อน",
+    "klimatyzacja jest": "มีเครื่องปรับอากาศ",
+    "brak klimatyzacji": "ไม่มีเครื่องปรับอากาศ",
+    "Tak, zgadza się": "ใช่ ถูกต้อง",
+    "Popraw": "แก้ไข",
+    "Później": "ภายหลัง",
+    "Zmienisz to później w Ustawieniach.": "คุณเปลี่ยนได้ภายหลังในการตั้งค่า",
+    "Klimatyzacja w domu": "เครื่องปรับอากาศในบ้าน",
+    "Jest": "มี",
+    "Uruchom ponownie": "เริ่มใหม่",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "ถามเกี่ยวกับประเภทที่พักและเครื่องปรับอากาศ บันทึกในบัญชี HA ของคุณ"
   }
 }

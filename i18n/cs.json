@@ -1171,6 +1171,21 @@
     "Pokaż na mapie": "Zobrazit na mapě",
     "Wybierz zwierzęta": "Vybrat zvířata",
     "Widoczne": "Zobrazeno",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS lokátor nebo dvířka pro kočku, zobrazené na kartě Osoby jako člen domácnosti. Bez výběru: lokátory zvířat nalezené v HA."
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS lokátor nebo dvířka pro kočku, zobrazené na kartě Osoby jako člen domácnosti. Bez výběru: lokátory zvířat nalezené v HA.",
+    "Szybka konfiguracja": "Rychlé nastavení",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Rozpoznáno: {a} a {b}. Sedí to?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Rozpoznáno: {a}. Sedí to?",
+    "mieszkanie bez kotła": "byt bez kotle",
+    "dom z kotłem": "dům s kotlem",
+    "klimatyzacja jest": "klimatizace je",
+    "brak klimatyzacji": "žádná klimatizace",
+    "Tak, zgadza się": "Ano, sedí",
+    "Popraw": "Upravit",
+    "Później": "Později",
+    "Zmienisz to później w Ustawieniach.": "Můžete to později změnit v Nastavení.",
+    "Klimatyzacja w domu": "Klimatizace v domácnosti",
+    "Jest": "Je",
+    "Uruchom ponownie": "Spustit znovu",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Zeptá se na typ bydlení a klimatizaci. Uloženo na vašem účtu HA."
   }
 }

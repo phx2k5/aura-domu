@@ -1172,6 +1172,21 @@
     "Pokaż na mapie": "Mostra sulla mappa",
     "Wybierz zwierzęta": "Scegli gli animali",
     "Widoczne": "Visibili",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Localizzatore GPS o gattaiola, mostrato nella scheda Persone come un membro della casa. Senza scelta: localizzatori per animali trovati in HA."
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Localizzatore GPS o gattaiola, mostrato nella scheda Persone come un membro della casa. Senza scelta: localizzatori per animali trovati in HA.",
+    "Szybka konfiguracja": "Configurazione rapida",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Rilevato: {a} e {b}. È corretto?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Rilevato: {a}. È corretto?",
+    "mieszkanie bez kotła": "appartamento senza caldaia",
+    "dom z kotłem": "casa con caldaia",
+    "klimatyzacja jest": "climatizzazione presente",
+    "brak klimatyzacji": "nessuna climatizzazione",
+    "Tak, zgadza się": "Sì, è corretto",
+    "Popraw": "Modifica",
+    "Później": "Più tardi",
+    "Zmienisz to później w Ustawieniach.": "Puoi cambiarlo in seguito nelle Impostazioni.",
+    "Klimatyzacja w domu": "Climatizzazione in casa",
+    "Jest": "Presente",
+    "Uruchom ponownie": "Riavvia",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Chiede il tipo di abitazione e la climatizzazione. Salvato nel tuo account HA."
   }
 }
