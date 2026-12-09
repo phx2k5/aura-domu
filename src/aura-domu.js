@@ -706,6 +706,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .wx-stats .tile{min-height:150px;justify-content:flex-start}
 .wx-stats .card-body{justify-content:flex-start}
 .wx-stats .device-rows b{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+.sun-tile .sun-when{font-size:13px;color:var(--muted);margin-top:-5px}
 .compass{width:52px;height:52px;position:absolute;right:16px;top:44px;color:var(--symbol)}
 .compass .needle{fill:var(--hot);stroke:none;transform-origin:26px 26px;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
 .hours{overflow-x:auto;padding:2px 3px 14px;scrollbar-width:thin}
@@ -7852,6 +7853,19 @@ class AuraDomu extends HTMLElement {
     this.fcFor = null;
   }
 
+  // Sun tile: the next event (sunrise at night, sunset by day) as the big time, the other one once below; each with its day,
+  // because after sunset both times already belong to tomorrow and the sunrise shifts by a minute or so from day to day
+  sunTile(sun,night,row) {
+    const ts = v => { const t = Date.parse(v); return v && Number.isFinite(t) ? t : null; };
+    const rise = sun ? ts(sun.attrs.next_rising) : null, set = sun ? ts(sun.attrs.next_setting) : null;
+    const day = t => { const d = this.dayDiff(this.dayKey(t)); return d === 0 ? T('dziś') : d === 1 ? T('jutro') : new Intl.DateTimeFormat(loc(),{weekday:'short',timeZone:this._hass?.config?.time_zone}).format(t); };
+    const [main,mainKey,other,otherKey] = night ? [rise,'Wschód',set,'Zachód'] : [set,'Zachód',rise,'Wschód'];
+    const value = main == null ? '—' : this.time(main);
+    const caption = main == null ? '' : `<span class="sun-when">${escapeHTML(`${T(mainKey)} ${day(main)}`)}</span>`;
+    const rows = other == null ? '' : `<div class="device-rows">${row(T(otherKey),`${day(other)} ${this.time(other)}`)}</div>`;
+    return `<article class="tile sun-tile"><span class="label">${icon(night ? 'moon' : 'sun')}${escapeHTML(T('Słońce'))}</span><div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${caption}${rows}</div></article>`;
+  }
+
   renderWeather() {
     const w = this.weatherRow();
     if (!w) { this.setHTML('#weather-body',`<p class="empty">${T('Brak encji pogody w Home Assistant.')}</p>`); return; }
@@ -7878,13 +7892,13 @@ class AuraDomu extends HTMLElement {
       ${weatherScene(cond,night,Number(a.temperature))}</div>`;
     const row = (k,v) => `<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`;
     const tile = (g,title,value,rows,extra = '') => `<article class="tile"><span class="label">${icon(g)}${escapeHTML(T(title))}</span>${extra}<div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${rows ? `<div class="device-rows">${rows}</div>` : ''}</div></article>`;
-    const sun = this.row('sun.sun'), at = v => v && !Number.isNaN(Date.parse(v)) ? this.time(Date.parse(v)) : '—';
+    const sun = this.row('sun.sun');
     const compass = Number.isFinite(Number(a.wind_bearing)) ? `<svg class="compass" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="none" stroke="currentColor" stroke-width="1"/><path d="M26 6v4M26 42v4M6 26h4M42 26h4" stroke="currentColor" stroke-width="1"/><path class="needle" style="transform:rotate(${(Number(a.wind_bearing) + 180).toFixed(0)}deg)" d="M26 10l5 16h-10z"/></svg>` : '';
     const stats = `<div class="wx-stats">
       ${tile('wind','Wiatr',a.wind_speed != null ? format(a.wind_speed,a.wind_speed_unit || 'km/h') : '—',dir ? row(T('Kierunek'),`${T('z kierunku {d}',{d:dir})} (${format(a.wind_bearing)}°)`) : '',compass)}
       ${tile('water','Wilgotność',a.humidity != null ? `${format(a.humidity)}%` : '—',a.dew_point != null ? row(T('Punkt rosy'),deg(a.dew_point)) : '')}
       ${tile('sensor','Ciśnienie',a.pressure != null ? format(a.pressure,a.pressure_unit || 'hPa') : '—',[a.cloud_coverage != null && row(T('Zachmurzenie'),`${format(a.cloud_coverage)}%`),a.uv_index != null && row(T('Indeks UV'),format(a.uv_index)),a.visibility != null && row(T('Widoczność'),format(a.visibility,a.visibility_unit || 'km'))].filter(Boolean).join(''))}
-      ${tile(night ? 'moon' : 'sun','Słońce',sun ? (night ? `${T('wschód')} ${at(sun.attrs.next_rising)}` : `${T('zachód')} ${at(sun.attrs.next_setting)}`) : '—',sun ? row(T('Wschód'),at(sun.attrs.next_rising)) + row(T('Zachód'),at(sun.attrs.next_setting)) : '')}</div>`;
+      ${this.sunTile(sun,night,row)}</div>`;
     let hours = '';
     if (hourly.length) {
       const temps = hourly.map(h=>Number(h.temperature)), min = Math.min(...temps), span = (Math.max(...temps) - min) || 1, step = 84;
