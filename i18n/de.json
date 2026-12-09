@@ -1177,13 +1177,17 @@
     "Teraz Oszczędnie · od {t} Ciepło": "Jetzt Sparen · ab {t} Warm",
     "Teraz Oszczędnie": "Jetzt Sparen",
     "Zmień plan": "Plan ändern",
-    "Codziennie, dla wszystkich termostatów ({n}).": "Jeden Tag, für alle Thermostate ({n}).",
     "Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.": "Aura legt in Home Assistant einen Helfer „Zeitplan“ und die Automation „Aura Heizplan“ an. Sie schalten die Thermostate auch bei geschlossenem Dashboard. Eine Änderung von Hand am Thermostat gilt bis zur nächsten Uhrzeit im Plan.",
     "Usuń plan": "Plan löschen",
     "Wstrzymaj plan": "Plan pausieren",
     "Włącz plan": "Plan einschalten",
     "Nie udało się przełączyć planu.": "Der Plan konnte nicht umgeschaltet werden.",
     "Ciepło od": "Warm ab",
-    "Oszczędnie od": "Sparen ab"
+    "Oszczędnie od": "Sparen ab",
+    "Własne godziny: {r}": "Eigene Zeiten: {r}",
+    "Jak wszystkie: {a}–{b}": "Wie alle Räume: {a}–{b}",
+    "Codziennie. Każdy pokój może mieć własne godziny.": "Jeden Tag. Jeder Raum kann eigene Zeiten haben.",
+    "Jak wszystkie": "Wie alle Räume",
+    "Własne godziny": "Eigene Zeiten"
   }
 }
