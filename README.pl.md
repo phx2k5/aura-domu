@@ -331,6 +331,8 @@ Do ustawień HA wchodzisz wtedy z zakładki **Ustawienia** karty. Żeby edytowa�
 
 **Widzę „Custom element doesn't exist: aura-domu”.** Przeglądarka ma starą wersję w pamięci. Zrób twarde odświeżenie (Ctrl+Shift+R); przy instalacji ręcznej zmień `?v=` w adresie zasobu.
 
+**W przeglądarce działa, a w aplikacji Home Assistant widzę błąd albo starą wersję.** Aplikacja trzyma własną kopię plików pulpitu. Wyczyść ją: **Android:** menu boczne → Ustawienia → Aplikacja towarzysząca → Rozwiązywanie problemów → **Reset frontend cache**. **iPhone/iPad:** menu boczne → Konfiguracja aplikacji → Debugowanie → **Reset frontend cache**. Potem zamknij aplikację całkowicie i otwórz ponownie. Przy instalacji ręcznej po każdej aktualizacji zmień też `?v=` w adresie zasobu.
+
 **Nie widzę jakiejś zakładki.** Zakładka bez danych chowa się sama (np. Kosze bez Waste Collection Schedule). Sprawdź też **Ustawienia → Zakładki w menu**.
 
 **Karta pokazuje za dużo albo za mało w pokoju.** W trybie automatycznym bierze encje z obszarów. Skopiuj **Gotową konfigurację**, usuń zbędne i dopisz brakujące — wtedy pokazuje tylko Twoją listę.

@@ -321,6 +321,8 @@ HA settings are then reached from the card's **Settings** tab. To edit the dashb
 
 **"Custom element doesn't exist: aura-domu".** The browser has an old copy cached — hard-refresh (Ctrl+Shift+R); for manual installs bump `?v=` in the resource URL.
 
+**It works in the browser, but the Home Assistant app shows an error or an old version.** The app keeps its own copy of the dashboard files. Clear it: **Android:** sidebar → Settings → Companion app → Troubleshooting → **Reset frontend cache**. **iPhone/iPad:** sidebar → App configuration → Debugging → **Reset frontend cache**. Then close the app completely and open it again. For manual installs also bump `?v=` in the resource URL after every update.
+
 **A tab is missing.** Tabs without data hide themselves (e.g. Bins without Waste Collection Schedule). Also check **Settings → Menu tabs**.
 
 **Too much or too little in a room.** In zero-config mode the card uses your areas. Copy the ready configuration, remove what you don't need and add what is missing.
