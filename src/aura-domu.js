@@ -331,7 +331,10 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .notice[data-kind=done] .notice-ico{color:var(--good)}
 .notice[data-sev=warn] .notice-ico{color:var(--warn)}
 .notice[data-sev=alert] .notice-ico{color:var(--bad)}
-.notice[data-sev=alert]{border-color:color-mix(in srgb,var(--bad) 45%,var(--edge))}
+/* stopnie: Ważne = łagodna czerwień (tło i brzeg), Ostrzeżenie = pomarańcz, Informacja = bez koloru */
+.notice[data-sev=alert]{background:linear-gradient(145deg,color-mix(in srgb,var(--bad) 11%,var(--high)),color-mix(in srgb,var(--bad) 8%,var(--low)));border-color:color-mix(in srgb,var(--bad) 30%,var(--edge))}
+.notice[data-sev=alert] .notice-ico{background:color-mix(in srgb,var(--bad) 14%,var(--low))}
+.notice[data-sev=warn]{background:linear-gradient(145deg,color-mix(in srgb,var(--warn) 7%,var(--high)),color-mix(in srgb,var(--warn) 5%,var(--low)));border-color:color-mix(in srgb,var(--warn) 22%,var(--edge))}
 .pick-dialog .pick-search{margin:0 18px 10px;width:calc(100% - 36px);box-sizing:border-box;flex:none}
 .pick-opt[hidden]{display:none}
 .notice-sev[data-sev=warn]>svg{color:var(--warn)}
