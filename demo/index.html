@@ -180,6 +180,10 @@ const fbAt = (days, h, m = 0) => { const t = new Date(); t.setDate(t.getDate() +
 const fbTeam = {sport: 'soccer', league: 'EPL', league_name: 'Premier League', team_abbr: 'NCL', team_name: 'Northfield', team_colors: ['#d4553f', '#ffffff'], team_homeaway: 'home'};
 put('sensor.team_tracker_northfield', 'PRE', {...fbTeam, friendly_name: 'Northfield', date: new Date(Date.now() + (1 * 3600 + 39 * 60 + 57) * 1000).toISOString(), kickoff_in: 'in 2 hours', venue: 'Riverside Park',
   opponent_abbr: 'HBR', opponent_name: 'Harbour City', opponent_colors: ['#5b8fd6', '#ffffff']});
+// drugi sport (fikcyjna drużyna futbolu amerykańskiego), mecz na żywo: pasek drużyn i informacje na żywo w zakładce Sport
+put('sensor.team_tracker_riverton', 'IN', {sport: 'football', league: 'NFL', league_name: 'NFL', friendly_name: 'Riverton Hawks', team_abbr: 'RVH', team_name: 'Riverton Hawks', team_id: '31', team_homeaway: 'home',
+  opponent_abbr: 'PHB', opponent_name: 'Port Harbor', opponent_id: '32', team_score: '17', opponent_score: '13', clock: '6:42 - 3rd', team_record: '9-4', date: fbAt(0, new Date().getHours() - 1),
+  down_distance_text: '3rd & 4 at PHB 38', possession: '31', last_play: L('Podanie na 12 jardów', '12-yard pass'), team_win_probability: 0.64});
 put('sensor.football_standings', '20', {friendly_name: L('Tabela ligi', 'League table'), round: 15, standings: [
   {rank: 1, team: 'Northfield', abbreviation: 'NCL', played: 15, points: 36}, {rank: 2, team: 'Harbour City', abbreviation: 'HBR', played: 15, points: 34},
   {rank: 3, team: 'Kingsbridge', abbreviation: 'KBR', played: 15, points: 32}, {rank: 4, team: 'Ashford United', abbreviation: 'ASU', played: 15, points: 27}, {rank: 5, team: 'Millbrook', abbreviation: 'MIL', played: 15, points: 25}]});
