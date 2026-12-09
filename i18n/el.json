@@ -1143,6 +1143,27 @@
     "Własne źródło (zaawansowane)": "Δική σας πηγή (για προχωρημένους)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Το ποδόσφαιρο έχει πλήρη προβολή: αγώνα, σκορ, βαθμολογία και φόρμα. Τα άλλα αθλήματα δείχνουν τον επόμενο αγώνα και το σκορ.",
     "Czujniki drzwi": "Πόρτες",
-    "Drzwi i okna": "Πόρτες και παράθυρα"
+    "Drzwi i okna": "Πόρτες και παράθυρα",
+    "Pyłki": "Γύρη",
+    "Bardzo niski": "Πολύ χαμηλό",
+    "Bardzo wysoki": "Πολύ υψηλό",
+    "Leszczyna": "Φουντουκιά",
+    "Olsza": "Σκλήθρο",
+    "Brzoza": "Σημύδα",
+    "Jesion": "Φράξος",
+    "Oliwka": "Ελιά",
+    "Trawy": "Αγρωστώδη",
+    "Żyto": "Σίκαλη",
+    "Bylica": "Αρτεμισία",
+    "Ambrozja": "Αμβροσία",
+    "Zarodniki grzybów": "Σπόρια μούχλας",
+    "Drzewa": "Δέντρα",
+    "Chwasty": "Ζιζάνια",
+    "Najwięcej: {list}": "Κυρίως: {list}",
+    "jutro: {l}": "αύριο: {l}",
+    "Dziś brak pylenia": "Σήμερα χωρίς γύρη",
+    "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Δεν υπάρχουν δεδομένα γύρης. Το Open-Meteo τα δίνει μόνο για την Ευρώπη και στην περίοδο γύρης.",
+    "Pyłki z internetu": "Γύρη από το διαδίκτυο",
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Για την καρτέλα Καιρός, όταν το Home Assistant δεν έχει ενσωμάτωση γύρης (π.χ. DWD). Η Aura στέλνει τότε την κατά προσέγγιση τοποθεσία του σπιτιού από το Home Assistant στο Open-Meteo. Μόνο Ευρώπη, στην περίοδο γύρης."
   }
 }

@@ -1172,6 +1172,27 @@
     "Własne źródło (zaawansowane)": "Fonte personalizzata (avanzato)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Il calcio ha la vista completa: partita, risultato, classifica e forma. Gli altri sport mostrano la prossima partita e il risultato.",
     "Czujniki drzwi": "Porte",
-    "Drzwi i okna": "Porte e finestre"
+    "Drzwi i okna": "Porte e finestre",
+    "Pyłki": "Pollini",
+    "Bardzo niski": "Molto basso",
+    "Bardzo wysoki": "Molto alto",
+    "Leszczyna": "Nocciolo",
+    "Olsza": "Ontano",
+    "Brzoza": "Betulla",
+    "Jesion": "Frassino",
+    "Oliwka": "Olivo",
+    "Trawy": "Graminacee",
+    "Żyto": "Segale",
+    "Bylica": "Artemisia",
+    "Ambrozja": "Ambrosia",
+    "Zarodniki grzybów": "Spore di muffa",
+    "Drzewa": "Alberi",
+    "Chwasty": "Erbe infestanti",
+    "Najwięcej: {list}": "Soprattutto: {list}",
+    "jutro: {l}": "domani: {l}",
+    "Dziś brak pylenia": "Oggi niente pollini",
+    "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Nessun dato sui pollini. Open-Meteo li fornisce solo per l’Europa e durante la stagione dei pollini.",
+    "Pyłki z internetu": "Pollini da internet",
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Per la scheda Meteo, quando Home Assistant non ha un’integrazione per i pollini (es. DWD). Aura invia allora la posizione approssimativa della casa da Home Assistant a Open-Meteo. Solo Europa, durante la stagione dei pollini."
   }
 }

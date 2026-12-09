@@ -1172,6 +1172,27 @@
     "Ogień": "Oheň",
     "Gotowanie": "Varenie",
     "Kąpiel": "Kúpeľ",
-    "Pranie": "Pranie"
+    "Pranie": "Pranie",
+    "Pyłki": "Peľ",
+    "Bardzo niski": "Veľmi nízka",
+    "Bardzo wysoki": "Veľmi vysoká",
+    "Leszczyna": "Lieska",
+    "Olsza": "Jelša",
+    "Brzoza": "Breza",
+    "Jesion": "Jaseň",
+    "Oliwka": "Olivovník",
+    "Trawy": "Trávy",
+    "Żyto": "Raž",
+    "Bylica": "Palina",
+    "Ambrozja": "Ambrózia",
+    "Zarodniki grzybów": "Spóry plesní",
+    "Drzewa": "Stromy",
+    "Chwasty": "Buriny",
+    "Najwięcej: {list}": "Najviac: {list}",
+    "jutro: {l}": "zajtra: {l}",
+    "Dziś brak pylenia": "Dnes žiadny peľ",
+    "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Žiadne údaje o peli. Open-Meteo ich poskytuje len pre Európu a v peľovej sezóne.",
+    "Pyłki z internetu": "Peľ z internetu",
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Pre kartu Počasie, keď Home Assistant nemá integráciu peľu (napr. DWD). Aura potom odošle približnú polohu domova z Home Assistant do Open-Meteo. Len Európa, v peľovej sezóne."
   }
 }

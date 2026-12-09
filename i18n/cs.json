@@ -1171,6 +1171,27 @@
     "Własne źródło (zaawansowane)": "Vlastní zdroj (pokročilé)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Fotbal má plný pohled: zápas, skóre, tabulku a formu. Ostatní sporty ukazují nejbližší zápas a skóre.",
     "Czujniki drzwi": "Dveře",
-    "Drzwi i okna": "Dveře a okna"
+    "Drzwi i okna": "Dveře a okna",
+    "Pyłki": "Pyl",
+    "Bardzo niski": "Velmi nízká",
+    "Bardzo wysoki": "Velmi vysoká",
+    "Leszczyna": "Líska",
+    "Olsza": "Olše",
+    "Brzoza": "Bříza",
+    "Jesion": "Jasan",
+    "Oliwka": "Olivovník",
+    "Trawy": "Trávy",
+    "Żyto": "Žito",
+    "Bylica": "Pelyněk",
+    "Ambrozja": "Ambrozie",
+    "Zarodniki grzybów": "Spory plísní",
+    "Drzewa": "Stromy",
+    "Chwasty": "Plevele",
+    "Najwięcej: {list}": "Nejvíce: {list}",
+    "jutro: {l}": "zítra: {l}",
+    "Dziś brak pylenia": "Dnes žádný pyl",
+    "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Žádná data o pylu. Open-Meteo je poskytuje jen pro Evropu a v pylové sezóně.",
+    "Pyłki z internetu": "Pyl z internetu",
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Pro záložku Počasí, když Home Assistant nemá integraci pylu (např. DWD). Aura pak odešle přibližnou polohu domova z Home Assistant do Open-Meteo. Jen Evropa, v pylové sezóně."
   }
 }

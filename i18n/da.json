@@ -1143,6 +1143,27 @@
     "Własne źródło (zaawansowane)": "Egen kilde (avanceret)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Fodbold har den fulde visning: kamp, resultat, tabel og form. Andre sportsgrene viser næste kamp og resultatet.",
     "Czujniki drzwi": "Døre",
-    "Drzwi i okna": "Døre og vinduer"
+    "Drzwi i okna": "Døre og vinduer",
+    "Pyłki": "Pollen",
+    "Bardzo niski": "Meget lav",
+    "Bardzo wysoki": "Meget høj",
+    "Leszczyna": "Hassel",
+    "Olsza": "El",
+    "Brzoza": "Birk",
+    "Jesion": "Ask",
+    "Oliwka": "Oliven",
+    "Trawy": "Græs",
+    "Żyto": "Rug",
+    "Bylica": "Bynke",
+    "Ambrozja": "Ambrosie",
+    "Zarodniki grzybów": "Skimmelsvampesporer",
+    "Drzewa": "Træer",
+    "Chwasty": "Ukrudt",
+    "Najwięcej: {list}": "Mest: {list}",
+    "jutro: {l}": "i morgen: {l}",
+    "Dziś brak pylenia": "Ingen pollen i dag",
+    "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Ingen pollendata. Open-Meteo leverer dem kun for Europa og i pollensæsonen.",
+    "Pyłki z internetu": "Pollen fra internettet",
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Til fanen Vejr, når Home Assistant ikke har en pollenintegration (f.eks. DWD). Aura sender så hjemmets omtrentlige placering fra Home Assistant til Open-Meteo. Kun Europa, i pollensæsonen."
   }
 }
