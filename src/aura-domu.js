@@ -1059,6 +1059,9 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .page-hero-options{min-width:0;width:max-content;max-width:calc(100vw - 32px);flex-wrap:wrap}
 }
 
+.saver{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;color:#d9dde2;cursor:none;touch-action:none;user-select:none;-webkit-user-select:none;animation:rise .6s ease both}.saver[hidden]{display:none}
+.saver-box{display:grid;justify-items:center;gap:6px;text-align:center;transition:transform 2s ease}.saver-time{font-size:min(26vw,40vh);font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.saver-date{font-size:min(4.4vw,5.5vh);color:#9aa1a9;text-transform:capitalize}
+.saver-wx{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font-size:min(4.4vw,5.5vh);color:#c4c9cf}.saver-wx svg{width:1.4em;height:1.4em}.saver-hint{margin-top:22px;font-size:13px;color:#5d636a}.saver[data-style=black] .saver-box{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scene svg{opacity:1;transform:none}.scene .beam,.room-banner .drawing{stroke-dashoffset:0}.signal-progress{display:none}}
 `;
 
@@ -1469,6 +1472,7 @@ const EN = {
   'Czujnik mocy':'Power sensor',
   'Zegar':'Clock','24 h':'24 h','12 h (AM/PM)':'12 h (AM/PM)',
   'Czujnik':'Sensor','Zamek':'Lock','Ogień':'Fire','Gotowanie':'Cooking','Kąpiel':'Bath','Pranie':'Laundry',
+  'Pełny ekran (bez paska i menu Home Assistanta)':'Full screen (no Home Assistant header or sidebar)','Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.':'The Home Assistant menu comes back with “Show HA menu” in the Dashboard tile.','Wygaszacz ekranu':'Screensaver','Wyłączony':'Off','{n} s':'{n} s','{n} min':'{n} min','Zegar i pogoda':'Clock and weather','Czarny ekran':'Black screen','Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.':'After this time without touch, a clock or a black screen appears. Tap to return. The doorbell and alarms close it too.','Pokaż teraz':'Show now','Stuknij, aby wrócić':'Tap to return',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -2104,6 +2108,15 @@ const deviceLabels = {door:'Drzwi',start_time:'Start',duration:'Czas trwania',st
 const deviceActions = {clean:'Czyszczenie',feed:'Nakarm',pause:'Wstrzymaj',resume:'Wznów',stop:'Zatrzymaj',power:'Zasilanie',light:'Światło'};
 const HEADER_MODES = ['auto','full','compact','hidden'];
 const SCALES = [80,90,100,110,120];
+// wygaszacz ekranu: czasy do wyboru w Ustawieniach (sekundy bez dotyku)
+const SAVER_TIMES = [60,300,900,1800];
+// pełny ekran bez paska i menu bocznego HA (jak dodatek kiosk-mode); style trafiają do: hui-root (pasek pulpitu),
+// home-assistant-main (menu boczne) i ha-drawer (ramka menu; .mdc-drawer w starszych wersjach HA)
+const KIOSK_CSS = {
+  header:'.header{display:none!important}#view{min-height:100vh!important;padding-top:calc(var(--safe-area-inset-top,0px) + var(--view-container-padding-top,0px))!important}',
+  sidebar:':host{--ha-sidebar-width:0px!important;--mdc-drawer-width:0px!important}partial-panel-resolver{--mdc-top-app-bar-width:100%!important}ha-drawer>ha-sidebar{display:none!important}.header{width:100%!important}',
+  drawer:':host{--mdc-drawer-width:0px!important}wa-drawer,.sidebar-shell,.mdc-drawer{display:none!important}.mdc-drawer-app-content{margin-left:0!important;margin-right:0!important}',
+};
 // multimedia: rodzaje odtwarzaczy (wykrywane albo wybrane ręcznie), funkcje z HA (supported_features) i limit przycisków na Domu
 const MEDIA_KINDS = ['tv','soundbar','speaker','radio','receiver','other'];
 const MEDIA_LABEL = {tv:'Telewizor',soundbar:'Soundbar',speaker:'Głośnik',radio:'Radio',receiver:'Amplituner',other:'Inne'};
@@ -2284,6 +2297,10 @@ class AuraDomu extends HTMLElement {
     for (const type of ['pointerdown','pointermove','keydown','wheel']) window.addEventListener(type,this.onActivity,{passive:true});
     document.addEventListener('visibilitychange',this.onVisibility);
     this.wake();
+    this.applyKiosk();
+    // HA dokłada swoje elementy chwilę po wczytaniu, więc pełny ekran sprawdzamy jeszcze kilka razy
+    (this.kioskRecheck || []).forEach(clearTimeout);
+    this.kioskRecheck = [300,1500,5000].map(ms=>setTimeout(()=>this.applyKiosk(),ms));
     this.fromHash(true);
     this.tick();
     this.clockTimer = setInterval(() => { this.tick(); if (this.ui.page === 'f1' || this.ui.page === 'football') this.queue(); }, 10000);
@@ -2298,6 +2315,10 @@ class AuraDomu extends HTMLElement {
     for (const type of ['pointerdown','pointermove','keydown','wheel']) window.removeEventListener(type,this.onActivity);
     document.removeEventListener('visibilitychange',this.onVisibility);
     clearTimeout(this.idleTimer);
+    clearTimeout(this.saverTimer); clearInterval(this.saverClock); this.saverOn = false;
+    const saver = this.$('.saver'); if (saver) saver.hidden = true;
+    (this.kioskRecheck || []).forEach(clearTimeout); this.kioskRecheck = null;
+    this.applyKiosk();
     this.stopSectionEnter();
     window.removeEventListener('resize',this.onResize);
     this.darkQuery.removeEventListener?.('change',this.onScheme);
@@ -2420,12 +2441,97 @@ class AuraDomu extends HTMLElement {
   }
   wake() {
     clearTimeout(this.idleTimer);
+    if (this.saverOn) this.showSaver(false); else this.armSaver();
     const mode = this.animMode();
     // „Animacje: wyłączone” wyłącza też pochylanie kafelków pod myszką (#15), bo przeszkadza w Ustawieniach
     this.root?.toggleAttribute('data-anim-off',mode === 'off');
     if (mode === 'off' || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setIdle(true); return; }
     if (this.idle !== false) this.setIdle(false);
     if (mode === 'idle') this.idleTimer = setTimeout(()=>this.setIdle(true),this.idleDelay());
+  }
+  // pełny ekran: wybór tego urządzenia (Ustawienia), potem `kiosk: true` z YAML; `?disable_km` w adresie zawsze go wyłącza
+  kioskPref() { try { const v = localStorage.getItem('aura-domu:kiosk'); return ['on','off'].includes(v) ? v : null; } catch { return null; } }
+  kioskOn() {
+    if (/[?&]disable_km(?:[=&]|$)/.test(String(location.search || ''))) return false;
+    const p = this.kioskPref();
+    return p ? p === 'on' : this.config?.kiosk === true;
+  }
+  huiRoot() {
+    let host = this;
+    for (let i = 0; i < 12 && host && host.tagName !== 'HUI-ROOT'; i++) host = host.parentElement || host.getRootNode?.().host;
+    return host?.tagName === 'HUI-ROOT' ? host : null;
+  }
+  // tryb edycji pulpitu potrzebuje paska HA (przycisk „Gotowe”), więc wtedy pełny ekran i wygaszacz czekają
+  haEditing() { return Boolean(this.huiRoot()?.lovelace?.editMode); }
+  kioskTargets() {
+    const hui = this.huiRoot()?.shadowRoot;
+    const main = document.querySelector?.('home-assistant')?.shadowRoot?.querySelector('home-assistant-main');
+    const drawer = main?.shadowRoot?.querySelector('ha-drawer');
+    return [[hui,KIOSK_CSS.header],[drawer,KIOSK_CSS.sidebar],[drawer?.shadowRoot,KIOSK_CSS.drawer]].filter(([el])=>el);
+  }
+  // wstawia albo usuwa style pełnego ekranu; wywoływane przy podłączeniu karty, co 10 s (zegar) i po zmianie w Ustawieniach
+  applyKiosk() {
+    const want = this.isConnected && this.kioskOn() && !this.haEditing() ? this.kioskTargets() : [];
+    const have = this.kioskStyles || [];
+    if (want.length === have.length && want.every(([el],i)=>have[i].isConnected && have[i].parentNode === el)) return;
+    have.forEach(st=>st.remove());
+    this.kioskMain?.removeEventListener('hass-toggle-menu',this.onKioskMenu,true);
+    this.kioskMain = null;
+    this.kioskStyles = want.map(([el,css])=>{ const st = document.createElement('style'); st.dataset.auraKiosk = ''; st.textContent = css; el.append(st); return st; });
+    if (want.length) {
+      // menu boczne nie otwiera się też gestem ani skrótem
+      this.onKioskMenu ||= ev => { ev.stopImmediatePropagation(); ev.preventDefault(); };
+      this.kioskMain = document.querySelector('home-assistant')?.shadowRoot?.querySelector('home-assistant-main') || null;
+      this.kioskMain?.addEventListener('hass-toggle-menu',this.onKioskMenu,true);
+    }
+    if (this.root && this.isConnected) { this.observeTop(); this.fitHome(true); }
+  }
+  // wygaszacz: wybór tego urządzenia, potem `screensaver` (sekundy) z YAML; domyślnie wyłączony
+  saverPref() { try { const v = localStorage.getItem('aura-domu:saver'); return v === 'off' || SAVER_TIMES.includes(Number(v)) ? v : null; } catch { return null; } }
+  saverDelay() {
+    const p = this.saverPref();
+    if (p) return p === 'off' ? 0 : Number(p) * 1000;
+    const c = this.config?.screensaver;
+    return typeof c === 'number' && Number.isFinite(c) && c >= 10 && c <= 86400 ? Math.round(c) * 1000 : 0;
+  }
+  saverStyle() {
+    let v = null;
+    try { v = localStorage.getItem('aura-domu:saver-style'); } catch {}
+    return ['clock','black'].includes(v) ? v : ['clock','black'].includes(this.config?.screensaver_style) ? this.config.screensaver_style : 'clock';
+  }
+  armSaver() {
+    clearTimeout(this.saverTimer);
+    const ms = this.saverDelay();
+    if (ms && this.isConnected) this.saverTimer = setTimeout(()=>this.showSaver(true),ms);
+  }
+  showSaver(on) {
+    const el = this.$('.saver');
+    clearInterval(this.saverClock);
+    // nie przy edycji pulpitu, w ukrytej karcie ani przy alarmie na ekranie
+    if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority)) { this.saverOn = false; this.armSaver(); return; }
+    this.saverOn = Boolean(on);
+    if (el) el.hidden = !on;
+    if (on) { this.drawSaver(); this.saverClock = setInterval(()=>this.drawSaver(),15000); } else this.armSaver();
+  }
+  drawSaver() {
+    const el = this.$('.saver');
+    if (!el || el.hidden) return;
+    const style = this.saverStyle();
+    el.dataset.style = style;
+    if (style === 'black') { el.innerHTML = ''; return; }
+    const now = new Date(), timeZone = this._hass?.config?.time_zone;
+    const time = new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
+    const date = new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now);
+    const w = this.weatherRow();
+    let wx = '';
+    if (w && available(w)) {
+      const cond = w.state === 'sunny' && this.isNight() ? 'clear-night' : w.state;
+      const temp = Number(w.attrs?.temperature);
+      wx = `<span class="saver-wx">${icon(weatherGlyph[cond] || 'weather')}${Number.isFinite(temp) ? `<b>${escapeHTML(format(temp))}°</b>` : ''}<span>${escapeHTML(weatherLabels[cond] ? T(weatherLabels[cond]) : stl(cond))}</span></span>`;
+    }
+    // co minutę napis przesuwa się trochę, żeby nie wypalał się w ekranie
+    const m = Math.floor(now.getTime() / 60000), dx = (m * 7) % 9 - 4, dy = (m * 5) % 7 - 3;
+    el.innerHTML = `<div class="saver-box" style="transform:translate(${dx}vw,${dy}vh)"><time class="saver-time">${escapeHTML(time)}</time><span class="saver-date">${escapeHTML(date)}</span>${wx}<span class="saver-hint">${escapeHTML(T('Stuknij, aby wrócić'))}</span></div>`;
   }
 
   queue() {
@@ -2468,9 +2574,14 @@ class AuraDomu extends HTMLElement {
       <section id="football" class="inner" hidden data-hero-size="${this.pageHeroSize('football')}">${this.pageHeroHeading('football','Piłka nożna')}<div class="heat-top" id="football-pills"></div><div id="football-body"></div></section>
       <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div id="settings-body"></div></section>
       <div class="nav-scrim" hidden></div><div class="toast" role="status" hidden></div><dialog class="aura-dialog" aria-label="Aura"></dialog><dialog class="pick-dialog" aria-labelledby="pick-title"></dialog><dialog class="ring-dialog"></dialog><dialog class="demo-dialog"><h2></h2><p></p><form method="dialog"><button class="quiet">${T('Zamknij')}</button></form></dialog>
-    </main>`;
+    </main><div class="saver" hidden></div>`;
     this.root = this.shadowRoot.querySelector('main');
     this.root.addEventListener('click', ev => this.click(ev));
+    // wygaszacz: dotyk tylko go zamyka i nie trafia w kafelek pod spodem
+    const saver = this.$('.saver');
+    for (const type of ['pointerdown','pointermove','pointerup','touchstart','touchend','mousedown','mouseup','wheel']) saver.addEventListener(type,ev=>ev.stopPropagation(),{passive:true});
+    saver.addEventListener('click',ev=>{ ev.preventDefault(); ev.stopPropagation(); this.showSaver(false); this.wake(); });
+    if (this.saverOn) { this.saverOn = false; clearInterval(this.saverClock); this.armSaver(); }
     // Enter w polu kreatora drużyn: jak „Dalej”, bez wysyłania formularza (to przeładowałoby stronę)
     this.root.addEventListener('submit', ev => { if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); this.$('[data-act=ed-tabname]')?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
     // górny pasek na komputerze: kółko myszy przewija zakładki w poziomie, strzałki pokazują się, gdy coś jest schowane
@@ -2613,6 +2724,7 @@ class AuraDomu extends HTMLElement {
   }
 
   tick() {
+    this.applyKiosk();
     const now = new Date();
     const timeZone = this._hass?.config?.time_zone;
     this.$('.clock').textContent = new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
@@ -7803,6 +7915,10 @@ class AuraDomu extends HTMLElement {
     ]);
     const anim = (key,label,glyph) => `<button class="preset" data-act="anim-mode" data-mode="${key}" aria-pressed="${animNow === key}">${icon(glyph)}${T(label)}</button>`;
     const headNow = this.headerMode(), scaleNow = Math.round(this.screenScale() * 100);
+    // wygaszacz: wyłączony, czasy z listy i (gdy YAML ma inny) czas z YAML
+    const saverMs = this.saverDelay(), saverSecs = [...new Set([...SAVER_TIMES,...(saverMs ? [saverMs / 1000] : [])])].sort((a,b)=>a - b);
+    const saverLabel = n => n < 60 ? T('{n} s',{n}) : T('{n} min',{n:Math.round(n / 6) / 10});
+    const saverBtns = `<button class="preset" data-act="saver-time" data-mode="off" aria-pressed="${!saverMs}">${icon('power')}${T('Wyłączony')}</button>${saverSecs.map(n=>`<button class="preset" data-act="saver-time" data-mode="${n}" aria-pressed="${saverMs === n * 1000}">${icon('clock')}${escapeHTML(saverLabel(n))}</button>`).join('')}`;
     const zoomable = typeof CSS === 'undefined' || !CSS.supports || CSS.supports('zoom','0.9');
     const head = (key,label,glyph) => `<button class="preset" data-act="header-mode" data-mode="${key}" aria-pressed="${headNow === key}">${icon(glyph)}${T(label)}</button>`;
     const screen = tile('sun','Ten ekran',`<p class="note-line">${T('Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.')}</p><div class="modes">${mode('light','Jasny','sun')}${mode('dark','Ciemny','moon')}${mode('auto','Jak w systemie','spark')}</div>
@@ -7810,6 +7926,12 @@ class AuraDomu extends HTMLElement {
       <p class="note-line">${T('Zegar')}</p><div class="modes">${[['auto','Jak w Home Assistant'],['24','24 h'],['12','12 h (AM/PM)']].map(([k,l])=>`<button class="preset" data-act="clock-mode" data-mode="${k}" aria-pressed="${this.clockMode() === k}">${icon('clock')}${escapeHTML(T(l))}</button>`).join('')}</div>
       <p class="note-line">${T('Menu')}</p><div class="modes">${navBtn('top','Górne','arrow')}${navBtn('side','Boczne','rooms')}${navBtn('bottom','Dolne','more')}</div>
       <p class="note-line">${T('Animacje')}</p><div class="modes">${anim('on','Zawsze','spark')}${anim('idle',this.idleDelay() < 6e4 ? T('Stop po {n} s bez dotyku',{n:Math.round(this.idleDelay() / 1000)}) : T('Stop po {n} min bez dotyku',{n:Math.round(this.idleDelay() / 6e4 * 10) / 10}),'clock')}${anim('off','Wyłączone','power')}</div>
+      <p class="note-line">${T('Pełny ekran (bez paska i menu Home Assistanta)')}</p><div class="modes">${['off','on'].map(k=>`<button class="preset" data-act="kiosk-mode" data-mode="${k}" aria-pressed="${this.kioskOn() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
+      <p class="note-line">${T('Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.')}</p>
+      <p class="note-line">${T('Wygaszacz ekranu')}</p><div class="modes">${saverBtns}</div>
+      ${saverMs ? `<div class="modes">${['clock','black'].map(k=>`<button class="preset" data-act="saver-style" data-mode="${k}" aria-pressed="${this.saverStyle() === k}">${icon(k === 'clock' ? 'clock' : 'moon')}${T(k === 'clock' ? 'Zegar i pogoda' : 'Czarny ekran')}</button>`).join('')}</div>` : ''}
+      <p class="note-line">${T('Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.')}</p>
+      <div class="device-actions"><button class="mini" data-act="saver-test">${icon('moon')}${T('Pokaż teraz')}</button></div>
       <p class="note-line">${T('Szybkie menu w pokojach')}</p><div class="modes">${['off','on'].map(k=>`<button class="preset" data-act="room-menu" data-mode="${k}" aria-pressed="${this.roomMenu() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
       <p class="note-line">${T('Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.')}</p>
       <p class="note-line">${T('Górna część Domu (zegar i kula)')}</p><div class="modes">${head('auto','Dopasuj do ekranu','spark')}${head('full','Duża','sun')}${head('compact','Mała','more')}${head('hidden','Ukryta','power')}</div>
@@ -8187,7 +8309,7 @@ class AuraDomu extends HTMLElement {
   /* ---------- nawigacja ---------- */
   // ustawienia tego ekranu (motyw, język, menu, animacje, zakładki) wracają do domyślnych; ustawienia konta HA bez zmian
   resetScreen() {
-    for (const k of ['theme','lang','nav','anim','tabs','taborder','header','scale','cards','roommenu','mediapins']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
+    for (const k of ['theme','lang','nav','anim','tabs','taborder','header','scale','cards','roommenu','mediapins','kiosk','saver','saver-style']) try { localStorage.removeItem(`aura-domu:${k}`); } catch {}
     this.pageHeroSizes = undefined;
     for (const page of resizableHeroTabs) {
       try { localStorage.removeItem(`aura-domu:hero-size:${page}`); } catch {}
@@ -8197,6 +8319,7 @@ class AuraDomu extends HTMLElement {
     this.navOpen = false;
     this.applyLang();
     this.wake();
+    this.applyKiosk();
     this.invalidate(); this.queue();
     this.toast(T('Przywrócono domyślne ustawienia tego ekranu.'));
   }
@@ -8310,6 +8433,20 @@ class AuraDomu extends HTMLElement {
       this.queue();
     }
     if (act === 'screen-reset') { if (this.armTap('screen-reset')) this.resetScreen(); else this.toast(T('Stuknij ponownie, aby przywrócić domyślne ustawienia tego ekranu.')); }
+    if (act === 'kiosk-mode') {
+      try { localStorage.setItem('aura-domu:kiosk',button.dataset.mode === 'on' ? 'on' : 'off'); } catch {}
+      this.applyKiosk();
+      this.queue();
+    }
+    if (act === 'saver-time') {
+      const v = button.dataset.mode;
+      // czas spoza listy (z YAML) nie da się zapisać na urządzeniu — wtedy usuwamy wybór i wraca YAML
+      try { if (v === 'off' || SAVER_TIMES.includes(Number(v))) localStorage.setItem('aura-domu:saver',v); else localStorage.removeItem('aura-domu:saver'); } catch {}
+      this.armSaver();
+      this.queue();
+    }
+    if (act === 'saver-style') { try { localStorage.setItem('aura-domu:saver-style',button.dataset.mode === 'black' ? 'black' : 'clock'); } catch {} this.queue(); }
+    if (act === 'saver-test') this.showSaver(true);
     if (act === 'anim-mode') {
       try { localStorage.setItem('aura-domu:anim',button.dataset.mode); } catch {}
       this.wake();
@@ -8642,6 +8779,8 @@ class AuraDomu extends HTMLElement {
     next.sort((a,b)=>b.at-a.at);
     this.events = [...next,...this.events].slice(0,24);
     if (next.some(event=>event.priority)) this.closeRing();
+    // dzwonek i alarm zamykają wygaszacz na każdej zakładce
+    if (this.saverOn && next.some(event=>event.priority || event.kind === 'bell')) this.wake();
     if (this.ui.page === 'home') this.showEvent(next.find(event=>event.priority) || next[0]);
   }
 }

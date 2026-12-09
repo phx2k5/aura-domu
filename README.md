@@ -254,6 +254,9 @@ rooms:
 | `nav` | Menu layout: `top` (default), `side` (icon rail on the left, from 760 px wide) or `bottom` (tab bar for phones with *More*). Each device can override it in **Settings → Menu**. |
 | `nav_bottom` | The four tabs of the bottom bar, e.g. `[home, rooms, heating, energy]`; the rest are under *More*. |
 | `air_quality` | `{entities: [...]}` — outdoor air-quality sensors for the Weather tab; default: detected from GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap…; `false` turns it off. |
+| `kiosk` | `true` = full screen: no Home Assistant header or sidebar while the Aura dashboard is open (off by default). Can be overridden per device in **Settings → Full screen**. `?disable_km` in the address shows the menu. |
+| `screensaver` | Seconds without touch before the screensaver starts (10–86400, off by default). Per device: **Settings → Screensaver**. |
+| `screensaver_style` | `clock` (clock, date and weather, default) or `black` (black screen). |
 | `idle_animations` | Seconds without touch after which looping animations stop (default `120`; `0` = always animate; `false` = no looping animations). A tap, a doorbell or an alarm wakes them up. Can be overridden per device in **Settings → Animations**. |
 | `persons` | The **People** tab: a list of `{entity, name, battery, battery_state, location, health}` (see [People](#people)); every field except `entity` is optional and detected from the Companion app; `false` turns the tab off. Default: the `people` list or every `person.*`. |
 | `persons_header` | Top of the People tab: `auto` (default: *At home 2/6* with *At home: …* and a dimmed *Away: …* chip, shortened like *Anna, Ben +4*), `summary` (only the count) or `none` (no picture on top). The gear beside the title still wins on each screen. |
@@ -292,7 +295,11 @@ With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboa
 | `devices` | `{type, name, status, …}` — `type`: `washer`, `dryer`, `dishwasher`, `coffee`, `oven`, `vacuum`, `printer`, `purifier`, `pet_feeder`, `litter_box` (`vacuum` takes the `vacuum.*` entity and shows Clean / Pause / Dock as the robot supports them); any other entity fields (`remaining`, `progress`, `filter`…) are shown as rows; `switches`, `problems` and buttons (`pause`, `resume`, `stop`, `feed`, `clean`, `power`, `light`). |
 
 ## Full-screen dashboard
-No HA header or sidebar, as in the screenshots: install [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) and add at the top of the dashboard YAML:
+No HA header or sidebar, as in the screenshots. The simplest way: **Settings → Full screen → On** on the tablet (remembered on that device) or `kiosk: true` in the card configuration (for every screen). No add-on needed. The header and sidebar are hidden only on the Aura dashboard; they stay visible in dashboard edit mode and with `?disable_km` in the address. **Show HA menu** in Settings brings the menu back.
+
+For a wall tablet there is also a **screensaver** (Settings → Screensaver or `screensaver: 300`): after the chosen time without touch it shows a large clock with date and weather, or a black screen. A tap closes it without switching anything underneath; the doorbell and alarms close it too. The text moves slightly every minute to avoid screen burn-in.
+
+You can still use the [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) add-on instead — then add at the top of the dashboard YAML:
 ```yaml
 kiosk_mode:
   kiosk: true

@@ -1177,6 +1177,17 @@
     "Drzwi i okna": "Porte e finestre",
     "Stuknij ponownie, aby przełączyć": "Tocca di nuovo per cambiare",
     "Pytaj przed przełączeniem": "Conferma prima di cambiare",
-    "Wentylatory": "Ventilatori"
+    "Wentylatory": "Ventilatori",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Schermo intero (senza barra e menu laterale di Home Assistant)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Il menu di Home Assistant torna con «Mostra menu HA» nel riquadro Dashboard.",
+    "Wygaszacz ekranu": "Salvaschermo",
+    "Wyłączony": "Disattivato",
+    "{n} s": "{n} s",
+    "{n} min": "{n} min",
+    "Zegar i pogoda": "Orologio e meteo",
+    "Czarny ekran": "Schermo nero",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Dopo questo tempo senza tocchi compare un orologio o uno schermo nero. Tocca per tornare. Anche il campanello e gli allarmi lo chiudono.",
+    "Pokaż teraz": "Mostra ora",
+    "Stuknij, aby wrócić": "Tocca per tornare"
   }
 }

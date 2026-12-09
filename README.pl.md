@@ -264,6 +264,9 @@ Więcej przykładów:
 | `nav` | Układ menu: `top` (domyślnie), `side` (pasek z ikonami po lewej, od 760 px szerokości) albo `bottom` (dolny pasek na telefon z „Więcej”). Każde urządzenie może to zmienić w **Ustawienia → Menu**. |
 | `nav_bottom` | Cztery zakładki dolnego paska, np. `[home, rooms, heating, energy]`; reszta jest pod „Więcej”. |
 | `air_quality` | `{entities: [...]}` — czujniki jakości powietrza na zewnątrz dla zakładki Pogoda; domyślnie wykrywane z GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap…; `false` wyłącza. |
+| `kiosk` | `true` = pełny ekran: bez paska i menu bocznego Home Assistanta, gdy pulpit z Aurą jest otwarty (domyślnie wyłączony). Na danym urządzeniu można to zmienić w **Ustawienia → Pełny ekran**. `?disable_km` w adresie pokazuje menu. |
+| `screensaver` | Po ilu sekundach bez dotyku włączyć wygaszacz ekranu (10–86400, domyślnie wyłączony). Na danym urządzeniu: **Ustawienia → Wygaszacz ekranu**. |
+| `screensaver_style` | `clock` (zegar, data i pogoda, domyślnie) albo `black` (czarny ekran). |
 | `idle_animations` | Po ilu sekundach bez dotyku zatrzymać animacje w pętli (domyślnie `120`; `0` = zawsze w ruchu; `false` = bez animacji w pętli). Dotyk, dzwonek albo alarm je budzi. Na danym urządzeniu można to zmienić w **Ustawienia → Animacje**. |
 | `persons` | Zakładka **Osoby**: lista `{entity, name, battery, battery_state, location, health}`; każde pole poza `entity` jest opcjonalne i wykrywane z aplikacji Companion; `false` wyłącza zakładkę. Domyślnie lista `people` albo wszystkie `person.*`. |
 | `persons_header` | Góra zakładki Osoby: `auto` (domyślnie: *W domu 2/6* z chipem *W domu: …* i przygaszonym *Poza domem: …*, skrócone np. *Anna, Ben +4*), `summary` (sama liczba) albo `none` (bez obrazka). Wybór z koła zębatego obok tytułu wygrywa na danym ekranie. |
@@ -302,7 +305,11 @@ Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odświe
 | `devices` | `{type, name, status, …}` — `type`: `washer`, `dryer`, `dishwasher`, `coffee`, `oven`, `vacuum`, `printer`, `purifier`, `pet_feeder`, `litter_box` (`vacuum` bierze encję `vacuum.*` i pokazuje Sprzątaj / Wstrzymaj / Do stacji według możliwości robota); dowolne pola z encjami (`remaining`, `progress`, `filter`…) pokazują się jako wiersze; `switches`, `problems` i przyciski (`pause`, `resume`, `stop`, `feed`, `clean`, `power`, `light`). |
 
 ## Pulpit na cały ekran
-Bez paska HA i menu bocznego — jak na zrzutach. Zainstaluj [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) z Marketplace (dawniej HACS) i dodaj na górze YAML pulpitu:
+Bez paska HA i menu bocznego — jak na zrzutach. Najprościej: **Ustawienia → Pełny ekran → Włączone** na tablecie (zapamiętuje to urządzenie) albo `kiosk: true` w konfiguracji karty (dla wszystkich ekranów). Nie potrzeba żadnego dodatku. Pasek i menu znikają tylko na pulpicie z Aurą; w trybie edycji pulpitu i z `?disable_km` w adresie są widoczne. Przycisk **Pokaż menu HA** w Ustawieniach przywraca menu.
+
+Na tablecie na ścianie przydaje się też **wygaszacz ekranu** (Ustawienia → Wygaszacz ekranu albo `screensaver: 300`): po wybranym czasie bez dotyku pokazuje duży zegar z datą i pogodą albo czarny ekran. Stuknięcie go zamyka i nie przełącza niczego pod spodem; dzwonek i alarm też go zamykają. Napis co minutę lekko się przesuwa, żeby nie wypalał ekranu.
+
+Możesz też dalej używać dodatku [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) z Marketplace (dawniej HACS) — wtedy dodaj na górze YAML pulpitu:
 ```yaml
 kiosk_mode:
   kiosk: true

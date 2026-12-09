@@ -1,0 +1,174 @@
+// Tablet na ścianie: pełny ekran bez paska i menu HA (`kiosk`) oraz wygaszacz ekranu (`screensaver`)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadCard} from './harness.mjs';
+import {makeHass} from './fixtures.mjs';
+
+function card(config = {}, stored = {}) {
+  const k = loadCard();
+  for (const [key, v] of Object.entries(stored)) k.storage.set(`aura-domu:${key}`, v);
+  const c = new k.AuraDomu();
+  c.config = config; c._hass = makeHass({}); c.queue = () => {}; c.toast = () => {}; c.render = () => {};
+  return {...k, c};
+}
+const tap = (c, act, mode) => {
+  const btn = {dataset:{act, mode}, closest:() => null};
+  c.click({target:{closest:sel => sel === 'button' ? btn : null}, preventDefault(){}, stopPropagation(){}});
+};
+
+test('pełny ekran: domyślnie wyłączony, `kiosk: true` z YAML, wybór urządzenia ma pierwszeństwo', () => {
+  assert.equal(card().c.kioskOn(), false);
+  assert.equal(card({kiosk:true}).c.kioskOn(), true);
+  for (const bad of ['true', 1, 'yes', {}, null]) assert.equal(card({kiosk:bad}).c.kioskOn(), false, String(bad));
+  assert.equal(card({kiosk:true},{kiosk:'off'}).c.kioskOn(), false);
+  assert.equal(card({},{kiosk:'on'}).c.kioskOn(), true);
+  assert.equal(card({kiosk:true},{kiosk:'zle'}).c.kioskOn(), true);
+});
+
+test('pełny ekran: `?disable_km` w adresie zawsze pokazuje menu HA (Edytuj pulpit, Pokaż menu HA)', () => {
+  for (const search of ['?disable_km', '?disable_km&edit=1', '?edit=1&disable_km', '?disable_km=1']) {
+    const {c, location} = card({kiosk:true},{kiosk:'on'});
+    location.search = search;
+    assert.equal(c.kioskOn(), false, search);
+  }
+  const {c, location} = card({kiosk:true});
+  location.search = '?disable_kmx';
+  assert.equal(c.kioskOn(), true);
+});
+
+test('pełny ekran: przycisk w Ustawieniach zapisuje wybór na tym urządzeniu', () => {
+  const {c, storage} = card();
+  tap(c, 'kiosk-mode', 'on');
+  assert.equal(storage.get('aura-domu:kiosk'), 'on');
+  assert.equal(c.kioskOn(), true);
+  tap(c, 'kiosk-mode', 'off');
+  assert.equal(storage.get('aura-domu:kiosk'), 'off');
+  assert.equal(c.kioskOn(), false);
+});
+
+test('pełny ekran: poza Home Assistantem (brak elementów HA) nic się nie psuje', () => {
+  const {c} = card({kiosk:true});
+  assert.equal(c.kioskTargets().length, 0);
+  c.applyKiosk();
+  assert.equal((c.kioskStyles || []).length, 0);
+});
+
+test('wygaszacz: domyślnie wyłączony, czas z YAML w sekundach, złe wartości są pomijane', () => {
+  assert.equal(card().c.saverDelay(), 0);
+  assert.equal(card({screensaver:300}).c.saverDelay(), 300000);
+  assert.equal(card({screensaver:45}).c.saverDelay(), 45000);
+  for (const bad of [0, 5, -60, 100000, '300', true, false, null, NaN, {}]) assert.equal(card({screensaver:bad}).c.saverDelay(), 0, String(bad));
+});
+
+test('wygaszacz: wybór urządzenia ma pierwszeństwo przed YAML, nieznany zapis wraca do YAML', () => {
+  assert.equal(card({screensaver:300},{saver:'60'}).c.saverDelay(), 60000);
+  assert.equal(card({screensaver:300},{saver:'off'}).c.saverDelay(), 0);
+  assert.equal(card({},{saver:'1800'}).c.saverDelay(), 1800000);
+  for (const bad of ['7', 'abc', '', '300.5']) assert.equal(card({screensaver:300},{saver:bad}).c.saverDelay(), 300000, bad);
+});
+
+test('wygaszacz: wygląd zegar albo czarny ekran', () => {
+  assert.equal(card().c.saverStyle(), 'clock');
+  assert.equal(card({screensaver_style:'black'}).c.saverStyle(), 'black');
+  assert.equal(card({screensaver_style:'neon'}).c.saverStyle(), 'clock');
+  assert.equal(card({screensaver_style:'black'},{'saver-style':'clock'}).c.saverStyle(), 'clock');
+  assert.equal(card({},{'saver-style':'zle'}).c.saverStyle(), 'clock');
+});
+
+test('wygaszacz: przyciski w Ustawieniach zapisują czas i wygląd; czas z YAML usuwa wybór urządzenia', () => {
+  const {c, storage} = card({screensaver:45});
+  tap(c, 'saver-time', '300');
+  assert.equal(storage.get('aura-domu:saver'), '300');
+  assert.equal(c.saverDelay(), 300000);
+  tap(c, 'saver-time', 'off');
+  assert.equal(c.saverDelay(), 0);
+  tap(c, 'saver-time', '45');
+  assert.equal(storage.has('aura-domu:saver'), false);
+  assert.equal(c.saverDelay(), 45000);
+  tap(c, 'saver-style', 'black');
+  assert.equal(c.saverStyle(), 'black');
+  tap(c, 'saver-style', 'cokolwiek');
+  assert.equal(c.saverStyle(), 'clock');
+});
+
+test('wygaszacz: odliczanie startuje tylko w podłączonej karcie i przy włączonym czasie', () => {
+  const {c} = card({screensaver:300});
+  c.armSaver();
+  assert.equal(c.saverTimer, undefined);
+  const {c: off} = card();
+  Object.defineProperty(off, 'isConnected', {get: () => true});
+  off.armSaver();
+  assert.equal(off.saverTimer, undefined);
+  const {c: on} = card({screensaver:300});
+  Object.defineProperty(on, 'isConnected', {get: () => true});
+  on.armSaver();
+  assert.ok(on.saverTimer);
+  clearTimeout(on.saverTimer);
+});
+
+test('wygaszacz: nie zasłania alarmu ani edycji pulpitu, dotyk (wake) go zamyka', () => {
+  const el = {hidden:true, dataset:{}, innerHTML:''};
+  const make = (config = {screensaver:300}) => {
+    const {c} = card(config);
+    Object.defineProperty(c, 'isConnected', {get: () => true});
+    c.$ = sel => sel === '.saver' ? el : null;
+    c.ui = {page:'home'};
+    return c;
+  };
+  const c = make();
+  c.ui.event = {priority:true, title:'Alarm'};
+  c.showSaver(true);
+  assert.equal(c.saverOn, false);
+  assert.equal(el.hidden, true);
+  c.ui.event = null;
+  c.huiRoot = () => ({lovelace:{editMode:true}});
+  c.showSaver(true);
+  assert.equal(c.saverOn, false);
+  c.huiRoot = () => null;
+  c.showSaver(true);
+  assert.equal(c.saverOn, true);
+  assert.equal(el.hidden, false);
+  assert.match(el.innerHTML, /saver-time/);
+  c.wake();
+  assert.equal(c.saverOn, false);
+  assert.equal(el.hidden, true);
+  clearTimeout(c.saverTimer); clearTimeout(c.idleTimer); clearInterval(c.saverClock);
+});
+
+test('wygaszacz: czarny ekran nie pokazuje zegara', () => {
+  const el = {hidden:true, dataset:{}, innerHTML:'x'};
+  const {c} = card({screensaver:300, screensaver_style:'black'});
+  Object.defineProperty(c, 'isConnected', {get: () => true});
+  c.$ = sel => sel === '.saver' ? el : null;
+  c.ui = {page:'home'};
+  c.showSaver(true);
+  assert.equal(el.dataset.style, 'black');
+  assert.equal(el.innerHTML, '');
+  c.showSaver(false);
+  clearTimeout(c.saverTimer); clearInterval(c.saverClock);
+});
+
+test('reset ekranu usuwa też pełny ekran i wygaszacz', () => {
+  const {c, storage} = card({}, {kiosk:'on', saver:'60', 'saver-style':'black'});
+  c.resetScreen();
+  for (const key of ['kiosk', 'saver', 'saver-style']) assert.equal(storage.has(`aura-domu:${key}`), false, key);
+  assert.equal(c.kioskOn(), false);
+  assert.equal(c.saverDelay(), 0);
+  clearTimeout(c.idleTimer);
+});
+
+test('wygaszacz: dzwonek zamyka go także poza zakładką Dom', () => {
+  const el = {hidden:true, dataset:{}, innerHTML:''};
+  const {c} = card({screensaver:300, event_entities:{}});
+  Object.defineProperty(c, 'isConnected', {get: () => true});
+  c.$ = sel => sel === '.saver' ? el : null;
+  c.ui = {page:'settings'}; c.events = [];
+  c.showSaver(true);
+  assert.equal(c.saverOn, true);
+  const prev = {'event.dzwonek': {state:'2026-12-08T10:00:00Z', attributes:{device_class:'doorbell', event_type:'ring'}, last_changed:'2026-12-08T10:00:00Z'}};
+  const next = {'event.dzwonek': {state:'2026-12-08T10:05:00Z', attributes:{device_class:'doorbell', event_type:'ring'}, last_changed:'2026-12-08T10:05:00Z'}};
+  c.observeEvents(prev, next);
+  assert.equal(c.saverOn, false);
+  assert.equal(el.hidden, true);
+  clearTimeout(c.saverTimer); clearTimeout(c.idleTimer); clearInterval(c.saverClock);
+});

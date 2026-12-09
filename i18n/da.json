@@ -1148,6 +1148,17 @@
     "Drzwi i okna": "Døre og vinduer",
     "Stuknij ponownie, aby przełączyć": "Tryk igen for at skifte",
     "Pytaj przed przełączeniem": "Bekræft før skift",
-    "Wentylatory": "Ventilatorer"
+    "Wentylatory": "Ventilatorer",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Fuld skærm (uden Home Assistants topbjælke og sidemenu)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Home Assistant-menuen kommer tilbage med “Vis HA-menu” i feltet Dashboard.",
+    "Wygaszacz ekranu": "Pauseskærm",
+    "Wyłączony": "Fra",
+    "{n} s": "{n} s",
+    "{n} min": "{n} min",
+    "Zegar i pogoda": "Ur og vejr",
+    "Czarny ekran": "Sort skærm",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Efter denne tid uden berøring vises et ur eller en sort skærm. Tryk for at vende tilbage. Dørklokke og alarm lukker den også.",
+    "Pokaż teraz": "Vis nu",
+    "Stuknij, aby wrócić": "Tryk for at vende tilbage"
   }
 }

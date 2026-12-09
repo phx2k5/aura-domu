@@ -1148,7 +1148,18 @@
     "Drzwi i okna": "Dörrar och fönster",
     "Stuknij ponownie, aby przełączyć": "Tryck igen för att växla",
     "Pytaj przed przełączeniem": "Bekräfta innan växling",
-    "Wentylatory": "Fläktar"
+    "Wentylatory": "Fläktar",
+    "Pełny ekran (bez paska i menu Home Assistanta)": "Helskärm (utan Home Assistants list och sidomeny)",
+    "Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.": "Home Assistant-menyn kommer tillbaka med ”Visa HA-menyn” i rutan Instrumentpanel.",
+    "Wygaszacz ekranu": "Skärmsläckare",
+    "Wyłączony": "Av",
+    "{n} s": "{n} s",
+    "{n} min": "{n} min",
+    "Zegar i pogoda": "Klocka och väder",
+    "Czarny ekran": "Svart skärm",
+    "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Efter så lång tid utan beröring visas en klocka eller en svart skärm. Tryck för att gå tillbaka. Dörrklockan och larm stänger den också.",
+    "Pokaż teraz": "Visa nu",
+    "Stuknij, aby wrócić": "Tryck för att gå tillbaka"
   },
   "countries": {
     "Australia": "Australien",
