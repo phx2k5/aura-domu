@@ -292,21 +292,30 @@ Anything you can put in a template can show up in the notices bar, for example w
 
 ```yaml
 template:
-  - sensor:
+  - triggers:
+      - trigger: state
+        entity_id: [cover.gate, binary_sensor.storm_warning]
+      - trigger: homeassistant
+        event: start
+    variables:
+      notices: >
+        {% set n = [] %}
+        {% if is_state('cover.gate', 'open') %}
+          {% set n = n + [{'title': 'Gate open', 'icon': 'mdi:gate-open', 'severity': 'warning'}] %}
+        {% endif %}
+        {% if is_state('binary_sensor.storm_warning', 'on') %}
+          {% set n = n + [{'title': 'Storm warning', 'text': state_attr('binary_sensor.storm_warning', 'headline'), 'severity': 'alert'}] %}
+        {% endif %}
+        {{ n }}
+    sensor:
       - name: My notices
         unique_id: my_notices
-        state: "{{ this.attributes.notices | default([]) | count }}"
+        state: "{{ notices | count }}"
         attributes:
-          notices: >
-            {% set n = [] %}
-            {% if is_state('cover.gate', 'open') %}
-              {% set n = n + [{'title': 'Gate open', 'icon': 'mdi:gate-open', 'severity': 'warning'}] %}
-            {% endif %}
-            {% if is_state('binary_sensor.storm_warning', 'on') %}
-              {% set n = n + [{'title': 'Storm warning', 'text': state_attr('binary_sensor.storm_warning', 'headline'), 'severity': 'alert'}] %}
-            {% endif %}
-            {{ n }}
+          notices: "{{ notices }}"
 ```
+
+The list is built once in `variables`, so the state (number of notices) and the attribute always match. List the entities your notices depend on under `entity_id`.
 
 ```yaml
 notices:
