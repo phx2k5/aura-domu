@@ -1293,6 +1293,26 @@
     "Ważność: {n}": "Σημασία: {n}",
     "Szukaj w ustawieniach…": "Αναζήτηση στις ρυθμίσεις…",
     "Nie ma takiego ustawienia.": "Δεν βρέθηκε ρύθμιση.",
-    "Szukaj wśród urządzeń": "Αναζήτηση στις συσκευές"
+    "Szukaj wśród urządzeń": "Αναζήτηση στις συσκευές",
+    "Futbol amerykański": "Αμερικανικό ποδόσφαιρο",
+    "Koszykówka": "Μπάσκετ",
+    "Hokej": "Χόκεϊ",
+    "Baseball": "Μπέιζμπολ",
+    "Strzały celne": "Σουτ στην εστία",
+    "Strzały": "Σουτ",
+    "Akcja": "Down",
+    "Przy piłce": "Κατοχή",
+    "Ostatnia akcja": "Τελευταία φάση",
+    "Auty": "Άουτ",
+    "Balle – strajki": "Μπολ – στράικ",
+    "Bazy": "Βάσεις",
+    "Szansa na wygraną: {n}": "Πιθανότητα νίκης: {n}",
+    "Wolne": "Ρεπό",
+    "Bilans {r}": "Ρεκόρ {r}",
+    "Sport drużynowy": "Ομαδικά αθλήματα",
+    "F1 i sport drużynowy": "F1 και ομαδικά αθλήματα",
+    "Sporty": "Αθλήματα",
+    "Wyniki meczów": "Αποτελέσματα",
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Κάθε άθλημα δείχνει τον αγώνα, το ζωντανό σκορ, τη φόρμα και το ρεκόρ. Το ποδόσφαιρο έχει επίσης βαθμολογία και πρόγραμμα."
   }
 }

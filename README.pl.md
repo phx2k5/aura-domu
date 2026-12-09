@@ -79,6 +79,8 @@ Dane z **[Team Tracker](https://github.com/vasqued2/ha-teamtracker)**, darmowej 
 
 Jak zacząć: zainstaluj Team Tracker i dodaj drużynę w Aurze: **Ustawienia → Sport → Dodaj drużynę** (administrator HA; Aura uruchamia kreator Team Tracker za Ciebie), albo w samym Team Tracker (ligę, np. Ekstraklasa, Premier League, La Liga, Bundesliga, Serie A, Ligue 1 albo Liga Portugal, i drużynę), a zakładka **Piłka** pojawi się sama. Bez Team Trackera jej nie zobaczysz. W **Ustawieniach → Sport** wybierasz F1, piłkę, oba albo nic, ulubioną drużynę, **tryb bez spoilerów** i herby. Opcjonalny kafelek meczu może się pokazać w „Teraz” na Domu.
 
+**Inne sporty.** Team Tracker obsługuje też futbol amerykański (NFL), koszykówkę (NBA), hokej (NHL), baseball (MLB), siatkówkę, tenis, golfa, MMA i inne. Każdy sport pokazuje mecz, wynik na żywo, formę i bilans; informacje na żywo zależą od sportu (NFL: akcja i piłka, MLB: auty, balle i strajki, bazy). Przy kilku drużynach zakładka pokazuje je wszystkie na górze, mecze na żywo najpierw, a kafelek na Domu pokazuje najbliższy mecz. W **Ustawieniach → Sport** każdy sport można wyłączyć na danym urządzeniu. Czujniki z tymi samymi polami co Team Tracker (np. integracja NFL) Aura znajdzie sama; inne integracje można opisać w `sport`.
+
 ![Piłka nożna](docs/screenshots/football.webp)
 
 ### Osoby
@@ -251,6 +253,7 @@ Więcej przykładów:
 | `climate` | Dodatkowe termostaty na zakładce Klimat: `[{entity, name}]`. |
 | `heating_page`, `energy_page`, `security_page` | Zakładki Ogrzewanie, Energia, Ochrona — [`examples/tabs.yaml`](examples/tabs.yaml). |
 | `football` | Zakładka Piłka nożna (Team Tracker z Marketplace, dawniej HACS). `{team: sensor.x, standings: sensor.y, fixtures: sensor.z}`: ulubiona drużyna oraz encje z tabelą ligi (lista `standings`) i terminarzem (lista `fixtures`). Bez tego Aura znajdzie je sama. Sport, drużynę, spoilery i herby wybierzesz w **Ustawienia → Sport**. |
+| `sport` | Inne sporty i integracje. `teams`: dodatkowe czujniki drużyn. `sources`: czujnik innej integracji z `entity`, `sport` (np. `hockey`), `attributes` (pole Aury: atrybut czujnika, np. `team_name: home`, `opponent_name: guest`, `team_score: home_goals`, `opponent_score: guest_goals`, `date: start`) i `states` (`PRE`/`IN`/`POST`: stany czujnika, np. `IN: running`). `profiles`: nowy albo zmieniony sport bez nowego kodu, np. `handball: {name: Piłka ręczna, live: [{attribute: suspensions, label: Kary, format: pair}]}` (`format`: `text`, `pair` = team_X – opponent_X, `side`, `bases`, `pct`). |
 | `energy_page.devices` | Własna lista urządzeń w zakładce Energia. Bez niej karta pokazuje urządzenia z panelu Energia w Home Assistant. `[]` ukrywa je. Gaz z panelu jest używany, jeśli nie ustawisz `gas_today_kwh` ani `gas_today_m3`. |
 | `energy_page.costs` | Opcjonalne `energy_page.costs` zawiera `price`, `currency`, `grid`, `home`, `cost` i `devices`. `costs: false` wyłącza sekcję. Grid i home to identyfikatory statystyk energii. Cost i mapowanie urządzeń wskazują narastające statystyki pieniężne, bez stawek chwilowych i mocy. |
 | `energy_page.invert` | Czujniki mocy liczące odwrotnie (np. magazyn, który pokazuje plus przy ładowaniu). To samo co przycisk ⇅ w **Ustawienia → Czujniki energii**, gdzie wybierzesz też czujniki mocy bez YAML. |

@@ -79,6 +79,8 @@ Data from **[Team Tracker](https://github.com/vasqued2/ha-teamtracker)**, a free
 
 How to start: install Team Tracker and add your team in **Settings → Sport → Add team** in Aura (HA administrator; Aura runs the Team Tracker setup for you), or in Team Tracker itself (a league like Ekstraklasa, Premier League, La Liga, Bundesliga, Serie A, Ligue 1 or Liga Portugal and the team), and the **Football** tab appears by itself. Without Team Tracker you won't see it. In **Settings → Sport** you choose F1, football, both or none, your favourite team, **spoiler-free mode** and badges. An optional match tile can show in "Now" on Home.
 
+**Other sports.** Team Tracker also covers American football (NFL), basketball (NBA), ice hockey (NHL), baseball (MLB), volleyball, tennis, golf, MMA and more. Every sport shows the game, the live score, form and record; live details follow the sport (NFL: down and possession, MLB: outs, balls and strikes, bases). With several teams the tab shows them all at the top, live games first, and the Home tile follows the next game. In **Settings → Sport** each sport can be switched off on a device. Sensors with the same fields as Team Tracker (for example the NFL integration) are found by themselves; other integrations can be mapped in `sport`.
+
 ![Football](docs/screenshots/football.webp)
 
 ### People
@@ -241,6 +243,7 @@ rooms:
 | `climate` | Extra thermostats on the Climate tab: `[{entity, name}]`. |
 | `heating_page`, `energy_page`, `security_page` | Heating, Energy, Security tabs — see [`examples/tabs.yaml`](examples/tabs.yaml). |
 | `football` | Football tab (Team Tracker, from Marketplace, formerly HACS). `{team: sensor.x, standings: sensor.y, fixtures: sensor.z}`: favourite team, and entities with a league table (`standings` list) and fixtures (`fixtures` list). Without it, Aura finds them by itself. Choose the sport, team, spoilers and badges in **Settings → Sport**. |
+| `sport` | Other sports and integrations. `teams`: extra team sensors. `sources`: a sensor from another integration, with `entity`, `sport` (e.g. `hockey`), `attributes` (Aura field: sensor attribute, e.g. `team_name: home`, `opponent_name: guest`, `team_score: home_goals`, `opponent_score: guest_goals`, `date: start`) and `states` (`PRE`/`IN`/`POST`: the sensor's states, e.g. `IN: running`). `profiles`: add or change a sport without new code, e.g. `handball: {name: Handball, live: [{attribute: suspensions, label: Suspensions, format: pair}]}` (`format`: `text`, `pair` = team_X – opponent_X, `side`, `bases`, `pct`). |
 | `energy_page.devices` | Your own device list for the Energy tab. Without it, the card shows the devices from the Home Assistant Energy dashboard. Use `[]` to hide them. Gas from the Energy dashboard is used unless you set `gas_today_kwh` or `gas_today_m3`. |
 | `energy_page.costs` | Optional `energy_page.costs` object with `price`, `currency`, `grid`, `home`, `cost` and `devices`. Use `costs: false` to disable this section. Grid and home are energy statistic IDs. The cost and device mappings point to cumulative currency statistics, not live prices or power. |
 | `energy_page.invert` | Power sensors that count the other way (for example a battery that shows plus while charging). The same as the ⇅ button in **Settings → Energy sensors**, where you can also pick power sensors with no YAML. |

@@ -1321,6 +1321,26 @@
     "Ważność: {n}": "ความสำคัญ: {n}",
     "Szukaj w ustawieniach…": "ค้นหาในการตั้งค่า…",
     "Nie ma takiego ustawienia.": "ไม่พบการตั้งค่าที่ตรงกัน",
-    "Szukaj wśród urządzeń": "ค้นหาในอุปกรณ์แทน"
+    "Szukaj wśród urządzeń": "ค้นหาในอุปกรณ์แทน",
+    "Futbol amerykański": "อเมริกันฟุตบอล",
+    "Koszykówka": "บาสเกตบอล",
+    "Hokej": "ฮอกกี้น้ำแข็ง",
+    "Baseball": "เบสบอล",
+    "Strzały celne": "ยิงตรงกรอบ",
+    "Strzały": "ยิง",
+    "Akcja": "ดาวน์",
+    "Przy piłce": "ครองบอล",
+    "Ostatnia akcja": "จังหวะล่าสุด",
+    "Auty": "เอาต์",
+    "Balle – strajki": "บอล – สไตรก์",
+    "Bazy": "เบส",
+    "Szansa na wygraną: {n}": "โอกาสชนะ: {n}",
+    "Wolne": "ว่าง",
+    "Bilans {r}": "สถิติ {r}",
+    "Sport drużynowy": "กีฬาประเภททีม",
+    "F1 i sport drużynowy": "F1 และกีฬาประเภททีม",
+    "Sporty": "กีฬา",
+    "Wyniki meczów": "ผลการแข่งขัน",
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "ทุกกีฬาแสดงการแข่งขัน ผลสด ฟอร์ม และสถิติ ฟุตบอลมีตารางคะแนนและโปรแกรมด้วย"
   }
 }

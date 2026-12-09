@@ -1293,6 +1293,26 @@
     "Ważność: {n}": "Importance : {n}",
     "Szukaj w ustawieniach…": "Rechercher dans les réglages…",
     "Nie ma takiego ustawienia.": "Aucun réglage correspondant.",
-    "Szukaj wśród urządzeń": "Chercher plutôt un appareil"
+    "Szukaj wśród urządzeń": "Chercher plutôt un appareil",
+    "Futbol amerykański": "Football américain",
+    "Koszykówka": "Basketball",
+    "Hokej": "Hockey sur glace",
+    "Baseball": "Baseball",
+    "Strzały celne": "Tirs cadrés",
+    "Strzały": "Tirs",
+    "Akcja": "Tentative",
+    "Przy piłce": "Possession",
+    "Ostatnia akcja": "Dernière action",
+    "Auty": "Retraits",
+    "Balle – strajki": "Balles – prises",
+    "Bazy": "Bases",
+    "Szansa na wygraną: {n}": "Chance de victoire : {n}",
+    "Wolne": "Repos",
+    "Bilans {r}": "Bilan {r}",
+    "Sport drużynowy": "Sports collectifs",
+    "F1 i sport drużynowy": "F1 et sports collectifs",
+    "Sporty": "Sports",
+    "Wyniki meczów": "Résultats",
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Chaque sport affiche le match, le score en direct, la forme et le bilan. Le football a aussi le classement et le calendrier."
   }
 }

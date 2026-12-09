@@ -1319,6 +1319,26 @@
     "Ważność: {n}": "Wichtigkeit: {n}",
     "Szukaj w ustawieniach…": "Einstellungen durchsuchen…",
     "Nie ma takiego ustawienia.": "Keine passende Einstellung.",
-    "Szukaj wśród urządzeń": "Stattdessen Geräte suchen"
+    "Szukaj wśród urządzeń": "Stattdessen Geräte suchen",
+    "Futbol amerykański": "American Football",
+    "Koszykówka": "Basketball",
+    "Hokej": "Eishockey",
+    "Baseball": "Baseball",
+    "Strzały celne": "Schüsse aufs Tor",
+    "Strzały": "Schüsse",
+    "Akcja": "Down",
+    "Przy piłce": "Ballbesitz",
+    "Ostatnia akcja": "Letzter Spielzug",
+    "Auty": "Outs",
+    "Balle – strajki": "Balls – Strikes",
+    "Bazy": "Besetzte Bases",
+    "Szansa na wygraną: {n}": "Siegchance: {n}",
+    "Wolne": "Spielfrei",
+    "Bilans {r}": "Bilanz {r}",
+    "Sport drużynowy": "Mannschaftssport",
+    "F1 i sport drużynowy": "F1 und Mannschaftssport",
+    "Sporty": "Sportarten",
+    "Wyniki meczów": "Spielergebnisse",
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Jede Sportart zeigt Spiel, Live-Ergebnis, Form und Bilanz. Fußball hat zusätzlich Tabelle und Spielplan."
   }
 }

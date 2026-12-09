@@ -799,6 +799,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .fb-fix{grid-template-columns:36px 22px minmax(0,1fr) 16px;gap:6px;font-size:12px}.fb-fix .fb-shield{width:22px}
   .fb-hero .f1-sub{font-size:12px}}
 @media(max-width:480px){.fb-hero .f1-copy{padding:20px 18px 0}.fb-row{grid-template-columns:16px 24px minmax(0,1fr) minmax(36px,1fr) 22px 28px;gap:7px;font-size:13px}.fb-fix{grid-template-columns:42px 24px minmax(0,1fr) 18px}}
+.fb-facts{display:flex;flex-direction:column;width:100%}.fb-fix.fb-fact{grid-template-columns:auto minmax(0,1fr);gap:12px}.fb-fact span{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.fb-teams{margin-bottom:14px}.fb-teams .preset small{margin-left:6px;color:var(--muted);font-weight:400}.fb-dot{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#e5484d;vertical-align:middle}
 /* ---------- zakładka F1 ---------- */
 .f1-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:33px;min-height:300px;background:var(--concave);box-shadow:inset 8px 10px 23px var(--inset),inset -8px -9px 22px var(--lift);display:grid;grid-template-columns:minmax(260px,.95fr) 1.3fr;align-items:center}
 .f1-copy{position:relative;z-index:2;padding:28px 0 28px 36px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
@@ -1217,7 +1219,7 @@ const EN = {
   'Zakupy':'Shopping','Listy zakupów':'Shopping lists','Wszystkie listy z Home Assistant':'All lists from Home Assistant','Wybierz listy':'Choose lists','Wszystko kupione':'All bought','{n} listy':'{n} lists','Dopisz…':'Add…','Lista jest pusta.':'The list is empty.','Kupione':'Bought','Wyczyść kupione':'Clear bought','Nie udało się zmienić listy.':'Could not change the list.','rzecz':'item','rzeczy':'items',
   'Powitanie':'Greeting','pora dnia i imię':'time of day and name','Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.':'For example an HA template sensor that greets people by name. Useful on a tablet with a technical account.',
   'Ładowanie':'Charging','Jazda':'Driving','Cofanie':'Reversing','Naładowane':'Charge complete','Podłączone':'Plugged in','Zaparkowane':'Parked','uśpione':'asleep','Pełne za':'Full in','Limit ładowania':'Charge limit','Dodano':'Added','Ostatnie ładowanie':'Last charge','Zamki':'Locks','Tryb strażnika':'Sentry mode','Włączony':'On','Kabina':'Cabin','klimatyzacja włączona':'climate on','na zewnątrz':'outside','Opony':'Tyres','sprawdź':'check','Przebieg':'Odometer','Oprogramowanie':'Software','aktualizacja gotowa':'update ready','Przedni bagażnik':'Frunk','Bagażnik':'Boot',
-  'Piłka nożna – Europa i świat':'Football (soccer) – worldwide','Piłka nożna – USA (MLS)':'Football (soccer) – USA (MLS)','Futbol amerykański (NFL, NCAA)':'American football (NFL, NCAA)','Futbol australijski':'Australian football','Koszykówka (NBA i inne)':'Basketball (NBA and more)','Hokej (NHL i inne)':'Ice hockey (NHL and more)','Baseball (MLB)':'Baseball (MLB)','Siatkówka':'Volleyball','Tenis':'Tennis','Golf':'Golf','MMA':'MMA','Wyścigi':'Racing','Krykiet':'Cricket','Własne źródło (zaawansowane)':'Custom source (advanced)','Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.':'Football (soccer) has the full view: match, score, table and form. Other sports show the next game and the score.',
+  'Piłka nożna – Europa i świat':'Football (soccer) – worldwide','Piłka nożna – USA (MLS)':'Football (soccer) – USA (MLS)','Futbol amerykański (NFL, NCAA)':'American football (NFL, NCAA)','Futbol australijski':'Australian football','Koszykówka (NBA i inne)':'Basketball (NBA and more)','Hokej (NHL i inne)':'Ice hockey (NHL and more)','Baseball (MLB)':'Baseball (MLB)','Siatkówka':'Volleyball','Tenis':'Tennis','Golf':'Golf','MMA':'MMA','Wyścigi':'Racing','Krykiet':'Cricket','Własne źródło (zaawansowane)':'Custom source (advanced)','Futbol amerykański':'American football','Koszykówka':'Basketball','Hokej':'Ice hockey','Baseball':'Baseball','Strzały celne':'Shots on target','Strzały':'Shots','Akcja':'Down','Przy piłce':'Possession','Ostatnia akcja':'Last play','Auty':'Outs','Balle – strajki':'Balls – strikes','Bazy':'Bases','Szansa na wygraną: {n}':'Win chance: {n}','Wolne':'Bye week','Bilans {r}':'Record {r}','Sport drużynowy':'Team sports','F1 i sport drużynowy':'F1 and team sports','Sporty':'Sports','Wyniki meczów':'Game scores','Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.':'Every sport shows the game, the live score, form and record. Football (soccer) also has the table and fixtures.','Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.':'Football (soccer) has the full view: match, score, table and form. Other sports show the next game and the score.',
   'Usuń':'Remove','Dodaj drużynę':'Add team','Chwilę…':'One moment…','Najpierw zainstaluj Team Tracker w Marketplace (dawniej HACS) i uruchom ponownie Home Assistant.':'Install Team Tracker from Marketplace (formerly HACS) first and restart Home Assistant.','Ta drużyna jest już dodana.':'This team is already added.','Nie udało się: {r}':'Could not do it: {r}',
   'Znajdź drużynę':'Find a team','Wybierz drużynę':'Choose a team','Drużyna':'Team','Własna liga':'Custom league','Zawodnik':'Athlete','Nazwa drużyny, np. Legia':'Team name, for example Arsenal','Skrót drużyny (np. LEG)':'Team abbreviation (for example ARS)','Nazwa (opcjonalnie)':'Name (optional)',
   'Nie znaleziono drużyny. Spróbuj innej nazwy.':'No team found. Try another name.','Nie udało się pobrać listy drużyn.':'Could not get the list of teams.','Dalej':'Next','Dodano: {n}':'Added: {n}','Drużyny dodaje administrator Home Assistant (Team Tracker).':'Teams are added by a Home Assistant administrator (Team Tracker).','Śledzone drużyny':'Followed teams','Stuknij ponownie, aby usunąć':'Tap again to remove','Usunięto':'Removed',
@@ -1754,6 +1756,27 @@ const EV_EXTRA = ['charge_limit','time_to_full','energy_added','plugged_in','sta
 // sporty Team Trackera: nazwy w Aurze i kolejność w kreatorze (piłka nożna pierwsza)
 const TT_SPORTS = {'soccer-intl':'Piłka nożna – Europa i świat','soccer-us':'Piłka nożna – USA (MLS)',football:'Futbol amerykański (NFL, NCAA)','australian-football':'Futbol australijski',basketball:'Koszykówka (NBA i inne)',hockey:'Hokej (NHL i inne)',baseball:'Baseball (MLB)',volleyball:'Siatkówka',tennis:'Tenis',golf:'Golf',mma:'MMA',racing:'Wyścigi',cricket:'Krykiet',XXX:'Własne źródło (zaawansowane)'};
 const TT_ORDER = ['soccer-intl','soccer-us','football','basketball','hockey','baseball','volleyball','tennis','australian-football','golf','mma','racing','cricket','XXX'];
+// zakładka Sport: jeden wpis na sport (nazwa, symbol, remis, informacje na żywo z atrybutów czujnika); nowy sport to nowy wpis,
+// a w YAML `sport.profiles` można dodać albo zmienić wpis bez zmiany kodu. Sport bez wpisu dostaje widok podstawowy.
+// live: [atrybut, etykieta, format]; format: text (domyślnie), pair (team_X – opponent_X), side (id drużyny → skrót), bases (zajęte bazy), pct;
+// kilka atrybutów rozdzielonych „/” łączy się kreską (np. balls/strikes → 2 – 1)
+const SPORT_PROFILES = {
+  soccer:{name:'Piłka nożna',glyph:'ball',draw:true,full:true,live:[['shots_on_target','Strzały celne','pair'],['total_shots','Strzały','pair']]},
+  football:{name:'Futbol amerykański',glyph:'ball',live:[['down_distance_text','Akcja'],['possession','Przy piłce','side'],['last_play','Ostatnia akcja']]},
+  basketball:{name:'Koszykówka',glyph:'ball',live:[['last_play','Ostatnia akcja']]},
+  hockey:{name:'Hokej',glyph:'ball',live:[['shots_on_target','Strzały celne','pair'],['last_play','Ostatnia akcja']]},
+  baseball:{name:'Baseball',glyph:'ball',live:[['outs','Auty'],['balls/strikes','Balle – strajki'],['on_first/on_second/on_third','Bazy','bases'],['last_play','Ostatnia akcja']]},
+  volleyball:{name:'Siatkówka',glyph:'ball'},
+  'australian-football':{name:'Futbol australijski',glyph:'ball',draw:true,live:[['last_play','Ostatnia akcja']]},
+  cricket:{name:'Krykiet',glyph:'ball',draw:true,live:[['last_play','Ostatnia akcja']]},
+  tennis:{name:'Tenis',glyph:'ball',solo:true},
+  golf:{name:'Golf',glyph:'flag',solo:true},
+  mma:{name:'MMA',glyph:'star',solo:true},
+  racing:{name:'Wyścigi',glyph:'flag',solo:true},
+};
+// stany czujników w stylu Team Tracker (też np. ha-nfl); integracje bez atrybutu `sport` rozpoznajemy po platformie
+const TT_STATES = ['PRE','IN','POST','BYE','NOT_FOUND'];
+const SPORT_BY_PLATFORM = {nfl:'football',ncaaf:'football',nba:'basketball',wnba:'basketball',nhl:'hockey',mlb:'baseball',mls:'soccer'};
 const CHARGER_PLATFORMS = /^(easee|wallbox|myenergi|ohme|goecharger|go_e|tesla_wall_connector|openevse|ocpp|zaptec|pod_point|alfen_wallbox|keba|evse_wifi|peblar|blue_current|nrgkick|smappee|chargepoint|webasto)$/;
 const COVER_KINDS = ['shade','awning','window','gate','door','damper','other'];
 let number = new Intl.NumberFormat('pl-PL',{maximumFractionDigits:1});
@@ -4542,7 +4565,7 @@ class AuraDomu extends HTMLElement {
   }
 
   card(group,active,body,artwork,clickable) {
-    const {glyph} = groups[group], label = T(groups[group].label);
+    const {glyph} = groups[group], label = group === 'football' ? escapeHTML(this.tabLabel('football')) : T(groups[group].label);
     return `<article class="tile card${active ? ' active' : ''}"${clickable ? ` data-card="${group}"` : ''}><span class="label">${icon(glyph)}${label}</span><button class="arrow" data-group="${group}" aria-label="${T('Pokaż')}: ${label}">${icon('arrow')}</button><div class="card-body">${body}</div>${artwork}</article>`;
   }
 
@@ -6917,18 +6940,95 @@ class AuraDomu extends HTMLElement {
     try { localStorage.setItem('aura-domu:football',JSON.stringify(p)); } catch {}
     this.queue();
   }
-  // czujniki drużyn piłkarskich: Team Tracker (sport „soccer”); bez atrybutu sportu rozpoznajemy integrację po rejestrze
-  footballTeams() {
-    return this.memo('footballTeams',()=>{
-      const reg = this._hass?.entities || {}, want = strList(this.footballCfg().team);
-      return this.getModel().rows.filter(r=>r.domain === 'sensor' && !r.hidden && (want.includes(r.id) ||
-        String(r.attrs.sport || '').toLowerCase() === 'soccer' || reg[r.id]?.platform === 'teamtracker' && (r.attrs.team_abbr || r.attrs.team_name)))
-        .sort((a,b)=>want.indexOf(b.id) - want.indexOf(a.id) || collator.compare(a.name,b.name));
+  sportCfg() { return isObj(this.config?.sport) ? this.config.sport : {}; }
+  // YAML `sport.sources`: czujnik innej integracji z innymi nazwami pól; `attributes` (pole Aury: pole czujnika) i `states` (PRE/IN/POST: stany czujnika)
+  sportSources() {
+    return this.memo('sportSources',()=>{
+      const out = new Map();
+      for (const src of Array.isArray(this.sportCfg().sources) ? this.sportCfg().sources.filter(isObj) : []) {
+        const row = this.row(src.entity);
+        if (row) out.set(row.id,{...row,...this.sportMapped(src,row.state,row.attrs)});
+      }
+      return out;
     });
   }
-  // piłka nożna (tabela, forma, terminarz) czy inny sport z Team Trackera (NFL, NBA, NHL…: sam mecz i wynik)
-  fbSoccer(row) { const sp = fold(row?.attrs.sport || ''); return !sp || sp === 'soccer'; }
+  sportMapped(src,state,attrs) {
+    const a = {...attrs}, map = isObj(src.attributes) ? src.attributes : {};
+    for (const [k,v] of Object.entries(map)) if (typeof v === 'string' && !['__proto__','constructor','prototype'].includes(k)) a[k] = attrs?.[v];
+    if (src.sport) a.sport = String(src.sport);
+    const st = String(state ?? ''), states = isObj(src.states) ? src.states : {};
+    let s2 = Object.keys(states).find(k=>TT_STATES.includes(k.toUpperCase()) && strList(states[k]).some(x=>fold(x) === fold(st)))?.toUpperCase();
+    if (!s2) s2 = TT_STATES.includes(st.toUpperCase()) ? st.toUpperCase() : (Date.parse(a.date) > Date.now() ? 'PRE' : a.team_score != null && a.team_score !== '' ? 'POST' : 'NOT_FOUND');
+    return {state:s2,attrs:a};
+  }
+  // wszystkie drużyny: Team Tracker (każdy sport), czujniki o tych samych polach (np. ha-nfl) i źródła z `sport.sources`
+  sportTeamsAll() {
+    return this.memo('sportTeamsAll',()=>{
+      const reg = this._hass?.entities || {}, want = [...strList(this.footballCfg().team),...strList(this.sportCfg().teams)], mapped = this.sportSources();
+      const alike = r => TT_STATES.includes(String(r.state).toUpperCase()) && (r.attrs.team_abbr || r.attrs.team_name) && (r.attrs.opponent_abbr != null || r.attrs.opponent_name != null);
+      const rows = this.getModel().rows.filter(r=>r.domain === 'sensor' && !r.hidden && !mapped.has(r.id) && (want.includes(r.id) ||
+        String(r.attrs.sport || '').toLowerCase() === 'soccer' || reg[r.id]?.platform === 'teamtracker' && (r.attrs.team_abbr || r.attrs.team_name) || alike(r)));
+      return [...rows,...mapped.values()].sort((a,b)=>want.indexOf(b.id) - want.indexOf(a.id) || collator.compare(a.name,b.name));
+    });
+  }
+  // drużyny na ekranie: bez sportów wyłączonych w Ustawieniach (na tym urządzeniu)
+  footballTeams() {
+    const off = strList(this.footballPrefs().off);
+    return this.memo(`footballTeams:${off.join(',')}`,()=>this.sportTeamsAll().filter(r=>!off.includes(this.sportKey(r))));
+  }
+  // sport drużyny: atrybut `sport`, a bez niego platforma (np. ha-nfl → futbol amerykański); bez obu piłka nożna, jak dotąd
+  sportKey(row) {
+    const sp = String(row?.attrs?.sport || '').toLowerCase().trim();
+    if (sp) return sp;
+    const pf = String(this._hass?.entities?.[row?.id]?.platform || '').toLowerCase();
+    return SPORT_BY_PLATFORM[pf] || 'soccer';
+  }
+  sportProfile(key) {
+    const own = isObj(this.sportCfg().profiles) && isObj(this.sportCfg().profiles[key]) ? this.sportCfg().profiles[key] : {}, base = SPORT_PROFILES[key] || {};
+    const live = Array.isArray(own.live) ? own.live.map(x=>isObj(x) ? [x.attribute,x.label,x.format] : x).filter(x=>Array.isArray(x) && typeof x[0] === 'string') : base.live || [];
+    const name = typeof own.name === 'string' && own.name.trim() ? own.name.trim() : base.name || key.replace(/[-_]+/g,' ').replace(/^./,c=>c.toUpperCase());
+    return {glyph:'ball',...base,...own,name,live,draw:own.draw ?? base.draw ?? false,solo:own.solo ?? base.solo ?? false,full:key === 'soccer'};
+  }
+  // piłka nożna (tabela, terminarz) czy inny sport (mecz, wynik, forma, bilans)
+  fbSoccer(row) { return this.sportKey(row) === 'soccer'; }
   footballTeam() { const list = this.footballTeams(), want = this.footballPrefs().team; return list.find(r=>r.id === want) || list[0] || null; }
+  // kolejność w „moich drużynach”: na żywo, potem najbliższe mecze, potem zakończone (najnowsze najpierw)
+  sportTeamsSorted() {
+    const rank = r => { const m = this.fbMatch(r); return m.st === 'IN' ? [0,0] : m.st === 'PRE' && m.t ? [1,m.t] : m.st === 'POST' ? [2,-(m.t || 0)] : [3,0]; };
+    return [...this.footballTeams()].sort((a,b)=>{ const x = rank(a), y = rank(b); return x[0] - y[0] || x[1] - y[1]; });
+  }
+  // drużyna na Domu i w pasku: mecz na żywo, potem najbliższy mecz dowolnej drużyny, a bez nich ulubiona
+  sportHomeTeam() {
+    const first = this.sportTeamsSorted()[0], m = first ? this.fbMatch(first) : null;
+    return m && (m.st === 'IN' || m.st === 'PRE' && m.t != null) ? first : this.footballTeam();
+  }
+  // krótki stan drużyny w pasku „moje drużyny”
+  sportTeamWhen(row) {
+    const m = this.fbMatch(row), spoil = this.fbSpoil();
+    if (m.st === 'IN') return spoil || m.ts == null ? T('Na żywo') : `${m.ts}:${m.os}`;
+    if (m.st === 'PRE' && m.t) return `${this.fbDay(m.t)} ${this.time(m.t)}`;
+    if (m.st === 'POST') return spoil || m.ts == null ? T('Mecz zakończony') : `${m.ts}:${m.os}`;
+    if (m.st === 'BYE') return T('Wolne');
+    return '';
+  }
+  // informacje na żywo z wpisu sportu (atrybuty czujnika); puste pola się nie pokazują
+  sportLive(row) {
+    const a = row?.attrs || {}, prof = this.sportProfile(this.sportKey(row)), m = this.fbMatch(row), has = v => v != null && v !== '' && !isObj(v) && !Array.isArray(v);
+    const out = [];
+    for (const [attr,label,fmt] of prof.live) {
+      const keys = String(attr).split('/').map(x=>x.trim()).filter(Boolean);
+      let v = '';
+      if (fmt === 'pair') { const x = a[`team_${keys[0]}`], y = a[`opponent_${keys[0]}`]; if (has(x) && has(y)) v = m.home === 'away' ? `${y} – ${x}` : `${x} – ${y}`; }
+      else if (fmt === 'side') { const id = a[keys[0]]; if (has(id)) v = String(id) === String(a.team_id) ? m.team.abbr || m.team.name : String(id) === String(a.opponent_id) ? m.opp.abbr || m.opp.name : ''; }
+      else if (fmt === 'bases') { const on = keys.map((k,i)=>a[k] === true || String(a[k]).toLowerCase() === 'true' ? String(i + 1) : '').filter(Boolean); if (keys.some(k=>k in a)) v = on.length ? on.join(' · ') : '–'; }
+      else if (fmt === 'pct') { const n = Number(a[keys[0]]); if (has(a[keys[0]]) && Number.isFinite(n)) v = `${Math.round(n <= 1 ? n * 100 : n)} %`; }
+      else { const vals = keys.map(k=>a[k]); if (vals.every(has)) v = vals.join(' – '); }
+      if (v) out.push([T(label || attr),v]);
+    }
+    const wp = Number(a.team_win_probability);
+    if (m.st === 'IN' && a.team_win_probability != null && a.team_win_probability !== '' && Number.isFinite(wp)) out.push([T('Szansa na wygraną: {n}',{n:m.team.abbr || m.team.name}),`${Math.round(wp <= 1 ? wp * 100 : wp)} %`]);
+    return out;
+  }
   fbSide(a,who) {
     const name = String(a[`${who}_name`] || a[`${who}_abbr`] || ''), abbr = String(a[`${who}_abbr`] || fbAbbr(name)).toUpperCase().slice(0,4);
     return {name,abbr,logo:safePic(a[`${who}_logo`])};
@@ -6953,12 +7053,13 @@ class AuraDomu extends HTMLElement {
     this.fbHistBusy = true;
     try {
       const res = await this._hass.callWS({type:'history/history_during_period',start_time:new Date(Date.now() - 120 * 864e5).toISOString(),entity_ids:[id],minimal_response:false,no_attributes:false,significant_changes_only:false});
-      const seen = new Map();
+      const seen = new Map(), src = (Array.isArray(this.sportCfg().sources) ? this.sportCfg().sources : []).find(x=>isObj(x) && x.entity === id);
       let attrs = {};
       for (const p of res?.[id] || []) {
         if (isObj(p.a)) attrs = p.a;
-        if (String(p.s).toUpperCase() !== 'POST') continue;
-        const m = this.fbMatch({state:'POST',attrs});
+        const mp = src ? this.sportMapped(src,p.s,attrs) : {state:String(p.s).toUpperCase(),attrs};
+        if (mp.state !== 'POST') continue;
+        const m = this.fbMatch({state:'POST',attrs:mp.attrs});
         if (m.t != null && m.ts != null && m.os != null) seen.set(m.t,m);
       }
       this.fbHist = [...seen.values()].sort((a,b)=>b.t - a.t).slice(0,10);
@@ -7023,7 +7124,7 @@ class AuraDomu extends HTMLElement {
     this.fbTimer?.unref?.();
   }
   footballChip() {
-    const row = this.tabVisible('football') ? this.footballTeam() : null;
+    const row = this.tabVisible('football') ? this.sportHomeTeam() : null;
     if (!row) return null;
     const m = this.fbMatch(row), vs = `${m.team.abbr} – ${m.opp.abbr}`;
     if (m.st === 'IN') return `${T('Na żywo')} · ${vs}${this.fbSpoil() || m.ts == null ? '' : ` ${m.ts}:${m.os}`}${m.clock ? ` · ${m.clock}` : ''}`;
@@ -7100,7 +7201,7 @@ class AuraDomu extends HTMLElement {
     void this.loadTodo(id);
   }
   footballHomeCard() {
-    const row = this.footballTeam();
+    const row = this.sportHomeTeam();
     if (!row) return '';
     const m = this.fbMatch(row), live = m.st === 'IN';
     const value = live ? (this.fbSpoil() || m.ts == null ? T('Na żywo') : `${m.ts} – ${m.os}`) : `${m.team.abbr} – ${m.opp.abbr}`;
@@ -7114,11 +7215,12 @@ class AuraDomu extends HTMLElement {
     if (!row) { this.setHTML('#football-pills',''); this.setHTML('#football-body',`<p class="empty">${T('Nie widzę integracji Team Tracker z drużyną piłkarską w Home Assistant.')}</p>`); return; }
     void this.loadFootballHistory(row.id);
     this.fbTickStart();
-    const m = this.fbMatch(row), spoil = this.fbSpoil(), live = m.st === 'IN', soccer = this.fbSoccer(row), table = soccer ? this.footballTable() : [], hist = !soccer ? [] : this.fbPrevious(row) || (this.fbHistFor === row.id ? this.fbHist || [] : []);
+    const m = this.fbMatch(row), spoil = this.fbSpoil(), live = m.st === 'IN', soccer = this.fbSoccer(row), prof = this.sportProfile(this.sportKey(row)), table = soccer ? this.footballTable() : [], hist = prof.solo ? [] : (soccer ? this.fbPrevious(row) : null) || (this.fbHistFor === row.id ? this.fbHist || [] : []);
+    const teams = this.footballTeams(), mixed = teams.some(r=>!this.fbSoccer(r)), record = typeof row.attrs.team_record === 'string' && row.attrs.team_record.trim() ? row.attrs.team_record.trim() : '';
     const chip = (g,t) => `<span class="state-chip">${icon(g)}${escapeHTML(t)}</span>`;
     const mine = table.find(x=>[m.team.name,row.attrs.team_long_name,m.team.abbr].some(n=>n && (fold(x.name) === fold(n) || x.abbr === m.team.abbr)));
     const playedNow = Number(mine?.played), round = [row.attrs.round,this.footballTableRow()?.attrs.round,this.soccerLiveFor(row)?.attrs.next_match_week].find(v=>v != null && v !== '' && !isObj(v)) ?? (Number.isFinite(playedNow) && playedNow > 0 && m.st === 'PRE' ? playedNow + 1 : null);
-    this.setHTML('#football-pills',[m.leagueName && chip('calendar',m.leagueName),round != null && chip('trophy',T('Kolejka {n}',{n:round})),chip('star',T('Ulubione: {n}',{n:m.team.name}))].filter(Boolean).join(''));
+    this.setHTML('#football-pills',[mixed && chip(prof.glyph,T(prof.name)),m.leagueName && chip('calendar',m.leagueName),record && !spoil && chip('chart',T('Bilans {r}',{r:record})),round != null && chip('trophy',T('Kolejka {n}',{n:round})),chip('star',T('Ulubione: {n}',{n:m.team.name}))].filter(Boolean).join(''));
     const tile = (g,title,meta,body,cls = '') => `<article class="tile fb-card${cls ? ` ${cls}` : ''}"><span class="label">${icon(g)}<span class="fb-title-t">${escapeHTML(title)}</span>${meta ? `<small class="fb-meta">${escapeHTML(meta)}</small>` : ''}</span><div class="card-body">${body}</div></article>`;
     const muted = x => `<p class="note-line">${escapeHTML(T(x))}</p>`;
     const team = (s,size) => `<div class="fb-team">${this.fbCrest(s,size)}<span>${escapeHTML(s.name)}</span></div>`;
@@ -7160,9 +7262,15 @@ class AuraDomu extends HTMLElement {
     const form = hist.length ? tile('chart',T('Ostatnie mecze – {n}',{n:m.team.name}),'',spoil ? muted('Wyniki ukryte, bo tryb bez spoilerów jest włączony.')
       : `<div class="fb-form">${hist.slice(0,5).map(x=>`<div class="${res(x)}"><b>${T({w:'W',d:'R',l:'P'}[res(x)] || '–')}</b><small>${x.ts}–${x.os}</small></div>`).join('')}</div>`) : '';
     const fixtures = fx.length ? tile('ball',T('Terminarz'),T('następne {n}',{n:fx.length}),fx.map(x=>`<div class="fb-fix"><small>${escapeHTML(this.f1DayShort(x.t))}</small>${this.fbCrest({name:x.opp,abbr:x.abbr || abbrOf(x.opp)},26)}<span>${escapeHTML(x.opp)}</span><span class="fb-where" title="${escapeHTML(T(x.home ? 'u siebie' : 'na wyjeździe'))}" aria-label="${escapeHTML(T(x.home ? 'u siebie' : 'na wyjeździe'))}">${icon(x.home ? 'home' : 'plane')}</span></div>`).join('')) : '';
-    const cards = [last,next,tableTile,form,fixtures].filter(Boolean).join('');
-    const hint = !table.length && !fx.length ? `<p class="note-line">${escapeHTML(T('Tabela i terminarz pojawią się, gdy w Home Assistant jest integracja, która je podaje (np. Soccer Live), albo po wskazaniu encji w „football”.'))}</p>` : '';
-    this.setHTML('#football-body',`${top}${cards ? `<div class="f1-grid fb-grid">${cards}</div>` : ''}${hint}`);
+    // na żywo: informacje z wpisu sportu (np. NFL: akcja i piłka, MLB: auty i bazy); bez spoilerów ukryte
+    const facts = live && !spoil ? this.sportLive(row) : [];
+    const liveTile = facts.length ? tile('play',T('Na żywo'),m.clock,`<div class="fb-facts">${facts.map(([k,v])=>`<div class="fb-fix fb-fact"><small>${escapeHTML(k)}</small><span>${escapeHTML(v)}</span></div>`).join('')}</div>`) : '';
+    const cards = [liveTile,last,next,tableTile,form,fixtures].filter(Boolean).join('');
+    // kilka drużyn (też różne sporty): pasek na górze, na żywo i najbliższe mecze najpierw; stuknięcie pokazuje drużynę
+    const strip = teams.length > 1 ? `<div class="modes fb-teams">${this.sportTeamsSorted().map(r=>{ const x = this.fbMatch(r), when = this.sportTeamWhen(r);
+      return `<button class="preset" data-act="fb-team" data-val="${escapeHTML(r.id)}" aria-pressed="${r.id === row.id}">${x.st === 'IN' ? '<i class="fb-dot"></i>' : ''}${escapeHTML(x.team.abbr || x.team.name || r.name)}${when ? `<small>${escapeHTML(when)}</small>` : ''}</button>`; }).join('')}</div>` : '';
+    const hint = soccer && !table.length && !fx.length ? `<p class="note-line">${escapeHTML(T('Tabela i terminarz pojawią się, gdy w Home Assistant jest integracja, która je podaje (np. Soccer Live), albo po wskazaniu encji w „football”.'))}</p>` : '';
+    this.setHTML('#football-body',`${strip}${top}${cards ? `<div class="f1-grid fb-grid">${cards}</div>` : ''}${hint}`);
   }
   // Soccer Live (HACS): czujnik meczów tej samej drużyny, z listami `upcoming_matches` i `previous_matches`
   soccerLiveFor(team) {
@@ -7197,19 +7305,23 @@ class AuraDomu extends HTMLElement {
     const f1 = this.tabAvailable('f1'), fb = this.tabAvailable('football'), hid = this.hiddenTabs(), on = k => !hid.includes(k);
     const now = on('f1') && on('football') ? 'both' : on('f1') ? 'f1' : on('football') ? 'football' : 'none';
     const pre = (act,mode,label,cur,glyph = '') => `<button class="preset" data-act="${act}" data-mode="${escapeHTML(mode)}" aria-pressed="${cur === mode}">${glyph ? icon(glyph) : ''}${escapeHTML(T(label))}</button>`;
-    const P = this.footballPrefs(), teams = this.footballTeams(), team = this.footballTeam();
+    const P = this.footballPrefs(), teams = this.footballTeams(), team = this.footballTeam(), all = this.sportTeamsAll(), mixed = all.some(r=>!this.fbSoccer(r));
+    // sporty z HA: każdy można ukryć na tym urządzeniu (domyślnie wszystkie widoczne)
+    const kinds = [...new Set(all.map(r=>this.sportKey(r)))], off = strList(P.off);
+    const kindBtns = kinds.map(k=>{ const pr = this.sportProfile(k); return `<button class="preset" data-act="sport-kind" data-val="${escapeHTML(k)}" aria-pressed="${!off.includes(k)}">${icon(pr.glyph)}${escapeHTML(T(pr.name))}</button>`; }).join('');
     // liga z drużyn śledzonych w HA (Team Tracker), a w niej ulubiona drużyna
     const leagues = [...new Map(teams.map(r=>{ const m = this.fbMatch(r); return [m.league || m.leagueName,m.leagueName || m.league]; })).entries()].filter(([k])=>k);
     const curLeague = team ? this.fbMatch(team).league || this.fbMatch(team).leagueName : '';
     const leagueBtns = leagues.map(([k,name])=>`<button class="preset" data-act="fb-league" data-val="${escapeHTML(k)}" aria-pressed="${curLeague === k}">${escapeHTML(name)}</button>`).join('');
     const teamBtns = teams.filter(r=>{ const m = this.fbMatch(r); return !curLeague || (m.league || m.leagueName) === curLeague; }).map(r=>{ const m = this.fbMatch(r); return `<button class="preset" data-act="fb-team" data-val="${escapeHTML(r.id)}" aria-pressed="${team?.id === r.id}">${escapeHTML(m.team.name || r.name)}</button>`; }).join('');
     return `<article class="tile wide-tile"><span class="label">${icon('ball')}${T('Sport')}</span><div class="card-body">
-      <p class="note-line">${T('Co śledzić')}</p><div class="modes">${pre('sport','f1','Formuła 1',now,'flag')}${pre('sport','football','Piłka nożna',now,'ball')}${pre('sport','both','F1 i piłka nożna',now)}${pre('sport','none','Ukryj sport',now,'power')}</div>
+      <p class="note-line">${T('Co śledzić')}</p><div class="modes">${pre('sport','f1','Formuła 1',now,'flag')}${pre('sport','football',mixed ? 'Sport drużynowy' : 'Piłka nożna',now,'ball')}${pre('sport','both',mixed ? 'F1 i sport drużynowy' : 'F1 i piłka nożna',now)}${pre('sport','none','Ukryj sport',now,'power')}</div>
       ${!f1 || !fb ? `<p class="note-line">${escapeHTML([!f1 && T('F1 wymaga integracji F1 Sensor.'),!fb && T('Piłka nożna wymaga integracji Team Tracker (HACS, za darmo) z drużyną piłkarską.')].filter(Boolean).join(' '))}</p>` : ''}
+      ${kinds.length > 1 ? `<p class="note-line">${T('Sporty')}</p><div class="modes">${kindBtns}</div>` : ''}
       ${leagues.length > 1 ? `<p class="note-line">${T('Liga')}</p><div class="modes">${leagueBtns}</div>` : ''}
       ${teams.length > 1 ? `<p class="note-line">${T('Ulubiona drużyna')}</p><div class="modes">${teamBtns}</div>` : ''}
       ${this.ttTeamsHTML()}
-      ${fb ? `<p class="note-line">${T('Wyniki piłkarskie')}</p><div class="modes">${pre('fb-spoil','show','Pokazuj wyniki',P.spoil === true ? 'hide' : 'show')}${pre('fb-spoil','hide','Bez spoilerów',P.spoil === true ? 'hide' : 'show')}</div>
+      ${fb ? `<p class="note-line">${T(mixed ? 'Wyniki meczów' : 'Wyniki piłkarskie')}</p><div class="modes">${pre('fb-spoil','show','Pokazuj wyniki',P.spoil === true ? 'hide' : 'show')}${pre('fb-spoil','hide','Bez spoilerów',P.spoil === true ? 'hide' : 'show')}</div>
       <p class="note-line">${T('Herby drużyn')}</p><div class="modes">${pre('fb-crest','aura','Tarcze Aury',P.crest === 'logo' ? 'logo' : 'aura')}${pre('fb-crest','logo','Logo z integracji',P.crest === 'logo' ? 'logo' : 'aura')}</div>` : ''}
       <p class="note-line">${T('Wybór zapamiętuje to urządzenie.')}</p></div></article>`;
   }
@@ -7276,7 +7388,7 @@ class AuraDomu extends HTMLElement {
     const errs = {no_teams_found:'Nie znaleziono drużyny. Spróbuj innej nazwy.',cannot_fetch_teams:'Nie udało się pobrać listy drużyn.'};
     const fields = this.ttFields(fl), choice = fields.filter(f=>f.options);
     const err = Object.values(isObj(fl.errors) ? fl.errors : {}).map(k=>T(errs[k] || String(k))).join(' ');
-    const where = fl.description_placeholders?.league_name || fl.description_placeholders?.sport_name || (fl.step_id === 'user' ? T('Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.') : '');
+    const where = fl.description_placeholders?.league_name || fl.description_placeholders?.sport_name || (fl.step_id === 'user' ? T('Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.') : '');
     let body;
     if (choice.length === 1 && fields.length === 1) {
       const f = choice[0];
@@ -9220,6 +9332,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'sport' && ['f1','football','both','none'].includes(button.dataset.mode)) this.setSport(button.dataset.mode);
     if (act === 'fb-team') this.setFootballPref('team',button.dataset.val);
     if (act === 'fb-league') { const first = this.footballTeams().find(r=>{ const m = this.fbMatch(r); return (m.league || m.leagueName) === button.dataset.val; }); if (first) this.setFootballPref('team',first.id); }
+    if (act === 'sport-kind' && button.dataset.val) { const off = strList(this.footballPrefs().off), k = button.dataset.val; this.setFootballPref('off',off.includes(k) ? off.filter(x=>x !== k).length ? off.filter(x=>x !== k) : null : [...off,k]); }
     if (act === 'fb-spoil') this.setFootballPref('spoil',button.dataset.mode === 'hide' ? true : null);
     if (act === 'fb-crest') this.setFootballPref('crest',button.dataset.mode === 'logo' ? 'logo' : null);
     if (act === 'fb-table') { this.fbTableAll = !this.fbTableAll; this.queue(); }
