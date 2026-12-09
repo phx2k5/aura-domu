@@ -1174,6 +1174,22 @@
     "Drzwi i okna": "Dveře a okna",
     "Stuknij ponownie, aby przełączyć": "Klepněte znovu pro přepnutí",
     "Pytaj przed przełączeniem": "Potvrdit před přepnutím",
-    "Wentylatory": "Ventilátory"
+    "Wentylatory": "Ventilátory",
+    "Komunikaty": "Upozornění",
+    "Komunikaty na Domu": "Upozornění na Domů",
+    "Komunikaty Home Assistanta": "Oznámení Home Assistantu",
+    "Komunikat Home Assistanta": "Oznámení Home Assistantu",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "Například nové zařízení nebo neúspěšné přihlášení. × ho smaže i v HA.",
+    "Długo otwarte okna i drzwi": "Dlouho otevřená okna a dveře",
+    "Po {n} min otwarcia": "Po {n} min otevření",
+    "Koniec programu AGD": "Spotřebič dokončil",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Pračka, sušička, myčka, kávovar, trouba",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Lišta nad „Teď“ ukazuje jen to, co vyžaduje pozornost, a zmizí, když nic není. Uloženo: váš účet HA.",
+    "Własne komunikaty": "Vlastní upozornění",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "Senzor nebo pomocník z HA, např. „Pošta ve schránce“. Upozornění se zobrazí, dokud je zapnutý.",
+    "od {n} min": "{n} min",
+    "od {n} godz.": "{n} h",
+    "Usuń komunikat: {n}": "Smazat oznámení: {n}",
+    "Nie udało się usunąć komunikatu.": "Oznámení se nepodařilo smazat."
   }
 }

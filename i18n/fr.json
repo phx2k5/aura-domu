@@ -1146,6 +1146,22 @@
     "Drzwi i okna": "Portes et fenêtres",
     "Stuknij ponownie, aby przełączyć": "Touchez à nouveau pour basculer",
     "Pytaj przed przełączeniem": "Confirmer avant de basculer",
-    "Wentylatory": "Ventilateurs"
+    "Wentylatory": "Ventilateurs",
+    "Komunikaty": "Alertes",
+    "Komunikaty na Domu": "Alertes sur Accueil",
+    "Komunikaty Home Assistanta": "Notifications Home Assistant",
+    "Komunikat Home Assistanta": "Notification Home Assistant",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "Par exemple un nouvel appareil ou une connexion échouée. × la supprime aussi dans HA.",
+    "Długo otwarte okna i drzwi": "Fenêtres et portes restées ouvertes",
+    "Po {n} min otwarcia": "Après {n} min d’ouverture",
+    "Koniec programu AGD": "Appareil terminé",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Lave-linge, sèche-linge, lave-vaisselle, cafetière, four",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "La barre au-dessus de « Maintenant » ne montre que ce qui demande votre attention et disparaît quand il n’y a rien. Enregistré : votre compte HA.",
+    "Własne komunikaty": "Alertes personnelles",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "Un capteur ou une entrée de HA, par exemple « Courrier dans la boîte ». L’alerte s’affiche tant qu’il est activé.",
+    "od {n} min": "depuis {n} min",
+    "od {n} godz.": "depuis {n} h",
+    "Usuń komunikat: {n}": "Supprimer la notification : {n}",
+    "Nie udało się usunąć komunikatu.": "Impossible de supprimer la notification."
   }
 }
