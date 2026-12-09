@@ -8672,7 +8672,7 @@ class AuraDomu extends HTMLElement {
   // Suche in den Einstellungen: zeigt nur Kacheln (und in langen Kacheln nur Zeilen), deren Text alle Wörter enthält.
   // Sucht im angezeigten Text, also in jeder Sprache; Groß-/Kleinschreibung und Akzente zählen nicht.
   applySettingsSearch() {
-    const body = this.$('#settings-body'), layout = body?.querySelector('.settings-layout');
+    const body = this.$('#settings-body'), layout = body?.querySelector?.('.settings-layout');
     if (!layout) return;
     const norm = v => fold(v).replace(/ß/g,'ss');
     const words = norm(this.setQuery).split(/\s+/).filter(Boolean), on = words.length > 0;
