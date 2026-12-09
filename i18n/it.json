@@ -1465,6 +1465,21 @@
     "Magazyn – ładowanie (moc)": "Batteria – carica (potenza)",
     "Osobne czujniki: pobór i oddawanie": "Sensori separati: prelievo e immissione",
     "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Per gli inverter che forniscono prelievo e immissione (o carica e scarica) come due sensori positivi. Aura calcola da sola la differenza, senza sensori di aiuto.",
-    "Uzbrojone {n}/{m}": "Inserito {n}/{m}"
+    "Uzbrojone {n}/{m}": "Inserito {n}/{m}",
+    "Szybka konfiguracja": "Configurazione rapida",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Rilevato: {a} e {b}. È corretto?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Rilevato: {a}. È corretto?",
+    "mieszkanie bez kotła": "appartamento senza caldaia",
+    "dom z kotłem": "casa con caldaia",
+    "klimatyzacja jest": "climatizzazione presente",
+    "brak klimatyzacji": "nessuna climatizzazione",
+    "Tak, zgadza się": "Sì, è corretto",
+    "Popraw": "Modifica",
+    "Później": "Più tardi",
+    "Zmienisz to później w Ustawieniach.": "Puoi cambiarlo in seguito nelle Impostazioni.",
+    "Klimatyzacja w domu": "Climatizzazione in casa",
+    "Jest": "Presente",
+    "Uruchom ponownie": "Riavvia",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Chiede il tipo di abitazione e la climatizzazione. Salvato nel tuo account HA."
   }
 }

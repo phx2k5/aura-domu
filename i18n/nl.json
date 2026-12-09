@@ -1462,6 +1462,21 @@
     "Magazyn – ładowanie (moc)": "Batterij – laden (vermogen)",
     "Osobne czujniki: pobór i oddawanie": "Aparte sensoren: afname en teruglevering",
     "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Voor omvormers die afname en teruglevering (of laden en ontladen) als twee positieve sensoren melden. Aura berekent het verschil zelf, zonder hulpsensoren.",
-    "Uzbrojone {n}/{m}": "Ingeschakeld {n}/{m}"
+    "Uzbrojone {n}/{m}": "Ingeschakeld {n}/{m}",
+    "Szybka konfiguracja": "Snelle installatie",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Gevonden: {a} en {b}. Klopt dat?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Gevonden: {a}. Klopt dat?",
+    "mieszkanie bez kotła": "appartement zonder ketel",
+    "dom z kotłem": "huis met ketel",
+    "klimatyzacja jest": "airco aanwezig",
+    "brak klimatyzacji": "geen airco",
+    "Tak, zgadza się": "Ja, klopt",
+    "Popraw": "Aanpassen",
+    "Później": "Later",
+    "Zmienisz to później w Ustawieniach.": "Je kunt dit later wijzigen in Instellingen.",
+    "Klimatyzacja w domu": "Airco in huis",
+    "Jest": "Aanwezig",
+    "Uruchom ponownie": "Opnieuw starten",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Vraagt naar woningtype en airco. Opgeslagen in je HA-account."
   }
 }

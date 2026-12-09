@@ -1464,6 +1464,21 @@
     "Magazyn – ładowanie (moc)": "Baterie – nabíjení (výkon)",
     "Osobne czujniki: pobór i oddawanie": "Oddělené senzory: odběr a dodávka",
     "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Pro střídače, které hlásí odběr a dodávku (nebo nabíjení a vybíjení) jako dva kladné senzory. Aura si rozdíl spočítá sama, bez pomocných senzorů.",
-    "Uzbrojone {n}/{m}": "Zastřeženo {n}/{m}"
+    "Uzbrojone {n}/{m}": "Zastřeženo {n}/{m}",
+    "Szybka konfiguracja": "Rychlé nastavení",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Rozpoznáno: {a} a {b}. Sedí to?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Rozpoznáno: {a}. Sedí to?",
+    "mieszkanie bez kotła": "byt bez kotle",
+    "dom z kotłem": "dům s kotlem",
+    "klimatyzacja jest": "klimatizace je",
+    "brak klimatyzacji": "žádná klimatizace",
+    "Tak, zgadza się": "Ano, sedí",
+    "Popraw": "Upravit",
+    "Później": "Později",
+    "Zmienisz to później w Ustawieniach.": "Můžete to později změnit v Nastavení.",
+    "Klimatyzacja w domu": "Klimatizace v domácnosti",
+    "Jest": "Je",
+    "Uruchom ponownie": "Spustit znovu",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Zeptá se na typ bydlení a klimatizaci. Uloženo na vašem účtu HA."
   }
 }

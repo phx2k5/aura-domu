@@ -1436,6 +1436,21 @@
     "Magazyn – ładowanie (moc)": "Μπαταρία – φόρτιση (ισχύς)",
     "Osobne czujniki: pobór i oddawanie": "Χωριστοί αισθητήρες: κατανάλωση και έγχυση",
     "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Για μετατροπείς που δίνουν κατανάλωση και έγχυση (ή φόρτιση και εκφόρτιση) ως δύο θετικούς αισθητήρες. Η Aura υπολογίζει μόνη της τη διαφορά, χωρίς βοηθητικούς αισθητήρες.",
-    "Uzbrojone {n}/{m}": "Οπλισμένο {n}/{m}"
+    "Uzbrojone {n}/{m}": "Οπλισμένο {n}/{m}",
+    "Szybka konfiguracja": "Γρήγορη ρύθμιση",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Εντοπίστηκε: {a} και {b}. Είναι σωστό;",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Εντοπίστηκε: {a}. Είναι σωστό;",
+    "mieszkanie bez kotła": "διαμέρισμα χωρίς λέβητα",
+    "dom z kotłem": "σπίτι με λέβητα",
+    "klimatyzacja jest": "υπάρχει κλιματισμός",
+    "brak klimatyzacji": "δεν υπάρχει κλιματισμός",
+    "Tak, zgadza się": "Ναι, είναι σωστό",
+    "Popraw": "Αλλαγή",
+    "Później": "Αργότερα",
+    "Zmienisz to później w Ustawieniach.": "Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.",
+    "Klimatyzacja w domu": "Κλιματισμός στο σπίτι",
+    "Jest": "Υπάρχει",
+    "Uruchom ponownie": "Εκτέλεση ξανά",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Ρωτά για τον τύπο κατοικίας και τον κλιματισμό. Αποθηκεύεται στον λογαριασμό σας HA."
   }
 }

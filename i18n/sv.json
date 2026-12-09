@@ -1436,7 +1436,22 @@
     "Magazyn – ładowanie (moc)": "Batteri – laddning (effekt)",
     "Osobne czujniki: pobór i oddawanie": "Separata sensorer: import och export",
     "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "För växelriktare som rapporterar import och export (eller laddning och urladdning) som två positiva sensorer. Aura räknar ut skillnaden själv, utan hjälpsensorer.",
-    "Uzbrojone {n}/{m}": "Larmat {n}/{m}"
+    "Uzbrojone {n}/{m}": "Larmat {n}/{m}",
+    "Szybka konfiguracja": "Snabbinställning",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Hittade: {a} och {b}. Stämmer det?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Hittade: {a}. Stämmer det?",
+    "mieszkanie bez kotła": "lägenhet utan värmepanna",
+    "dom z kotłem": "hus med värmepanna",
+    "klimatyzacja jest": "luftkonditionering finns",
+    "brak klimatyzacji": "ingen luftkonditionering",
+    "Tak, zgadza się": "Ja, det stämmer",
+    "Popraw": "Ändra",
+    "Później": "Senare",
+    "Zmienisz to później w Ustawieniach.": "Du kan ändra detta senare i Inställningar.",
+    "Klimatyzacja w domu": "Luftkonditionering hemma",
+    "Jest": "Finns",
+    "Uruchom ponownie": "Kör igen",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Frågar om boendetyp och luftkonditionering. Sparas på ditt HA-konto."
   },
   "countries": {
     "Australia": "Australien",

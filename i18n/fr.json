@@ -1436,6 +1436,21 @@
     "Magazyn – ładowanie (moc)": "Batterie – charge (puissance)",
     "Osobne czujniki: pobór i oddawanie": "Capteurs séparés : soutirage et injection",
     "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Pour les onduleurs qui donnent le soutirage et l’injection (ou la charge et la décharge) en deux capteurs positifs. Aura calcule la différence elle-même, sans capteur d’aide.",
-    "Uzbrojone {n}/{m}": "Armé {n}/{m}"
+    "Uzbrojone {n}/{m}": "Armé {n}/{m}",
+    "Szybka konfiguracja": "Configuration rapide",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Détecté : {a} et {b}. Est-ce correct ?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Détecté : {a}. Est-ce correct ?",
+    "mieszkanie bez kotła": "appartement sans chaudière",
+    "dom z kotłem": "maison avec chaudière",
+    "klimatyzacja jest": "climatisation présente",
+    "brak klimatyzacji": "pas de climatisation",
+    "Tak, zgadza się": "Oui, c’est correct",
+    "Popraw": "Modifier",
+    "Później": "Plus tard",
+    "Zmienisz to później w Ustawieniach.": "Vous pourrez le modifier plus tard dans les Réglages.",
+    "Klimatyzacja w domu": "Climatisation à la maison",
+    "Jest": "Présente",
+    "Uruchom ponownie": "Relancer",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Demande le type de logement et la climatisation. Enregistré sur votre compte HA."
   }
 }
