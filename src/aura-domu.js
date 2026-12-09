@@ -4218,8 +4218,11 @@ class AuraDomu extends HTMLElement {
     return `${T('średnia')} · ${plN(h.count,'pomieszczenie','pomieszczenia','pomieszczeń')}`;
   }
   // kafelek Klimat bez termostatu albo w trybie średniej: sama temperatura, bez przycisków −/+
-  houseTempBody(h) {
-    return `<span class="value">${h.value != null ? escapeHTML(format(h.value,h.unit)) : '—'}</span><small>${escapeHTML(this.houseTempNote(h))}</small>`;
+  // pod spodem do 4 pomieszczeń z temperaturą (jak pokoje na kafelku Światła), żeby kafelek nie był pusty nad liczbą
+  houseTempBody(h,tags) {
+    const shown = tags ? (h.mode === 'room' ? h.rooms.filter(x=>x.t != null && x.id !== h.room.id) : h.used.length ? h.used : h.rooms.filter(x=>x.t != null)).slice(0,4) : [];
+    return `<span class="value">${h.value != null ? escapeHTML(format(h.value,h.unit)) : '—'}</span><small>${escapeHTML(this.houseTempNote(h))}</small>`
+      + (shown.length ? `<div class="tags">${shown.map(x=>`<span class="tag">${escapeHTML(`${x.name} ${format(x.t,'°')}`)}</span>`).join('')}</div>` : '');
   }
   houseTempTile() {
     const h = this.houseTemp(), p = this.climatePref(), thermo = this.mainClimate();

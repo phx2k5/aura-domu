@@ -93,3 +93,11 @@ test('Ustawienia: kafelek Temperatura domu z trybami i listą pomieszczeń do za
   assert.match(html, /data-act="clim-avg" data-val="cellar" aria-pressed="false"/);
   assert.match(html, /data-act="clim-avg" data-val="living" aria-pressed="true"/);
 });
+
+test('kafelek Klimat bez termostatu: do 4 pomieszczeń z temperaturą pod liczbą, bez pustego miejsca', () => {
+  const {tile} = home(sensors);
+  const html = tile();
+  const card = html.slice(html.indexOf('data-card="climate"')).split('</article>')[0];
+  assert.match(card, /<div class="tags"><span class="tag">Living 21°<\/span><span class="tag">Bedroom 19°<\/span><span class="tag">Balcony 4°<\/span><span class="tag">Cellar 9°<\/span><\/div>/);
+  assert.doesNotMatch(card, /Office/);
+});
