@@ -34,7 +34,9 @@ test('mieszkanie z samymi głowicami: konfiguracja automatyczna dostaje `system:
   const {body, scene} = render(c);
   assert.doesNotMatch(body, /boiler-art|Praca kotła dziś|Kocioł|Pompa obiegowa|Aktywne obiegi|Żądanie ciepła/);
   assert.match(body, /Przegląd/);
-  assert.match(body, /Pokoje grzeją<\/span><b>1 \/ 2/);
+  // bis 6 Räume: Namen statt „1 / 2“
+  assert.match(body, /Pokoje grzeją<\/span><b>Wohnzimmer</);
+  assert.doesNotMatch(body, /1 \/ 2/);
   assert.match(body, /Najchłodniej<\/span><b>Schlafzimmer · 18/);
   assert.match(body, /Tryb ogrzewania/);
   assert.equal(scene[1], 'Ogrzewanie');
@@ -447,4 +449,21 @@ test('Zuhause-Kachel Klima: in der Wohnung ohne eigene Wahl der Durchschnitt all
   const house = cardWith(apartment('de', [{id:'binary_sensor.heizkessel_brenner', name:'Heizkessel Brenner', state:'off', platform:'mqtt'}]), {});
   assert.equal(house.heatSystem(), 'boiler');
   assert.equal(house.climatePref().mode, 'thermostat');
+});
+
+test('Heizung in der Wohnung: heizende Räume mit Namen statt Anzahl, Chip mit höchstens 3 Namen und +n; keiner heizt = „keiner“', () => {
+  const {body, scene} = render(cardWith(apartment('de'), {}));
+  assert.deepEqual(plain(scene[4]), [['fire', 'Heizt: Wohnzimmer']]);
+  assert.match(body, /Heizende Räume<\/span><b>Wohnzimmer</);
+  const idle = render(cardWith(makeHass({language:'de', areas, devices:trvDevices, entities:[...trvzb('climate.wohn', 'd1', {current_temperature:21, temperature:21}), ...trvzb('climate.schlaf', 'd2', {current_temperature:18, temperature:18})]}), {}));
+  assert.match(idle.body, /Heizende Räume<\/span><b>keiner</);
+  assert.deepEqual(plain(idle.scene[4]), [['fire', '']]);
+  const many = Array.from({length:7}, (_, i) => ({id:`r${i}`, name:`Raum ${i}`}));
+  const devs = many.map((a, i) => ({id:`dv${i}`, area:a.id, name:`TRV ${i}`}));
+  const ents = many.flatMap((a, i) => trvzb(`climate.r${i}`, `dv${i}`, {hvac_action:i < 3 ? 'heating' : 'idle', current_temperature:18, temperature:21}));
+  const big = render(cardWith(makeHass({language:'de', areas:many, devices:devs, entities:ents}), {}));
+  assert.match(big.body, /Heizende Räume<\/span><b>Raum 0, Raum 1, Raum 2</);
+  const ents5 = many.flatMap((a, i) => trvzb(`climate.r${i}`, `dv${i}`, {hvac_action:i < 5 ? 'heating' : 'idle', current_temperature:18, temperature:21}));
+  const five = render(cardWith(makeHass({language:'de', areas:many, devices:devs, entities:ents5}), {}));
+  assert.deepEqual(plain(five.scene[4]), [['fire', 'Heizt: Raum 0, Raum 1, Raum 2 +2']]);
 });
