@@ -480,3 +480,26 @@ test('Heizung in der Wohnung: heizende Räume mit Namen statt Anzahl, Chip mit h
   const five = render(cardWith(makeHass({language:'de', areas:many, devices:devs, entities:ents5}), {}));
   assert.deepEqual(plain(five.scene[4]), [['fire', 'Heizt: Raum 0, Raum 1, Raum 2 +2']]);
 });
+
+test('ohne Klimaanlage: Reiter Klima ausgeblendet, Heizung zeigt „Temperatur zu Hause“ und Räume ohne Thermostat; mit Klimaanlage bleibt Klima', () => {
+  const bad = [{id:'sensor.bad_t', name:'Bad Temperatur', state:'22.4', area:'bad', platform:'mqtt', attrs:{unit_of_measurement:'°C', device_class:'temperature'}}, {id:'sensor.bad_h', name:'Bad Feuchte', state:'61', area:'bad', platform:'mqtt', attrs:{unit_of_measurement:'%', device_class:'humidity'}}];
+  const hass = makeHass({language:'de', areas:[...areas, {id:'bad', name:'Badezimmer'}], devices:trvDevices, entities:[...trvzb('climate.wohn', 'd1', {hvac_action:'heating', current_temperature:19.5, temperature:21}), ...trvzb('climate.schlaf', 'd2', {current_temperature:18, temperature:18}), ...bad]});
+  const c = cardWith(hass, {});
+  assert.equal(c.tabVisible('heating'), true);
+  assert.equal(c.tabVisible('climate'), false);
+  const {body} = render(c);
+  assert.match(body, /data-act="clim-settings"/); assert.match(body, /Temperatur zu Hause/);
+  assert.match(body, /Weitere Räume/); assert.match(body, /Badezimmer/); assert.match(body, /61/);
+  assert.doesNotMatch(body.slice(body.indexOf('Weitere Räume')), /Wohnzimmer/);
+  // Klima-Kachel auf Zuhause führt dann zu Heizung
+  let went = ''; c.navigate = p => { went = p; }; c.openGroup('climate');
+  assert.equal(went, 'heating');
+  // in den Einstellungen wieder eingeblendet: wie vorher, Heizung ohne Extras
+  c.toggleTab('climate');
+  assert.equal(c.tabVisible('climate'), true);
+  assert.doesNotMatch(render(c).body, /Weitere Räume|clim-settings/);
+  // mit Klimaanlage bleibt Klima sichtbar
+  const ac = {id:'climate.ac', name:'AC', state:'cool', area:'wohn', platform:'daikin', attrs:{hvac_modes:['off','cool','heat','dry','fan_only'], current_temperature:24, temperature:22}};
+  const withAc = cardWith(makeHass({language:'de', areas, devices:trvDevices, entities:[...trvzb('climate.wohn', 'd1', {}), ac]}), {});
+  assert.equal(withAc.tabVisible('climate'), true);
+});
