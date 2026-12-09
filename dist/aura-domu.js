@@ -7264,7 +7264,7 @@ class AuraDomu extends HTMLElement {
     const fixtures = fx.length ? tile('ball',T('Terminarz'),T('następne {n}',{n:fx.length}),fx.map(x=>`<div class="fb-fix"><small>${escapeHTML(this.f1DayShort(x.t))}</small>${this.fbCrest({name:x.opp,abbr:x.abbr || abbrOf(x.opp)},26)}<span>${escapeHTML(x.opp)}</span><span class="fb-where" title="${escapeHTML(T(x.home ? 'u siebie' : 'na wyjeździe'))}" aria-label="${escapeHTML(T(x.home ? 'u siebie' : 'na wyjeździe'))}">${icon(x.home ? 'home' : 'plane')}</span></div>`).join('')) : '';
     // na żywo: informacje z wpisu sportu (np. NFL: akcja i piłka, MLB: auty i bazy); bez spoilerów ukryte
     const facts = live && !spoil ? this.sportLive(row) : [];
-    const liveTile = facts.length ? tile('play',T('Na żywo'),m.clock,`<div class="fb-facts">${facts.map(([k,v])=>`<div class="fb-fix fb-fact"><small>${escapeHTML(k)}</small><span>${escapeHTML(v)}</span></div>`).join('')}</div>`) : '';
+    const liveTile = facts.length ? tile('play',T('Na żywo'),m.clock,`<div class="fb-facts">${facts.map(([k,v])=>`<div class="fb-fix fb-fact"><small>${escapeHTML(k)}</small><span>${escapeHTML(v)}</span></div>`).join('')}</div>`,'wide') : '';
     const cards = [liveTile,last,next,tableTile,form,fixtures].filter(Boolean).join('');
     // kilka drużyn (też różne sporty): pasek na górze, na żywo i najbliższe mecze najpierw; stuknięcie pokazuje drużynę
     const strip = teams.length > 1 ? `<div class="modes fb-teams">${this.sportTeamsSorted().map(r=>{ const x = this.fbMatch(r), when = this.sportTeamWhen(r);
