@@ -252,6 +252,7 @@ rooms:
 | `nav` | Menu layout: `top` (default), `side` (icon rail on the left, from 760 px wide) or `bottom` (tab bar for phones with *More*). Each device can override it in **Settings → Menu**. |
 | `nav_bottom` | The four tabs of the bottom bar, e.g. `[home, rooms, heating, energy]`; the rest are under *More*. |
 | `air_quality` | `{entities: [...]}` — outdoor air-quality sensors for the Weather tab; default: detected from GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap…; `false` turns it off. |
+| `pollen` | `{entities: [...]}` — pollen for the Weather tab; default: detected from pollen integrations in Home Assistant (DWD Pollenflug, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at…). Without them, Settings → Home and household → Pollen from the internet (or `{web: true}`) fetches pollen from Open-Meteo for the home location (Europe only, sends the rounded location to Open-Meteo, off by default); `false` turns it off. |
 | `kiosk` | `true` = full screen: no Home Assistant header or sidebar while the Aura dashboard is open (off by default). Can be overridden per device in **Settings → Full screen**. `?disable_km` in the address shows the menu. |
 | `screensaver` | Seconds without touch before the screensaver starts (10–86400, off by default). Per device: **Settings → Screensaver**. |
 | `screensaver_style` | `clock` (clock, date and weather, default) or `black` (black screen). |

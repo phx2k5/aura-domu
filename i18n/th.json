@@ -1143,6 +1143,27 @@
     "Czarny ekran": "หน้าจอสีดำ",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "เมื่อไม่มีการแตะตามเวลานี้ จะแสดงนาฬิกาหรือหน้าจอสีดำ แตะเพื่อกลับ กริ่งประตูและสัญญาณเตือนก็ปิดได้เช่นกัน",
     "Pokaż teraz": "แสดงตอนนี้",
-    "Stuknij, aby wrócić": "แตะเพื่อกลับ"
+    "Stuknij, aby wrócić": "แตะเพื่อกลับ",
+    "Pyłki": "ละอองเกสร",
+    "Bardzo niski": "ต่ำมาก",
+    "Bardzo wysoki": "สูงมาก",
+    "Leszczyna": "เฮเซล",
+    "Olsza": "อัลเดอร์",
+    "Brzoza": "เบิร์ช",
+    "Jesion": "แอช",
+    "Oliwka": "มะกอก",
+    "Trawy": "หญ้า",
+    "Żyto": "ข้าวไรย์",
+    "Bylica": "มักเวิร์ต",
+    "Ambrozja": "แร็กวีด",
+    "Zarodniki grzybów": "สปอร์รา",
+    "Drzewa": "ต้นไม้",
+    "Chwasty": "วัชพืช",
+    "Najwięcej: {list}": "มากที่สุด: {list}",
+    "jutro: {l}": "พรุ่งนี้: {l}",
+    "Dziś brak pylenia": "วันนี้ไม่มีละอองเกสร",
+    "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "ไม่มีข้อมูลละอองเกสร Open-Meteo ให้ข้อมูลเฉพาะยุโรปและในฤดูละอองเกสร",
+    "Pyłki z internetu": "ละอองเกสรจากอินเทอร์เน็ต",
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "สำหรับแท็บสภาพอากาศ เมื่อ Home Assistant ไม่มีการเชื่อมต่อข้อมูลละอองเกสร (เช่น DWD) Aura จะส่งตำแหน่งโดยประมาณของบ้านจาก Home Assistant ไปยัง Open-Meteo เฉพาะยุโรปและในฤดูละอองเกสร"
   }
 }

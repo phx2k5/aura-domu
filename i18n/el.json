@@ -1115,6 +1115,27 @@
     "Czarny ekran": "Μαύρη οθόνη",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Μετά από αυτόν τον χρόνο χωρίς άγγιγμα εμφανίζεται ρολόι ή μαύρη οθόνη. Αγγίξτε για επιστροφή. Το κουδούνι και ο συναγερμός την κλείνουν επίσης.",
     "Pokaż teraz": "Εμφάνιση τώρα",
-    "Stuknij, aby wrócić": "Αγγίξτε για επιστροφή"
+    "Stuknij, aby wrócić": "Αγγίξτε για επιστροφή",
+    "Pyłki": "Γύρη",
+    "Bardzo niski": "Πολύ χαμηλό",
+    "Bardzo wysoki": "Πολύ υψηλό",
+    "Leszczyna": "Φουντουκιά",
+    "Olsza": "Σκλήθρο",
+    "Brzoza": "Σημύδα",
+    "Jesion": "Φράξος",
+    "Oliwka": "Ελιά",
+    "Trawy": "Αγρωστώδη",
+    "Żyto": "Σίκαλη",
+    "Bylica": "Αρτεμισία",
+    "Ambrozja": "Αμβροσία",
+    "Zarodniki grzybów": "Σπόρια μούχλας",
+    "Drzewa": "Δέντρα",
+    "Chwasty": "Ζιζάνια",
+    "Najwięcej: {list}": "Κυρίως: {list}",
+    "jutro: {l}": "αύριο: {l}",
+    "Dziś brak pylenia": "Σήμερα χωρίς γύρη",
+    "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Δεν υπάρχουν δεδομένα γύρης. Το Open-Meteo τα δίνει μόνο για την Ευρώπη και στην περίοδο γύρης.",
+    "Pyłki z internetu": "Γύρη από το διαδίκτυο",
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Για την καρτέλα Καιρός, όταν το Home Assistant δεν έχει ενσωμάτωση γύρης (π.χ. DWD). Η Aura στέλνει τότε την κατά προσέγγιση τοποθεσία του σπιτιού από το Home Assistant στο Open-Meteo. Μόνο Ευρώπη, στην περίοδο γύρης."
   }
 }
