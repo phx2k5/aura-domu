@@ -442,3 +442,9 @@ test('plan ogrzewania: własne godziny pokoju = osobny Harmonogram i własna ga�
   assert.equal(api.at(-1)[2].triggers.length, 1);
   assert.equal(c.hpRoomPrefs('climate.schlaf'), null);
 });
+
+test('Klima: Hinweis auf den Reiter Heizung hat ein kleines Symbol (CSS-Größe gesetzt)', async () => {
+  const fs = await import('node:fs');
+  const src = fs.readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.match(src, /\.tile\.heat-link svg\{width:20px;height:20px/);
+});
