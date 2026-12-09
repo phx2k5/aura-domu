@@ -1292,7 +1292,10 @@
     "Ostrzeżenie": "Varning",
     "Ważne": "Viktigt",
     "Wybrane": "Valt",
-    "Ważność: {n}": "Vikt: {n}"
+    "Ważność: {n}": "Vikt: {n}",
+    "Szukaj w ustawieniach…": "Sök i inställningar…",
+    "Nie ma takiego ustawienia.": "Ingen matchande inställning.",
+    "Szukaj wśród urządzeń": "Sök bland enheter i stället"
   },
   "countries": {
     "Australia": "Australien",

@@ -1292,6 +1292,9 @@
     "Ostrzeżenie": "Advarsel",
     "Ważne": "Vigtigt",
     "Wybrane": "Valgt",
-    "Ważność: {n}": "Vigtighed: {n}"
+    "Ważność: {n}": "Vigtighed: {n}",
+    "Szukaj w ustawieniach…": "Søg i indstillinger…",
+    "Nie ma takiego ustawienia.": "Ingen matchende indstilling.",
+    "Szukaj wśród urządzeń": "Søg i enheder i stedet"
   }
 }

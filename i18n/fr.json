@@ -1292,6 +1292,9 @@
     "Ostrzeżenie": "Avertissement",
     "Ważne": "Important",
     "Wybrane": "Choisi",
-    "Ważność: {n}": "Importance : {n}"
+    "Ważność: {n}": "Importance : {n}",
+    "Szukaj w ustawieniach…": "Rechercher dans les réglages…",
+    "Nie ma takiego ustawienia.": "Aucun réglage correspondant.",
+    "Szukaj wśród urządzeń": "Chercher plutôt un appareil"
   }
 }

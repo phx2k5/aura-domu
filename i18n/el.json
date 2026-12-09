@@ -1292,6 +1292,9 @@
     "Ostrzeżenie": "Προειδοποίηση",
     "Ważne": "Σημαντικό",
     "Wybrane": "Επιλεγμένο",
-    "Ważność: {n}": "Σημασία: {n}"
+    "Ważność: {n}": "Σημασία: {n}",
+    "Szukaj w ustawieniach…": "Αναζήτηση στις ρυθμίσεις…",
+    "Nie ma takiego ustawienia.": "Δεν βρέθηκε ρύθμιση.",
+    "Szukaj wśród urządzeń": "Αναζήτηση στις συσκευές"
   }
 }

@@ -1321,6 +1321,9 @@
     "Ostrzeżenie": "Varovanie",
     "Ważne": "Dôležité",
     "Wybrane": "Zvolené",
-    "Ważność: {n}": "Dôležitosť: {n}"
+    "Ważność: {n}": "Dôležitosť: {n}",
+    "Szukaj w ustawieniach…": "Hľadať v nastaveniach…",
+    "Nie ma takiego ustawienia.": "Žiadne zodpovedajúce nastavenie.",
+    "Szukaj wśród urządzeń": "Hľadať radšej zariadenie"
   }
 }

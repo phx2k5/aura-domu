@@ -1320,6 +1320,9 @@
     "Ostrzeżenie": "คำเตือน",
     "Ważne": "สำคัญ",
     "Wybrane": "เลือกแล้ว",
-    "Ważność: {n}": "ความสำคัญ: {n}"
+    "Ważność: {n}": "ความสำคัญ: {n}",
+    "Szukaj w ustawieniach…": "ค้นหาในการตั้งค่า…",
+    "Nie ma takiego ustawienia.": "ไม่พบการตั้งค่าที่ตรงกัน",
+    "Szukaj wśród urządzeń": "ค้นหาในอุปกรณ์แทน"
   }
 }

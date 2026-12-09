@@ -1321,6 +1321,9 @@
     "Ostrzeżenie": "Avviso",
     "Ważne": "Importante",
     "Wybrane": "Scelto",
-    "Ważność: {n}": "Importanza: {n}"
+    "Ważność: {n}": "Importanza: {n}",
+    "Szukaj w ustawieniach…": "Cerca nelle impostazioni…",
+    "Nie ma takiego ustawienia.": "Nessuna impostazione trovata.",
+    "Szukaj wśród urządzeń": "Cerca tra i dispositivi"
   }
 }

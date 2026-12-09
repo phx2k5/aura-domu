@@ -1318,6 +1318,9 @@
     "Ostrzeżenie": "Warnung",
     "Ważne": "Wichtig",
     "Wybrane": "Gewählt",
-    "Ważność: {n}": "Wichtigkeit: {n}"
+    "Ważność: {n}": "Wichtigkeit: {n}",
+    "Szukaj w ustawieniach…": "Einstellungen durchsuchen…",
+    "Nie ma takiego ustawienia.": "Keine passende Einstellung.",
+    "Szukaj wśród urządzeń": "Stattdessen Geräte suchen"
   }
 }

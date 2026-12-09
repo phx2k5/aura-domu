@@ -1318,6 +1318,9 @@
     "Ostrzeżenie": "Waarschuwing",
     "Ważne": "Belangrijk",
     "Wybrane": "Gekozen",
-    "Ważność: {n}": "Belang: {n}"
+    "Ważność: {n}": "Belang: {n}",
+    "Szukaj w ustawieniach…": "Instellingen doorzoeken…",
+    "Nie ma takiego ustawienia.": "Geen passende instelling.",
+    "Szukaj wśród urządzeń": "Zoek in apparaten"
   }
 }

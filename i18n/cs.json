@@ -1320,6 +1320,9 @@
     "Ostrzeżenie": "Varování",
     "Ważne": "Důležité",
     "Wybrane": "Zvoleno",
-    "Ważność: {n}": "Důležitost: {n}"
+    "Ważność: {n}": "Důležitost: {n}",
+    "Szukaj w ustawieniach…": "Hledat v nastavení…",
+    "Nie ma takiego ustawienia.": "Žádné odpovídající nastavení.",
+    "Szukaj wśród urządzeń": "Hledat raději zařízení"
   }
 }

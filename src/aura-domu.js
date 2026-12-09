@@ -13,6 +13,16 @@ const AURA_CSS = `
 .settings-shortcut svg{width:18px;height:18px}
 .settings-shortcut[aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);color:var(--accent)}
 .settings-links{display:flex;gap:8px;flex-wrap:wrap}
+/* Suche in den Einstellungen: filtert Kacheln und Zeilen nach Stichwort */
+.settings-search{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 0 16px;max-width:520px}
+.settings-search label{position:relative;display:block}
+.settings-search svg{position:absolute;inset-inline-start:13px;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--muted);pointer-events:none}
+.settings-search .set-search{padding-inline-start:38px}
+.settings-search .set-empty{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;max-width:none}
+.settings-search .set-empty[hidden]{display:none}
+.settings-layout.searching :is(.settings-top,.settings-side,[data-settings-section]){display:contents}
+.settings-layout.searching .settings-links,.settings-layout .search-miss{display:none!important}
+.settings-layout.searching .tile{min-height:0}
 .settings-links button{white-space:nowrap}
 .cards.settings-layout{grid-template-columns:minmax(0,1fr);gap:16px}
 .settings-top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -1103,6 +1113,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 
 const glyphs = {
   bullets:'M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01',
+  search:'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13 M15.4 15.4 20 20',
   plane:'M21 15.5 13.5 11V5.5a1.5 1.5 0 0 0-3 0V11L3 15.5v2l7.5-2.3V19L8.5 20.5V22l3.5-1 3.5 1v-1.5L13.5 19v-3.8l7.5 2.3z',
   chart:'M5 19V13 M10 19V9 M15 19v-4 M20 19V5',
   star:'m12 4 2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z',
@@ -1359,7 +1370,7 @@ const EN = {
   'To nie jest samochód':'Not a car','To jest samochód':'This is a car','Strumień kamery':'Camera stream','Przywróć automat':'Reset to automatic','Szczegóły w Home Assistant':'Details in Home Assistant',
   'Rozpoznane: {k}':'Detected: {k}','Przywrócono ustawienia automatyczne.':'Automatic settings restored.',
   'Urządzenia w Aura':'Devices in Aura','Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.':'Search for a device to hide it or change its name, category or room. In a room, use the Customise button.',
-  'Szukaj urządzenia…':'Search devices…','Zmienione':'Changed','Ukryte':'Hidden','Do sprawdzenia':'To check',
+  'Szukaj urządzenia…':'Search devices…','Szukaj w ustawieniach…':'Search settings…','Nie ma takiego ustawienia.':'No matching setting.','Szukaj wśród urządzeń':'Search devices instead','Zmienione':'Changed','Ukryte':'Hidden','Do sprawdzenia':'To check',
   'ukryte':'hidden','nazwa':'name','kategoria':'category','samochód':'car',
   'Nic tu jeszcze nie zmieniono.':'Nothing changed yet.','Brak ukrytych urządzeń.':'No hidden devices.','Nic do sprawdzenia.':'Nothing to check.','{n} więcej — zawęź wyszukiwanie':'{n} more — refine the search','Zapis':'Saved in','Twoje konto HA · wszystkie Twoje urządzenia':'Your HA account · all your devices','Tylko ta przeglądarka':'This browser only','Twoje zmiany':'Your changes','Domyślne dla domu':'Home defaults',
   'Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.':'Hidden, renamed and manually chosen devices are saved on your Home Assistant account and apply on all your devices. A backup copy moves them to another account, such as a wall tablet. The card never changes anything in Home Assistant.',
@@ -2737,7 +2748,7 @@ class AuraDomu extends HTMLElement {
       <section id="bins" class="inner" hidden data-hero-size="${this.pageHeroSize('bins')}">${this.pageHeroHeading('bins','Kosze')}${pageScene('bins')}<div id="bins-body"></div></section>
       <section id="f1" class="inner" hidden data-hero-size="${this.pageHeroSize('f1')}">${this.pageHeroHeading('f1','Formuła 1')}<div class="heat-top" id="f1-pills"></div><div id="f1-body"></div></section>
       <section id="football" class="inner" hidden data-hero-size="${this.pageHeroSize('football')}">${this.pageHeroHeading('football','Piłka nożna')}<div class="heat-top" id="football-pills"></div><div id="football-body"></div></section>
-      <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div id="settings-body"></div></section>
+      <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div class="settings-search" role="search"><label>${icon('search')}<input class="ed-input set-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(T('Szukaj w ustawieniach…'))}" aria-label="${escapeHTML(T('Szukaj w ustawieniach…'))}"></label><p class="note-line set-empty" aria-live="polite" hidden><span>${T('Nie ma takiego ustawienia.')}</span><button class="mini" data-act="set-search-devices">${icon('device')}${T('Szukaj wśród urządzeń')}</button></p></div><div id="settings-body"></div></section>
       <div class="nav-scrim" hidden></div><div class="toast" role="status" hidden></div><dialog class="aura-dialog" aria-label="Aura"></dialog><dialog class="pick-dialog" aria-labelledby="pick-title"></dialog><dialog class="ring-dialog"></dialog><dialog class="demo-dialog"><h2></h2><p></p><form method="dialog"><button class="quiet">${T('Zamknij')}</button></form></dialog>
     </main><div class="saver" hidden></div>`;
     this.root = this.shadowRoot.querySelector('main');
@@ -2764,9 +2775,15 @@ class AuraDomu extends HTMLElement {
       if (nav?.contains(ev.target) && !nav.contains(ev.relatedTarget)) { this.navOpen = false; this.queue(); }
     });
     this.root.addEventListener('keydown', ev => { if (ev.key === 'Escape' && this.navOpen) { this.navOpen = false; this.queue(); requestAnimationFrame(()=>this.$('.nav-more')?.focus({preventScroll:true})); } });
-    this.root.addEventListener('input', ev => { if (ev.target.matches('.cover-pos')) ev.target.style.setProperty('--pos',ev.target.value); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); }
+    this.root.addEventListener('input', ev => { if (ev.target.matches('.cover-pos')) ev.target.style.setProperty('--pos',ev.target.value); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); } else if (ev.target.matches('.set-search')) { this.setQuery = ev.target.value; this.applySettingsSearch(); }
       // okno wyboru: filtr po nazwie i id encji (bez przebudowy listy, zaznaczenia zostają)
       if (ev.target.matches('.pick-search')) { const q = fold(ev.target.value); for (const b of ev.target.parentNode?.querySelectorAll?.('.pick-opt') || []) b.hidden = Boolean(q) && !fold(`${b.textContent} ${b.dataset.val}`).includes(q); } });
+    this.root.addEventListener('keydown', ev => {
+      if (!ev.target.matches?.('.set-search')) return;
+      if (ev.key === 'Escape' && ev.target.value) { ev.preventDefault(); ev.stopPropagation(); ev.target.value = ''; this.setQuery = ''; this.applySettingsSearch(); }
+      // Enter: zur ersten passenden Kachel
+      if (ev.key === 'Enter') { ev.preventDefault(); this.$('#settings-body article.tile:not(.search-miss)')?.scrollIntoView({block:'start',behavior:'smooth'}); }
+    });
     this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
     this.picking = null;
     const pick = this.$('.pick-dialog');
@@ -8649,6 +8666,36 @@ class AuraDomu extends HTMLElement {
     if (typed != null && this.$('.prefs-in') && !this.$('.prefs-in').value) this.$('.prefs-in').value = typed;
     if (this.signatures['#settings-body'] !== before) { delete this.signatures['#dev-list']; const box = this.$('.dev-search'); if (box) box.value = this.devQuery || ''; }
     this.renderDevList();
+    this.applySettingsSearch();
+  }
+
+  // Suche in den Einstellungen: zeigt nur Kacheln (und in langen Kacheln nur Zeilen), deren Text alle Wörter enthält.
+  // Sucht im angezeigten Text, also in jeder Sprache; Groß-/Kleinschreibung und Akzente zählen nicht.
+  applySettingsSearch() {
+    const body = this.$('#settings-body'), layout = body?.querySelector('.settings-layout');
+    if (!layout) return;
+    const norm = v => fold(v).replace(/ß/g,'ss');
+    const words = norm(this.setQuery).split(/\s+/).filter(Boolean), on = words.length > 0;
+    const text = el => {
+      if (!el) return '';
+      const copy = el.cloneNode(true);
+      copy.querySelectorAll('.dev-list,svg').forEach(x=>x.remove());
+      const extra = [...copy.querySelectorAll('[aria-label],[title],[placeholder]')].map(x=>[x.getAttribute('aria-label'),x.getAttribute('title'),x.getAttribute('placeholder')].join(' '));
+      return norm(`${copy.textContent} ${extra.join(' ')}`);
+    };
+    const hit = el => { const t = text(el); return words.every(w=>t.includes(w)); };
+    layout.classList.toggle('searching',on);
+    let found = 0;
+    for (const tile of layout.querySelectorAll('article.tile')) {
+      const show = !on || hit(tile), parts = [...tile.querySelectorAll('.ui-pref')];
+      tile.classList.toggle('search-miss',!show);
+      // lange Kacheln: nur passende Zeilen, außer der Titel passt schon
+      const narrow = show && on && parts.length && !hit(tile.querySelector('.label')) && parts.some(hit);
+      for (const part of parts) part.classList.toggle('search-miss',Boolean(narrow) && !hit(part));
+      if (show) found++;
+    }
+    const empty = this.$('.set-empty');
+    if (empty) empty.hidden = !on || found > 0;
   }
 
   async copyText(text,done = 'Skopiowano YAML do schowka',fallback = () => { this.showGen = true; }) {
@@ -8963,6 +9010,7 @@ class AuraDomu extends HTMLElement {
       this.stopSectionEnter();
       this.playEnter = true;
     }
+    if (page !== this.ui.page && this.setQuery) { this.setQuery = ''; const box = this.$('.set-search'); if (box) box.value = ''; }
     Object.assign(this.ui,{page,area,event:null});
     clearTimeout(this.eventTimer);
     const hash = page === 'room' ? `#pokoje/${encodeURIComponent(area)}` : pages[page] ? `#${pages[page]}` : '';
@@ -9018,6 +9066,18 @@ class AuraDomu extends HTMLElement {
       this.calendarDetailsHidden = !this.hideCalendarDetails();
       try { localStorage.setItem('aura-domu:calendar-details-hidden',String(this.calendarDetailsHidden)); } catch {}
       button.setAttribute('aria-pressed',String(this.calendarDetailsHidden));
+      return;
+    }
+    if (act === 'set-search-devices') {
+      const q = this.setQuery || '', box = this.$('.set-search');
+      this.setQuery = ''; if (box) box.value = '';
+      this.applySettingsSearch();
+      this.devQuery = q;
+      const dev = this.$('.dev-search');
+      if (dev) { dev.value = q; this.renderDevList(); }
+      const target = this.$('#settings-body [data-settings-section="devices"]');
+      target?.scrollIntoView({block:'start'});
+      dev?.focus({preventScroll:true});
       return;
     }
     if (act === 'settings-jump') {
