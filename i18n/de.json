@@ -1157,6 +1157,7 @@
     "Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.": "Aufheizen: alle Räume {b}° wärmer als jetzt, ohne automatisches Zurückstellen.",
     "Za chwilę wszystkie pokoje dostaną {t}°.": "Gleich werden alle Räume auf {t}° gestellt.",
     "Przyciski ustawiają od razu wszystkie pokoje (dwa stuknięcia). Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.": "Die Tasten stellen alle Räume auf einmal ein (zweimal antippen). Mit Plus und Minus änderst du die Temperatur in allen Räumen gleichzeitig.",
-    "Wszystkie pokoje: {t}°": "Alle Räume: {t}°"
+    "Wszystkie pokoje: {t}°": "Alle Räume: {t}°",
+    "żaden": "keiner"
   }
 }
