@@ -87,3 +87,14 @@ test('Ustawienia → „Uruchom ponownie” pokazuje kartę mimo istniejących u
   c.setPrefs(q=>{ q.ui.setup_done = false; });
   assert.equal(c.setupNeeded(), true);
 });
+
+test('opcjonalny krok: własne komunikaty tylko gdy jest z czego wybierać, w obu widokach karty', () => {
+  const w = {id:'binary_sensor.post', name:'Post im Briefkasten', state:'off', attrs:{}, area:'wohn', platform:'mqtt'};
+  const c = setup({language:'de', extra:[w]});
+  assert.match(c.setupHTML(), /data-pick="ui" data-id="notice_entities"/);
+  assert.match(c.setupHTML(), /Eigene Hinweise/);
+  c.setupDraft = {...c.setupFacts()};
+  assert.match(c.setupHTML(), /data-id="notice_entities"/);
+  const plainCard = setup();
+  assert.doesNotMatch(plainCard.setupHTML(), /notice_entities/);
+});
