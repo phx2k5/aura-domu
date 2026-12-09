@@ -106,7 +106,7 @@ persons:                       # opcjonalnie; domyślnie wszystkie person.* (alb
 ![Osoby](docs/screenshots/persons.webp)
 
 ### Ustawienia
-Motyw (jasny, ciemny, jak w systemie), **język** (jedna lista: jak w Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά, Dansk, ไทย, Slovenčina), **animacje** (zawsze, stop po 2 min bez dotyku, wyłączone), **włączanie i wyłączanie zakładek** (zapamiętuje je każde urządzenie, jak motyw; `hidden_tabs` ustawia domyślne dla wszystkich), **gotowa konfiguracja** do skopiowania i wejście do ustawień Home Assistanta.
+Motyw (jasny, ciemny, jak w systemie), **język** (jedna lista: jak w Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά, Dansk, ไทย, Slovenčina), **animacje** (zawsze, stop po 2 min bez dotyku, wyłączone), **włączanie i wyłączanie zakładek** (zapamiętuje je każde urządzenie, jak motyw; `hidden_tabs` ustawia domyślne dla wszystkich), **gotowa konfiguracja** do skopiowania, **kopia ustawień** (do schowka albo jako plik `.json`, wczytanie z tekstu lub z pliku; kopia zapasowa Home Assistanta też je zawiera) i wejście do ustawień Home Assistanta.
 
 ![Ustawienia](docs/screenshots/settings.webp)
 

@@ -1172,6 +1172,13 @@
     "Własne źródło (zaawansowane)": "Fonte personalizzata (avanzato)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Il calcio ha la vista completa: partita, risultato, classifica e forma. Gli altri sport mostrano la prossima partita e il risultato.",
     "Czujniki drzwi": "Porte",
-    "Drzwi i okna": "Porte e finestre"
+    "Drzwi i okna": "Porte e finestre",
+    "Zapisz jako plik": "Salva come file",
+    "Wczytaj z pliku": "Ripristina da file",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "I backup di Home Assistant (Impostazioni → Sistema → Backup) includono anche queste impostazioni, quindi i backup automatici di HA le proteggono senza altre configurazioni.",
+    "Kopie zapasowe HA": "Backup di HA",
+    "Zapisano plik z kopią ustawień.": "File di backup salvato.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Impossibile salvare il file. Usa «Backup impostazioni».",
+    "Nie udało się odczytać pliku.": "Impossibile leggere il file."
   }
 }

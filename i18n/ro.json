@@ -1170,7 +1170,14 @@
     "Własne źródło (zaawansowane)": "Sursă proprie (avansat)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Fotbalul are vizualizarea completă: meci, scor, clasament și formă. Celelalte sporturi arată meciul următor și scorul.",
     "Czujniki drzwi": "Uși",
-    "Drzwi i okna": "Uși și ferestre"
+    "Drzwi i okna": "Uși și ferestre",
+    "Zapisz jako plik": "Salvează ca fișier",
+    "Wczytaj z pliku": "Restaurează din fișier",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Backupurile Home Assistant (Setări → Sistem → Backupuri) includ și aceste setări, deci backupurile automate HA le protejează fără configurare suplimentară.",
+    "Kopie zapasowe HA": "Backupuri HA",
+    "Zapisano plik z kopią ustawień.": "Fișierul de backup a fost salvat.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Fișierul nu a putut fi salvat. Folosește „Creează o copie de rezervă”.",
+    "Nie udało się odczytać pliku.": "Fișierul nu a putut fi citit."
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

@@ -1171,6 +1171,13 @@
     "Własne źródło (zaawansowane)": "แหล่งข้อมูลกำหนดเอง (ขั้นสูง)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "ฟุตบอลแสดงครบ: แมตช์ สกอร์ ตารางคะแนน และฟอร์ม กีฬาอื่นแสดงแมตช์ถัดไปและสกอร์",
     "Czujniki drzwi": "ประตู",
-    "Drzwi i okna": "ประตูและหน้าต่าง"
+    "Drzwi i okna": "ประตูและหน้าต่าง",
+    "Zapisz jako plik": "บันทึกเป็นไฟล์",
+    "Wczytaj z pliku": "กู้คืนจากไฟล์",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "ข้อมูลสำรองของ Home Assistant (การตั้งค่า → ระบบ → ข้อมูลสำรอง) มีการตั้งค่าเหล่านี้ด้วย การสำรองอัตโนมัติของ HA จึงปกป้องได้โดยไม่ต้องตั้งค่าเพิ่ม",
+    "Kopie zapasowe HA": "ข้อมูลสำรอง HA",
+    "Zapisano plik z kopią ustawień.": "บันทึกไฟล์สำรองแล้ว",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "บันทึกไฟล์ไม่สำเร็จ ใช้ “สำรองการตั้งค่า” แทน",
+    "Nie udało się odczytać pliku.": "อ่านไฟล์ไม่สำเร็จ"
   }
 }

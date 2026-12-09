@@ -1143,6 +1143,13 @@
     "Własne źródło (zaawansowane)": "Egen kilde (avanceret)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Fodbold har den fulde visning: kamp, resultat, tabel og form. Andre sportsgrene viser næste kamp og resultatet.",
     "Czujniki drzwi": "Døre",
-    "Drzwi i okna": "Døre og vinduer"
+    "Drzwi i okna": "Døre og vinduer",
+    "Zapisz jako plik": "Gem som fil",
+    "Wczytaj z pliku": "Gendan fra fil",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Home Assistant-sikkerhedskopier (Indstillinger → System → Sikkerhedskopier) indeholder også disse indstillinger, så automatiske HA-sikkerhedskopier beskytter dem uden ekstra opsætning.",
+    "Kopie zapasowe HA": "HA-sikkerhedskopier",
+    "Zapisano plik z kopią ustawień.": "Sikkerhedskopifilen er gemt.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Filen kunne ikke gemmes. Brug “Sikkerhedskopiér indstillinger”.",
+    "Nie udało się odczytać pliku.": "Filen kunne ikke læses."
   }
 }

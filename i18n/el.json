@@ -1143,6 +1143,13 @@
     "Własne źródło (zaawansowane)": "Δική σας πηγή (για προχωρημένους)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Το ποδόσφαιρο έχει πλήρη προβολή: αγώνα, σκορ, βαθμολογία και φόρμα. Τα άλλα αθλήματα δείχνουν τον επόμενο αγώνα και το σκορ.",
     "Czujniki drzwi": "Πόρτες",
-    "Drzwi i okna": "Πόρτες και παράθυρα"
+    "Drzwi i okna": "Πόρτες και παράθυρα",
+    "Zapisz jako plik": "Αποθήκευση ως αρχείο",
+    "Wczytaj z pliku": "Επαναφορά από αρχείο",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Τα αντίγραφα ασφαλείας του Home Assistant (Ρυθμίσεις → Σύστημα → Αντίγραφα ασφαλείας) περιέχουν και αυτές τις ρυθμίσεις, οπότε τα αυτόματα αντίγραφα του HA τις προστατεύουν χωρίς επιπλέον ρύθμιση.",
+    "Kopie zapasowe HA": "Αντίγραφα ασφαλείας HA",
+    "Zapisano plik z kopią ustawień.": "Το αρχείο αντιγράφου αποθηκεύτηκε.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Δεν ήταν δυνατή η αποθήκευση του αρχείου. Χρησιμοποιήστε «Αντίγραφο ασφαλείας ρυθμίσεων».",
+    "Nie udało się odczytać pliku.": "Δεν ήταν δυνατή η ανάγνωση του αρχείου."
   }
 }

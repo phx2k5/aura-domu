@@ -1169,6 +1169,13 @@
     "Własne źródło (zaawansowane)": "Eigen bron (gevorderd)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Voetbal heeft de volledige weergave: wedstrijd, uitslag, stand en vorm. Andere sporten tonen de volgende wedstrijd en de uitslag.",
     "Czujniki drzwi": "Deuren",
-    "Drzwi i okna": "Deuren en ramen"
+    "Drzwi i okna": "Deuren en ramen",
+    "Zapisz jako plik": "Opslaan als bestand",
+    "Wczytaj z pliku": "Laden uit bestand",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Home Assistant-back-ups (Instellingen → Systeem → Back-ups) bevatten deze instellingen ook, dus automatische HA-back-ups beschermen ze zonder extra instellingen.",
+    "Kopie zapasowe HA": "HA-back-ups",
+    "Zapisano plik z kopią ustawień.": "Back-upbestand opgeslagen.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Kon het bestand niet opslaan. Gebruik ‘Back-up van instellingen’.",
+    "Nie udało się odczytać pliku.": "Kon het bestand niet lezen."
   }
 }

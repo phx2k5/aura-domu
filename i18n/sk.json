@@ -1172,6 +1172,13 @@
     "Ogień": "Oheň",
     "Gotowanie": "Varenie",
     "Kąpiel": "Kúpeľ",
-    "Pranie": "Pranie"
+    "Pranie": "Pranie",
+    "Zapisz jako plik": "Uložiť ako súbor",
+    "Wczytaj z pliku": "Načítať zo súboru",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Zálohy Home Assistanta (Nastavenia → Systém → Zálohy) obsahujú aj tieto nastavenia, takže ich automatické zálohy HA chránia bez ďalšieho nastavovania.",
+    "Kopie zapasowe HA": "Zálohy HA",
+    "Zapisano plik z kopią ustawień.": "Súbor so zálohou uložený.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Súbor sa nepodarilo uložiť. Použite „Zálohovať nastavenia“.",
+    "Nie udało się odczytać pliku.": "Súbor sa nepodarilo prečítať."
   }
 }
