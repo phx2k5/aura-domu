@@ -1162,6 +1162,11 @@
     "od {n} min": "depuis {n} min",
     "od {n} godz.": "depuis {n} h",
     "Usuń komunikat: {n}": "Supprimer la notification : {n}",
-    "Nie udało się usunąć komunikatu.": "Impossible de supprimer la notification."
+    "Nie udało się usunąć komunikatu.": "Impossible de supprimer la notification.",
+    "Informacja": "Info",
+    "Ostrzeżenie": "Avertissement",
+    "Ważne": "Important",
+    "Wybrane": "Choisi",
+    "Ważność: {n}": "Importance : {n}"
   }
 }

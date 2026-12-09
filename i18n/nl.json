@@ -1188,6 +1188,11 @@
     "od {n} min": "al {n} min",
     "od {n} godz.": "al {n} uur",
     "Usuń komunikat: {n}": "Melding verwijderen: {n}",
-    "Nie udało się usunąć komunikatu.": "Kon de melding niet verwijderen."
+    "Nie udało się usunąć komunikatu.": "Kon de melding niet verwijderen.",
+    "Informacja": "Info",
+    "Ostrzeżenie": "Waarschuwing",
+    "Ważne": "Belangrijk",
+    "Wybrane": "Gekozen",
+    "Ważność: {n}": "Belang: {n}"
   }
 }

@@ -1188,6 +1188,11 @@
     "od {n} min": "seit {n} Min.",
     "od {n} godz.": "seit {n} Std.",
     "Usuń komunikat: {n}": "Meldung entfernen: {n}",
-    "Nie udało się usunąć komunikatu.": "Die Meldung konnte nicht entfernt werden."
+    "Nie udało się usunąć komunikatu.": "Die Meldung konnte nicht entfernt werden.",
+    "Informacja": "Info",
+    "Ostrzeżenie": "Warnung",
+    "Ważne": "Wichtig",
+    "Wybrane": "Gewählt",
+    "Ważność: {n}": "Wichtigkeit: {n}"
   }
 }

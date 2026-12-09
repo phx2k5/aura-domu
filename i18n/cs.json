@@ -1190,6 +1190,11 @@
     "od {n} min": "{n} min",
     "od {n} godz.": "{n} h",
     "Usuń komunikat: {n}": "Smazat oznámení: {n}",
-    "Nie udało się usunąć komunikatu.": "Oznámení se nepodařilo smazat."
+    "Nie udało się usunąć komunikatu.": "Oznámení se nepodařilo smazat.",
+    "Informacja": "Informace",
+    "Ostrzeżenie": "Varování",
+    "Ważne": "Důležité",
+    "Wybrane": "Zvoleno",
+    "Ważność: {n}": "Důležitost: {n}"
   }
 }

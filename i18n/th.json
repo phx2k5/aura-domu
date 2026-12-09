@@ -1190,6 +1190,11 @@
     "od {n} min": "มา {n} นาที",
     "od {n} godz.": "มา {n} ชม.",
     "Usuń komunikat: {n}": "ลบการแจ้งเตือน: {n}",
-    "Nie udało się usunąć komunikatu.": "ลบการแจ้งเตือนไม่สำเร็จ"
+    "Nie udało się usunąć komunikatu.": "ลบการแจ้งเตือนไม่สำเร็จ",
+    "Informacja": "ข้อมูล",
+    "Ostrzeżenie": "คำเตือน",
+    "Ważne": "สำคัญ",
+    "Wybrane": "เลือกแล้ว",
+    "Ważność: {n}": "ความสำคัญ: {n}"
   }
 }

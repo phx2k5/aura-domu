@@ -131,3 +131,33 @@ test('wybór własnych komunikatów: duża instalacja nie ucina pomocników, okn
   const opts = c.pickOptions('ui','notice_entities').options;
   assert.ok(opts.some(([id])=>id === 'input_boolean.wohnzimmer_test'));
 });
+
+test('ważność: drzwi i garaż otwarte za długo są ważne (czerwone), okna to ostrzeżenie', () => {
+  const hass = makeHass({entities:[
+    {id:'binary_sensor.haustur', name:'Haustür', state:'on', attrs:{device_class:'door'}},
+    {id:'binary_sensor.garage', name:'Garage', state:'on', attrs:{device_class:'garage_door'}},
+    {id:'binary_sensor.kippfenster', name:'Fenster Bad', state:'on', attrs:{device_class:'window'}},
+  ]});
+  for (const id of Object.keys(hass.states)) hass.states[id].last_changed = ago(30);
+  const c = cardWith(hass, {});
+  c.queue = () => {};
+  const list = c.noticeList(c.getModel().rows).filter(n=>n.kind === 'open');
+  assert.deepEqual(plain(list.map(n=>[n.key,n.sev])), [['open-door','alert'],['open','warn']]);
+  assert.match(list[0].title, /Haustür.*Garage|Garage.*Haustür/);
+  assert.match(list[1].title, /Fenster Bad/);
+  assert.match(c.noticesHTML(list), /data-kind="open" data-sev="alert"/);
+});
+
+test('ważność w Ustawieniach: przycisk Info → Ostrzeżenie → Ważne wygrywa z automatem', () => {
+  const c = card();
+  c.setPrefs(q=>{ q.ui.notice_entities = ['input_boolean.post','binary_sensor.rauch']; });
+  const level = id => own(c).find(n=>n.key.startsWith(`own:${id}`))?.sev || '';
+  assert.equal(level('input_boolean.post'), '');
+  assert.equal(level('binary_sensor.rauch'), 'alert');
+  c.setPrefs(q=>{ q.ui.notice_sev = {'input_boolean.post':'alert','binary_sensor.rauch':'info'}; });
+  assert.equal(level('input_boolean.post'), 'alert');
+  assert.equal(level('binary_sensor.rauch'), '');
+  assert.deepEqual(plain(c.uiPrefs().notice_sev), {'input_boolean.post':'alert','binary_sensor.rauch':'info'});
+  c.setPrefs(q=>{ q.ui.notice_sev = {'input_boolean.post':'mega'}; });
+  assert.equal(c.uiPrefs().notice_sev, undefined);
+});
