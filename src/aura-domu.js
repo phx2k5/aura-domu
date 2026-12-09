@@ -3747,7 +3747,10 @@ class AuraDomu extends HTMLElement {
   // pomieszczenie, średnia wszystkich albo wybranych. Wykluczenie ze średniej (`rooms[id].avg = false`) niczego nie ukrywa.
   climatePref() {
     const o = this.roomPrefs('@climate');
-    return {mode:['thermostat','room','all','selected'].includes(o.mode) ? o.mode : 'thermostat',room:typeof o.room === 'string' ? o.room : ''};
+    // bez własnego wyboru: dom = termostat główny (jak dotąd); mieszkanie bez kotła nie ma termostatu głównego,
+    // więc pierwszy z brzegu termostat pokoju byłby mylący — średnia wszystkich pokoi
+    const def = this.heatCfg() && this.heatSystem() === 'rooms' ? 'all' : 'thermostat';
+    return {mode:['thermostat','room','all','selected'].includes(o.mode) ? o.mode : def,room:typeof o.room === 'string' ? o.room : ''};
   }
   roomInAvg(id) { return this.roomPrefs(String(id)).avg !== false; }
   houseTemp() {

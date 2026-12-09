@@ -435,3 +435,16 @@ test('plan ogrzewania: własne godziny pokoju = osobny Harmonogram i własna ga�
   assert.equal(api.at(-1)[2].triggers.length, 1);
   assert.equal(c.hpRoomPrefs('climate.schlaf'), null);
 });
+
+test('Zuhause-Kachel Klima: in der Wohnung ohne eigene Wahl der Durchschnitt aller Räume statt eines zufälligen Raum-Thermostats, im Haus der Hauptthermostat', () => {
+  const flat = cardWith(apartment('de'), {});
+  assert.equal(flat.heatSystem(), 'rooms');
+  assert.equal(flat.climatePref().mode, 'all');
+  assert.equal(flat.houseTemp().mode, 'all');
+  // eigene Wahl in Einstellungen bleibt
+  flat.setPrefs(p => { p.rooms['@climate'] = {mode:'thermostat'}; });
+  assert.equal(flat.climatePref().mode, 'thermostat');
+  const house = cardWith(apartment('de', [{id:'binary_sensor.heizkessel_brenner', name:'Heizkessel Brenner', state:'off', platform:'mqtt'}]), {});
+  assert.equal(house.heatSystem(), 'boiler');
+  assert.equal(house.climatePref().mode, 'thermostat');
+});
