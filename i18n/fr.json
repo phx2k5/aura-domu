@@ -1143,6 +1143,13 @@
     "Własne źródło (zaawansowane)": "Source personnalisée (avancé)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Le soccer a la vue complète : match, score, classement et forme. Les autres sports montrent le prochain match et le score.",
     "Czujniki drzwi": "Portes",
-    "Drzwi i okna": "Portes et fenêtres"
+    "Drzwi i okna": "Portes et fenêtres",
+    "Zwierzęta": "Animaux",
+    "Bateria lokalizatora": "Batterie du traceur",
+    "Naładuj albo wymień baterię": "Rechargez ou changez la pile",
+    "Pokaż na mapie": "Voir sur la carte",
+    "Wybierz zwierzęta": "Choisir les animaux",
+    "Widoczne": "Affichés",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Traceur GPS ou chatière, affiché dans l’onglet Personnes comme un membre du foyer. Sans choix : traceurs d’animaux trouvés dans HA."
   }
 }

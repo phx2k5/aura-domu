@@ -1172,6 +1172,13 @@
     "Własne źródło (zaawansowane)": "Fonte personalizzata (avanzato)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Il calcio ha la vista completa: partita, risultato, classifica e forma. Gli altri sport mostrano la prossima partita e il risultato.",
     "Czujniki drzwi": "Porte",
-    "Drzwi i okna": "Porte e finestre"
+    "Drzwi i okna": "Porte e finestre",
+    "Zwierzęta": "Animali",
+    "Bateria lokalizatora": "Batteria del localizzatore",
+    "Naładuj albo wymień baterię": "Ricarica o cambia la batteria",
+    "Pokaż na mapie": "Mostra sulla mappa",
+    "Wybierz zwierzęta": "Scegli gli animali",
+    "Widoczne": "Visibili",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Localizzatore GPS o gattaiola, mostrato nella scheda Persone come un membro della casa. Senza scelta: localizzatori per animali trovati in HA."
   }
 }

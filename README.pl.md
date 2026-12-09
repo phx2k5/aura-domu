@@ -78,7 +78,7 @@ Jak zacząć: zainstaluj Team Tracker i dodaj drużynę w Aurze: **Ustawienia �
 ![Piłka nożna](docs/screenshots/football.webp)
 
 ### Osoby
-Na górze *W domu 2/6* z chipem *W domu: …* (tylko gdy ktoś jest w domu) i przygaszonym *Poza domem: …*; długie listy są skracane (*Anna, Ben +4*). Karta dla każdej osoby: imię, zdjęcie, strefa, **bateria telefonu** (z informacją o ładowaniu, na czerwono, gdy jest słaba), a tuż pod nią **gdzie jest osoba**: nazwa strefy HA (Dom, Praca, Szkoła…) z adresem pod spodem, a poza strefami kod pocztowy i miejscowość z ulicą pod spodem. Stuknięcie otwiera osobę z mapą. Dane pochodzą z aplikacji Home Assistant (Companion). Opcjonalne **odczyty zdrowia** dla każdej osoby, np. tętno, SpO₂ albo kroki, pokazują się tylko po wskazaniu ich w konfiguracji. Wszystko jest wykrywane samo: Aura bierze `device_trackers` każdej encji `person.*`, znajduje telefon w rejestrze urządzeń i jego czujniki `battery_level`, `battery_state` i `geocoded_location` (bez rejestru szuka `sensor.<tracker>_battery_level` itd., a na końcu atrybutu `battery_level` trackera). Zakładka pojawia się tylko wtedy, gdy w HA są osoby. Ukryjesz ją przez `hidden_tabs: [persons]` albo `persons: false`.
+Na górze *W domu 2/6* z chipem *W domu: …* (tylko gdy ktoś jest w domu) i przygaszonym *Poza domem: …*; długie listy są skracane (*Anna, Ben +4*). Karta dla każdej osoby: imię, zdjęcie, strefa, **bateria telefonu** (z informacją o ładowaniu, na czerwono, gdy jest słaba), a tuż pod nią **gdzie jest osoba**: nazwa strefy HA (Dom, Praca, Szkoła…) z adresem pod spodem, a poza strefami kod pocztowy i miejscowość z ulicą pod spodem. Stuknięcie otwiera osobę z mapą. Dane pochodzą z aplikacji Home Assistant (Companion). Opcjonalne **odczyty zdrowia** dla każdej osoby, np. tętno, SpO₂ albo kroki, pokazują się tylko po wskazaniu ich w konfiguracji. Wszystko jest wykrywane samo: Aura bierze `device_trackers` każdej encji `person.*`, znajduje telefon w rejestrze urządzeń i jego czujniki `battery_level`, `battery_state` i `geocoded_location` (bez rejestru szuka `sensor.<tracker>_battery_level` itd., a na końcu atrybutu `battery_level` trackera). Zakładka pojawia się tylko wtedy, gdy w HA są osoby albo zwierzęta. Ukryjesz ją przez `hidden_tabs: [persons]` albo `persons: false`.
 
 **Adres jest domyślnie wyłączony**, bo pulpit na tablecie mogą widzieć goście. Włączysz go w Ustawienia → Dom i domownicy → *Adres na zakładce Osoby* albo przez `persons_address: true`. Osoba wpisana w YAML z własnym `location` zawsze go pokazuje.
 
@@ -101,6 +101,17 @@ persons:                       # opcjonalnie; domyślnie wszystkie person.* (alb
         name: Kroki
         unit: kroków              # opcjonalnie, zastępuje jednostkę czujnika
   - person.ben                  # krótko: wszystko wykrywane samo
+```
+
+**Zwierzęta** pokazują się pod osobami, w osobnej części *Zwierzęta*, gdy w Home Assistant jest lokalizator zwierzęcia: obroża z GPS (Tractive, Weenect) albo klapka dla zwierząt (Sure Petcare). Karta zwierzęcia pokazuje, gdzie jest i od kiedy (*Poza domem od 14:20*, przy klapce *Na zewnątrz od 14:20*), baterię lokalizatora (od 20 % na czerwono z przypomnieniem o ładowaniu albo wymianie) i *Pokaż na mapie*, które otwiera lokalizator z mapą. Bez lokalizatora zwierzęcia nic się nie zmienia. Inny tracker, encję `person.*` założoną dla zwierzęcia albo czujnik obecności wybierzesz w Ustawienia → Dom i domownicy → *Zwierzęta*; tam też ukryjesz tę część. Osoba wybrana jako zwierzę nie liczy się do domowników.
+
+```yaml
+pets:                          # opcjonalnie; domyślnie lokalizatory zwierząt z HA. pets: false wyłącza
+  - entity: device_tracker.minka_tracker
+    name: Minka                # opcjonalnie, domyślnie nazwa z HA bez „Tracker”
+    picture: /local/minka.jpg  # opcjonalnie
+    battery: false             # opcjonalnie: czujnik baterii albo false, żeby ukryć wiersz
+  - binary_sensor.felix        # krótka forma, np. klapka
 ```
 
 ![Osoby](docs/screenshots/persons.webp)

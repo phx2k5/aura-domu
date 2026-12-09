@@ -1143,6 +1143,13 @@
     "Własne źródło (zaawansowane)": "Egen kilde (avanceret)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Fodbold har den fulde visning: kamp, resultat, tabel og form. Andre sportsgrene viser næste kamp og resultatet.",
     "Czujniki drzwi": "Døre",
-    "Drzwi i okna": "Døre og vinduer"
+    "Drzwi i okna": "Døre og vinduer",
+    "Zwierzęta": "Kæledyr",
+    "Bateria lokalizatora": "Tracker-batteri",
+    "Naładuj albo wymień baterię": "Oplad eller skift batteriet",
+    "Pokaż na mapie": "Vis på kort",
+    "Wybierz zwierzęta": "Vælg kæledyr",
+    "Widoczne": "Vist",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS-tracker eller kattelem, vist på fanen Personer som et medlem af husstanden. Uden valg: dyretrackere fundet i HA."
   }
 }

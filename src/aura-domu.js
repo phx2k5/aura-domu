@@ -48,6 +48,9 @@ button svg{flex:none}
 .person-head .person-name{font-size:24px;font-weight:480;letter-spacing:-.03em;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .person-head small{color:var(--muted);font-size:12px}
 .person-card[data-away=true] .person-ava{filter:grayscale(.6);opacity:.85}
+.pet-card[data-away=true] .person-ava{filter:none;opacity:1}
+.person-head .pet-ava svg{width:30px;height:30px;color:var(--symbol)}
+#persons-body .person-cards+.block{margin-top:26px}
 .person-lines{display:grid;gap:7px;width:100%}
 .person-line{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;border-radius:15px;padding:8px 12px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);text-align:left;min-width:0}
 .person-line:active{box-shadow:var(--sunken-sm)}
@@ -1077,6 +1080,7 @@ const glyphs = {
   blinds:'M4 4.5h16 M5.5 4.5v15h13v-15 M5.5 8.5h13 M5.5 12.5h13 M5.5 16.5h13 M12 19.5v2',
   lock:'M7.5 11V8a4.5 4.5 0 0 1 9 0v3 M5.5 11h13v9.5h-13z M12 14.5v2.5',
   person:'M12 11.5a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6z M4.5 20.5a7.5 7.5 0 0 1 15 0',
+  paw:'M5.6 8.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4z M9.4 4.3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z M14.6 4.3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z M18.4 8.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4z M12 11.5c-2.7 0-5.2 3.4-5.2 5.7 0 1.6 1.2 2.3 2.6 2.3 1 0 1.6-.6 2.6-.6s1.6.6 2.6.6c1.4 0 2.6-.7 2.6-2.3 0-2.3-2.5-5.7-5.2-5.7z',
   heart:'M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z',
   steps:'M8.5 3.5c1.8 0 2.6 2 2.3 4.4-.3 2-1 3.2-2.3 3.2s-2-1.2-2.3-3.2C5.9 5.5 6.7 3.5 8.5 3.5z M6.6 13.5h3.8l-.3 2.6a1.6 1.6 0 0 1-3.2 0z M15.5 8c1.8 0 2.6 2 2.3 4.4-.3 2-1 3.2-2.3 3.2s-2-1.2-2.3-3.2c-.3-2.4.5-4.4 2.3-4.4z M13.6 18h3.8l-.3 1.6a1.6 1.6 0 0 1-3.2 0z',
   coffee:'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16 M8 3.5c-.8 1 .8 2 0 3m3-3c-.8 1 .8 2 0 3m3-3c-.8 1 .8 2 0 3 M4 21h14',
@@ -1165,7 +1169,7 @@ const EN = {
   'Słabe baterie':'Low batteries','Poniżej {n}%':'Below {n}%','Wycisz':'Mute','Wyciszona':'Muted','Ekran główny':'Home screen','Pokazuj chip słabych baterii':'Show the low battery chip',
   'Wyciszona bateria nie liczy się do chipa na ekranie głównym. Nadal widać ją w zakładce Ochrona.':'A muted battery is not counted in the chip on the home screen. It still shows on the Security tab.',
   'Widoczny':'Visible','Adres na zakładce Osoby':'Address on the People tab','Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.':'Street and town from the HA app on the phone. Hidden by default, because guests may see the dashboard.',
-  'Osoby':'People','osoba':'person','osób':'people','Bateria telefonu':'Phone battery','Ładuje się':'Charging','od {t}':'since {t}','Brak czujnika lokalizacji':'No location sensor','W domu: {n}':'At home: {n}','Poza domem: {n}':'Away: {n}','Włącz w aplikacji HA: {s}':'Enable in the HA app: {s}','Brak osób w Home Assistant.':'No people in Home Assistant.',
+  'Osoby':'People','Zwierzęta':'Pets','Bateria lokalizatora':'Tracker battery','Naładuj albo wymień baterię':'Charge it or change the battery','Pokaż na mapie':'Show on map','Wybierz zwierzęta':'Choose pets','Widoczne':'Visible','Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.':'GPS tracker or cat flap, shown on the People tab like a household member. Without a choice: pet trackers found in HA.','osoba':'person','osób':'people','Bateria telefonu':'Phone battery','Ładuje się':'Charging','od {t}':'since {t}','Brak czujnika lokalizacji':'No location sensor','W domu: {n}':'At home: {n}','Poza domem: {n}':'Away: {n}','Włącz w aplikacji HA: {s}':'Enable in the HA app: {s}','Brak osób w Home Assistant.':'No people in Home Assistant.',
   'Czas trwania':'Duration',
   'Program':'Programme','Wybierz program':'Choose a programme','Włącz zdalny start na urządzeniu, aby uruchomić program z Aury.':'Turn on remote start on the appliance to start a programme from Aura.',
   'Ekspres do kawy':'Coffee machine','Piekarnik':'Oven','Kawa gotowa':'Coffee is ready','Pieczenie zakończone':'Baking finished',
@@ -1514,6 +1518,8 @@ const APPLIANCE_LEFT_KEYS = /^(remaining_program_time|remaining_time|time_remain
 const APPLIANCE_START_KEYS = /^(start_time|program_start_time|delayed_start_time|reserve_time)$/;
 const APPLIANCE_TOTAL_KEYS = /^(program_duration|duration|total_time|estimated_program_time|elapsed_time|elapsed_program_time)$/;
 const toggleDomains = new Set(['light','switch','fan','input_boolean']);
+// integracje z lokalizatorami i klapkami dla zwierząt: bez wyboru w Ustawieniach Aura pokazuje ich zwierzęta na zakładce Osoby
+const PET_PLATFORMS = ['tractive','surepetcare','weenect'];
 const oid = row => row.id.split('.').slice(1).join('.');
 const isLightName = row => { const t = fold(`${row.name} ${oid(row)}`); return /light|swiatl|oswietl|lamp|(^|[\s_.\-])led([\s_.\-]|$)|sufit|kinkiet|zarowk|bulb|ceiling|zyrandol/.test(t) && !/standby|status|indicator|wskaznik|kontrolk|do not disturb|child lock/.test(t) && !notLight(row); };
 // gniazdko: klasa „outlet” w HA albo nazwa (plug, socket, gniazdko…), ale nie przełącznik ustawień urządzenia
@@ -1555,7 +1561,7 @@ const PREF_CLEAN = {
     : id === 'ev' ? (v === false ? v : Array.isArray(v) && v.length <= 10 && v.every(x=>isObj(x) && ['soc','power','range','charging'].every(k=>x[k] == null || typeof x[k] === 'string' && ENTITY_REF.test(x[k])) && (x.name == null || typeof x.name === 'string' && x.name.length <= 60)) ? v : undefined)
     : prim(v) ? v : undefined,
   // ustawienia z menu zamiast YAML: domownicy, kalendarze, kosze, czujnik na zewnątrz, pokoje na Domu, szybkie akcje
-  ui:(id,v)=>['people','calendars','quick','todo_lists'].includes(id) ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && ENTITY_REF.test(x)) ? v : undefined)
+  ui:(id,v)=>['people','pets','calendars','quick','todo_lists'].includes(id) ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && ENTITY_REF.test(x)) ? v : undefined)
     : id === 'home_rooms' ? (Array.isArray(v) && v.length <= 60 && v.every(x=>typeof x === 'string' && x.length <= 64) ? v : undefined)
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
@@ -2795,6 +2801,8 @@ class AuraDomu extends HTMLElement {
         return {title:`${T('Ikona')}: ${entLabelOf(ent)}`,value:U.quick_icons?.[ent] || '',options:[['',T('Automatycznie')],...QUICK_ICONS.map(([g,l])=>[g,T(l)])]};
       }
       if (id === 'people') return multi('Domownicy',ents(r=>r.domain === 'person').map(r=>[r.id,this.labelFor(r)]));
+      if (id === 'pets') return multi('Zwierzęta',ents(r=>['device_tracker','person'].includes(r.domain) || r.domain === 'binary_sensor' && r.attrs.device_class === 'presence')
+        .map(r=>[r.id,`${this.labelFor(r)} · ${r.domain === 'binary_sensor' ? (r.state === 'on' ? T('W domu') : r.state === 'off' ? T('Na zewnątrz') : T('Brak odczytu')) : this.personWhere(r)}`]),10);
       if (id === 'calendars') return multi('Kalendarze',ents(r=>r.domain === 'calendar').map(r=>[r.id,this.labelFor(r)]));
       if (id === 'todo_lists') return multi('Listy zakupów',ents(r=>r.domain === 'todo').map(r=>[r.id,this.labelFor(r)]),10);
       if (id === 'quick') return multi('Szybkie akcje',ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)).map(r=>[r.id,`${this.labelFor(r)} · ${this.displayText(r.roomName)}`]),12);
@@ -4284,7 +4292,7 @@ class AuraDomu extends HTMLElement {
       case 'f1': return Boolean(this.row(this.f1E().next));
       case 'football': return this.footballTeams().length > 0;
       case 'security': return Boolean(this.securityConfig());
-      case 'persons': return this.personCards().length > 0;
+      case 'persons': return this.personCards().length > 0 || this.petCards().length > 0;
       case 'energy': return Boolean(this.config?.energy_page || this.config?.energy || this.config?.power_entity || this.energySources() || this.evList().length || this.energyExtras().gas.length || this.energyExtras().devices.length);
       default: return true;
     }
@@ -4654,7 +4662,8 @@ class AuraDomu extends HTMLElement {
     const S = this._hass?.states || {};
     // wybór w Ustawieniach (np. bez konta technicznego) ma pierwszeństwo przed YAML i automatem
     const ids = own.length ? own : Array.isArray(P) ? listOf(P).map(x=>x.entity) : Object.keys(S).filter(id=>id.startsWith('person.')).sort();
-    return ids.map(id=>this.row(id)).filter(r=>r && !r.hidden);
+    const pets = this.petIds();
+    return ids.filter(id=>!pets.has(id)).map(id=>this.row(id)).filter(r=>r && !r.hidden);
   }
   personTile(row) {
     const pic = safePic(row.attrs.entity_picture), home = row.state === 'home', name = this.labelFor(row);
@@ -4805,7 +4814,82 @@ class AuraDomu extends HTMLElement {
     const names = group => group.length > 3 ? `${group.slice(0,2).map(p=>p.name).join(', ')} +${group.length - 2}` : group.map(p=>p.name).join(', ');
     const home = list.filter(p=>p.row.state === 'home'), away = list.filter(p=>p.row.state !== 'home');
     this.renderPageScene('persons','Osoby',T('W domu {n}/{m}',{n:athome,m:list.length}),'',mode === 'auto' ? [['home',home.length ? T('W domu: {n}',{n:names(home)}) : ''],['pin',away.length ? T('Poza domem: {n}',{n:names(away)}) : '','away']] : [],athome > 0);
-    this.setHTML('#persons-body',list.length ? `<div class="cards person-cards">${list.map(p=>this.personCard(p)).join('')}</div>` : `<p class="empty">${T('Brak osób w Home Assistant.')}</p>`);
+    const pets = this.petCards();
+    const petBlock = pets.length ? this.block('Zwierzęta','paw',`<div class="cards person-cards pet-cards">${pets.map(p=>this.petCard(p)).join('')}</div>`) : '';
+    this.setHTML('#persons-body',list.length || pets.length ? `${list.length ? `<div class="cards person-cards">${list.map(p=>this.personCard(p)).join('')}</div>` : ''}${petBlock}` : `<p class="empty">${T('Brak osób w Home Assistant.')}</p>`);
+  }
+  /* ---------- zwierzęta na zakładce Osoby: lokalizator GPS albo klapka, tak jak osoba ---------- */
+  // `pets: [{entity, name, picture, battery}]` albo lista encji; `pets: false` wyłącza. Wybór w Ustawieniach ma pierwszeństwo.
+  // Bez wyboru: lokalizatory i klapki z integracji dla zwierząt (PET_PLATFORMS). Bez nich sekcja się nie pokazuje.
+  petItems() {
+    const P = this.config?.pets, U = this.uiPrefs();
+    if (P === false || U.pets_hidden === true) return [];
+    const yaml = (Array.isArray(P) ? P : []).map(x=>typeof x === 'string' ? {entity:x} : x).filter(x=>isObj(x) && typeof x.entity === 'string');
+    const own = strList(U.pets);
+    if (own.length) return own.map(entity=>({...(yaml.find(y=>y.entity === entity) || {}),entity}));
+    if (yaml.length) return yaml;
+    const R = this._hass?.entities || {}, S = this._hass?.states || {};
+    return Object.values(R).filter(e=>PET_PLATFORMS.includes(e?.platform) && !e.disabled_by && !e.hidden_by && S[e.entity_id]
+      && (e.entity_id.startsWith('device_tracker.') || e.entity_id.startsWith('binary_sensor.') && S[e.entity_id].attributes?.device_class === 'presence'))
+      .map(e=>e.entity_id).sort().map(entity=>({entity}));
+  }
+  petIds() {
+    const P = this.config?.pets;
+    return new Set([...strList(this.uiPrefs().pets),...(Array.isArray(P) ? P : []).map(x=>typeof x === 'string' ? x : x?.entity)].filter(id=>typeof id === 'string' && id.startsWith('person.')));
+  }
+  petCards() {
+    return this.memo('petCards',()=>this.petItems().map(item=>this.petInfo(item)).filter(Boolean));
+  }
+  petInfo(item) {
+    const row = this.row(item.entity);
+    if (!row || row.hidden && !Array.isArray(this.config?.pets) && !strList(this.uiPrefs().pets).includes(row.id)) return null;
+    const R = this._hass?.entities || {}, S = this._hass?.states || {};
+    const tracker = row.domain === 'device_tracker' ? row.id : row.domain === 'person' ? this.personPhone(row).tracker : '';
+    // bateria lokalizatora: czujnik baterii tego samego urządzenia, a bez niego atrybut battery_level
+    const dev = R[row.id]?.device_id || R[tracker]?.device_id;
+    const autoBat = dev ? Object.values(R).find(e=>e?.device_id === dev && typeof e.entity_id === 'string' && e.entity_id.startsWith('sensor.') && !e.disabled_by && S[e.entity_id]?.attributes?.device_class === 'battery')?.entity_id || '' : '';
+    const battery = item.battery === false ? '' : typeof item.battery === 'string' ? item.battery : autoBat;
+    // „Minka Tracker” → „Minka”: nazwa zwierzęcia bez słowa lokalizatora na końcu
+    const full = this.displayText(row.attrs.friendly_name || this.labelFor(row));
+    const short = String(full).replace(/\s+(tracker|gps|lokalizator|location|standort|ortung)$/i,'').trim() || full;
+    const name = typeof item.name === 'string' && item.name ? this.displayText(item.name) : row.alias ? this.displayText(row.alias) : short;
+    return {row,item,name,battery,tracker,picture:safePic(typeof item.picture === 'string' ? item.picture : row.attrs.entity_picture)};
+  }
+  petHome(p) {
+    const {row} = p;
+    return row.domain === 'binary_sensor' ? row.state === 'on' : row.state === 'home';
+  }
+  petWhere(p) {
+    const {row} = p;
+    if (row.domain !== 'binary_sensor') return this.personWhere(row);
+    return !available(row) ? T('Brak odczytu') : row.state === 'on' ? T('W domu') : T('Na zewnątrz');
+  }
+  petBattery(p) {
+    if (p.item.battery === false) return null;
+    const b = this.row(p.battery);
+    if (b && available(b) && Number.isFinite(Number(b.state))) return {pct:Math.round(Number(b.state)),id:b.id};
+    const t = this.row(p.tracker || p.row.id), raw = t?.attrs?.battery_level ?? t?.attrs?.battery, v = Number(raw);
+    return t && raw !== '' && raw != null && Number.isFinite(v) ? {pct:Math.round(v),id:t.id} : null;
+  }
+  petCard(p) {
+    const {row} = p, home = this.petHome(p), id = escapeHTML(row.id);
+    const ava = p.picture ? `<img src="${escapeHTML(p.picture)}" alt="" loading="lazy" onerror="this.remove()">` : icon('paw');
+    // od kiedy: dla zwierzęcia zawsze (np. kot „Na zewnątrz od 14:20”)
+    const since = available(row) ? this.personSince(row) : '';
+    const head = `<button class="person-head" data-act="details" data-id="${id}" title="${id}"><span class="entity-icon person-ava pet-ava">${ava}</span><span class="person-txt"><span class="person-name">${escapeHTML(p.name)}</span></span></button>`;
+    const lines = [];
+    const bat = this.petBattery(p);
+    if (bat) {
+      // lokalizator na obroży trzeba naładować albo wymienić baterię: ostrzeżenie już od 20 %
+      const pct = Math.max(0,Math.min(100,bat.pct)), level = pct <= 20 ? 'low' : pct <= 35 ? 'mid' : 'ok';
+      lines.push(`<button class="person-line" data-act="details" data-id="${escapeHTML(bat.id)}" data-warn="${level === 'low'}" title="${escapeHTML(bat.id)}">${icon('battery')}<span class="pl-txt"><b>${escapeHTML(T('Bateria lokalizatora'))} · ${escapeHTML(format(pct,'%'))}</b>${level === 'low' ? `<small>${escapeHTML(T('Naładuj albo wymień baterię'))}</small>` : ''}<span class="person-bar" data-level="${level}"><i style="width:${pct}%"></i></span></span></button>`);
+    }
+    // mapa: okno HA lokalizatora (albo osoby) pokazuje, gdzie jest zwierzę
+    const gps = this.row(p.tracker) || row;
+    if (Number.isFinite(Number(gps.attrs.latitude)) && Number.isFinite(Number(gps.attrs.longitude)) && gps.attrs.latitude !== '' && gps.attrs.latitude != null) {
+      lines.push(`<button class="person-line" data-act="details" data-id="${escapeHTML(gps.id)}" title="${escapeHTML(gps.id)}">${icon('pin')}<span class="pl-txt"><b>${escapeHTML(T('Pokaż na mapie'))}</b><small>${escapeHTML(this.petWhere(p))}</small></span></button>`);
+    }
+    return `<article class="tile person-card pet-card${home ? ' active' : ''}" data-away="${!home}"><span class="label">${icon('paw')}${escapeHTML([this.petWhere(p),since].filter(Boolean).join(' '))}</span><div class="card-body">${head}${lines.length ? `<div class="person-lines">${lines.join('')}</div>` : ''}</div></article>`;
   }
   // rolety w pokojach (bez bram i drzwi garażowych): średnie otwarcie i przyciski dla wszystkich
   // tylko pewne rolety; bramy, drzwi, markizy, okna i urządzenia nierozpoznane nigdy nie są sterowane razem z nimi
@@ -7379,6 +7463,7 @@ class AuraDomu extends HTMLElement {
       ${line('Pokoje na Domu',strList(U.home_rooms).length ? '' : T('Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.'),`<div class="card-list">${ordered('home_rooms',roomLabel)}</div>${pickBtn('home_rooms',strList(U.home_rooms).length ? T('Edytuj') : T('Wybierz pokoje'))}`)}
       ${line('Listy zakupów',names(strList(U.todo_lists),entLabel,'Wszystkie listy z Home Assistant'),pickBtn('todo_lists',T('Wybierz listy')))}
       ${line('Domownicy',names(strList(U.people),entLabel,'Wszystkie osoby z Home Assistant'),pickBtn('people',T('Wybierz osoby')))}
+      ${line('Zwierzęta',T('Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.'),`${pickBtn('pets',strList(U.pets).length ? names(strList(U.pets),entLabel,'') : T('Wybierz zwierzęta'))}<div class="modes">${[[false,'Widoczne'],[true,'Ukryte']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="pets_hidden" data-val="${v}" aria-pressed="${(U.pets_hidden === true) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
       ${line('Adres na zakładce Osoby',T('Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.'),`<div class="modes">${[[false,'Ukryty'],[true,'Widoczny']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="persons_address" data-val="${v}" aria-pressed="${this.personAddressOn({}) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
       ${line('Kalendarze',names(strList(U.calendars),entLabel,'Wszystkie kalendarze'),pickBtn('calendars',T('Wybierz kalendarze')))}
       ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}
@@ -7872,7 +7957,7 @@ class AuraDomu extends HTMLElement {
     }
     if (['card-up','card-down','card-toggle'].includes(act)) this.editCards(act,button.dataset.val);
     if (act === 'cal-hide-save') { const v = String(this.$('.cal-hide')?.value || '').trim().slice(0,200); this.setPrefs(q=>{ if (v) q.ui.cal_hide = v; else delete q.ui.cal_hide; }); this.toast(T('Zapisano')); }
-    if (act === 'ui-flag' && ['persons_address'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'ui-flag' && ['persons_address','pets_hidden'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if (act === 'ui-move' || act === 'ui-del') this.setPrefs(q=>{
       const key = button.dataset.key, list = strList(q.ui[key]), i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;

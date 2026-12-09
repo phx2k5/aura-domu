@@ -1171,6 +1171,13 @@
     "Własne źródło (zaawansowane)": "แหล่งข้อมูลกำหนดเอง (ขั้นสูง)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "ฟุตบอลแสดงครบ: แมตช์ สกอร์ ตารางคะแนน และฟอร์ม กีฬาอื่นแสดงแมตช์ถัดไปและสกอร์",
     "Czujniki drzwi": "ประตู",
-    "Drzwi i okna": "ประตูและหน้าต่าง"
+    "Drzwi i okna": "ประตูและหน้าต่าง",
+    "Zwierzęta": "สัตว์เลี้ยง",
+    "Bateria lokalizatora": "แบตเตอรี่ตัวติดตาม",
+    "Naładuj albo wymień baterię": "ชาร์จหรือเปลี่ยนแบตเตอรี่",
+    "Pokaż na mapie": "แสดงบนแผนที่",
+    "Wybierz zwierzęta": "เลือกสัตว์เลี้ยง",
+    "Widoczne": "แสดง",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "ตัวติดตาม GPS หรือประตูแมว แสดงในแท็บบุคคลเหมือนสมาชิกในบ้าน หากไม่เลือก: ตัวติดตามสัตว์เลี้ยงที่พบใน HA"
   }
 }

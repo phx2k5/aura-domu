@@ -1172,6 +1172,13 @@
     "Ogień": "Oheň",
     "Gotowanie": "Varenie",
     "Kąpiel": "Kúpeľ",
-    "Pranie": "Pranie"
+    "Pranie": "Pranie",
+    "Zwierzęta": "Zvieratá",
+    "Bateria lokalizatora": "Batéria lokátora",
+    "Naładuj albo wymień baterię": "Nabite alebo vymeňte batériu",
+    "Pokaż na mapie": "Zobraziť na mape",
+    "Wybierz zwierzęta": "Vybrať zvieratá",
+    "Widoczne": "Zobrazené",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS lokátor alebo dvierka pre mačku, zobrazené na karte Osoby ako člen domácnosti. Bez výberu: lokátory zvierat nájdené v HA."
   }
 }
