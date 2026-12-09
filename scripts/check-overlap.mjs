@@ -83,7 +83,7 @@ function findOverlaps() {
     if (kind === 'drawing') { const rs = [...e.querySelectorAll('path,line,rect,circle,ellipse,polyline,polygon')].map(c => box(c.getBoundingClientRect())).filter(ok); if (rs.length) parts = [cut(clip, union(rs))]; }
     if (parts.length) items.push({e, kind, parts});
   }
-  const name = e => `${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).join('.') : ''} "${(e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40)}"`;
+  const name = e => `${e.tagName.toLowerCase()}${(e.getAttribute('class') || '').trim() ? '.' + e.getAttribute('class').trim().split(/\s+/).join('.') : ''} "${(e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40)}"`;
   for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
     const A = items[i], B = items[j];
     if (A.kind === 'drawing' && B.kind === 'drawing' || A.e.contains(B.e) || B.e.contains(A.e)) continue;
@@ -116,6 +116,8 @@ for (const lang of langs) for (const theme of themes) for (const [w, h] of sizes
     await page.waitForFunction(() => window.auraDemo?.el?.shadowRoot?.querySelector('.tile'), null, {timeout: 15000}).catch(() => {});
     await page.waitForTimeout(900);
     if (names) { await page.evaluate(longNames); await page.waitForTimeout(700); }
+    // let the card finish its render and the layout pass after it (fitting the drawings runs in the next frame)
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 150)))));
     const hits = await page.evaluate(findOverlaps);
     checked++;
     if (!hits.length) continue;
