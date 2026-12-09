@@ -7219,7 +7219,7 @@ class AuraDomu extends HTMLElement {
     const teams = this.footballTeams(), mixed = teams.some(r=>!this.fbSoccer(r)), record = typeof row.attrs.team_record === 'string' && row.attrs.team_record.trim() ? row.attrs.team_record.trim() : '';
     const chip = (g,t) => `<span class="state-chip">${icon(g)}${escapeHTML(t)}</span>`;
     const mine = table.find(x=>[m.team.name,row.attrs.team_long_name,m.team.abbr].some(n=>n && (fold(x.name) === fold(n) || x.abbr === m.team.abbr)));
-    const playedNow = Number(mine?.played), round = [row.attrs.round,this.footballTableRow()?.attrs.round,this.soccerLiveFor(row)?.attrs.next_match_week].find(v=>v != null && v !== '' && !isObj(v)) ?? (Number.isFinite(playedNow) && playedNow > 0 && m.st === 'PRE' ? playedNow + 1 : null);
+    const playedNow = Number(mine?.played), round = !soccer ? null : [row.attrs.round,this.footballTableRow()?.attrs.round,this.soccerLiveFor(row)?.attrs.next_match_week].find(v=>v != null && v !== '' && !isObj(v)) ?? (Number.isFinite(playedNow) && playedNow > 0 && m.st === 'PRE' ? playedNow + 1 : null);
     this.setHTML('#football-pills',[mixed && chip(prof.glyph,T(prof.name)),m.leagueName && chip('calendar',m.leagueName),record && !spoil && chip('chart',T('Bilans {r}',{r:record})),round != null && chip('trophy',T('Kolejka {n}',{n:round})),chip('star',T('Ulubione: {n}',{n:m.team.name}))].filter(Boolean).join(''));
     const tile = (g,title,meta,body,cls = '') => `<article class="tile fb-card${cls ? ` ${cls}` : ''}"><span class="label">${icon(g)}<span class="fb-title-t">${escapeHTML(title)}</span>${meta ? `<small class="fb-meta">${escapeHTML(meta)}</small>` : ''}</span><div class="card-body">${body}</div></article>`;
     const muted = x => `<p class="note-line">${escapeHTML(T(x))}</p>`;
@@ -7234,7 +7234,7 @@ class AuraDomu extends HTMLElement {
     else { label = T('Brak zaplanowanego meczu'); mid = '<b class="fb-big">–</b>'; }
     const vs = m.opp.name ? `<div class="fb-vs">${team(left,64)}<div class="fb-mid">${mid}</div>${team(right,64)}</div>` : `<div class="fb-vs one">${team(m.team,64)}</div>`;
     const sub = [m.venue,m.home === 'home' ? T('u siebie') : m.home === 'away' ? T('na wyjeździe') : ''].filter(Boolean).join(' · ');
-    const top = `<div class="f1-hero sizeable-hero fb-hero"><div class="f1-copy"><span class="label fb-hero-label">${icon('calendar')}${escapeHTML(label)}</span>${badge}<span class="f1-name fb-title">${escapeHTML(m.opp.name ? `${left.name} – ${right.name}` : m.team.name)}</span>${vs}${extra}${sub ? `<span class="f1-sub">${escapeHTML(sub)}</span>` : ''}</div>${(SCENE_IMG.football ? `<div class="f1-art fb-art">${sceneImg('football')}</div>` : footballScene(live))}</div>`;
+    const top = `<div class="f1-hero sizeable-hero fb-hero"><div class="f1-copy"><span class="label fb-hero-label">${icon('calendar')}${escapeHTML(label)}</span>${badge}<span class="f1-name fb-title">${escapeHTML(m.opp.name ? `${left.name} – ${right.name}` : m.team.name)}</span>${vs}${extra}${sub ? `<span class="f1-sub">${escapeHTML(sub)}</span>` : ''}</div>${!soccer ? '' : (SCENE_IMG.football ? `<div class="f1-art fb-art">${sceneImg('football')}</div>` : footballScene(live))}</div>`;
     // ostatni wynik i kolejny mecz (dwie mniejsze karty)
     const known = new Map();
     const sl = this.soccerLiveFor(row);
