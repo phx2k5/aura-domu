@@ -238,6 +238,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .tile small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
 .tile-art{position:absolute;right:0;bottom:0;width:134px;height:94px;color:var(--symbol);opacity:.48;z-index:-1;mask-image:linear-gradient(120deg,transparent 3%,#000 53%);transition:transform .45s,opacity .25s;pointer-events:none}
 .tile:hover .tile-art{transform:translate(-3px,-3px) scale(1.06);opacity:.75}
+.tile-art{scale:var(--art-k,1);transform-origin:100% 100%}.tile-art[data-fit=off]{display:none}
 .tile:hover .drawing{stroke-dasharray:1;animation:ink .7s ease both}
 .tile.active .tile-art{color:var(--hot);opacity:.8}
 .tile[data-card="bins"] .tile-art{width:112px;opacity:.38}
@@ -410,12 +411,13 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .media-card{display:grid;gap:10px;min-width:0;padding:14px 14px 12px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm)}
 .media-card[data-playing=true]{background:linear-gradient(90deg,var(--wash),transparent 70%),var(--convex)}
 .media-card[data-playing=true] .entity-icon{color:var(--accent)}
-.media-head{display:flex;align-items:flex-start;gap:10px;min-width:0}
-.media-text{flex:1;min-width:0;display:grid;justify-items:start}
+.media-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;min-width:0}
+.media-text{flex:1 1 150px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
+.media-text .entity-name{max-width:100%;overflow-wrap:anywhere}
 .media-text .entity-state{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.media-kind{margin-top:4px;padding:3px 9px;border-radius:999px;font-size:11px;color:var(--muted);background:var(--concave);box-shadow:var(--sunken-sm)}
+.media-kind{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px;padding:3px 9px;border-radius:999px;font-size:11px;color:var(--muted);background:var(--concave);box-shadow:var(--sunken-sm)}
 .media-kind b{font-weight:500;color:var(--ink)}
-.media-pin{flex:none}
+.media-pin{flex:none;margin-left:auto}
 .media-pin[aria-pressed=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm)}
 .media-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .media-ctl .round{width:38px;height:38px}
@@ -730,7 +732,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .fb-hero .fb-title{display:none}
 .fb-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:16px;width:100%;max-width:440px}
 .fb-vs.one{grid-template-columns:auto;justify-items:start}
-.fb-team{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;text-align:center;min-width:0;overflow-wrap:break-word;hyphens:auto}
+.fb-team{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;text-align:center;min-width:0;max-width:100%;overflow-wrap:break-word;hyphens:auto}
 .fb-mid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;align-self:center}.fb-mid small{color:var(--muted);font-size:13px}
 .fb-big{font-size:clamp(32px,4.6vw,48px);font-weight:500;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fb-cd{margin-top:0}.fb-cd b{font-weight:550}
@@ -767,7 +769,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 [data-hero-size="small"] .sizeable-hero .fb-vs{max-width:320px}[data-hero-size="small"] .sizeable-hero .fb-shield{width:44px}
  @media(max-width:950px){.f1-hero.fb-hero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.fb-hero .f1-art{align-self:start;padding:34px 10px 0 0}}
 @media(max-width:480px){.f1-hero.fb-hero{grid-template-columns:minmax(0,1fr) 44%}.fb-hero .f1-copy{padding:18px 0 18px 16px;gap:12px}.fb-hero .f1-art{padding:38px 4px 0 0;margin-left:-14px}
-  .fb-vs{gap:6px}.fb-team{font-size:13px;gap:6px}.fb-team .fb-shield{width:46px}.fb-big{font-size:30px}.fb-mid small{font-size:12px}
+  .fb-vs{gap:6px}.fb-hero .fb-vs:not(.one){grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}.fb-hero .fb-vs:not(.one) .fb-mid{grid-row:2;grid-column:1/-1}.fb-team{font-size:13px;gap:6px}.fb-team .fb-shield{width:46px}.fb-big{font-size:30px}.fb-mid small{font-size:12px}
   .fb-cd{gap:6px}.fb-cd div{min-width:48px;padding:6px 4px}.fb-cd b{font-size:20px}
   .fb-grid{gap:10px}.fb-card{padding:13px 12px 14px}.fb-card .label{font-size:12px;gap:6px}.fb-card .label svg{width:15px;height:15px}.fb-card .fb-meta{font-size:11px}
   .fb-pair{gap:3px}.fb-pair .fb-team{font-size:11px;gap:5px}.fb-pair .fb-shield{width:32px}.fb-pair-mid{font-size:19px}
@@ -2367,7 +2369,7 @@ class AuraDomu extends HTMLElement {
     this.onResize ||= () => {
       const nav = this.$('.nav');
       if (nav.clientWidth !== this.navWidth) this.revealTab();
-      clearTimeout(this.topTimer); this.topTimer = setTimeout(()=>{ this.observeTop(); this.fitHome(true); this.placeRing(); },250);
+      clearTimeout(this.topTimer); this.topTimer = setTimeout(()=>{ this.observeTop(); this.fitHome(true); this.placeRing(); this.fitArt(); },250);
     };
     window.addEventListener('resize',this.onResize);
     this.darkQuery.addEventListener?.('change',this.onScheme);
@@ -2483,6 +2485,45 @@ class AuraDomu extends HTMLElement {
     if (z === 1) this.root.style.removeProperty('--aura-zoom'); else this.root.style.setProperty('--aura-zoom',String(z));
     this.revealedTab = null;
     this.observeTop();
+  }
+  // Rysunek (tile-art) w rogu kafelka nie może leżeć pod przyciskami, chipami ani tekstem.
+  // Gdy brakuje miejsca (wąski kafelek, długie teksty, kilka chipów), rysunek maleje, a w ostateczności znika.
+  fitArt() {
+    if (!this.root || !this.isConnected) return;
+    this.artFit ||= new WeakMap();
+    const box = rects => rects.reduce((a,c)=>c.width || c.height ? {l:Math.min(a.l,c.left),t:Math.min(a.t,c.top),r:Math.max(a.r,c.right),b:Math.max(a.b,c.bottom)} : a,{l:1e9,t:1e9,r:-1e9,b:-1e9});
+    const range = document.createRange();
+    for (const art of this.shadowRoot.querySelectorAll('.tile > .tile-art')) {
+      const tile = art.parentElement;
+      if (!tile.offsetParent) continue;
+      const key = `${tile.clientWidth}x${tile.clientHeight}|${tile.className}|${tile.textContent}`;
+      if (this.artFit.get(art) === key) continue;
+      art.removeAttribute('data-fit'); art.style.removeProperty('--art-k');
+      // treść kafelka: przyciski i chipy całym polem, tekst tylko tam, gdzie naprawdę stoją litery
+      const parts = [];
+      const ctl = 'button,.mini,.tag,.state-chip,input,select,a[href]';
+      const inCtl = el => { const c = el.parentElement?.closest(ctl); return Boolean(c && c !== tile && tile.contains(c)); };
+      for (const el of tile.querySelectorAll('*')) {
+        if (art.contains(el) || el.closest('svg') && el.tagName.toLowerCase() !== 'svg' || el.matches('.room-hit')) continue;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height || inCtl(el)) continue;
+        if (el.matches(ctl) || el.tagName.toLowerCase() === 'svg') { parts.push(r); continue; }
+        if ([...el.childNodes].some(n=>n.nodeType === 3 && n.textContent.trim())) {
+          for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { range.selectNodeContents(n); parts.push(...range.getClientRects()); }
+        }
+      }
+      const drawn = () => box([...art.querySelectorAll('path,line,rect,circle,ellipse,polyline,polygon')].map(c=>c.getBoundingClientRect()));
+      const hits = () => { const d = drawn(), m = 3; return parts.some(r=>r.width && r.height && r.left < d.r + m && r.right > d.l - m && r.top < d.b + m && r.bottom > d.t - m); };
+      let fit = false;
+      for (const k of [1,.85,.7,.55]) {
+        if (k < 1) art.style.setProperty('--art-k',String(k));
+        if (!hits()) { fit = true; break; }
+      }
+      if (!fit) { art.style.removeProperty('--art-k'); art.setAttribute('data-fit','off'); }
+      this.artFit.set(art,key);
+    }
+    // po wczytaniu czcionki teksty mają inną szerokość: liczymy jeszcze raz
+    if (!this.artFonts && document.fonts) { this.artFonts = true; const again = ()=>{ this.artFit = null; this.fitArt(); }; document.fonts.ready?.then(again); document.fonts.addEventListener?.('loadingdone',again); }
   }
   // Wysokość górnej części Domu. Liczona z wysokości pozostałych elementów (nie z niej samej), więc układ nie skacze.
   // Najpierw próbujemy zmieścić wszystkie karty „Teraz”, potem chociaż pierwszy rząd. `force` = zmierz mimo braku zmian.
@@ -4855,6 +4896,7 @@ class AuraDomu extends HTMLElement {
     this.shadowRoot.querySelectorAll('[data-act="covers"]').forEach(b=>b.classList.toggle('arm',this.lockArm === `covers:${b.dataset.cmd}`));
     if (this.playEnter) { this.playEnter = false; this.playSectionEnter(page); }
     if (this.idle) this.shadowRoot.querySelectorAll('svg').forEach(svg=>{ try { svg.pauseAnimations?.(); } catch {} });
+    cancelAnimationFrame(this.artFrame); this.artFrame = requestAnimationFrame(()=>this.fitArt());
   }
 
   // czy w poziomym pasku coś jest schowane z lewej / prawej (strzałki na komputerze)
