@@ -1245,6 +1245,22 @@
     "Klimatyzacja w domu": "Klimaanlage im Haushalt",
     "Jest": "Vorhanden",
     "Uruchom ponownie": "Erneut starten",
-    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Fragt nach Wohnart und Klimaanlage. Gespeichert in deinem HA-Konto."
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Fragt nach Wohnart und Klimaanlage. Gespeichert in deinem HA-Konto.",
+    "Komunikaty": "Hinweise",
+    "Komunikaty na Domu": "Hinweise auf Zuhause",
+    "Komunikaty Home Assistanta": "Meldungen von Home Assistant",
+    "Komunikat Home Assistanta": "Meldung von Home Assistant",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "Zum Beispiel ein neues Gerät oder ein fehlgeschlagener Login. × entfernt die Meldung auch in HA.",
+    "Długo otwarte okna i drzwi": "Lange offene Fenster und Türen",
+    "Po {n} min otwarcia": "Nach {n} Min. offen",
+    "Koniec programu AGD": "Haushaltsgerät fertig",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Waschmaschine, Trockner, Spülmaschine, Kaffeemaschine, Backofen",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Die Leiste über „Jetzt“ zeigt nur, was Aufmerksamkeit braucht, und verschwindet, wenn nichts ansteht. Gespeichert: dein HA-Konto.",
+    "Własne komunikaty": "Eigene Hinweise",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "Ein Sensor oder Helfer aus HA, zum Beispiel „Post im Briefkasten“. Der Hinweis erscheint, solange er eingeschaltet ist.",
+    "od {n} min": "seit {n} Min.",
+    "od {n} godz.": "seit {n} Std.",
+    "Usuń komunikat: {n}": "Meldung entfernen: {n}",
+    "Nie udało się usunąć komunikatu.": "Die Meldung konnte nicht entfernt werden."
   }
 }
