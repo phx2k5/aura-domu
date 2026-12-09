@@ -1897,7 +1897,18 @@ const EV_CAR = 'data:image/webp;base64,UklGRiS4AABXRUJQVlA4IBi4AACQqAKdASp0BOoBP
 const f1Scene = () => `<div class="f1-art"><img src="${F1_CAR}" alt="" draggable="false"></div>`;
 /* kosze: kolory z nazw wydarzeń kalendarza (Waste Collection Schedule), tak jak w Home Pulse */
 const BIN_KIND = [[/black|czarn/i,'czarny','#26272b'],[/brown|brąz|braz/i,'brązowy','#9a5a28'],[/green|zielon/i,'zielony','#2f8a45'],[/blue|niebiesk/i,'niebieski','#2f6fd0'],[/yellow|żółt|zolt/i,'żółty','#e0b21b'],[/gr[ae]y|szar/i,'szary','#8a8a8a'],[/purple|fiolet/i,'fioletowy','#7a4fb0'],[/red|czerwon/i,'czerwony','#c0392b']];
-const BIN_BY_NAME = [[/recycl|recykl/i,'recykling','#2f8a45'],[/garden|green waste|ogrod/i,'odpady ogrodowe','#9a5a28'],[/food|bio|kitchen|spożyw/i,'odpady spożywcze','#6d7d2a'],[/metal|plasti|tworzyw/i,'metale i tworzywa','#e0b21b'],[/glass|szkł/i,'szkło','#2a8a86'],[/paper|card|papier/i,'papier','#2f6fd0'],[/general|refuse|rubbish|residual|landfill|household|zmiesz/i,'odpady zmieszane','#26272b']];
+/* Waste type names from Waste Collection Schedule and similar sources, in the card's languages and nearby ones (Nordic, Dutch). First match wins. */
+const BIN_BY_NAME = [
+  [/recycl|recykl|recicl|riciclab/i,'recykling','#2f8a45'],
+  [/^\W*(?:glas|szkł|sklo|vetro|verre|sticl)/i,'szkło','#2a8a86'],
+  [/\bgft\b|groente/i,'odpady spożywcze','#6d7d2a'],
+  [/garden|green waste|ogrod|garten|grünschnitt|gruenschnitt|grüngut|gruengut|tuinafval|snoei|hageavfall|trädgård|tradgard|haveaffald|déchets verts|dechets verts|végétaux|vegetaux|sfalci|potature|zahrad|záhrad/i,'odpady ogrodowe','#9a5a28'],
+  [/food|bio|kitchen|spożyw|speise|küche|kueche|essensrest|matavfall|matrester|madaffald|våtorganisk|vatorganisk|keuken|organi[cqk]|umido|alimentar|kuchyn|kuchyň/i,'odpady spożywcze','#6d7d2a'],
+  [/metal|plast|tworzyw|kunststoff|gelb|verpack|wertstoff|\blvp\b|\bpmd\b|emballage|imballag/i,'metale i tworzywa','#e0b21b'],
+  [/glass|szkł|glas|sklo|vetro|verre|sticl/i,'szkło','#2a8a86'],
+  [/paper|card|papier|papir|papp|\bpap\b|papel|carta|karton|kartong|\bppk\b|papír|hârtie|hartie/i,'papier','#2f6fd0'],
+  [/general|refuse|rubbish|residual|landfill|household|zmiesz|\brest|hausmüll|hausmuell|husholdning|hushåll|hushall|ordures|indifferenziat|secco|směs|smes|zmes|menajer/i,'odpady zmieszane','#26272b']
+];
 const BIN_PRESETS = [[/peterborough/i,{czarny:'odpady zmieszane','brązowy':'odpady ogrodowe',zielony:'recykling'}]];
 const W_ACC = {'poniedziałek':'w poniedziałek','wtorek':'we wtorek','środa':'w środę','czwartek':'w czwartek','piątek':'w piątek','sobota':'w sobotę','niedziela':'w niedzielę'};
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
