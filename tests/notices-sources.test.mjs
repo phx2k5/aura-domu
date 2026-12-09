@@ -19,6 +19,12 @@ const home = () => {
       {id:'sensor.dwd', name:'DWD', state:'1', attrs:{active:[{headline:'Frost', description:'Down to -5 °C', level:3}], items:['ignored']}},
       {id:'sensor.empty', name:'Empty', state:'0', attrs:{notices:[]}},
       {id:'sensor.zahl', name:'Zahl', state:'3'},
+      {id:'sensor.hinweise_startseite', name:'Hinweise Startseite', state:''},
+      {id:'sensor.hinweise_liste', name:'Hinweise Liste', state:'3', attrs:{notices:[
+        {text:'Unwetterwarnung: Sturmböen bis 85 km/h', icon:'mdi:weather-windy', severity:'warning'},
+        {text:'Tor offen', icon:'mdi:gate-open', severity:'warning'},
+        {text:'Wäsche fertig', icon:'mdi:washing-machine'},
+      ]}},
     ],
   });
   hass.states['sensor.gate_text'].last_changed = ago(12);
@@ -51,7 +57,7 @@ test('własne źródła: skrót `notices: [sensor.x]`, lista w atrybucie (teksty
 
 test('własne źródła: stan tekstowy, stan „nic”, lista JSON w stanie, wskazany atrybut, pusta lista', () => {
   let c = card({notices:{entities:['sensor.gate_text','sensor.quiet','sensor.empty']}});
-  assert.deepEqual(plain(own(c).map(n=>[n.title,n.text])), [['Gate','Gate open for 12 min']]);
+  assert.deepEqual(plain(own(c).map(n=>[n.title,n.text])), [['Gate open for 12 min','Gate']]);
   c = card({notices:{entities:[{entity:'sensor.json_state', icon:'bin'}]}});
   assert.deepEqual(plain(own(c).map(n=>[n.title,n.sev,n.glyph])), [['Bins out tonight','','bin'],['Water leak','warn','bin']]);
   c = card({notices:{entities:[{entity:'sensor.dwd', attribute:'active', severity:'warning'}]}});
@@ -84,4 +90,25 @@ test('własne źródła w Ustawieniach: czujnik z listą także przy stanie licz
   assert.ok(!opts.includes('sensor.zahl'));
   c.setPrefs(q=>{ q.ui.notice_entities = ['sensor.my_notices']; });
   assert.equal(own(c).length, 2);
+});
+
+test('własne źródła: czujnik szablonu z tekstem w stanie (pusty = brak) i lista {text, icon, severity}', () => {
+  const c = card({notices:['sensor.hinweise_startseite']});
+  assert.deepEqual(plain(own(c)), []);
+  c._hass.states['sensor.hinweise_startseite'] = {...c._hass.states['sensor.hinweise_startseite'], state:'Tor offen', last_changed:ago(3)};
+  c.invalidate();
+  assert.deepEqual(plain(own(c).map(n=>[n.title,n.text])), [['Tor offen','Hinweise Startseite']]);
+  // długi tekst w stanie: nazwa czujnika jako tytuł, tekst w opisie
+  const long = 'Amtliche Warnung vor Sturmböen: Es treten Sturmböen mit Geschwindigkeiten um 70 km/h auf.';
+  c._hass.states['sensor.hinweise_startseite'] = {...c._hass.states['sensor.hinweise_startseite'], state:long};
+  c.invalidate();
+  assert.deepEqual(plain(own(c).map(n=>[n.title,n.text])), [['Hinweise Startseite',long]]);
+  for (const cfg of [['sensor.hinweise_liste'], {entities:[{entity:'sensor.hinweise_liste'}]}]) {
+    const d = card({notices:cfg});
+    assert.deepEqual(plain(own(d).map(n=>[n.title,n.sev,n.glyph])), [
+      ['Unwetterwarnung: Sturmböen bis 85 km/h','warn','mdi:weather-windy'],
+      ['Tor offen','warn','mdi:gate-open'],
+      ['Wäsche fertig','','mdi:washing-machine'],
+    ]);
+  }
 });

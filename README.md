@@ -265,7 +265,7 @@ Anything you can put in a template can show up in the notices bar, for example w
 
 - An `on`/`off` entity (binary sensor, `input_boolean`, switch) shows while it is on.
 - A sensor with text shows its state, unless the state is empty, `off`, `none`, `ok` or `0`.
-- A sensor with a **list** shows one notice per item. The list is read from the attribute `notices` (also `messages`, `warnings`, `alerts`, `items`), from the attribute you name with `attribute:`, or from a JSON list in the state. An item is a text or `{title, text, severity, icon}`; `message`/`description` work for the text, `level` for the severity.
+- A sensor with a **list** shows one notice per item. The list is read from the attribute `notices` (also `messages`, `warnings`, `alerts`, `items`), from the attribute you name with `attribute:`, or from a JSON list in the state. An item is a text or `{title, text, severity, icon}`; an item with only `text` is fine too, and `message`/`description` work for the text, `level` for the severity.
 - `severity: warning` colours the icon orange, `severity: alert` red and puts the notice first. `icon` is an `mdi:` icon or one of Aura's icons. Both can also be set per entity in YAML.
 - × hides a notice on this account until its content changes.
 

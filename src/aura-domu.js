@@ -4433,7 +4433,9 @@ class AuraDomu extends HTMLElement {
     if (binary ? r.state !== 'on' : NOTICE_QUIET.test(fold(r.state))) return [];
     const at = this.changedAt(r.id), key = `own:${r.id}@${at}`;
     if (seen.has(key)) return [];
-    return [{key,glyph:glyphOf(e.icon,r.attrs.icon) || (base ? 'bell' : 'spark'),title:own || this.labelFor(r),text:binary ? (at ? since(at) : '') : this.stateText(r),at,kind:'own',sev:base,dismiss:true}];
+    // czujnik z tekstem w stanie: krótki tekst jest tytułem (nazwa czujnika pod spodem), długi idzie do opisu
+    const sv = sev(e.severity) || sev(r.attrs.severity), state = binary ? '' : plainNote(this.stateText(r)), short = state.length <= 60;
+    return [{key,glyph:glyphOf(e.icon,r.attrs.icon) || (sv ? 'bell' : 'spark'),title:own || (!binary && short ? state : this.labelFor(r)),text:binary ? (at ? since(at) : '') : own ? state : short ? this.labelFor(r) : state.length > 160 ? `${state.slice(0,157)}…` : state,at,kind:'own',sev:sv,dismiss:true}];
   }
   noticesHTML(list) {
     return list.slice(0,8).map(n=>`<div class="notice" data-kind="${n.kind}"${n.sev ? ` data-sev="${n.sev}"` : ''}><span class="notice-ico">${glyphs[n.glyph] ? icon(n.glyph) : `<ha-icon icon="${escapeHTML(n.glyph)}"></ha-icon>`}</span><span class="notice-txt"><b>${escapeHTML(n.title)}</b>${n.text ? `<small>${escapeHTML(n.text)}</small>` : ''}</span>`
