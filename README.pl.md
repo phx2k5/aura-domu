@@ -43,6 +43,10 @@ Temperatura i wilgotność każdego pokoju i wszystkie termostaty. **Klimatyzacj
 |---|---|
 | ![](docs/screenshots/climate.webp) | ![](docs/screenshots/heating.webp) |
 
+| Ogrzewanie w mieszkaniu (same głowice, bez kotła) |
+|---|
+| ![](docs/screenshots/heating-flat.webp) |
+
 ### Rolety
 Osobna zakładka (pojawia się, gdy dom ma rolety): każda roleta jako rysowane okno z roletą opuszczoną do prawdziwej pozycji, suwak pozycji i ▲ ■ ▼, pogrupowane po pokojach i piętrach, do tego **Otwórz wszystkie / 50% / Zamknij wszystkie**. Bramy i drzwi garażowe zostają na Ochronie, więc „Zamknij wszystkie” nigdy ich nie rusza. Na ekranie Dom pojawia się kafelek **Rolety** obok Świateł, Klimatu, Energii i Ochrony.
 

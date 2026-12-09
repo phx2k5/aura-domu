@@ -43,6 +43,10 @@ Temperature and humidity of every room and all thermostats. **Air conditioners**
 |---|---|
 | ![](docs/screenshots/climate.webp) | ![](docs/screenshots/heating.webp) |
 
+| Heating in a flat (thermostats only, no boiler) |
+|---|
+| ![](docs/screenshots/heating-flat.webp) |
+
 ### Blinds
 A tab of its own (shown when the house has blinds): every blind as a drawn window with the blind lowered to its real position, a position slider and ▲ ■ ▼, grouped by room and floor, plus **Open all / 50% / Close all**. Gates and garage doors stay on Security, so *Close all* never moves them. The Home screen gets a **Blinds** card next to Lights, Climate, Energy and Security.
 
