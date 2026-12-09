@@ -1316,6 +1316,11 @@
     "od {n} min": "da {n} min",
     "od {n} godz.": "da {n} h",
     "Usuń komunikat: {n}": "Elimina notifica: {n}",
-    "Nie udało się usunąć komunikatu.": "Impossibile eliminare la notifica."
+    "Nie udało się usunąć komunikatu.": "Impossibile eliminare la notifica.",
+    "Informacja": "Info",
+    "Ostrzeżenie": "Avviso",
+    "Ważne": "Importante",
+    "Wybrane": "Scelto",
+    "Ważność: {n}": "Importanza: {n}"
   }
 }

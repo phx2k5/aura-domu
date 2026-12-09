@@ -1314,7 +1314,12 @@
     "od {n} min": "de {n} min",
     "od {n} godz.": "de {n} h",
     "Usuń komunikat: {n}": "Șterge notificarea: {n}",
-    "Nie udało się usunąć komunikatu.": "Notificarea nu a putut fi ștearsă."
+    "Nie udało się usunąć komunikatu.": "Notificarea nu a putut fi ștearsă.",
+    "Informacja": "Info",
+    "Ostrzeżenie": "Avertizare",
+    "Ważne": "Important",
+    "Wybrane": "Ales",
+    "Ważność: {n}": "Importanță: {n}"
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

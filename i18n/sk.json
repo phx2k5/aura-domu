@@ -1316,6 +1316,11 @@
     "od {n} min": "{n} min",
     "od {n} godz.": "{n} h",
     "Usuń komunikat: {n}": "Vymazať oznámenie: {n}",
-    "Nie udało się usunąć komunikatu.": "Oznámenie sa nepodarilo vymazať."
+    "Nie udało się usunąć komunikatu.": "Oznámenie sa nepodarilo vymazať.",
+    "Informacja": "Informácia",
+    "Ostrzeżenie": "Varovanie",
+    "Ważne": "Dôležité",
+    "Wybrane": "Zvolené",
+    "Ważność: {n}": "Dôležitosť: {n}"
   }
 }

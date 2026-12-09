@@ -1287,7 +1287,12 @@
     "od {n} min": "i {n} min",
     "od {n} godz.": "i {n} h",
     "Usuń komunikat: {n}": "Ta bort avisering: {n}",
-    "Nie udało się usunąć komunikatu.": "Det gick inte att ta bort aviseringen."
+    "Nie udało się usunąć komunikatu.": "Det gick inte att ta bort aviseringen.",
+    "Informacja": "Info",
+    "Ostrzeżenie": "Varning",
+    "Ważne": "Viktigt",
+    "Wybrane": "Valt",
+    "Ważność: {n}": "Vikt: {n}"
   },
   "countries": {
     "Australia": "Australien",

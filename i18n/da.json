@@ -1287,6 +1287,11 @@
     "od {n} min": "i {n} min",
     "od {n} godz.": "i {n} t",
     "Usuń komunikat: {n}": "Fjern meddelelse: {n}",
-    "Nie udało się usunąć komunikatu.": "Meddelelsen kunne ikke fjernes."
+    "Nie udało się usunąć komunikatu.": "Meddelelsen kunne ikke fjernes.",
+    "Informacja": "Info",
+    "Ostrzeżenie": "Advarsel",
+    "Ważne": "Vigtigt",
+    "Wybrane": "Valgt",
+    "Ważność: {n}": "Vigtighed: {n}"
   }
 }
