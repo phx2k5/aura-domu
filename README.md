@@ -82,7 +82,7 @@ How to start: install Team Tracker and add your team in **Settings → Sport →
 ![Football](docs/screenshots/football.webp)
 
 ### People
-The header shows *At home 2/6* with an *At home: …* chip (only when someone is home) and a dimmed *Away: …* chip; long lists are shortened (*Anna, Ben +4*). One card per person: name, profile picture, zone badge, the **phone battery** (with a charging hint, red when low) and right below it **where the person is**: the HA zone name (Home, Work, School…) with the address underneath, or outside zones the postcode and town with the street underneath. Tapping it opens the person with the map. All data comes from the Home Assistant Companion app. Optional **health readings** per person, such as heart rate, SpO₂ or steps, appear only when you list them. Everything is detected automatically: Aura follows the `device_trackers` of each `person.*`, finds the phone in the device registry and uses its `battery_level`, `battery_state` and `geocoded_location` sensors (without the registry it tries `sensor.<tracker>_battery_level` etc., and falls back to the tracker's `battery_level` attribute). The tab only appears when Home Assistant has people. Hide it with `hidden_tabs: [persons]` or `persons: false`.
+The header shows *At home 2/6* with an *At home: …* chip (only when someone is home) and a dimmed *Away: …* chip; long lists are shortened (*Anna, Ben +4*). One card per person: name, profile picture, zone badge, the **phone battery** (with a charging hint, red when low) and right below it **where the person is**: the HA zone name (Home, Work, School…) with the address underneath, or outside zones the postcode and town with the street underneath. Tapping it opens the person with the map. All data comes from the Home Assistant Companion app. Optional **health readings** per person, such as heart rate, SpO₂ or steps, appear only when you list them. Everything is detected automatically: Aura follows the `device_trackers` of each `person.*`, finds the phone in the device registry and uses its `battery_level`, `battery_state` and `geocoded_location` sensors (without the registry it tries `sensor.<tracker>_battery_level` etc., and falls back to the tracker's `battery_level` attribute). The tab only appears when Home Assistant has people or pets. Hide it with `hidden_tabs: [persons]` or `persons: false`.
 
 **The address is off by default**, because guests can see a wall tablet. Turn it on in Settings → Home and household → *Address on the People tab*, or with `persons_address: true`. A person listed in YAML with its own `location` always shows it.
 
@@ -105,6 +105,17 @@ persons:                       # optional, the default is every person.* (or the
         name: Steps
         unit: steps               # optional, overrides the sensor's unit
   - person.ben                  # short form: everything detected
+```
+
+**Pets** appear below the people, in their own *Pets* section, when Home Assistant has a pet tracker: a GPS collar tracker (Tractive, Weenect) or a pet flap (Sure Petcare). Each pet card shows where the pet is and since when (*Away since 14:20*, *Outside since 14:20* with a flap), the tracker battery (red with a reminder to charge or change it from 20 %) and *Show on map*, which opens the tracker with the map. Without a pet tracker nothing changes. Any other tracker, a `person.*` created for the pet, or a presence sensor can be chosen in Settings → Home and household → *Pets*; there you can also hide the section. A person chosen as a pet does not count as a household member.
+
+```yaml
+pets:                          # optional; default: pet trackers found in HA. pets: false turns it off
+  - entity: device_tracker.minka_tracker
+    name: Minka                # optional, default: name from HA without "Tracker"
+    picture: /local/minka.jpg  # optional
+    battery: false             # optional: a battery sensor, or false to hide the row
+  - binary_sensor.felix        # short form, e.g. a pet flap
 ```
 
 ![People](docs/screenshots/persons.webp)

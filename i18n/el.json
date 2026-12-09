@@ -1180,6 +1180,13 @@
     "Dziś brak pylenia": "Σήμερα χωρίς γύρη",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Δεν υπάρχουν δεδομένα γύρης. Το Open-Meteo τα δίνει μόνο για την Ευρώπη και στην περίοδο γύρης.",
     "Pyłki z internetu": "Γύρη από το διαδίκτυο",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Για την καρτέλα Καιρός, όταν το Home Assistant δεν έχει ενσωμάτωση γύρης (π.χ. DWD). Η Aura στέλνει τότε την κατά προσέγγιση τοποθεσία του σπιτιού από το Home Assistant στο Open-Meteo. Μόνο Ευρώπη, στην περίοδο γύρης."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Για την καρτέλα Καιρός, όταν το Home Assistant δεν έχει ενσωμάτωση γύρης (π.χ. DWD). Η Aura στέλνει τότε την κατά προσέγγιση τοποθεσία του σπιτιού από το Home Assistant στο Open-Meteo. Μόνο Ευρώπη, στην περίοδο γύρης.",
+    "Zwierzęta": "Κατοικίδια",
+    "Bateria lokalizatora": "Μπαταρία ιχνηλάτη",
+    "Naładuj albo wymień baterię": "Φορτίστε ή αλλάξτε την μπαταρία",
+    "Pokaż na mapie": "Εμφάνιση στον χάρτη",
+    "Wybierz zwierzęta": "Επιλογή κατοικίδιων",
+    "Widoczne": "Ορατά",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Ιχνηλάτης GPS ή πορτάκι γάτας, εμφανίζεται στην καρτέλα Άτομα σαν μέλος του σπιτιού. Χωρίς επιλογή: ιχνηλάτες κατοικίδιων που βρέθηκαν στο HA."
   }
 }

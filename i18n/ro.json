@@ -1207,7 +1207,14 @@
     "Dziś brak pylenia": "Azi nu e polen",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Nu există date despre polen. Open-Meteo le oferă doar pentru Europa și în sezonul polenului.",
     "Pyłki z internetu": "Polen de pe internet",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Pentru fila Vreme, când Home Assistant nu are o integrare pentru polen (de ex. DWD). Aura trimite atunci locația aproximativă a casei din Home Assistant către Open-Meteo. Doar Europa, în sezonul polenului."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Pentru fila Vreme, când Home Assistant nu are o integrare pentru polen (de ex. DWD). Aura trimite atunci locația aproximativă a casei din Home Assistant către Open-Meteo. Doar Europa, în sezonul polenului.",
+    "Zwierzęta": "Animale",
+    "Bateria lokalizatora": "Bateria trackerului",
+    "Naładuj albo wymień baterię": "Încarcă sau schimbă bateria",
+    "Pokaż na mapie": "Arată pe hartă",
+    "Wybierz zwierzęta": "Alege animalele",
+    "Widoczne": "Vizibile",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Tracker GPS sau ușiță pentru pisică, afișat în fila Persoane ca un membru al casei. Fără alegere: trackerele pentru animale găsite în HA."
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",
