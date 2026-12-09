@@ -1223,6 +1223,7 @@
     "Dziś brak pylenia": "Heute kein Pollenflug",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Keine Pollendaten. Open-Meteo liefert sie nur für Europa und während der Pollensaison.",
     "Pyłki z internetu": "Pollenflug aus dem Internet",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Für den Reiter Wetter, wenn Home Assistant keine Pollen-Integration hat (z. B. DWD). Aura sendet dann den ungefähren Standort deines Zuhauses aus Home Assistant an Open-Meteo. Nur Europa, während der Pollensaison."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Für den Reiter Wetter, wenn Home Assistant keine Pollen-Integration hat (z. B. DWD). Aura sendet dann den ungefähren Standort deines Zuhauses aus Home Assistant an Open-Meteo. Nur Europa, während der Pollensaison.",
+    "żaden": "keiner"
   }
 }
