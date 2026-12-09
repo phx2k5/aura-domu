@@ -1271,6 +1271,7 @@
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Inga pollendata. Open-Meteo ger dem bara för Europa och under pollensäsongen.",
     "Pyłki z internetu": "Pollen från internet",
     "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "För fliken Väder, när Home Assistant saknar en pollenintegration (t.ex. DWD). Aura skickar då hemmets ungefärliga plats från Home Assistant till Open-Meteo. Endast Europa, under pollensäsongen.",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "A sensor or helper from HA, for example \"Mail in the box\". The notice shows while it is on.",
     "Komunikaty": "Aviseringar",
     "Komunikaty na Domu": "Aviseringar på Hem",
     "Komunikaty Home Assistanta": "Home Assistant-aviseringar",
