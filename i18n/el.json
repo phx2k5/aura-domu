@@ -1143,6 +1143,22 @@
     "Własne źródło (zaawansowane)": "Δική σας πηγή (για προχωρημένους)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Το ποδόσφαιρο έχει πλήρη προβολή: αγώνα, σκορ, βαθμολογία και φόρμα. Τα άλλα αθλήματα δείχνουν τον επόμενο αγώνα και το σκορ.",
     "Czujniki drzwi": "Πόρτες",
-    "Drzwi i okna": "Πόρτες και παράθυρα"
+    "Drzwi i okna": "Πόρτες και παράθυρα",
+    "Komunikaty": "Ειδοποιήσεις",
+    "Komunikaty na Domu": "Ειδοποιήσεις στο Σπίτι",
+    "Komunikaty Home Assistanta": "Ειδοποιήσεις του Home Assistant",
+    "Komunikat Home Assistanta": "Ειδοποίηση του Home Assistant",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "Π.χ. μια νέα συσκευή ή μια αποτυχημένη σύνδεση. Το × τη διαγράφει και στο HA.",
+    "Długo otwarte okna i drzwi": "Παράθυρα και πόρτες ανοιχτά για πολύ",
+    "Po {n} min otwarcia": "Μετά από {n} λεπτά ανοιχτό",
+    "Koniec programu AGD": "Η συσκευή τελείωσε",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Πλυντήριο, στεγνωτήριο, πλυντήριο πιάτων, καφετιέρα, φούρνος",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Η μπάρα πάνω από το «Τώρα» δείχνει μόνο ό,τι χρειάζεται προσοχή και εξαφανίζεται όταν δεν υπάρχει τίποτα. Αποθήκευση: ο λογαριασμός σας στο HA.",
+    "Własne komunikaty": "Δικές σας ειδοποιήσεις",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "Ένας αισθητήρας ή βοηθός από το HA, π.χ. «Γράμματα στο γραμματοκιβώτιο». Η ειδοποίηση εμφανίζεται όσο είναι ενεργός.",
+    "od {n} min": "εδώ και {n} λεπτά",
+    "od {n} godz.": "εδώ και {n} ώρες",
+    "Usuń komunikat: {n}": "Διαγραφή ειδοποίησης: {n}",
+    "Nie udało się usunąć komunikatu.": "Δεν ήταν δυνατή η διαγραφή της ειδοποίησης."
   }
 }

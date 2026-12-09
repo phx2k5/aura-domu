@@ -1172,6 +1172,22 @@
     "Ogień": "Oheň",
     "Gotowanie": "Varenie",
     "Kąpiel": "Kúpeľ",
-    "Pranie": "Pranie"
+    "Pranie": "Pranie",
+    "Komunikaty": "Upozornenia",
+    "Komunikaty na Domu": "Upozornenia na Domov",
+    "Komunikaty Home Assistanta": "Oznámenia Home Assistanta",
+    "Komunikat Home Assistanta": "Oznámenie Home Assistanta",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "Napríklad nové zariadenie alebo neúspešné prihlásenie. × ho vymaže aj v HA.",
+    "Długo otwarte okna i drzwi": "Dlho otvorené okná a dvere",
+    "Po {n} min otwarcia": "Po {n} min otvorenia",
+    "Koniec programu AGD": "Spotrebič dokončil",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Práčka, sušička, umývačka, kávovar, rúra",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Lišta nad „Teraz“ ukazuje len to, čo si vyžaduje pozornosť, a zmizne, keď nič nie je. Uložené: váš účet HA.",
+    "Własne komunikaty": "Vlastné upozornenia",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "Senzor alebo pomocník z HA, napr. „Pošta v schránke“. Upozornenie sa zobrazí, kým je zapnutý.",
+    "od {n} min": "{n} min",
+    "od {n} godz.": "{n} h",
+    "Usuń komunikat: {n}": "Vymazať oznámenie: {n}",
+    "Nie udało się usunąć komunikatu.": "Oznámenie sa nepodarilo vymazať."
   }
 }

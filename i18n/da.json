@@ -1143,6 +1143,22 @@
     "Własne źródło (zaawansowane)": "Egen kilde (avanceret)",
     "Piłka nożna ma pełny widok: mecz, wynik, tabelę i formę. Inne sporty pokazują najbliższy mecz i wynik.": "Fodbold har den fulde visning: kamp, resultat, tabel og form. Andre sportsgrene viser næste kamp og resultatet.",
     "Czujniki drzwi": "Døre",
-    "Drzwi i okna": "Døre og vinduer"
+    "Drzwi i okna": "Døre og vinduer",
+    "Komunikaty": "Beskeder",
+    "Komunikaty na Domu": "Beskeder på Hjem",
+    "Komunikaty Home Assistanta": "Home Assistant-meddelelser",
+    "Komunikat Home Assistanta": "Home Assistant-meddelelse",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "For eksempel en ny enhed eller et mislykket login. × fjerner den også i HA.",
+    "Długo otwarte okna i drzwi": "Vinduer og døre, der har stået åbne længe",
+    "Po {n} min otwarcia": "Efter {n} min åben",
+    "Koniec programu AGD": "Apparat færdigt",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Vaskemaskine, tørretumbler, opvaskemaskine, kaffemaskine, ovn",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Linjen over “Nu” viser kun det, der kræver opmærksomhed, og forsvinder, når der ikke er noget. Gemmes: din HA-konto.",
+    "Własne komunikaty": "Egne beskeder",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "En sensor eller hjælper fra HA, f.eks. “Post i postkassen”. Beskeden vises, så længe den er tændt.",
+    "od {n} min": "i {n} min",
+    "od {n} godz.": "i {n} t",
+    "Usuń komunikat: {n}": "Fjern meddelelse: {n}",
+    "Nie udało się usunąć komunikatu.": "Meddelelsen kunne ikke fjernes."
   }
 }

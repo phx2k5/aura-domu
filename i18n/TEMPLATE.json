@@ -1151,6 +1151,22 @@
     "Ogień": "Fire",
     "Gotowanie": "Cooking",
     "Kąpiel": "Bath",
-    "Pranie": "Laundry"
+    "Pranie": "Laundry",
+    "Komunikaty": "Notices",
+    "Komunikaty na Domu": "Notices on Home",
+    "Komunikaty Home Assistanta": "Home Assistant notifications",
+    "Komunikat Home Assistanta": "Home Assistant notification",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "For example a new device or a failed login. × also dismisses it in HA.",
+    "Długo otwarte okna i drzwi": "Windows and doors left open",
+    "Po {n} min otwarcia": "After {n} min open",
+    "Koniec programu AGD": "Appliance finished",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Washer, dryer, dishwasher, coffee machine, oven",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "The bar above \"Now\" shows only what needs attention and disappears when there is nothing. Saved: your HA account.",
+    "Własne komunikaty": "Own notices",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "A sensor or helper from HA, for example \"Mail in the box\". The notice shows while it is on.",
+    "od {n} min": "for {n} min",
+    "od {n} godz.": "for {n} h",
+    "Usuń komunikat: {n}": "Dismiss notification: {n}",
+    "Nie udało się usunąć komunikatu.": "Could not dismiss the notification."
   }
 }
