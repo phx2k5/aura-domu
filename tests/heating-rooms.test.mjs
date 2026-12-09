@@ -289,3 +289,16 @@ test('dom z kotłem: tryby Komfort/Eco/Boost jak w oryginale, bez „Wszystkie p
   assert.match(tile, />Komfort</); assert.match(tile, />Eco</); assert.match(tile, />Boost</);
   assert.doesNotMatch(tile, /heat-all|Ciepło/);
 });
+
+test('Zuhause-Kachel Klima: in der Wohnung ohne eigene Wahl der Durchschnitt aller Räume statt eines zufälligen Raum-Thermostats, im Haus der Hauptthermostat', () => {
+  const flat = cardWith(apartment('de'), {});
+  assert.equal(flat.heatSystem(), 'rooms');
+  assert.equal(flat.climatePref().mode, 'all');
+  assert.equal(flat.houseTemp().mode, 'all');
+  // eigene Wahl in Einstellungen bleibt
+  flat.setPrefs(p => { p.rooms['@climate'] = {mode:'thermostat'}; });
+  assert.equal(flat.climatePref().mode, 'thermostat');
+  const house = cardWith(apartment('de', [{id:'binary_sensor.heizkessel_brenner', name:'Heizkessel Brenner', state:'off', platform:'mqtt'}]), {});
+  assert.equal(house.heatSystem(), 'boiler');
+  assert.equal(house.climatePref().mode, 'thermostat');
+});
