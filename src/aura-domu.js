@@ -1521,7 +1521,7 @@ const EN = {
   'Przywróć pełne okresy':'Restore full periods',
   'Zużycie na karcie Energia':'Usage on the Energy card','w tym tygodniu':'this week','w tym miesiącu':'this month','w tym okresie':'this period','w tym kwartale':'this quarter','w tym roku':'this year','od {d}':'since {d}','automatycznie':'automatic','Razem':'Total','pominięte (inny okres albo podwójne liczenie): {n}':'left out (other period or counted twice): {n}','Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.':'With nothing chosen, Aura looks for monthly meters (for example with tariffs) and adds them up.','Gniazdka':'Sockets','Gniazdko':'Socket','Ceny prądu':'Electricity prices','Wykres cen prądu':'Electricity price chart','nie znaleziono':'not found','Ukryj wykres':'Hide the chart','Min.':'Min','Maks.':'Max','normalnie':'normal','Ceny na jutro jeszcze niedostępne.':'Prices for tomorrow are not available yet.','Ceny na dziś i jutro z Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber i podobnych integracji. Wykres pojawia się na zakładce Energia.':'Prices for today and tomorrow from Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber and similar integrations. The chart shows on the Energy tab.',
   'Przewiń zakładki w lewo':'Scroll tabs left','Przewiń zakładki w prawo':'Scroll tabs right',
-  'Kalendarz koszy':'Bin calendar','Temperatura na zewnątrz':'Outdoor temperature','z prognozy pogody':'from the weather forecast','Dom i domownicy':'Home and household','Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.':'Instead of YAML. Saved to your HA account, all devices.','Przyciski pod kulą na Domu: sceny, skrypty, światła, przełączniki. Nazwę zmienisz w oknie urządzenia.':'Buttons under the orb on Home: scenes, scripts, lights, switches. Change the name in the device window.','Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.':'Now: all rooms. The Rooms tab always shows all of them.','Wybierz pokoje':'Choose rooms','Wybierz osoby':'Choose people','Wybierz kalendarze':'Choose calendars','To urządzenie jest w Aurze tylko do podglądu.':'This device is view-only in Aura.','Kalendarze':'Calendars','Szybkie akcje':'Quick actions','Pokoje na Domu':'Rooms on Home','Najwyżej {n} pozycji.':'At most {n} items.','Pozwól sterować':'Allow control','Tylko podgląd':'View only','Licz w ocenie Ochrony':'Count in Security status','Nie licz w ocenie Ochrony':'Don’t count in Security status','Wszystkie osoby z Home Assistant':'All people from Home Assistant','Wszystkie kalendarze':'All calendars',
+  'Kalendarz koszy':'Bin calendar','Kalendarze koszy':'Bin calendars','Możesz wybrać kilka, np. osobny kalendarz dla każdego kosza.':'You can pick several, e.g. one calendar per bin.','Temperatura na zewnątrz':'Outdoor temperature','z prognozy pogody':'from the weather forecast','Dom i domownicy':'Home and household','Zamiast YAML. Zapis: Twoje konto HA, wszystkie urządzenia.':'Instead of YAML. Saved to your HA account, all devices.','Przyciski pod kulą na Domu: sceny, skrypty, światła, przełączniki. Nazwę zmienisz w oknie urządzenia.':'Buttons under the orb on Home: scenes, scripts, lights, switches. Change the name in the device window.','Teraz: wszystkie pokoje. Zakładka Pokoje zawsze pokazuje wszystkie.':'Now: all rooms. The Rooms tab always shows all of them.','Wybierz pokoje':'Choose rooms','Wybierz osoby':'Choose people','Wybierz kalendarze':'Choose calendars','To urządzenie jest w Aurze tylko do podglądu.':'This device is view-only in Aura.','Kalendarze':'Calendars','Szybkie akcje':'Quick actions','Pokoje na Domu':'Rooms on Home','Najwyżej {n} pozycji.':'At most {n} items.','Pozwól sterować':'Allow control','Tylko podgląd':'View only','Licz w ocenie Ochrony':'Count in Security status','Nie licz w ocenie Ochrony':'Don’t count in Security status','Wszystkie osoby z Home Assistant':'All people from Home Assistant','Wszystkie kalendarze':'All calendars',
   'Ikona':'Icon','Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.':'For example birthday, meeting. Separate with commas. An event with any of these words in its name won’t show in Aura.','Ukryj wydarzenia ze słowami':'Hide events with these words','Zapisano':'Saved','Scena':'Scene','Relaks':'Relax','Film':'Movie','Dzień':'Day','Wyjście':'Leaving','Ciepło':'Warmth','Ogród':'Garden','Start':'Start',
   'Najprościej: wskaż czujniki kosztu z Home Assistant, np. koszt miesiąca z opustem albo prognozę rachunku. Zapis: Twoje konto HA.':'Easiest: choose cost sensors from Home Assistant, for example the month’s cost with a discount or a bill forecast. Saved to your HA account.','Bez czujników Aura liczy koszt sama: z ceny za kWh albo ze statystyk Home Assistant.':'Without sensors, Aura works out the cost itself: from the price per kWh or from Home Assistant statistics.','Prognoza rachunku':'Bill forecast','Liczone przez Aurę':'Worked out by Aura','Waluta (puste = z Home Assistant)':'Currency (empty = from Home Assistant)',
   'Aktualna cena':'Current price','Najniższa cena':'Lowest price','Najwyższa cena':'Highest price',
@@ -1696,7 +1696,7 @@ const PREF_CLEAN = {
     : id === 'ev' ? (v === false ? v : Array.isArray(v) && v.length <= 10 && v.every(x=>isObj(x) && ['soc','power','range','charging'].every(k=>x[k] == null || typeof x[k] === 'string' && ENTITY_REF.test(x[k])) && (x.name == null || typeof x.name === 'string' && x.name.length <= 60)) ? v : undefined)
     : prim(v) ? v : undefined,
   // ustawienia z menu zamiast YAML: domownicy, kalendarze, kosze, czujnik na zewnątrz, pokoje na Domu, szybkie akcje
-  ui:(id,v)=>['people','pets','calendars','quick','todo_lists','notice_entities'].includes(id) ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && ENTITY_REF.test(x)) ? v : undefined)
+  ui:(id,v)=>['people','pets','calendars','quick','todo_lists','notice_entities'].includes(id) || id === 'bins_calendar' && Array.isArray(v) ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && ENTITY_REF.test(x)) ? v : undefined)
     : id === 'home_rooms' ? (Array.isArray(v) && v.length <= 60 && v.every(x=>typeof x === 'string' && x.length <= 64) ? v : undefined)
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
@@ -3170,7 +3170,7 @@ class AuraDomu extends HTMLElement {
       if (id === 'todo_lists') return multi('Listy zakupów',ents(r=>r.domain === 'todo').map(r=>[r.id,this.labelFor(r)]),10);
       if (id === 'quick') return multi('Szybkie akcje',ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)).map(r=>[r.id,`${this.labelFor(r)} · ${this.displayText(r.roomName)}`]),12);
       if (id === 'home_rooms') return multi('Pokoje na Domu',(this.allRooms || []).map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),60);
-      if (id === 'bins_calendar') return {title:T('Kalendarz koszy'),value:U.bins_calendar || '',options:[['',T('Automatycznie')],...ents(r=>r.domain === 'calendar').map(r=>[r.id,this.labelFor(r)])]};
+      if (id === 'bins_calendar') return multi('Kalendarze koszy',ents(r=>r.domain === 'calendar').map(r=>[r.id,this.labelFor(r)]),10);
       if (id === 'outdoor_temp') return {title:T('Temperatura na zewnątrz'),value:U.outdoor_temp || '',options:[['',`${T('Automatycznie')} (${T('z prognozy pogody')})`],
         ...ents(r=>r.domain === 'sensor' && r.attrs.device_class === 'temperature').map(r=>[r.id,`${this.labelFor(r)} · ${available(r) ? format(r.state,r.attrs.unit_of_measurement || '°') : T('Brak odczytu')} · ${this.displayText(r.roomName)}`])]};
       if (id === 'greeting_entity') return {title:T('Powitanie'),value:U.greeting_entity || '',options:[['',`${T('Automatycznie')} (${T('pora dnia i imię')})`],
@@ -7596,10 +7596,13 @@ class AuraDomu extends HTMLElement {
   findBinSource() {
     const B = this.config?.bins || {}, S = this._hass?.states || {}, R = this._hass?.entities || {};
     const wcs = id => R[id]?.platform === 'waste_collection_schedule' || /waste_collection_schedule/.test(id);
-    const calendar = this.uiPrefs().bins_calendar || B.calendar || Object.keys(S).find(id=>id.startsWith('calendar.') && wcs(id)) || '';
+    const own = strList(this.uiPrefs().bins_calendar), cfg = strList(B.calendar);
+    const auto = Object.keys(S).find(id=>id.startsWith('calendar.') && wcs(id));
+    const calendars = (own.length ? own : cfg.length ? cfg : auto ? [auto] : []).filter(id=>S[id]);
+    const calendar = calendars[0] || '';
     const sensor = B.sensor || (S['sensor.waste_collection_schedule_bin'] ? 'sensor.waste_collection_schedule_bin' : '');
     const manual = Array.isArray(B.schedule) ? B.schedule.filter(x=>x && typeof x === 'object') : [];
-    return (calendar && S[calendar]) || (sensor && S[sensor]) || manual.length ? {calendar:S[calendar] ? calendar : '',sensor:S[sensor] ? sensor : '',manual} : null;
+    return calendar || (sensor && S[sensor]) || manual.length ? {calendar,calendars,sensor:S[sensor] ? sensor : '',manual} : null;
   }
   binKind(text) {
     const txt = String(text || '').trim(), src = this.binSource();
@@ -7625,13 +7628,18 @@ class AuraDomu extends HTMLElement {
   dayDiff(k) { const n = s => { const [y,m,d] = s.split('-').map(Number); return Date.UTC(y,m - 1,d) / 864e5; }; return n(k) - n(this.dayKey(Date.now())); }
   async loadBinCalendar() {
     const src = this.binSource();
-    if (!src?.calendar || !this._hass?.callApi || this.binBusy || (this.binCal && this.binCalFor === src.calendar && Date.now() - this.binCalAt < 30 * 60e3)) return;
+    const key = src?.calendars.join(',');
+    if (!src?.calendar || !this._hass?.callApi || this.binBusy || (this.binCal && this.binCalFor === key && Date.now() - this.binCalAt < 30 * 60e3)) return;
     this.binBusy = true;
     try {
       const a = new Date(); a.setHours(0,0,0,0);
       const b = new Date(a.getTime() + 70 * 864e5);
-      this.binCal = await this._hass.callApi('GET',`calendars/${src.calendar}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`);
-      this.binCalFor = src.calendar;
+      // kilka kalendarzy (np. osobny dla każdego kosza): wydarzenia razem, każde z nazwą swojego kalendarza
+      const res = await Promise.all(src.calendars.map(id=>Promise.resolve(this._hass.callApi('GET',`calendars/${id}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
+        .then(list=>(Array.isArray(list) ? list : []).map(ev=>({...ev,binCal:id}))).catch(()=>null)));
+      if (res.every(r=>r === null)) throw new Error('no calendar');
+      this.binCal = res.filter(Boolean).flat();
+      this.binCalFor = key;
     } catch { this.binCal = this.binCal || []; }
     this.binCalAt = Date.now();
     this.binBusy = false;
@@ -7645,7 +7653,11 @@ class AuraDomu extends HTMLElement {
     const add = (k,txt) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return; String(txt).split(',').map(x=>x.trim()).filter(Boolean).forEach(t=>{ const b = this.binKind(t); (by[k] ||= {})[b.key] = b; }); };
     const s = this.row(src.sensor);
     if (s) Object.entries(s.attrs).forEach(([k,v])=>add(k,v));
-    if (Array.isArray(this.binCal) && this.binCalFor === src.calendar) this.binCal.forEach(ev=>{ const st = ev.start?.date || ev.start?.dateTime; if (st) add(String(st).slice(0,10),ev.summary || ''); });
+    // przy kilku kalendarzach wpis bez rozpoznanego rodzaju (np. „Odbiór”) bierze nazwę swojego kalendarza (np. „Zielony kosz”)
+    const known = t => BIN_KIND.some(([re])=>re.test(t)) || BIN_BY_NAME.some(([re])=>re.test(t));
+    const calName = id => String(this.row(id)?.attrs.friendly_name || '').trim();
+    const evText = ev => { const t = String(ev.summary || ''); return src.calendars.length > 1 && !t.split(',').some(x=>known(x.trim())) && calName(ev.binCal) ? calName(ev.binCal) : t; };
+    if (Array.isArray(this.binCal) && this.binCalFor === src.calendars.join(',')) this.binCal.forEach(ev=>{ const st = ev.start?.date || ev.start?.dateTime; if (st) add(String(st).slice(0,10),evText(ev)); });
     // własny harmonogram (bins.schedule): kolor, rodzaj, pierwszy odbiór i co ile dni, albo lista dat
     src.manual.forEach((item,i)=>{
       const b = this.binManual(item,i), days = [];
@@ -7683,7 +7695,8 @@ class AuraDomu extends HTMLElement {
 
   renderBins() {
     const src = this.binSource(), list = this.binCollections(), x = list[0];
-    const sourceName = !src?.calendar && !src?.sensor ? T('Własny harmonogram') : String(this.row(src?.calendar)?.attrs.friendly_name || 'Waste Collection Schedule').replace(/^Waste Collection Schedule\s*/i,'') || 'Waste Collection Schedule';
+    const calLabel = id => String(this.row(id)?.attrs.friendly_name || 'Waste Collection Schedule').replace(/^Waste Collection Schedule\s*/i,'') || 'Waste Collection Schedule';
+    const sourceName = !src?.calendar && !src?.sensor ? T('Własny harmonogram') : src.calendars.length > 1 ? src.calendars.map(calLabel).join(', ') : calLabel(src?.calendar);
     const title = 'Najbliższy odbiór';
     if (!x) this.renderPageScene('bins',title,T(src?.calendar && (this.binBusy || !this.binCalAt) ? 'Wczytuję harmonogram odbiorów…' : 'Brak nadchodzących odbiorów'),sourceName);
     if (!x) { this.setHTML('#bins-body',`<p class="empty">${T(src?.calendar && (this.binBusy || !this.binCalAt) ? 'Wczytuję harmonogram odbiorów…' : 'Kalendarz nie ma żadnych przyszłych odbiorów.')}</p>`); return; }
@@ -7716,9 +7729,9 @@ class AuraDomu extends HTMLElement {
     const chosen = strList(this.uiPrefs().calendars).map(entity=>({entity}));
     const own = chosen.length ? chosen : listOf(Array.isArray(C) ? C : C?.entities);
     if (own.length) return own.filter(x=>S[x.entity]);
-    const bins = this.uiPrefs().bins_calendar || this.config?.bins?.calendar;
+    const bins = new Set(this.binSource()?.calendars || []);
     // tryb automatyczny pomija kalendarze niedostępne (np. przywrócone po restarcie integracji) — HA odpowiada dla nich błędem
-    return Object.keys(S).filter(id=>id.startsWith('calendar.') && id !== bins && available({state:S[id]?.state}) && R[id]?.platform !== 'waste_collection_schedule' && !/waste_collection_schedule/.test(id) && !R[id]?.hidden && !R[id]?.hidden_by && !R[id]?.disabled_by).sort().map(entity=>({entity}));
+    return Object.keys(S).filter(id=>id.startsWith('calendar.') && !bins.has(id) && available({state:S[id]?.state}) && R[id]?.platform !== 'waste_collection_schedule' && !/waste_collection_schedule/.test(id) && !R[id]?.hidden && !R[id]?.hidden_by && !R[id]?.disabled_by).sort().map(entity=>({entity}));
   }
   calDays() { return Math.min(60,Math.max(1,Number(this.config?.calendar?.days) || 14)); }
   async loadCalendar() {
@@ -8797,7 +8810,7 @@ class AuraDomu extends HTMLElement {
       ${this.pollenCfg() === false ? '' : line('Pyłki z internetu',T('Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.'),`<div class="modes">${[[false,'Wyłączone'],[true,'Włączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="pollen_web" data-val="${v}" aria-pressed="${this.pollenWebOn() === v}">${icon(v ? 'tree' : 'power')}${T(l)}</button>`).join('')}</div>`)}
       ${line('Kalendarze',names(strList(U.calendars),entLabel,'Wszystkie kalendarze'),pickBtn('calendars',T('Wybierz kalendarze')))}
       ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}
-      ${line('Kalendarz koszy','',pickBtn('bins_calendar',single('bins_calendar')))}
+      ${line('Kalendarze koszy',`${names(strList(U.bins_calendar),entLabel,'Automatycznie')}. ${T('Możesz wybrać kilka, np. osobny kalendarz dla każdego kosza.')}`,pickBtn('bins_calendar',T('Wybierz kalendarze')))}
       ${line('Temperatura na zewnątrz','',pickBtn('outdoor_temp',single('outdoor_temp')))}
       ${line('Powitanie',T('Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.'),pickBtn('greeting_entity',single('greeting_entity')))}
       ${line('Duża liczba na kafelku Energia',T('Np. pobór z sieci zamiast poboru domu. Wykres pod liczbą pokazuje ten sam czujnik.'),pickBtn('energy_tile',single('energy_tile')))}</div></article>`;

@@ -33,7 +33,7 @@ test('kalendarze i kosze: wybrane kalendarze, kalendarz koszy z dowolnego kalend
   const c = card();
   multiPick(c, 'calendars', ['calendar.rodzina']);
   assert.deepEqual(plain(c.calIds().map(x => x.entity)), ['calendar.rodzina']);
-  c.picking = {kind:'ui', id:'bins_calendar'}; c.choosePicked('calendar.smieci');
+  multiPick(c, 'bins_calendar', ['calendar.smieci']);
   assert.equal(c.binSource().calendar, 'calendar.smieci');
   c.setPrefs(p => { delete p.ui.calendars; });
   assert.ok(!c.calIds().some(x => x.entity === 'calendar.smieci'), 'kalendarz koszy nie dubluje się w Kalendarzu');
