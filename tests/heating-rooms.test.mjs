@@ -485,3 +485,17 @@ test('ohne Klimaanlage: Reiter Klima ausgeblendet, Heizung zeigt „Temperatur z
   const withAc = cardWith(makeHass({language:'de', areas, devices:trvDevices, entities:[...trvzb('climate.wohn', 'd1', {}), ac]}), {});
   assert.equal(withAc.tabVisible('climate'), true);
 });
+
+test('heating mode switches on the first tap and the note says what was set', async () => {
+  const c = cardWith(apartment('de'), {});
+  const calls = [];
+  c.call = async (key, domain, service, data) => { calls.push([domain, service, data]); return true; };
+  c.toast = () => {};
+  await c.heatMode('comfort');
+  assert.ok(calls.length > 0);
+  assert.ok(calls.every(([d]) => d === 'climate'));
+  const {body} = render(c);
+  assert.doesNotMatch(body, /class="preset arm"/);
+  assert.doesNotMatch(body, /zweimal/);
+  assert.ok(body.includes(c.heatPlan('comfort')[0].replace(/„|“/g, '')) || body.includes(c.heatPlan('comfort')[0]));
+});
