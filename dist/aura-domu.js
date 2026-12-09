@@ -7113,8 +7113,8 @@ class AuraDomu extends HTMLElement {
       const ids = [...new Set(this.heatRooms().map(r=>r.climate).filter(id=>this.row(id)))], has = (id,m) => this.heatPresets(id).includes(m);
       const off = id => has(id,'none') && this.row(id)?.attrs.preset_mode && this.row(id).attrs.preset_mode !== 'none' ? [['set_preset_mode',{entity_id:id,preset_mode:'none'}]] : [];
       if (k === 'auto') return [T('Harmonogram: termostaty wracają do swoich harmonogramów.'),ids.map(id=>['set_preset_mode',{entity_id:id,preset_mode:'none'}])];
-      if (k === 'comfort') return [T('Ciepło: wszystkie pokoje {b}°.',{b:M.comfort.rooms}),ids.flatMap(id=>[...off(id),set(id,M.comfort.rooms)])];
-      if (k === 'eco') return [T('Oszczędnie: wszystkie pokoje {b}°.',{b:M.eco.rooms}),ids.map(id=>has(id,'eco') ? ['set_preset_mode',{entity_id:id,preset_mode:'eco'}] : set(id,M.eco.rooms))];
+      if (k === 'comfort') return [T('Ciepło: wszystkie pokoje {b}°.',{b:format(M.comfort.rooms)}),ids.flatMap(id=>[...off(id),set(id,M.comfort.rooms)])];
+      if (k === 'eco') return [T('Oszczędnie: wszystkie pokoje {b}°.',{b:format(M.eco.rooms)}),ids.map(id=>has(id,'eco') ? ['set_preset_mode',{entity_id:id,preset_mode:'eco'}] : set(id,M.eco.rooms))];
       return [T('Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.',{b:M.boost}),ids.flatMap(id=>{ const t = this.row(id)?.attrs.temperature; return t != null ? [...off(id),set(id,Math.round((Number(t) + M.boost) * 2) / 2)] : []; })];
     }
     if (k === 'auto') return [T('Auto: {s} wraca do swojego harmonogramu. Pokoje bez zmian.',{s:srcN}),none];
@@ -7217,7 +7217,7 @@ class AuraDomu extends HTMLElement {
   // tryby Komfort / Eco / Boost dla wszystkich pokoi (zakładka Ogrzewanie bez kotła)
   heatModesTile() {
     const mk = this.heatCurrent(), rooms = this.heatSystem() === 'rooms', M = this.heatModesCfg();
-    const deg = {comfort:` ${M.comfort.rooms}°`,eco:` ${M.eco.rooms}°`,boost:` +${M.boost}°`};
+    const deg = {comfort:` ${format(M.comfort.rooms)}°`,eco:` ${format(M.eco.rooms)}°`,boost:` +${format(M.boost)}°`};
     const modes = this.heatModes().map(([k,n,g])=>`<button class="preset${this.heatArm === k ? ' arm' : ''}" data-act="heat-mode" data-mode="${k}" aria-pressed="${mk === k}" ${this.pending.has(`heat:${k}`) ? 'disabled' : ''}>${icon(g)}${T(n)}${rooms ? deg[k] || '' : ''}</button>`).join('');
     if (!rooms) {
       const note = this.heatArm ? `${this.heatPlan(this.heatArm)[0]} ${T('Stuknij ponownie, aby ustawić.')}` : T('Tryb zmienia termostaty dopiero po drugim stuknięciu.');
