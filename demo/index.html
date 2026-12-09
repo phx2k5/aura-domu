@@ -95,6 +95,9 @@ put('sensor.telefon_tomka_battery_state', 'charging', {});
 geo('sensor.telefon_tomka_geocoded_location', L('Ogrodowa', 'Garden Lane'), '12', L('Kraków', 'Oxford'), L('Polska', 'United Kingdom'));
 put('device_tracker.telefon_babci', 'not_home', {source_type: 'gps', battery_level: 64});
 geo('sensor.telefon_babci_geocoded_location', L('Rynek Główny', 'High Street'), '3', L('Kraków', 'Oxford'), L('Polska', 'United Kingdom'));
+// --- zwierzęta (zakładka Osoby): kot z lokalizatorem GPS i pies z klapką ---
+put('device_tracker.mruczek', 'not_home', {friendly_name: L('Mruczek Tracker', 'Whiskers Tracker'), source_type: 'gps', latitude: 50.06, longitude: 19.94, battery_level: 72});
+put('binary_sensor.burek', 'on', {friendly_name: L('Burek', 'Rex'), device_class: 'presence'});
 sens('sensor.ania_heart_rate', 64, 'bpm', null, L('Tętno', 'Heart rate'));
 sens('sensor.ania_oxygen_saturation', 98, '%', null, 'SpO₂');
 sens('sensor.ania_daily_steps', 6240, null, null, L('Kroki', 'Steps'));
@@ -244,6 +247,7 @@ const config = {
   persons: ['person.ania', 'person.tomek', 'person.zosia', 'person.babcia'].map(entity => entity === 'person.ania'
     ? {entity, health: [{entity: 'sensor.ania_heart_rate', name: L('Tętno', 'Heart rate')}, {entity: 'sensor.ania_oxygen_saturation', name: 'SpO₂'}, {entity: 'sensor.ania_daily_steps', name: L('Kroki', 'Steps'), icon: 'steps'}]}
     : {entity}),
+  pets: ['device_tracker.mruczek', 'binary_sensor.burek'],
   air_quality: {entities: ['sensor.stacja_aqi', 'sensor.stacja_pm2_5', 'sensor.stacja_pm10', 'sensor.stacja_no2', 'sensor.stacja_o3', 'sensor.stacja_so2']},
   bins: {types: {czarny: L('odpady zmieszane', 'general waste'), 'brązowy': L('bio', 'food & garden'), zielony: L('recykling', 'recycling')}},
 };

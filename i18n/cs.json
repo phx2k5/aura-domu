@@ -1164,6 +1164,13 @@
     "Dziś brak pylenia": "Dnes žádný pyl",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Žádná data o pylu. Open-Meteo je poskytuje jen pro Evropu a v pylové sezóně.",
     "Pyłki z internetu": "Pyl z internetu",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Pro záložku Počasí, když Home Assistant nemá integraci pylu (např. DWD). Aura pak odešle přibližnou polohu domova z Home Assistant do Open-Meteo. Jen Evropa, v pylové sezóně."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Pro záložku Počasí, když Home Assistant nemá integraci pylu (např. DWD). Aura pak odešle přibližnou polohu domova z Home Assistant do Open-Meteo. Jen Evropa, v pylové sezóně.",
+    "Zwierzęta": "Zvířata",
+    "Bateria lokalizatora": "Baterie lokátoru",
+    "Naładuj albo wymień baterię": "Nabijte nebo vyměňte baterii",
+    "Pokaż na mapie": "Zobrazit na mapě",
+    "Wybierz zwierzęta": "Vybrat zvířata",
+    "Widoczne": "Zobrazeno",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS lokátor nebo dvířka pro kočku, zobrazené na kartě Osoby jako člen domácnosti. Bez výběru: lokátory zvířat nalezené v HA."
   }
 }

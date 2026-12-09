@@ -1225,6 +1225,13 @@
     "Pyłki z internetu": "Pollenflug aus dem Internet",
     "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Für den Reiter Wetter, wenn Home Assistant keine Pollen-Integration hat (z. B. DWD). Aura sendet dann den ungefähren Standort deines Zuhauses aus Home Assistant an Open-Meteo. Nur Europa, während der Pollensaison.",
     "żaden": "keiner",
-    "Pozostałe pomieszczenia": "Weitere Räume"
+    "Pozostałe pomieszczenia": "Weitere Räume",
+    "Zwierzęta": "Haustiere",
+    "Bateria lokalizatora": "Tracker-Akku",
+    "Naładuj albo wymień baterię": "Bald laden oder Batterie wechseln",
+    "Pokaż na mapie": "Auf der Karte zeigen",
+    "Wybierz zwierzęta": "Haustiere wählen",
+    "Widoczne": "Sichtbar",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS-Tracker oder Katzenklappe, im Reiter Personen wie ein Mitbewohner angezeigt. Ohne Auswahl: Tier-Tracker, die HA kennt."
   }
 }

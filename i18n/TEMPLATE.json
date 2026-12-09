@@ -1144,6 +1144,13 @@
     "Dziś brak pylenia": "No pollen in the air today",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "No pollen data. Open-Meteo provides it only for Europe and during the pollen season.",
     "Pyłki z internetu": "Pollen from the internet",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "For the Weather tab, when Home Assistant has no pollen integration (e.g. DWD). Aura then sends the approximate home location from Home Assistant to Open-Meteo. Europe only, during the pollen season."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "For the Weather tab, when Home Assistant has no pollen integration (e.g. DWD). Aura then sends the approximate home location from Home Assistant to Open-Meteo. Europe only, during the pollen season.",
+    "Zwierzęta": "Pets",
+    "Bateria lokalizatora": "Tracker battery",
+    "Naładuj albo wymień baterię": "Charge it or change the battery",
+    "Pokaż na mapie": "Show on map",
+    "Wybierz zwierzęta": "Choose pets",
+    "Widoczne": "Visible",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS tracker or cat flap, shown on the People tab like a household member. Without a choice: pet trackers found in HA."
   }
 }

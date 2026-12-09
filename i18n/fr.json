@@ -1136,6 +1136,13 @@
     "Dziś brak pylenia": "Pas de pollens aujourd’hui",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Pas de données sur les pollens. Open-Meteo les fournit seulement pour l’Europe et pendant la saison des pollens.",
     "Pyłki z internetu": "Pollens depuis internet",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Pour l’onglet Météo, quand Home Assistant n’a pas d’intégration pollens (p. ex. DWD). Aura envoie alors la position approximative du domicile depuis Home Assistant à Open-Meteo. Europe uniquement, pendant la saison des pollens."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Pour l’onglet Météo, quand Home Assistant n’a pas d’intégration pollens (p. ex. DWD). Aura envoie alors la position approximative du domicile depuis Home Assistant à Open-Meteo. Europe uniquement, pendant la saison des pollens.",
+    "Zwierzęta": "Animaux",
+    "Bateria lokalizatora": "Batterie du traceur",
+    "Naładuj albo wymień baterię": "Rechargez ou changez la pile",
+    "Pokaż na mapie": "Voir sur la carte",
+    "Wybierz zwierzęta": "Choisir les animaux",
+    "Widoczne": "Affichés",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Traceur GPS ou chatière, affiché dans l’onglet Personnes comme un membre du foyer. Sans choix : traceurs d’animaux trouvés dans HA."
   }
 }

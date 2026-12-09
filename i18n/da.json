@@ -1136,6 +1136,13 @@
     "Dziś brak pylenia": "Ingen pollen i dag",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Ingen pollendata. Open-Meteo leverer dem kun for Europa og i pollensæsonen.",
     "Pyłki z internetu": "Pollen fra internettet",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Til fanen Vejr, når Home Assistant ikke har en pollenintegration (f.eks. DWD). Aura sender så hjemmets omtrentlige placering fra Home Assistant til Open-Meteo. Kun Europa, i pollensæsonen."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Til fanen Vejr, når Home Assistant ikke har en pollenintegration (f.eks. DWD). Aura sender så hjemmets omtrentlige placering fra Home Assistant til Open-Meteo. Kun Europa, i pollensæsonen.",
+    "Zwierzęta": "Kæledyr",
+    "Bateria lokalizatora": "Tracker-batteri",
+    "Naładuj albo wymień baterię": "Oplad eller skift batteriet",
+    "Pokaż na mapie": "Vis på kort",
+    "Wybierz zwierzęta": "Vælg kæledyr",
+    "Widoczne": "Vist",
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS-tracker eller kattelem, vist på fanen Personer som et medlem af husstanden. Uden valg: dyretrackere fundet i HA."
   }
 }
