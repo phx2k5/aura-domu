@@ -9231,15 +9231,25 @@ class AuraDomu extends HTMLElement {
     const store = this.ensureStore();
     return store.status === 'synced' && !prefsCount(store.user);
   }
+  // opcjonalny krok: własne komunikaty z czujników i pomocników (bez YAML); tylko gdy jest z czego wybierać
+  setupNoticeHTML() {
+    const has = this.getModel().rows.some(r=>!r.hidden && !r.vehicle && (['binary_sensor','input_boolean','switch'].includes(r.domain) || ['sensor','input_text','input_select'].includes(r.domain) && !Number.isFinite(Number(r.state)) && !r.attrs.device_class));
+    if (!has) return '';
+    const n = strList(this.uiPrefs().notice_entities).length;
+    return `<span class="label">${T('Własne komunikaty')}</span><p class="note-line">${T('Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.')}</p>
+      <div class="device-actions"><button class="mini" data-act="pick" data-pick="ui" data-id="notice_entities" aria-haspopup="dialog">${n ? `${T('Edytuj')} (${n})` : `+ ${T('Dodaj')}`}</button></div>`;
+  }
   setupHTML() {
     const f = this.setupFacts(), d = this.setupDraft;
     const heatTxt = h => T(h === 'apartment' ? 'mieszkanie bez kotła' : 'dom z kotłem'), acTxt = a => T(a ? 'klimatyzacja jest' : 'brak klimatyzacji');
     if (!d) return `<p class="note-line">${f.heat ? T('Rozpoznaliśmy: {a} i {b}. Zgadza się?',{a:heatTxt(f.heat),b:acTxt(f.ac)}) : T('Rozpoznaliśmy: {a}. Zgadza się?',{a:acTxt(f.ac)})}</p>
       <div class="device-actions"><button class="mini" data-act="setup-ok">${icon('spark')}${T('Tak, zgadza się')}</button><button class="mini" data-act="setup-edit">${icon('settings')}${T('Popraw')}</button><button class="mini" data-act="setup-later">${T('Później')}</button></div>
+      ${this.setupNoticeHTML()}
       <p class="note-line">${T('Zmienisz to później w Ustawieniach.')}</p>`;
     const opt = (act,val,on,label) => `<button class="preset" data-act="${act}" data-val="${val}" aria-pressed="${on}">${label}</button>`;
     return `${f.heat ? `<span class="label">${T('Rodzaj domu')}</span><div class="modes">${opt('setup-type','house',d.heat === 'house',T('Dom z kotłem'))}${opt('setup-type','apartment',d.heat === 'apartment',T('Mieszkanie bez kotła'))}</div>` : ''}
       <span class="label">${T('Klimatyzacja w domu')}</span><div class="modes">${opt('setup-ac','1',d.ac,T('Jest'))}${opt('setup-ac','0',!d.ac,T('Brak'))}</div>
+      ${this.setupNoticeHTML()}
       <div class="device-actions"><button class="mini" data-act="setup-save">${icon('spark')}${T('Zapisz')}</button><button class="mini" data-act="setup-later">${T('Później')}</button></div>`;
   }
   // zatwierdzenie: wybór dotyczy tylko tego, co różni się od rozpoznanego; reszta zostaje automatyczna
