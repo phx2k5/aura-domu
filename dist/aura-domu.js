@@ -4283,7 +4283,10 @@ class AuraDomu extends HTMLElement {
       if (row.attrs.device_class === 'problem') return 'OK';
     }
     if (row.domain === 'climate' && row.attrs.current_temperature != null) return `${format(row.attrs.current_temperature,this.tempUnit())} · ${stl(row.attrs.hvac_action || row.state)}`;
-    if (row.domain === 'weather' && row.attrs.temperature != null) return `${format(row.attrs.temperature,row.attrs.temperature_unit || '°C')} · ${stl(row.state)}`;
+    // #44: all 15 HA weather conditions (snowy-rainy, hail, lightning…), the same names as on the Weather tab
+    const wl = row.domain === 'weather' && weatherLabels[row.state] ? T(weatherLabels[row.state]) : null;
+    if (row.domain === 'weather' && row.attrs.temperature != null) return `${format(row.attrs.temperature,row.attrs.temperature_unit || '°C')} · ${wl || stl(row.state)}`;
+    if (wl) return wl;
     if (row.domain === 'media_player' && available(row) && row.attrs.media_title) return `${stl(row.state)} · ${row.attrs.media_title}`;
     if (row.domain === 'light' && row.state === 'on' && row.attrs.brightness != null) return `${T('Wł.')} · ${Math.round(row.attrs.brightness / 2.55)}%`;
     // tekst z datą i godziną bez klasy „timestamp” (np. 2026-10-15T14:36:42.891+00:00) jako czytelna data
