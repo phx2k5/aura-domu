@@ -1341,6 +1341,19 @@
     "F1 i sport drużynowy": "F1 และกีฬาประเภททีม",
     "Sporty": "กีฬา",
     "Wyniki meczów": "ผลการแข่งขัน",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "ทุกกีฬาแสดงการแข่งขัน ผลสด ฟอร์ม และสถิติ ฟุตบอลมีตารางคะแนนและโปรแกรมด้วย"
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "ทุกกีฬาแสดงการแข่งขัน ผลสด ฟอร์ม และสถิติ ฟุตบอลมีตารางคะแนนและโปรแกรมด้วย",
+    "Prognoza PV na dziś": "พยากรณ์โซลาร์วันนี้",
+    "Prognoza PV na jutro": "พยากรณ์โซลาร์พรุ่งนี้",
+    "Reszta dnia": "ช่วงที่เหลือของวัน",
+    "Dotąd z paneli": "ผลิตจากแผงแล้ว",
+    "Moc teraz wg prognozy": "กำลังไฟตอนนี้ (พยากรณ์)",
+    "Następna godzina": "ชั่วโมงถัดไป",
+    "Pojutrze": "มะรืนนี้",
+    "{n}% prognozy na dziś": "{n}% ของพยากรณ์วันนี้",
+    "Czujniki z energy_page.forecast": "เซ็นเซอร์จาก energy_page.forecast",
+    "Z integracji {n}": "จากการเชื่อมต่อ {n}",
+    "Prognoza PV": "พยากรณ์โซลาร์",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "ผลผลิตโซลาร์ที่คาดไว้สำหรับวันนี้และพรุ่งนี้ ในแท็บพลังงาน เซ็นเซอร์อื่นตั้งค่าใน YAML: energy_page.forecast",
+    "Pokaż prognozę PV": "แสดงพยากรณ์โซลาร์"
   }
 }

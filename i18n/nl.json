@@ -1339,6 +1339,19 @@
     "F1 i sport drużynowy": "F1 en teamsport",
     "Sporty": "Sporten",
     "Wyniki meczów": "Uitslagen",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Elke sport toont de wedstrijd, de live-stand, vorm en balans. Voetbal heeft ook de stand en het programma."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Elke sport toont de wedstrijd, de live-stand, vorm en balans. Voetbal heeft ook de stand en het programma.",
+    "Prognoza PV na dziś": "Zonneprognose vandaag",
+    "Prognoza PV na jutro": "Zonneprognose morgen",
+    "Reszta dnia": "Rest van de dag",
+    "Dotąd z paneli": "Tot nu toe van de panelen",
+    "Moc teraz wg prognozy": "Vermogen nu (prognose)",
+    "Następna godzina": "Volgend uur",
+    "Pojutrze": "Overmorgen",
+    "{n}% prognozy na dziś": "{n}% van de prognose voor vandaag",
+    "Czujniki z energy_page.forecast": "Sensoren uit energy_page.forecast",
+    "Z integracji {n}": "Uit de integratie {n}",
+    "Prognoza PV": "Zonneprognose",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Verwachte zonne-opbrengst voor vandaag en morgen, op het tabblad Energie. Andere sensoren stel je in YAML in: energy_page.forecast.",
+    "Pokaż prognozę PV": "Zonneprognose tonen"
   }
 }

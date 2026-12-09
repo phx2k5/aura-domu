@@ -276,7 +276,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .dial .mid span{font-size:10.5px;color:var(--muted)}
 .round{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:18px;line-height:1;color:var(--ink);flex:none}
 .spark{width:100%;height:56px;overflow:visible}
-.price-chart{padding:20px 22px 18px;display:block}.price-chart>*{width:100%;box-sizing:border-box}
+.price-chart{padding:20px 22px 18px;display:block}.pv-bar{width:100%;height:6px;border-radius:6px;margin:10px 0 2px;background:color-mix(in srgb,var(--muted) 18%,transparent);overflow:hidden}.pv-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--hot) 70%,transparent),var(--hot))}.price-chart>*{width:100%;box-sizing:border-box}
 .price-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .price-top .label{margin:0}
 .price-days{display:flex;gap:4px}
@@ -1211,6 +1211,7 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Prognoza PV na dziś':'Solar forecast today','Prognoza PV na jutro':'Solar forecast tomorrow','Reszta dnia':'Rest of today','Dotąd z paneli':'From the panels so far','Moc teraz wg prognozy':'Power now (forecast)','Następna godzina':'Next hour','Pojutrze':'Day after tomorrow','{n}% prognozy na dziś':'{n}% of today’s forecast','Czujniki z energy_page.forecast':'Sensors from energy_page.forecast','Z integracji {n}':'From the {n} integration','Prognoza PV':'Solar forecast','Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.':'Expected solar production for today and tomorrow, on the Energy tab. Other sensors can be set in YAML: energy_page.forecast.','Pokaż prognozę PV':'Show solar forecast',
   'Duża liczba na kafelku Energia':'Big number on the Energy tile','Np. pobór z sieci zamiast poboru domu. Wykres pod liczbą pokazuje ten sam czujnik.':'For example grid import instead of home use. The chart under the number shows the same sensor.',
   'Piłka nożna to „Soccer”. „Football” to futbol amerykański.':'Football (soccer) is under "Soccer". "Football" is American football.',
   'Schowanych: {n}. Nie są pokazywane w Aura domu.':'Hidden: {n}. They are not shown in Aura domu.','Pokaż listę ({n})':'Show list ({n})',
@@ -2299,6 +2300,16 @@ const COST_SENSORS = {cost_today:'Koszt prądu dziś',cost_month:'Koszt prądu w
 const ENERGY_KEYS = {grid_power:{label:'Sieć – moc',glyph:'pylon',max:10},solar_power:{label:'Panele – moc',glyph:'sun',max:10},battery_power:{label:'Magazyn – moc',glyph:'bolt',max:10},
   battery_soc:{label:'Magazyn – naładowanie',glyph:'bolt',max:10,soc:true},home_power:{label:'Pobór domu',glyph:'home',max:10,multi:true},
   usage_energy:{label:'Zużycie na karcie Energia',glyph:'bolt',max:10,multi:true,kwh:true}};
+// Prognoza PV (#38): czujniki z Forecast.Solar, Open-Meteo Solar Forecast i Solcast, po translation_key albo końcówce
+// entity_id. Kilka wpisów Forecast.Solar / Open-Meteo (np. dwie połacie dachu) sumujemy; Solcast liczy wszystkie
+// instalacje w jednym czujniku. `energy_page.forecast` wskazuje własne czujniki (nadpisuje role), `false` wyłącza kafelek.
+const PV_FC_ROLES = ['today','remaining','tomorrow','day_3','power_now','next_hour'];
+const PV_FC_FS = {today:['energy_production_today'],remaining:['energy_production_today_remaining'],tomorrow:['energy_production_tomorrow'],power_now:['power_production_now'],next_hour:['energy_next_hour']};
+const PV_FORECAST = {
+  solcast_solar:{sum:false,keys:{today:['total_kwh_forecast_today','forecast_today'],remaining:['get_remaining_today','forecast_remaining_today'],tomorrow:['total_kwh_forecast_tomorrow','forecast_tomorrow'],day_3:['total_kwh_forecast_d3','forecast_day_3'],power_now:['power_now'],next_hour:['forecast_next_hour']}},
+  forecast_solar:{sum:true,keys:PV_FC_FS},
+  open_meteo_solar_forecast:{sum:true,keys:{...PV_FC_FS,day_3:['energy_production_d2']}},
+};
 // okres licznika z utility_meter (atrybut meter_period) → podpis pod zużyciem
 const METER_PERIOD = {daily:'dziś',weekly:'w tym tygodniu',monthly:'w tym miesiącu',bimonthly:'w tym okresie',quarterly:'w tym kwartale',yearly:'w tym roku'};
 // sekcje zakładki Ochrona: kolejność i ukrycie zapamiętuje urządzenie (jak karty na Domu)
@@ -4818,7 +4829,7 @@ class AuraDomu extends HTMLElement {
       case 'football': return this.footballTeams().length > 0;
       case 'security': return Boolean(this.securityConfig());
       case 'persons': return this.personCards().length > 0 || this.petCards().length > 0;
-      case 'energy': return Boolean(this.config?.energy_page || this.config?.energy || this.config?.power_entity || this.energySources() || this.evList().length || this.energyExtras().gas.length || this.energyExtras().devices.length);
+      case 'energy': return Boolean(this.config?.energy_page || this.config?.energy || this.config?.power_entity || this.energySources() || this.pvForecast() || this.evList().length || this.energyExtras().gas.length || this.energyExtras().devices.length);
       default: return true;
     }
   }
@@ -6333,6 +6344,82 @@ class AuraDomu extends HTMLElement {
     this.energyDay = res; this.energyDayFor = day; this.energyDayAt = Date.now(); this.energyDayBusy = false;
     this.queue();
   }
+  // prognoza PV: {source, ids:{rola:[entity_id]}} albo null. all = także wyłączona w Ustawieniach (do kafelka w Ustawieniach)
+  pvForecast({all = false} = {}) {
+    const e = this.config?.energy_page || this.config?.energy || {}, cfg = e.forecast;
+    if (cfg === false || !all && this.prefs().energy?.forecast === false) return null;
+    return this.memo('pvForecast',()=>{
+      const registry = this._hass?.entities || {}, found = {};
+      const norm = v => fold(v || '').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+      for (const row of this.getModel().rows) {
+        if (row.domain !== 'sensor') continue;
+        const entry = registry[row.id], raw = norm(row.id.slice(7)), id = raw.replace(/_\d+$/,''), tkey = norm(entry?.translation_key);
+        if (entry?.disabled_by) continue;
+        // bez wpisu w rejestrze tylko jednoznaczne nazwy: solcast_pv_forecast_* i energy_production_* z Forecast.Solar
+        const guess = PV_FORECAST[entry?.platform] ? entry.platform : entry ? null : id.startsWith('solcast_pv_forecast_') ? 'solcast_solar'
+          : /^(?:energy_production_today(?:_remaining)?|energy_production_tomorrow|power_production_now|energy_next_hour)$/.test(id) ? 'forecast_solar' : null;
+        if (!guess) continue;
+        for (const [role,keys] of Object.entries(PV_FORECAST[guess].keys)) {
+          if (!keys.some(k=>tkey === k || [raw,id].some(x=>x === k || x.endsWith(`_${k}`)))) continue;
+          ((found[guess] ||= {})[role] ||= []).push(row.id);
+          break;
+        }
+      }
+      // pierwszy dostawca z prognozą na dziś albo jutro; Solcast bez sumowania (jeden czujnik na rolę)
+      const source = Object.keys(PV_FORECAST).find(k=>found[k]?.today || found[k]?.tomorrow);
+      const ids = {};
+      if (source) for (const [role,list] of Object.entries(found[source])) ids[role] = PV_FORECAST[source].sum ? list : list.slice(0,1);
+      if (isObj(cfg)) for (const role of PV_FC_ROLES) { const own = strList(cfg[role]).filter(id=>this.row(id)); if (own.length) ids[role] = own; }
+      return ids.today || ids.tomorrow ? {source:isObj(cfg) && PV_FC_ROLES.some(r=>strList(cfg[r]).length) ? 'yaml' : source,ids} : null;
+    });
+  }
+  // wartości prognozy: energia w kWh, moc w W; suma ról z kilku czujników, null gdy któregoś brak
+  pvForecastValues(f) {
+    const one = id => { const r = this.row(id), unit = fold(r?.attrs.unit_of_measurement || ''), v = Number(r?.state);
+      if (!available(r) || !Number.isFinite(v)) return null;
+      if (unit in ENERGY_UNIT) return {kwh:v * ENERGY_UNIT[unit]};
+      if (unit in POWER_UNIT) return {w:v * POWER_UNIT[unit]};
+      return null; };
+    const out = {};
+    for (const [role,ids] of Object.entries(f?.ids || {})) {
+      const vals = ids.map(one);
+      if (!vals.length || vals.some(v=>!v)) { out[role] = null; continue; }
+      const kind = 'kwh' in vals[0] ? 'kwh' : 'w';
+      out[role] = vals.every(v=>kind in v) ? {[kind]:vals.reduce((t,v)=>t + v[kind],0)} : null;
+    }
+    return out;
+  }
+  pvForecastTile() {
+    const f = this.pvForecast();
+    if (!f) return '';
+    const v = this.pvForecastValues(f), src = this.energySources();
+    const kwh = x => x == null ? '—' : format(Math.round(x * 10) / 10,'kWh');
+    const text = x => x == null ? null : 'kwh' in x ? kwh(x.kwh) : fmtW(x.w);
+    // to, co panele dały dziś i dają teraz: z panelu Energia HA (jak na diagramie przepływu)
+    const made = src?.solar.length ? this.energyToday()?.solar : undefined;
+    const nowW = src?.solar.length ? this.energyNow()?.solar : undefined;
+    const today = v.today?.kwh;
+    const share = today > 0 && made != null ? Math.max(0,Math.min(100,made / today * 100)) : null;
+    const bar = share == null ? '' : `<div class="pv-bar" role="img" aria-label="${escapeHTML(T('{n}% prognozy na dziś',{n:Math.round(share)}))}"><i style="width:${share.toFixed(1)}%"></i></div>`;
+    const lines = [
+      v.remaining && ['Reszta dnia',text(v.remaining)],
+      made != null && ['Dotąd z paneli',kwh(made)],
+      nowW != null ? ['Moc teraz',fmtW(nowW)] : v.power_now && ['Moc teraz wg prognozy',text(v.power_now)],
+      v.next_hour && nowW == null && !v.power_now && ['Następna godzina',text(v.next_hour)],
+      f.ids.tomorrow && ['Jutro',text(v.tomorrow) ?? '—'],
+      v.day_3 && ['Pojutrze',text(v.day_3)],
+    ].filter(Boolean);
+    return `<article class="tile pv-forecast"><span class="label">${icon('sun')}${escapeHTML(T(f.ids.today ? 'Prognoza PV na dziś' : 'Prognoza PV na jutro'))}</span><div class="card-body"><span class="big-value">${escapeHTML(f.ids.today ? text(v.today) ?? '—' : text(v.tomorrow) ?? '—')}</span>${bar}${lines.length ? `<div class="device-rows">${lines.filter(([k])=>f.ids.today || k !== 'Jutro').map(([k,val])=>`<div><span>${escapeHTML(T(k))}</span><b>${escapeHTML(val)}</b></div>`).join('')}</div>` : ''}</div></article>`;
+  }
+  // Ustawienia: włącz/wyłącz kafelek prognozy (tylko gdy Aura znalazła czujniki, a YAML go nie wyłącza)
+  pvForecastSettings() {
+    const f = this.pvForecast({all:true});
+    if (!f) return '';
+    const on = this.prefs().energy?.forecast !== false;
+    const names = {solcast_solar:'Solcast',forecast_solar:'Forecast.Solar',open_meteo_solar_forecast:'Open-Meteo Solar Forecast'};
+    const from = f.source === 'yaml' ? T('Czujniki z energy_page.forecast') : T('Z integracji {n}',{n:names[f.source] || f.source});
+    return `<article class="tile wide-tile"><span class="label">${icon('sun')}${T('Prognoza PV')}</span><div class="card-body"><p class="note-line">${escapeHTML(T('Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.'))}</p><div class="card-list"><div class="f1-row${on ? '' : ' done'}">${icon('sun')}<div><b>${T('Pokaż prognozę PV')}</b><small>${escapeHTML(from)}</small></div><button class="toggle" data-act="pv-forecast" aria-pressed="${on}" aria-label="${escapeHTML(T('Pokaż prognozę PV'))}">${icon('power')}</button></div></div></div></article>`;
+  }
   energyToday() {
     void this.loadEnergyDay();
     const src = this.energySources(), d = this.energyDayFor === this.dayKey(Date.now()) ? this.energyDay || {} : {};
@@ -6653,6 +6740,7 @@ class AuraDomu extends HTMLElement {
       energy && this.energyNow()?.home == null && tile('bolt','Moc teraz',available(energy) ? this.stateText(energy) : '—',[],available(energy),this.spark()),
       r('el_today') && tile('power','Prąd dziś',val('el_today'),[r('el_cost') && ['Koszt',money(r('el_cost'))],r('el_yday_cost') && ['Wczoraj',money(r('el_yday_cost'))],r('el_standing') && ['Opłata stała',money(r('el_standing'))]]),
       price && tile('spark','Cena prądu',rate?.text ?? '—',[next && ['Następna',next.text],r('cheap_heating') && ['Tanie grzanie',this.stateText(r('cheap_heating'))]]),
+      this.pvForecastTile(),
       r('gas_today_kwh') && tile('thermo','Gaz dziś',val('gas_today_kwh'),[r('gas_today_m3') && ['Objętość',val('gas_today_m3')],r('gas_cost') && ['Koszt',money(r('gas_cost'))],r('gas_rate') && ['Stawka',this.energyRate(r('gas_rate'))?.text ?? '—']]),
       extras.gas.length && tile('thermo','Gaz dziś',gasFromStats,[]),
       r('water_yday') && tile('water','Woda wczoraj',val('water_yday'),[r('water_cost') && ['Woda',money(r('water_cost'))],r('sewer_cost') && ['Ścieki',money(r('sewer_cost'))],r('water_reading') && ['Odczyt',val('water_reading')]]),
@@ -8799,7 +8887,7 @@ class AuraDomu extends HTMLElement {
         ${jump('screen','Ten ekran','sun')}${jump('home','Karty na Domu','home')}${jump('tabs','Zakładki w menu','rooms')}${jump('devices','Urządzenia w Aura','device')}
       </nav>
       <div class="settings-top">${section('screen',screen)}<div class="settings-side">${dash}${ha}${calendarTile}</div></div>
-      ${section('home',homeTile + homeData + noticeTile)}${section('tabs',tabs)}${this.sportTile()}${roomTile}${this.houseTempTile()}${this.homeTypeTile()}${this.setupTile()}${energyTile}${aura}${section('devices',devs)}${gen}
+      ${section('home',homeTile + homeData + noticeTile)}${section('tabs',tabs)}${this.sportTile()}${roomTile}${this.houseTempTile()}${this.homeTypeTile()}${this.setupTile()}${energyTile}${this.pvForecastSettings()}${aura}${section('devices',devs)}${gen}
     </div>`);
     if (typed != null && this.$('.prefs-in') && !this.$('.prefs-in').value) this.$('.prefs-in').value = typed;
     if (this.signatures['#settings-body'] !== before) { delete this.signatures['#dev-list']; const box = this.$('.dev-search'); if (box) box.value = this.devQuery || ''; }
@@ -9379,6 +9467,7 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'energy-add') this.openPicker('energy',button.dataset.key);
     if (act === 'energy-del') { const key = button.dataset.key, eid = button.dataset.id; this.setPrefs(p=>{ const rest = strList(p.energy[key]).filter(x=>x !== eid); if (rest.length) p.energy[key] = rest; else delete p.energy[key]; }); }
+    if (act === 'pv-forecast') { this.setPrefs(p=>{ if (p.energy.forecast === false) delete p.energy.forecast; else p.energy.forecast = false; }); }
     if (act === 'energy-flip') { const eid = button.dataset.id; this.setPrefs(p=>{ const now = strList(p.energy.invert), on = now.includes(eid); const next = on ? now.filter(x=>x !== eid) : [...now,eid].slice(-10); if (next.length) p.energy.invert = next; else delete p.energy.invert; }); }
     if (act === 'orb') this.ui.event ? this.showEvent(null) : this.showEvent(this.events[0] || {title:T('Stan domu'),text:this.snapshot.brief,kind:'status'});
     if (act === 'power' && this.snapshot.power) this.showEvent({text:T('Chwilowy pobór mocy domu'),kind:'energy',livePower:true});

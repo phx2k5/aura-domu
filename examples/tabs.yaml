@@ -32,6 +32,13 @@ energy_page:
   #     sensor.czajnik_energia: sensor.czajnik_koszt_total
   power: sensor.dom_moc                     # chwilowy pobór (wykres z 3 godzin)
   # invert: [sensor.magazyn_moc]           # czujniki mocy liczące odwrotnie (to samo co ⇅ w Ustawieniach)
+  # forecast:                              # prognoza PV; Forecast.Solar, Solcast i Open-Meteo Solar Forecast Aura znajduje sama
+  #   today: sensor.solcast_pv_forecast_forecast_today
+  #   remaining: sensor.solcast_pv_forecast_forecast_remaining_today
+  #   tomorrow: sensor.solcast_pv_forecast_forecast_tomorrow
+  #   day_3: sensor.solcast_pv_forecast_forecast_day_3
+  #   next_hour: sensor.solcast_pv_forecast_forecast_next_hour
+  # forecast: false                        # bez kafelka prognozy PV
   el_today: sensor.prad_dzis
   el_cost: sensor.prad_koszt_dzis
   el_rate: sensor.cena_pradu                # cena teraz

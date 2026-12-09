@@ -152,6 +152,11 @@ sens('sensor.lodowka_energia', 1.1, 'kWh', 'energy', L('Lodówka dziś', 'Fridge
 // fotowoltaika i magazyn energii (panel Energia HA): dom = sieć + PV + magazyn = −510 + 2400 − 650 = 1240 W
 sens('sensor.siec_moc', -510, 'W', 'power', L('Sieć moc', 'Grid power'));
 sens('sensor.pv_moc', 2.4, 'kW', 'power', L('Fotowoltaika moc', 'Solar power'));
+// prognoza PV jak z Forecast.Solar (Aura rozpoznaje te nazwy także bez rejestru)
+sens('sensor.energy_production_today', 18.4, 'kWh', 'energy', L('Prognoza produkcji dziś', 'Estimated energy production - today'));
+sens('sensor.energy_production_today_remaining', 6.8, 'kWh', 'energy', L('Prognoza produkcji reszta dnia', 'Estimated energy production - remaining today'));
+sens('sensor.energy_production_tomorrow', 21.7, 'kWh', 'energy', L('Prognoza produkcji jutro', 'Estimated energy production - tomorrow'));
+sens('sensor.power_production_now', 2600, 'W', 'power', L('Prognoza mocy teraz', 'Estimated power production - now'));
 sens('sensor.magazyn_moc', -650, 'W', 'power', L('Magazyn moc', 'Battery power'));
 sens('sensor.magazyn_soc', 72, '%', 'battery', L('Magazyn energii', 'Home battery'));
 // samochód elektryczny podłączony do ładowarki, ładowanie zakończone (w HA rozpoznawany sam; demo nie ma rejestru, więc energy_page.ev)

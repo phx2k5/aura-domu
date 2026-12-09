@@ -1313,6 +1313,19 @@
     "F1 i sport drużynowy": "F1 και ομαδικά αθλήματα",
     "Sporty": "Αθλήματα",
     "Wyniki meczów": "Αποτελέσματα",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Κάθε άθλημα δείχνει τον αγώνα, το ζωντανό σκορ, τη φόρμα και το ρεκόρ. Το ποδόσφαιρο έχει επίσης βαθμολογία και πρόγραμμα."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Κάθε άθλημα δείχνει τον αγώνα, το ζωντανό σκορ, τη φόρμα και το ρεκόρ. Το ποδόσφαιρο έχει επίσης βαθμολογία και πρόγραμμα.",
+    "Prognoza PV na dziś": "Πρόβλεψη φωτοβολταϊκών σήμερα",
+    "Prognoza PV na jutro": "Πρόβλεψη φωτοβολταϊκών αύριο",
+    "Reszta dnia": "Υπόλοιπο ημέρας",
+    "Dotąd z paneli": "Από τα πάνελ μέχρι τώρα",
+    "Moc teraz wg prognozy": "Ισχύς τώρα (πρόβλεψη)",
+    "Następna godzina": "Επόμενη ώρα",
+    "Pojutrze": "Μεθαύριο",
+    "{n}% prognozy na dziś": "{n}% της σημερινής πρόβλεψης",
+    "Czujniki z energy_page.forecast": "Αισθητήρες από energy_page.forecast",
+    "Z integracji {n}": "Από την ενοποίηση {n}",
+    "Prognoza PV": "Πρόβλεψη φωτοβολταϊκών",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Αναμενόμενη ηλιακή παραγωγή για σήμερα και αύριο, στην καρτέλα Ενέργεια. Άλλους αισθητήρες ορίζετε σε YAML: energy_page.forecast.",
+    "Pokaż prognozę PV": "Εμφάνιση πρόβλεψης φωτοβολταϊκών"
   }
 }

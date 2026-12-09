@@ -1313,7 +1313,20 @@
     "F1 i sport drużynowy": "F1 och lagsport",
     "Sporty": "Sporter",
     "Wyniki meczów": "Matchresultat",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Varje sport visar matchen, liveresultatet, form och facit. Fotboll har även tabell och spelschema."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Varje sport visar matchen, liveresultatet, form och facit. Fotboll har även tabell och spelschema.",
+    "Prognoza PV na dziś": "Solprognos i dag",
+    "Prognoza PV na jutro": "Solprognos i morgon",
+    "Reszta dnia": "Resten av dagen",
+    "Dotąd z paneli": "Från panelerna hittills",
+    "Moc teraz wg prognozy": "Effekt nu (prognos)",
+    "Następna godzina": "Nästa timme",
+    "Pojutrze": "I övermorgon",
+    "{n}% prognozy na dziś": "{n} % av dagens prognos",
+    "Czujniki z energy_page.forecast": "Sensorer från energy_page.forecast",
+    "Z integracji {n}": "Från integrationen {n}",
+    "Prognoza PV": "Solprognos",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Förväntad solproduktion i dag och i morgon, på fliken Energi. Andra sensorer anges i YAML: energy_page.forecast.",
+    "Pokaż prognozę PV": "Visa solprognos"
   },
   "countries": {
     "Australia": "Australien",

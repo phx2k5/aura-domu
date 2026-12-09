@@ -1313,6 +1313,19 @@
     "F1 i sport drużynowy": "F1 og holdsport",
     "Sporty": "Sportsgrene",
     "Wyniki meczów": "Kampresultater",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Hver sport viser kampen, live-resultatet, form og rekord. Fodbold har også stilling og kampprogram."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Hver sport viser kampen, live-resultatet, form og rekord. Fodbold har også stilling og kampprogram.",
+    "Prognoza PV na dziś": "Solprognose i dag",
+    "Prognoza PV na jutro": "Solprognose i morgen",
+    "Reszta dnia": "Resten af dagen",
+    "Dotąd z paneli": "Fra panelerne indtil nu",
+    "Moc teraz wg prognozy": "Effekt nu (prognose)",
+    "Następna godzina": "Næste time",
+    "Pojutrze": "I overmorgen",
+    "{n}% prognozy na dziś": "{n} % af dagens prognose",
+    "Czujniki z energy_page.forecast": "Sensorer fra energy_page.forecast",
+    "Z integracji {n}": "Fra integrationen {n}",
+    "Prognoza PV": "Solprognose",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Forventet solproduktion i dag og i morgen, på fanen Energi. Andre sensorer angives i YAML: energy_page.forecast.",
+    "Pokaż prognozę PV": "Vis solprognose"
   }
 }

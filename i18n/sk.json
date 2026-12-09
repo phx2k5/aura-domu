@@ -1342,6 +1342,19 @@
     "F1 i sport drużynowy": "F1 a kolektívne športy",
     "Sporty": "Športy",
     "Wyniki meczów": "Výsledky zápasov",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Každý šport ukazuje zápas, živé skóre, formu a bilanciu. Futbal má navyše tabuľku a rozpis."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Každý šport ukazuje zápas, živé skóre, formu a bilanciu. Futbal má navyše tabuľku a rozpis.",
+    "Prognoza PV na dziś": "Predpoveď FVE na dnes",
+    "Prognoza PV na jutro": "Predpoveď FVE na zajtra",
+    "Reszta dnia": "Zvyšok dňa",
+    "Dotąd z paneli": "Zatiaľ z panelov",
+    "Moc teraz wg prognozy": "Výkon teraz (predpoveď)",
+    "Następna godzina": "Ďalšia hodina",
+    "Pojutrze": "Pozajtra",
+    "{n}% prognozy na dziś": "{n} % dnešnej predpovede",
+    "Czujniki z energy_page.forecast": "Senzory z energy_page.forecast",
+    "Z integracji {n}": "Z integrácie {n}",
+    "Prognoza PV": "Predpoveď FVE",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Očakávaná výroba z panelov na dnes a zajtra, na karte Energia. Iné senzory nastavíte v YAML: energy_page.forecast.",
+    "Pokaż prognozę PV": "Zobraziť predpoveď FVE"
   }
 }

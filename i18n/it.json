@@ -1342,6 +1342,19 @@
     "F1 i sport drużynowy": "F1 e sport di squadra",
     "Sporty": "Sport",
     "Wyniki meczów": "Risultati",
-    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Ogni sport mostra la partita, il punteggio in diretta, la forma e il bilancio. Il calcio ha anche classifica e calendario."
+    "Każdy sport pokazuje mecz, wynik na żywo, formę i bilans. Piłka nożna ma też tabelę i terminarz.": "Ogni sport mostra la partita, il punteggio in diretta, la forma e il bilancio. Il calcio ha anche classifica e calendario.",
+    "Prognoza PV na dziś": "Previsione FV oggi",
+    "Prognoza PV na jutro": "Previsione FV domani",
+    "Reszta dnia": "Resto della giornata",
+    "Dotąd z paneli": "Prodotto finora",
+    "Moc teraz wg prognozy": "Potenza ora (previsione)",
+    "Następna godzina": "Prossima ora",
+    "Pojutrze": "Dopodomani",
+    "{n}% prognozy na dziś": "{n}% della previsione di oggi",
+    "Czujniki z energy_page.forecast": "Sensori da energy_page.forecast",
+    "Z integracji {n}": "Dall’integrazione {n}",
+    "Prognoza PV": "Previsione FV",
+    "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Produzione solare prevista per oggi e domani, nella scheda Energia. Altri sensori si impostano in YAML: energy_page.forecast.",
+    "Pokaż prognozę PV": "Mostra previsione FV"
   }
 }
