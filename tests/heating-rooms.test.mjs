@@ -206,10 +206,16 @@ function renderClimate(c) {
 }
 
 test('Klimat w mieszkaniu wygląda jak w domu: bez trybów ogrzewania; bez klimatyzacji tytuł „Termostaty”', () => {
-  const body = renderClimate(cardWith(apartment('de'), {}));
+  const c = cardWith(apartment('de'), {});
+  const body = renderClimate(c);
   assert.doesNotMatch(body, /data-act="heat-mode"/);
-  assert.match(body, />Thermostate</);
-  assert.doesNotMatch(body, /Thermostate und Klimaanlagen/);
+  // Thermostate stehen im Reiter Heizung, Klima verweist nur dorthin (keine Doppelung)
+  assert.doesNotMatch(body, />Thermostate</);
+  assert.match(body, /data-go="heating"[^>]*>.*Heizungsthermostate: 2 · steuern im Reiter Heizung/);
+  // Reiter Heizung ausgeblendet: Thermostate wieder in Klima wie im Original
+  c.toggleTab('heating');
+  const hidden = renderClimate(c);
+  assert.match(hidden, />Thermostate</); assert.doesNotMatch(hidden, /heat-link/);
 });
 
 test('Klimat w domu z kotłem: bez trybów; sama klimatyzacja: tytuł „Klimatyzacja”', () => {
@@ -224,11 +230,12 @@ test('tytuły: pokój i Klimat według urządzeń (termostat, klimatyzacja, oba)
   const t = trv('climate.trv', null, {}, {area:'wohn'});
   const titles = ents => { const c = cardWith(makeHass({language:'de', areas, entities:ents}), {}); return [c.climateTitle(ents.map(e => ({entity:e.id}))), renderClimate(c)]; };
   let [room, tab] = titles([t]);
-  assert.equal(room, 'Ogrzewanie'); assert.match(tab, />Thermostate</);
+  assert.equal(room, 'Ogrzewanie'); assert.match(tab, /Heizungsthermostate: 1/);
   [room, tab] = titles([ac]);
   assert.equal(room, 'Klimatyzacja'); assert.match(tab, />Klimaanlage</);
   [room, tab] = titles([t, ac]);
-  assert.equal(room, 'Ogrzewanie i klimatyzacja'); assert.match(tab, />Thermostate und Klimaanlagen</);
+  // Klimaanlage bleibt in Klima, der Heizungsthermostat steht im Reiter Heizung
+  assert.equal(room, 'Ogrzewanie i klimatyzacja'); assert.match(tab, />Klimaanlage</); assert.match(tab, /Heizungsthermostate: 1/);
 });
 
 test('mieszkanie: pokój o ponad 1° cieplejszy od zadanej nie liczy się jako grzejący; nieznany tryb bez chipa „Heizmodus: —”', () => {
@@ -418,6 +425,10 @@ test('plan ogrzewania: własne godziny pokoju = osobny Harmonogram i własna ga�
   assert.ok(ws.some(m => m.type === 'schedule/delete' && m.schedule_id === 'sch2'));
   assert.equal(api.at(-1)[2].triggers.length, 1);
   assert.equal(c.hpRoomPrefs('climate.schlaf'), null);
+test('Klima: Hinweis auf den Reiter Heizung hat ein kleines Symbol (CSS-Größe gesetzt)', async () => {
+  const fs = await import('node:fs');
+  const src = fs.readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.match(src, /\.tile\.heat-link svg\{width:20px;height:20px/);
 });
 
 test('Zuhause-Kachel Klima: in der Wohnung ohne eigene Wahl der Durchschnitt aller Räume statt eines zufälligen Raum-Thermostats, im Haus der Hauptthermostat', () => {
@@ -448,4 +459,27 @@ test('Heizung in der Wohnung: heizende Räume mit Namen statt Anzahl, Chip mit h
   const ents5 = many.flatMap((a, i) => trvzb(`climate.r${i}`, `dv${i}`, {hvac_action:i < 5 ? 'heating' : 'idle', current_temperature:18, temperature:21}));
   const five = render(cardWith(makeHass({language:'de', areas:many, devices:devs, entities:ents5}), {}));
   assert.deepEqual(plain(five.scene[4]), [['fire', 'Heizt: Raum 0, Raum 1, Raum 2 +2']]);
+});
+
+test('ohne Klimaanlage: Reiter Klima ausgeblendet, Heizung zeigt „Temperatur zu Hause“ und Räume ohne Thermostat; mit Klimaanlage bleibt Klima', () => {
+  const bad = [{id:'sensor.bad_t', name:'Bad Temperatur', state:'22.4', area:'bad', platform:'mqtt', attrs:{unit_of_measurement:'°C', device_class:'temperature'}}, {id:'sensor.bad_h', name:'Bad Feuchte', state:'61', area:'bad', platform:'mqtt', attrs:{unit_of_measurement:'%', device_class:'humidity'}}];
+  const hass = makeHass({language:'de', areas:[...areas, {id:'bad', name:'Badezimmer'}], devices:trvDevices, entities:[...trvzb('climate.wohn', 'd1', {hvac_action:'heating', current_temperature:19.5, temperature:21}), ...trvzb('climate.schlaf', 'd2', {current_temperature:18, temperature:18}), ...bad]});
+  const c = cardWith(hass, {});
+  assert.equal(c.tabVisible('heating'), true);
+  assert.equal(c.tabVisible('climate'), false);
+  const {body} = render(c);
+  assert.match(body, /data-act="clim-settings"/); assert.match(body, /Temperatur zu Hause/);
+  assert.match(body, /Weitere Räume/); assert.match(body, /Badezimmer/); assert.match(body, /61/);
+  assert.doesNotMatch(body.slice(body.indexOf('Weitere Räume')), /Wohnzimmer/);
+  // Klima-Kachel auf Zuhause führt dann zu Heizung
+  let went = ''; c.navigate = p => { went = p; }; c.openGroup('climate');
+  assert.equal(went, 'heating');
+  // in den Einstellungen wieder eingeblendet: wie vorher, Heizung ohne Extras
+  c.toggleTab('climate');
+  assert.equal(c.tabVisible('climate'), true);
+  assert.doesNotMatch(render(c).body, /Weitere Räume|clim-settings/);
+  // mit Klimaanlage bleibt Klima sichtbar
+  const ac = {id:'climate.ac', name:'AC', state:'cool', area:'wohn', platform:'daikin', attrs:{hvac_modes:['off','cool','heat','dry','fan_only'], current_temperature:24, temperature:22}};
+  const withAc = cardWith(makeHass({language:'de', areas, devices:trvDevices, entities:[...trvzb('climate.wohn', 'd1', {}), ac]}), {});
+  assert.equal(withAc.tabVisible('climate'), true);
 });
