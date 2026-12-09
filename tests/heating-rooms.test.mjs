@@ -158,9 +158,6 @@ test('mieszkanie: zakładka Ogrzewanie widoczna jak w domu (ten sam układ), prz
   assert.match(body, /class="heat-grid"/);
   assert.match(body, /class="heat-foot rooms-foot no-gas"/);
   assert.doesNotMatch(body, /Heizdauer heute|Ogrzewanie dziś|Praca kotła/); // in der Wohnung keine Laufzeit-Kachel
-  assert.match(body, /class="heat-foot no-gas"/);
-  const foot = body.slice(body.indexOf('class="heat-foot'), body.indexOf('class="heat-plan"'));
-  assert.equal((foot.match(/<article class="tile"><span class="label">/g) || []).length, 2); // bez licznika gazu: tryby i czas grzania
   assert.doesNotMatch(body, /Gas heute|Gaz dziś/);
   assert.match(body, /Ciepło 21°/); assert.match(body, /Oszczędnie 18°/); assert.match(body, /Dogrzej \+1°/);
   assert.match(body, /Wszystkie pokoje<\/span><span class="ac-step">.*data-act="heat-all"/);
@@ -303,7 +300,8 @@ test('plan ogrzewania: bez planu kafelek zaprasza do ustawienia (tylko administr
   const c = cardWith(apartment('de'), {});
   planHass(c, true);
   assert.match(c.hpTile(), /Heizplan/); assert.match(c.hpTile(), /Kein Plan/); assert.match(c.hpTile(), /data-act="hp-open"/);
-  assert.match(render(c).body, /class="heat-plan"/);
+  // Wohnung: Heizplan im unteren Reihe neben Heizmodus
+  assert.match(render(c).body, /class="heat-foot rooms-foot no-gas">[\s\S]*Heizmodus[\s\S]*tile plan-tile/);
   const u = cardWith(apartment('de'), {});
   planHass(u, false);
   assert.doesNotMatch(u.hpTile(), /hp-open/); assert.match(u.hpTile(), /Einrichten kann nur ein HA-Administrator/);
