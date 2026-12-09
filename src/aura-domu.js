@@ -885,8 +885,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .heat-foot{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:17px;margin-top:17px}
 .heat-foot .tile{min-height:130px;justify-content:flex-start}
 .heat-foot.no-gas{grid-template-columns:1.6fr 1fr}
-.heat-plan{margin-top:17px}.heat-plan .tile{min-height:0}.heat-plan .card-body{gap:6px}.heat-plan .mini{align-self:flex-start;margin-top:6px}.hp-form{display:grid;gap:12px;margin:8px 0 4px}
 .tile.heat-link{flex-direction:row;align-items:center;gap:12px;width:100%;min-height:0;margin-top:15px;padding:14px 18px;color:var(--ink);text-align:left;font-size:13.5px}.tile.heat-link svg{color:var(--hot);flex:none}.heat-link span:first-of-type{flex:1}.heat-link-go{color:var(--muted);font-size:18px}
+.heat-plan{margin-top:17px}.heat-plan .tile{min-height:0}.heat-plan .card-body{gap:6px}.heat-plan .mini{align-self:flex-start;margin-top:6px}.hp-form{display:grid;gap:12px;margin:8px 0 4px}.hp-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hp-rooms{display:grid;gap:10px}.hp-room{padding:10px 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm)}.hp-room > small{color:var(--muted);font-size:12px}.hp-room .ac-row b{color:var(--ink)}
 .preset.arm{outline:2px dashed var(--accent);outline-offset:2px}.person-ava{overflow:hidden;font-weight:600;font-size:14px;color:var(--accent)}.person-ava img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.entity[data-away=true] .person-ava{opacity:.55;filter:grayscale(1)}.rooms-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}.floor-sum{font-size:12px;color:var(--muted);font-weight:450}.tile.ac-tile{grid-column:span 2}.ac-panel{display:grid;gap:12px;width:100%;margin-top:4px}.ac-modes{display:flex;flex-wrap:wrap;gap:8px}.ac-modes .preset{padding:8px 12px;font-size:12.5px}.ac-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}.ac-step{display:flex;align-items:center;gap:8px}.ac-step b{min-width:104px;text-align:center;color:var(--ink);font-weight:550}.ac-step .round{width:32px;height:32px}.ac-presets{display:flex;flex-wrap:wrap;gap:6px}.ac-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}.overview[data-n='5'],.overview[data-n='6']{grid-template-columns:repeat(3,minmax(0,1fr))}.blind-art{width:100%;max-width:220px;align-self:center;color:var(--ink)}.blind-art .shade{fill:color-mix(in srgb,var(--ink) 9%,transparent)}.blind-art .slat{stroke-opacity:.45}.blind-art .glass{fill:color-mix(in srgb,#7aa7e0 14%,transparent)}.tile.blind.moving .slat{stroke-dasharray:3 3;animation:pipe 1.2s linear infinite}.blind-ctl{display:flex;align-items:center;gap:8px;width:100%}.air{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:15px}.air-hero{justify-content:center;gap:8px}.air-hero .label{white-space:nowrap}.air-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--aq);box-shadow:0 0 0 5px color-mix(in srgb,var(--aq) 18%,transparent);margin-right:10px;vertical-align:middle}.air-rows{display:grid;gap:10px;align-content:center}.air-row{display:grid;grid-template-columns:64px 1fr 92px;align-items:center;gap:12px;font-size:12.5px}.air-row b{font-weight:550}.air-row small{color:var(--muted);text-align:right}.air-bar{height:6px;border-radius:6px;background:var(--low);box-shadow:var(--sunken-sm);overflow:hidden}.air-bar i{display:block;height:100%;border-radius:inherit;background:var(--aq)}@media(max-width:700px){.air{grid-template-columns:1fr}}.blind-art .slat.unsure{stroke-dasharray:4 4}.tile.blind.off .blind-art{opacity:.4}.cover-pos{flex:1;min-width:0;accent-color:var(--hot)}@media(max-width:950px){.overview[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.ac-tile{grid-column:1 / -1}}@media(min-width:760px){.aura[data-nav=side]{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:26px;padding-left:14px;padding-right:26px;padding-top:14px}.aura[data-nav=side]>*{grid-column:2;min-width:0;width:100%;max-width:1192px;justify-self:center}.aura[data-nav=side]>.top{grid-column:1;grid-row:1 / span 40;position:sticky;top:calc(var(--header-height,0px) / var(--aura-zoom,1) + 14px);align-self:start;justify-self:stretch;max-width:none;box-sizing:border-box;height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 28px);min-height:0;margin:0;padding:14px 0 10px;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;border-radius:30px;background:var(--low);box-shadow:var(--sunken-sm)}.aura[data-nav=side] .brand{justify-content:center;flex:none}.aura[data-nav=side] #brand{display:none}.aura[data-nav=side] .nav{flex:1 1 auto;width:100%;flex-direction:column;align-items:center;gap:2px;padding:4px 0;background:none;box-shadow:none;border-radius:0;overflow-x:hidden;overflow-y:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}.aura[data-nav=side] .nav button{display:grid;justify-items:center;gap:3px;width:62px;min-height:0;padding:7px 2px 6px;border-radius:18px;font-size:10px;line-height:1.1;white-space:normal;text-align:center}.aura[data-nav=side] .nav-ico{display:block;line-height:0}.aura[data-nav=side] .nav-ico svg{width:20px;height:20px}.aura[data-nav=side] .nav [aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent;color:var(--accent)}.aura[data-nav=side] .top-right{flex-direction:column;gap:8px;flex:none}.aura[data-nav=side] .connection{display:inline-flex;font-size:0;gap:0}}@media(min-width:760px) and (max-height:860px){.aura[data-nav=side] .nav{gap:0}.aura[data-nav=side] .nav button{padding:5px 2px 4px;gap:2px;font-size:9.5px}.aura[data-nav=side] .nav-ico svg{width:19px;height:19px}.aura[data-nav=side]>.top{gap:6px;padding:10px 0 8px}}
 @media(max-width:950px){.heat-grid,.heat-foot,.heat-foot.no-gas{grid-template-columns:1fr}}
 @media(max-width:600px){.heat-rooms{grid-template-columns:1fr}}
@@ -1243,8 +1243,9 @@ const EN = {
   'Stuknij ponownie, aby ustawić.':'Tap again to apply.','Tryb zmienia termostaty dopiero po drugim stuknięciu.':'A mode changes the thermostats only on the second tap.','koszt':'cost','Tryb ogrzewania':'Heating mode','Praca kotła dziś':'Boiler runtime today','według kotła':'from the boiler',
   'według żądań termostatu':'from thermostat demand','pokoje proszą o ciepło':'rooms calling for heat','Pokoje proszą o ciepło':'Rooms calling for heat','stan wg: {s}':'status from: {s}','Tryb systemu':'System mode','czuwa':'standby',
   'Harmonogram':'Schedule','Oszczędnie':'Save','Dogrzej':'Heat up','Harmonogram: termostaty wracają do swoich harmonogramów.':'Schedule: the thermostats return to their own schedules.','Ciepło: wszystkie pokoje {b}°.':'Warm: all rooms {b}°.','Oszczędnie: wszystkie pokoje {b}°.':'Save: all rooms {b}°.','Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.':'Heat up: every room {b}° warmer than now, no automatic return.','Za chwilę wszystkie pokoje dostaną {t}°.':'All rooms get {t}° in a moment.','Przyciski ustawiają od razu wszystkie pokoje (dwa stuknięcia). Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.':'The buttons set every room at once (tap twice). Plus and minus change the temperature in all rooms together.','Wszystkie pokoje: {t}°':'All rooms: {t}°',
-  'Aura plan ogrzewania':'Aura heating plan','Utworzone w Aura domu (Ogrzewanie → Plan ogrzewania). Zmieniaj tam, tu zmiany zostaną nadpisane.':'Created by Aura domu (Heating → Heating plan). Change it there; edits here will be overwritten.','Godziny „od” i „do” muszą się różnić.':'The two times must be different.','Plan ogrzewania zapisany':'Heating plan saved','Nie udało się zapisać planu w Home Assistant.':'Could not save the plan in Home Assistant.','Plan ogrzewania usunięty':'Heating plan deleted','Plan ogrzewania':'Heating plan','Ustaw plan':'Set up a plan','Brak planu':'No plan','Np. w nocy oszczędnie, rano znów ciepło. Przełącza Home Assistant, także gdy panel jest zamknięty.':'For example save at night and warm again in the morning. Home Assistant switches, even when the dashboard is closed.','Ustawić może tylko administrator HA.':'Only an HA administrator can set it up.','{a}: Ciepło {w}°, poza tym Oszczędnie {s}°':'{a}: Warm {w}°, otherwise Save {s}°','Ustawiony na innym koncie HA':'Set up in another HA account','Wstrzymany':'Paused','Teraz Ciepło · od {t} Oszczędnie':'Now Warm · Save from {t}','Teraz Ciepło':'Now Warm','Teraz Oszczędnie · od {t} Ciepło':'Now Save · Warm from {t}','Teraz Oszczędnie':'Now Save','Zmień plan':'Change plan','Codziennie, dla wszystkich termostatów ({n}).':'Every day, for all thermostats ({n}).','Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.':'Aura saves a “Schedule” helper and an automation “Aura heating plan” in Home Assistant. They switch the thermostats even when the dashboard is closed. A manual change on a thermostat lasts until the next time in the plan.','Usuń plan':'Delete plan','Wstrzymaj plan':'Pause plan','Włącz plan':'Turn plan on','Nie udało się przełączyć planu.':'Could not switch the plan.','Ciepło od':'Warm from','Oszczędnie od':'Save from',
   'Termostaty ogrzewania: {n} · sterowanie w zakładce {t}':'Heating thermostats: {n} · control them in the {t} tab',
+  'Aura plan ogrzewania':'Aura heating plan','Utworzone w Aura domu (Ogrzewanie → Plan ogrzewania). Zmieniaj tam, tu zmiany zostaną nadpisane.':'Created by Aura domu (Heating → Heating plan). Change it there; edits here will be overwritten.','Godziny „od” i „do” muszą się różnić.':'The two times must be different.','Plan ogrzewania zapisany':'Heating plan saved','Nie udało się zapisać planu w Home Assistant.':'Could not save the plan in Home Assistant.','Plan ogrzewania usunięty':'Heating plan deleted','Plan ogrzewania':'Heating plan','Ustaw plan':'Set up a plan','Brak planu':'No plan','Np. w nocy oszczędnie, rano znów ciepło. Przełącza Home Assistant, także gdy panel jest zamknięty.':'For example save at night and warm again in the morning. Home Assistant switches, even when the dashboard is closed.','Ustawić może tylko administrator HA.':'Only an HA administrator can set it up.','{a}: Ciepło {w}°, poza tym Oszczędnie {s}°':'{a}: Warm {w}°, otherwise Save {s}°','Ustawiony na innym koncie HA':'Set up in another HA account','Wstrzymany':'Paused','Teraz Ciepło · od {t} Oszczędnie':'Now Warm · Save from {t}','Teraz Ciepło':'Now Warm','Teraz Oszczędnie · od {t} Ciepło':'Now Save · Warm from {t}','Teraz Oszczędnie':'Now Save','Zmień plan':'Change plan','Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.':'Aura saves a “Schedule” helper and an automation “Aura heating plan” in Home Assistant. They switch the thermostats even when the dashboard is closed. A manual change on a thermostat lasts until the next time in the plan.','Usuń plan':'Delete plan','Wstrzymaj plan':'Pause plan','Włącz plan':'Turn plan on','Nie udało się przełączyć planu.':'Could not switch the plan.','Ciepło od':'Warm from','Oszczędnie od':'Save from',
+  'Własne godziny: {r}':'Own times: {r}','Jak wszystkie: {a}–{b}':'Like all rooms: {a}–{b}','Codziennie. Każdy pokój może mieć własne godziny.':'Every day. Each room can have its own times.','Jak wszystkie':'Like all rooms','Własne godziny':'Own times',
   'Nie grzeje':'Not heating','nie grzeje':'not heating',
   'Rodzaj domu':'Home type','Dom z kotłem':'House with boiler','Mieszkanie bez kotła':'Flat without boiler','Zakładka Ogrzewanie ma ten sam układ. Dom: kocioł i czas pracy kotła. Mieszkanie: przegląd pokoi i czas grzania zamiast kotła.':'The Heating tab keeps the same layout. House: boiler and boiler run time. Flat: room overview and heating time instead of the boiler.','Ogrzewanie dziś':'Heating today','gdy grzeje choć jeden pokój':'while at least one room heats',
   'Termostaty':'Thermostats','Ogrzewanie i klimatyzacja':'Heating and air conditioning','Klimatyzacja':'Air conditioning','Brak świateł. Przełącznik ścienny oznaczysz jako „Światło” w oknie urządzenia.':'No lights. You can mark a wall switch as “Light” in its device window.','Światła niedostępne':'Lights unavailable','niedostępne: {n}':'unavailable: {n}','Pokoje grzeją':'Rooms heating','Przegląd':'Overview','średnia temperatura pokoi':'average room temperature','Średnia zadana':'Average target','Najchłodniej':'Coldest',
@@ -2558,7 +2559,7 @@ class AuraDomu extends HTMLElement {
       this.saveEnergyCostConfig(new FormData(ev.target));
     });
     this.root.addEventListener('change', ev => {
-      if (ev.target.matches('.hp-time') && this.hpDraft && /^\d\d:\d\d/.test(ev.target.value)) { this.hpDraft[ev.target.dataset.k] = ev.target.value.slice(0,5); return; }
+      if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o) o[ev.target.dataset.k] = ev.target.value.slice(0,5); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editEntity(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; }); return; }
       if (this.editMode && this.ui.page === 'room') return;
       if (ev.target.matches('.dim')) void this.dim(ev.target.dataset.id,Number(ev.target.value));
@@ -7332,36 +7333,64 @@ class AuraDomu extends HTMLElement {
     if (from === to) return [];
     return from < to ? [{from:t(from),to:t(to)}] : [{from:'00:00:00',to:t(to)},{from:t(from),to:'24:00:00'}];
   }
-  hpAutomationConfig(plan,eid) {
-    const M = this.heatModesCfg(), {src,ids} = this.hpTargets();
+  // własne godziny pokoju: osobny klucz w ustawieniach (pola muszą być proste), id termostatu skrócone do limitu klucza
+  hpKey(id) { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return id.length <= 60 ? `@hp:${id}` : `@hp:#${h.toString(36)}`; }
+  hpRoomPrefs(id) { const v = this.roomPrefs(this.hpKey(id)); return isObj(v) && v.from && v.to ? v : null; }
+  hpRoomList() {
+    const {ids} = this.hpTargets(), names = new Map(this.heatRooms().map(r=>[r.climate,this.displayText(r.name)]));
+    return ids.map(id=>({id,name:names.get(id) || this.labelFor(this.row(id))}));
+  }
+  // grupy planu: wspólne godziny (pokoje bez własnych + termostat główny) i każdy pokój z własnymi godzinami
+  hpGroups(plan,own) {
+    const {src} = this.hpTargets(), rooms = this.hpRoomList(), mine = rooms.filter(r=>own(r.id)?.eid);
+    const shared = rooms.filter(r=>!mine.includes(r)).map(r=>r.id);
+    return [{eid:plan.eid,ids:shared,src,tw:plan.tw,ts:plan.ts},...mine.map(r=>{ const o = own(r.id); return {eid:o.eid,ids:[r.id],src:null,tw:o.tw,ts:o.ts}; })];
+  }
+  hpSig(groups) { return groups.map(g=>[...g.ids,...(g.src ? [`*${g.src}`] : [])].join(',')).join('|'); }
+  hpAutomationConfig(groups) {
+    const M = this.heatModesCfg();
     const set = (list,t) => list.length ? [{action:'climate.set_temperature',target:{entity_id:list},data:{temperature:t},continue_on_error:true}] : [];
-    const leave = [...ids,...(src ? [src] : [])].filter(id=>['none','eco'].every(m=>this.heatPresets(id).includes(m)));
-    const warm = [...(leave.length ? [{action:'climate.set_preset_mode',target:{entity_id:leave},data:{preset_mode:'none'},continue_on_error:true}] : []),...set(ids,plan.tw),...(src ? set([src],M.comfort.main) : [])];
-    const save = [...set(ids,plan.ts),...(src ? set([src],M.eco.main) : [])];
-    return {alias:T('Aura plan ogrzewania'),description:T('Utworzone w Aura domu (Ogrzewanie → Plan ogrzewania). Zmieniaj tam, tu zmiany zostaną nadpisane.'),mode:'restart',
-      triggers:[{trigger:'state',entity_id:eid,to:['on','off'],not_from:['unavailable','unknown']}],conditions:[],
-      actions:[{choose:[{conditions:[{condition:'state',entity_id:eid,state:'on'}],sequence:warm}],default:save}]};
+    const warm = g => {
+      const leave = [...g.ids,...(g.src ? [g.src] : [])].filter(id=>['none','eco'].every(m=>this.heatPresets(id).includes(m)));
+      return [...(leave.length ? [{action:'climate.set_preset_mode',target:{entity_id:leave},data:{preset_mode:'none'},continue_on_error:true}] : []),...set(g.ids,g.tw),...(g.src ? set([g.src],M.comfort.main) : [])];
+    };
+    const save = g => [...set(g.ids,g.ts),...(g.src ? set([g.src],M.eco.main) : [])];
+    const list = groups.filter(g=>g.eid && (g.ids.length || g.src));
+    return {alias:T('Aura plan ogrzewania'),description:T('Utworzone w Aura domu (Ogrzewanie → Plan ogrzewania). Zmieniaj tam, tu zmiany zostaną nadpisane.'),mode:'queued',
+      triggers:list.map((g,i)=>({trigger:'state',entity_id:g.eid,to:['on','off'],not_from:['unavailable','unknown'],id:`p${i}`})),conditions:[],
+      actions:[{choose:list.flatMap((g,i)=>[{conditions:[{condition:'trigger',id:`p${i}`},{condition:'state',entity_id:g.eid,state:'on'}],sequence:warm(g)},{conditions:[{condition:'trigger',id:`p${i}`}],sequence:save(g)}])}]};
+  }
+  // pomocnik „Harmonogram” (codziennie te same bloki): aktualizacja istniejącego albo nowy
+  async hpSchedulePut(old,name,blocks) {
+    const days = Object.fromEntries(['monday','tuesday','wednesday','thursday','friday','saturday','sunday'].map(d=>[d,blocks]));
+    if (old?.sid && old?.eid && this._hass.states?.[old.eid]) {
+      await this._hass.callWS({type:'schedule/update',schedule_id:old.sid,name,icon:'mdi:radiator',...days});
+      return {sid:old.sid,eid:old.eid};
+    }
+    const item = await this._hass.callWS({type:'schedule/create',name,icon:'mdi:radiator',...days});
+    const reg = await this._hass.callWS({type:'config/entity_registry/list'});
+    const eid = (Array.isArray(reg) ? reg : []).find(e=>e?.platform === 'schedule' && e?.unique_id === item?.id)?.entity_id || null;
+    if (!eid) throw new Error('schedule entity');
+    return {sid:item.id,eid};
   }
   async hpSave(draft) {
     if (!this.hpAdmin() || this.hpBusy) return;
-    const plan = {from:draft.from,to:draft.to,tw:draft.tw,ts:draft.ts}, blocks = this.hpBlocks(plan.from,plan.to);
-    if (!blocks.length) { this.toast(T('Godziny „od” i „do” muszą się różnić.')); return; }
+    const plan = {from:draft.from,to:draft.to,tw:draft.tw,ts:draft.ts}, rooms = this.hpRoomList();
+    const own = rooms.filter(r=>draft.rooms?.[r.id]).map(r=>({...r,plan:{...draft.rooms[r.id]}}));
+    if (![plan,...own.map(r=>r.plan)].every(x=>this.hpBlocks(x.from,x.to).length)) { this.toast(T('Godziny „od” i „do” muszą się różnić.')); return; }
     this.hpBusy = true; this.hpRender();
-    const days = Object.fromEntries(['monday','tuesday','wednesday','thursday','friday','saturday','sunday'].map(d=>[d,blocks]));
-    const old = this.hpPrefs();
     try {
-      let sid = old.sid, eid = old.eid && this._hass.states?.[old.eid] ? old.eid : null;
-      if (sid && eid) await this._hass.callWS({type:'schedule/update',schedule_id:sid,name:T('Aura plan ogrzewania'),icon:'mdi:radiator',...days});
-      else {
-        const item = await this._hass.callWS({type:'schedule/create',name:T('Aura plan ogrzewania'),icon:'mdi:radiator',...days});
-        sid = item?.id;
-        const reg = await this._hass.callWS({type:'config/entity_registry/list'});
-        eid = (Array.isArray(reg) ? reg : []).find(e=>e?.platform === 'schedule' && e?.unique_id === sid)?.entity_id || null;
-        if (!eid) throw new Error('schedule entity');
-      }
-      const ids = this.hpTargets();
-      await this._hass.callApi('POST',`config/automation/config/${HEAT_PLAN_ID}`,this.hpAutomationConfig(plan,eid));
-      this.setPrefs(p=>{ p.rooms['@heatplan'] = {...plan,sid,eid,ids:[...ids.ids,...(ids.src ? [ids.src] : [])].join(',')}; });
+      Object.assign(plan,await this.hpSchedulePut(this.hpPrefs(),T('Aura plan ogrzewania'),this.hpBlocks(plan.from,plan.to)));
+      for (const r of own) Object.assign(r.plan,await this.hpSchedulePut(this.hpRoomPrefs(r.id),`${T('Aura plan ogrzewania')} · ${r.name}`,this.hpBlocks(r.plan.from,r.plan.to)));
+      // pokój wrócił do wspólnych godzin: jego pomocnik jest zbędny
+      const gone = rooms.filter(r=>!draft.rooms?.[r.id] && this.hpRoomPrefs(r.id)?.sid);
+      for (const r of gone) { try { await this._hass.callWS({type:'schedule/delete',schedule_id:this.hpRoomPrefs(r.id).sid}); } catch {} }
+      const map = new Map(own.map(r=>[r.id,r.plan])), groups = this.hpGroups(plan,id=>map.get(id));
+      await this._hass.callApi('POST',`config/automation/config/${HEAT_PLAN_ID}`,this.hpAutomationConfig(groups));
+      this.setPrefs(p=>{
+        p.rooms['@heatplan'] = {...plan,ids:this.hpSig(groups)};
+        for (const r of rooms) { const k = this.hpKey(r.id); if (map.has(r.id)) p.rooms[k] = map.get(r.id); else delete p.rooms[k]; }
+      });
       this.hpDraft = null; this.hpBusy = false;
       this.$('.aura-dialog')?.close?.();
       this.toast(T('Plan ogrzewania zapisany'));
@@ -7372,24 +7401,24 @@ class AuraDomu extends HTMLElement {
   }
   async hpDelete() {
     if (!this.hpAdmin() || this.hpBusy) return;
-    const old = this.hpPrefs();
+    const old = this.hpPrefs(), rooms = this.hpRoomList();
     this.hpBusy = true; this.hpRender();
     try { await this._hass.callApi('DELETE',`config/automation/config/${HEAT_PLAN_ID}`); } catch {}
-    try { if (old.sid) await this._hass.callWS({type:'schedule/delete',schedule_id:old.sid}); } catch {}
-    this.setPrefs(p=>{ delete p.rooms['@heatplan']; });
+    for (const sid of [old.sid,...rooms.map(r=>this.hpRoomPrefs(r.id)?.sid)].filter(Boolean)) { try { await this._hass.callWS({type:'schedule/delete',schedule_id:sid}); } catch {} }
+    this.setPrefs(p=>{ delete p.rooms['@heatplan']; for (const k of Object.keys(p.rooms)) if (k.startsWith('@hp:')) delete p.rooms[k]; });
     this.hpDraft = null; this.hpBusy = false;
     this.$('.aura-dialog')?.close?.();
     this.toast(T('Plan ogrzewania usunięty'));
   }
-  // nowy termostat (np. kolejny pokój): administrator otwiera Ogrzewanie, Aura po cichu dopisuje go do automatyzacji
+  // nowy albo usunięty termostat: administrator otwiera Ogrzewanie, Aura po cichu poprawia automatyzację
   hpSync() {
     const hp = this.hpPrefs();
     if (!hp.eid || !this.hpAdmin() || this.hpBusy || !this.hpAutomation()) return;
-    const t = this.hpTargets(), now = [...t.ids,...(t.src ? [t.src] : [])];
-    if (now.join(',') === String(hp.ids ?? '') || this.hpSynced === now.join(',')) return;
-    this.hpSynced = now.join(',');
-    Promise.resolve(this._hass.callApi('POST',`config/automation/config/${HEAT_PLAN_ID}`,this.hpAutomationConfig(hp,hp.eid)))
-      .then(()=>this.setPrefs(p=>{ p.rooms['@heatplan'] = {...this.hpPrefs(),ids:now.join(',')}; })).catch(()=>{});
+    const groups = this.hpGroups(hp,id=>this.hpRoomPrefs(id)), sig = this.hpSig(groups);
+    if (sig === String(hp.ids ?? '') || this.hpSynced === sig) return;
+    this.hpSynced = sig;
+    Promise.resolve(this._hass.callApi('POST',`config/automation/config/${HEAT_PLAN_ID}`,this.hpAutomationConfig(groups)))
+      .then(()=>this.setPrefs(p=>{ p.rooms['@heatplan'] = {...this.hpPrefs(),ids:sig}; })).catch(()=>{});
   }
   hpTime(iso) { const d = iso ? new Date(iso) : null; return d && Number.isFinite(d.getTime()) ? this.time(d) : ''; }
   hpTile() {
@@ -7406,31 +7435,49 @@ class AuraDomu extends HTMLElement {
     const range = hp.from && hp.to ? `${hp.from}–${hp.to}` : '';
     const what = hp.from ? T('{a}: Ciepło {w}°, poza tym Oszczędnie {s}°',{a:range,w:format(M.comfort.rooms),s:format(M.eco.rooms)}) : T('Ustawiony na innym koncie HA');
     const status = !on ? T('Wstrzymany') : warm ? (next ? T('Teraz Ciepło · od {t} Oszczędnie',{t:next}) : T('Teraz Ciepło')) : (next ? T('Teraz Oszczędnie · od {t} Ciepło',{t:next}) : T('Teraz Oszczędnie'));
+    const own = this.hpRoomList().map(r=>({...r,o:this.hpRoomPrefs(r.id)})).filter(r=>r.o);
+    const ownLine = own.length ? `<small>${escapeHTML(T('Własne godziny: {r}',{r:own.map(r=>`${r.name} ${r.o.from}–${r.o.to}`).join(', ')}))}</small>` : '';
     const power = `<button class="toggle" data-act="hp-toggle" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Wstrzymaj plan' : 'Włącz plan'))}" ${this.pending.has('hp') ? 'disabled' : ''}>${icon('power')}</button>`;
     return `<div class="heat-plan"><article class="tile${on ? ' active' : ''}"><div class="ac-head">${head}${power}</div><div class="card-body">
-      <span class="value">${escapeHTML(status)}</span><small>${escapeHTML(what)}</small>
+      <span class="value">${escapeHTML(status)}</span><small>${escapeHTML(what)}</small>${ownLine}
       ${admin && hp.from ? `<button class="mini" data-act="hp-open">${T('Zmień plan')}</button>` : ''}</div></article></div>`;
   }
   hpRender() { if (this.editing?.type === 'heatplan') { delete this.signatures['.aura-dialog']; this.renderEditor(); } }
   hpOpen() {
     const hp = this.hpPrefs(), M = this.heatModesCfg();
-    this.hpDraft = {from:hp.from || '06:00',to:hp.to || '22:00',tw:Number(hp.tw ?? M.comfort.rooms),ts:Number(hp.ts ?? M.eco.rooms)};
+    const rooms = Object.fromEntries(this.hpRoomList().map(r=>{ const o = this.hpRoomPrefs(r.id); return [r.id,o ? {from:o.from,to:o.to,tw:Number(o.tw),ts:Number(o.ts)} : null]; }));
+    this.hpDraft = {from:hp.from || '06:00',to:hp.to || '22:00',tw:Number(hp.tw ?? M.comfort.rooms),ts:Number(hp.ts ?? M.eco.rooms),rooms};
     this.openEditor({type:'heatplan'});
   }
-  hpStep(k,d) {
-    const x = this.hpDraft;
+  hpTarget(room) { const x = this.hpDraft; return !x ? null : room ? x.rooms?.[room] || null : x; }
+  hpStep(k,d,room = '') {
+    const x = this.hpTarget(room);
     if (!x || !['tw','ts'].includes(k)) return;
     x[k] = Math.min(30,Math.max(5,Math.round((Number(x[k]) + d) * 2) / 2));
+    this.hpRender();
+  }
+  // pokój: własne godziny (start od wspólnych) albo z powrotem „jak wszystkie”
+  hpOwn(room) {
+    const x = this.hpDraft;
+    if (!x || !(room in (x.rooms || {}))) return;
+    x.rooms[room] = x.rooms[room] ? null : {from:x.from,to:x.to,tw:x.tw,ts:x.ts};
     this.hpRender();
   }
   hpDialog() {
     const x = this.hpDraft, busy = this.hpBusy ? 'disabled' : '', hp = this.hpPrefs();
     if (!x) return `<h2>${T('Plan ogrzewania')}</h2><div class="ed-actions"><button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`;
-    const n = this.hpTargets(), count = n.ids.length + (n.src ? 1 : 0);
-    const step = (k,label) => `<div class="ac-row"><span>${escapeHTML(T(label))}</span><span class="ac-step"><button class="round" data-act="hp-step" data-k="${k}" data-d="-0.5" aria-label="${escapeHTML(T('Chłodniej'))}" ${busy}>−</button><b>${escapeHTML(format(x[k],this.tempUnit()))}</b><button class="round" data-act="hp-step" data-k="${k}" data-d="0.5" aria-label="${escapeHTML(T('Cieplej'))}" ${busy}>+</button></span></div>`;
-    const time = (k,label) => `<label class="ed-label">${escapeHTML(T(label))}<input class="ed-input hp-time" type="time" data-k="${k}" value="${escapeHTML(x[k])}" ${busy}></label>`;
-    return `<h2>${T('Plan ogrzewania')}</h2><p class="ed-sub">${escapeHTML(T('Codziennie, dla wszystkich termostatów ({n}).',{n:count}))}</p>
-      <div class="hp-form">${time('from','Ciepło od')}${time('to','Oszczędnie od')}${step('tw','Ciepło')}${step('ts','Oszczędnie')}</div>
+    const unit = this.tempUnit(), rooms = this.hpRoomList();
+    const step = (o,k,label,room = '') => `<div class="ac-row"><span>${escapeHTML(T(label))}</span><span class="ac-step"><button class="round" data-act="hp-step" data-k="${k}" data-room="${escapeHTML(room)}" data-d="-0.5" aria-label="${escapeHTML(T('Chłodniej'))}" ${busy}>−</button><b>${escapeHTML(format(o[k],unit))}</b><button class="round" data-act="hp-step" data-k="${k}" data-room="${escapeHTML(room)}" data-d="0.5" aria-label="${escapeHTML(T('Cieplej'))}" ${busy}>+</button></span></div>`;
+    const time = (o,k,label,room = '') => `<label class="ed-label">${escapeHTML(T(label))}<input class="ed-input hp-time" type="time" data-k="${k}" data-room="${escapeHTML(room)}" value="${escapeHTML(o[k])}" ${busy}></label>`;
+    const fields = (o,room = '') => `<div class="hp-times">${time(o,'from','Ciepło od',room)}${time(o,'to','Oszczędnie od',room)}</div>${step(o,'tw','Ciepło',room)}${step(o,'ts','Oszczędnie',room)}`;
+    const roomRows = rooms.map(r=>{
+      const o = x.rooms?.[r.id];
+      return `<div class="hp-room${o ? ' own' : ''}"><div class="ac-row"><b>${escapeHTML(r.name)}</b><button class="mini" data-act="hp-own" data-room="${escapeHTML(r.id)}" aria-pressed="${Boolean(o)}" ${busy}>${T(o ? 'Jak wszystkie' : 'Własne godziny')}</button></div>
+        ${o ? `<div class="hp-form">${fields(o,r.id)}</div>` : `<small>${escapeHTML(T('Jak wszystkie: {a}–{b}',{a:x.from,b:x.to}))}</small>`}</div>`;
+    }).join('');
+    return `<h2>${T('Plan ogrzewania')}</h2><p class="ed-sub">${escapeHTML(T('Codziennie. Każdy pokój może mieć własne godziny.'))}</p>
+      <p class="note-line">${T('Wszystkie pokoje')}</p><div class="hp-form">${fields(x)}</div>
+      ${rooms.length > 1 ? `<p class="note-line">${T('Pokoje')}</p><div class="hp-rooms">${roomRows}</div>` : ''}
       <p class="note-line">${escapeHTML(T('Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.'))}</p>
       <div class="ed-actions">${hp.sid ? `<button class="mini" data-act="hp-delete" ${busy}>${T('Usuń plan')}</button>` : ''}<button class="mini" data-act="hp-save" ${busy}>${T(this.hpBusy ? 'Chwilę…' : 'Zapisz')}</button><button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`;
   }
@@ -8168,7 +8215,8 @@ class AuraDomu extends HTMLElement {
     if (act === 'heat-mode') void this.heatMode(button.dataset.mode);
     if (act === 'heat-all') this.heatAllStep(Number(button.dataset.d));
     if (act === 'hp-open') this.hpOpen();
-    if (act === 'hp-step') this.hpStep(button.dataset.k,Number(button.dataset.d));
+    if (act === 'hp-step') this.hpStep(button.dataset.k,Number(button.dataset.d),button.dataset.room || '');
+    if (act === 'hp-own') this.hpOwn(button.dataset.room);
     if (act === 'hp-save' && this.hpDraft) void this.hpSave(this.hpDraft);
     if (act === 'hp-delete') void this.hpDelete();
     if (act === 'hp-toggle') void this.hpToggle();

@@ -1179,7 +1179,6 @@
     "Teraz Oszczędnie · od {t} Ciepło": "Jetzt Sparen · ab {t} Warm",
     "Teraz Oszczędnie": "Jetzt Sparen",
     "Zmień plan": "Plan ändern",
-    "Codziennie, dla wszystkich termostatów ({n}).": "Jeden Tag, für alle Thermostate ({n}).",
     "Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.": "Aura legt in Home Assistant einen Helfer „Zeitplan“ und die Automation „Aura Heizplan“ an. Sie schalten die Thermostate auch bei geschlossenem Dashboard. Eine Änderung von Hand am Thermostat gilt bis zur nächsten Uhrzeit im Plan.",
     "Usuń plan": "Plan löschen",
     "Wstrzymaj plan": "Plan pausieren",
@@ -1198,6 +1197,11 @@
     "Czarny ekran": "Schwarzer Bildschirm",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Wenn so lange niemand den Bildschirm berührt, erscheint eine Uhr oder ein schwarzer Bildschirm. Zum Zurückkehren einfach antippen. Türklingel und Alarm beenden ihn ebenfalls.",
     "Pokaż teraz": "Jetzt anzeigen",
-    "Stuknij, aby wrócić": "Zum Zurückkehren antippen"
+    "Stuknij, aby wrócić": "Zum Zurückkehren antippen",
+    "Własne godziny: {r}": "Eigene Zeiten: {r}",
+    "Jak wszystkie: {a}–{b}": "Wie alle Räume: {a}–{b}",
+    "Codziennie. Każdy pokój może mieć własne godziny.": "Jeden Tag. Jeder Raum kann eigene Zeiten haben.",
+    "Jak wszystkie": "Wie alle Räume",
+    "Własne godziny": "Eigene Zeiten"
   }
 }
