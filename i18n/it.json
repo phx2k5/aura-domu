@@ -1144,6 +1144,27 @@
     "Czarny ekran": "Schermo nero",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Dopo questo tempo senza tocchi compare un orologio o uno schermo nero. Tocca per tornare. Anche il campanello e gli allarmi lo chiudono.",
     "Pokaż teraz": "Mostra ora",
-    "Stuknij, aby wrócić": "Tocca per tornare"
+    "Stuknij, aby wrócić": "Tocca per tornare",
+    "Pyłki": "Pollini",
+    "Bardzo niski": "Molto basso",
+    "Bardzo wysoki": "Molto alto",
+    "Leszczyna": "Nocciolo",
+    "Olsza": "Ontano",
+    "Brzoza": "Betulla",
+    "Jesion": "Frassino",
+    "Oliwka": "Olivo",
+    "Trawy": "Graminacee",
+    "Żyto": "Segale",
+    "Bylica": "Artemisia",
+    "Ambrozja": "Ambrosia",
+    "Zarodniki grzybów": "Spore di muffa",
+    "Drzewa": "Alberi",
+    "Chwasty": "Erbe infestanti",
+    "Najwięcej: {list}": "Soprattutto: {list}",
+    "jutro: {l}": "domani: {l}",
+    "Dziś brak pylenia": "Oggi niente pollini",
+    "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Nessun dato sui pollini. Open-Meteo li fornisce solo per l’Europa e durante la stagione dei pollini.",
+    "Pyłki z internetu": "Pollini da internet",
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Per la scheda Meteo, quando Home Assistant non ha un’integrazione per i pollini (es. DWD). Aura invia allora la posizione approssimativa della casa da Home Assistant a Open-Meteo. Solo Europa, durante la stagione dei pollini."
   }
 }

@@ -1202,6 +1202,27 @@
     "Jak wszystkie: {a}–{b}": "Wie alle Räume: {a}–{b}",
     "Codziennie. Każdy pokój może mieć własne godziny.": "Jeden Tag. Jeder Raum kann eigene Zeiten haben.",
     "Jak wszystkie": "Wie alle Räume",
-    "Własne godziny": "Eigene Zeiten"
+    "Własne godziny": "Eigene Zeiten",
+    "Pyłki": "Pollenflug",
+    "Bardzo niski": "Sehr niedrig",
+    "Bardzo wysoki": "Sehr hoch",
+    "Leszczyna": "Hasel",
+    "Olsza": "Erle",
+    "Brzoza": "Birke",
+    "Jesion": "Esche",
+    "Oliwka": "Olive",
+    "Trawy": "Gräser",
+    "Żyto": "Roggen",
+    "Bylica": "Beifuß",
+    "Ambrozja": "Ambrosia",
+    "Zarodniki grzybów": "Schimmelpilze",
+    "Drzewa": "Bäume",
+    "Chwasty": "Kräuter",
+    "Najwięcej: {list}": "Am stärksten: {list}",
+    "jutro: {l}": "morgen: {l}",
+    "Dziś brak pylenia": "Heute kein Pollenflug",
+    "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Keine Pollendaten. Open-Meteo liefert sie nur für Europa und während der Pollensaison.",
+    "Pyłki z internetu": "Pollenflug aus dem Internet",
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Für den Reiter Wetter, wenn Home Assistant keine Pollen-Integration hat (z. B. DWD). Aura sendet dann den ungefähren Standort deines Zuhauses aus Home Assistant an Open-Meteo. Nur Europa, während der Pollensaison."
   }
 }

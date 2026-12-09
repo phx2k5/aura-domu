@@ -887,7 +887,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .heat-foot.no-gas{grid-template-columns:1.6fr 1fr}
 .heat-plan{margin-top:17px}.heat-plan .tile{min-height:0}.heat-plan .card-body{gap:6px}.heat-plan .mini{align-self:flex-start;margin-top:6px}.hp-form{display:grid;gap:12px;margin:8px 0 4px}.hp-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hp-rooms{display:grid;gap:10px}.hp-room{padding:10px 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm)}.hp-room > small{color:var(--muted);font-size:12px}.hp-room .ac-row b{color:var(--ink)}
 .tile.heat-link{flex-direction:row;align-items:center;gap:12px;width:100%;min-height:0;margin-top:15px;padding:14px 18px;color:var(--ink);text-align:left;font-size:13.5px}.tile.heat-link svg{width:20px;height:20px;color:var(--hot);flex:none}.heat-link span:first-of-type{flex:1}.heat-link-go{color:var(--muted);font-size:18px}
-.preset.arm{outline:2px dashed var(--accent);outline-offset:2px}.person-ava{overflow:hidden;font-weight:600;font-size:14px;color:var(--accent)}.person-ava img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.entity[data-away=true] .person-ava{opacity:.55;filter:grayscale(1)}.rooms-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}.floor-sum{font-size:12px;color:var(--muted);font-weight:450}.tile.ac-tile{grid-column:span 2}.ac-panel{display:grid;gap:12px;width:100%;margin-top:4px}.ac-modes{display:flex;flex-wrap:wrap;gap:8px}.ac-modes .preset{padding:8px 12px;font-size:12.5px}.ac-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}.ac-step{display:flex;align-items:center;gap:8px}.ac-step b{min-width:104px;text-align:center;color:var(--ink);font-weight:550}.ac-step .round{width:32px;height:32px}.ac-presets{display:flex;flex-wrap:wrap;gap:6px}.ac-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}.overview[data-n='5'],.overview[data-n='6']{grid-template-columns:repeat(3,minmax(0,1fr))}.blind-art{width:100%;max-width:220px;align-self:center;color:var(--ink)}.blind-art .shade{fill:color-mix(in srgb,var(--ink) 9%,transparent)}.blind-art .slat{stroke-opacity:.45}.blind-art .glass{fill:color-mix(in srgb,#7aa7e0 14%,transparent)}.tile.blind.moving .slat{stroke-dasharray:3 3;animation:pipe 1.2s linear infinite}.blind-ctl{display:flex;align-items:center;gap:8px;width:100%}.air{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:15px}.air-hero{justify-content:center;gap:8px}.air-hero .label{white-space:nowrap}.air-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--aq);box-shadow:0 0 0 5px color-mix(in srgb,var(--aq) 18%,transparent);margin-right:10px;vertical-align:middle}.air-rows{display:grid;gap:10px;align-content:center}.air-row{display:grid;grid-template-columns:64px 1fr 92px;align-items:center;gap:12px;font-size:12.5px}.air-row b{font-weight:550}.air-row small{color:var(--muted);text-align:right}.air-bar{height:6px;border-radius:6px;background:var(--low);box-shadow:var(--sunken-sm);overflow:hidden}.air-bar i{display:block;height:100%;border-radius:inherit;background:var(--aq)}@media(max-width:700px){.air{grid-template-columns:1fr}}.blind-art .slat.unsure{stroke-dasharray:4 4}.tile.blind.off .blind-art{opacity:.4}.cover-pos{flex:1;min-width:0;accent-color:var(--hot)}@media(max-width:950px){.overview[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.ac-tile{grid-column:1 / -1}}@media(min-width:760px){.aura[data-nav=side]{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:26px;padding-left:14px;padding-right:26px;padding-top:14px}.aura[data-nav=side]>*{grid-column:2;min-width:0;width:100%;max-width:1192px;justify-self:center}.aura[data-nav=side]>.top{grid-column:1;grid-row:1 / span 40;position:sticky;top:calc(var(--header-height,0px) / var(--aura-zoom,1) + 14px);align-self:start;justify-self:stretch;max-width:none;box-sizing:border-box;height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 28px);min-height:0;margin:0;padding:14px 0 10px;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;border-radius:30px;background:var(--low);box-shadow:var(--sunken-sm)}.aura[data-nav=side] .brand{justify-content:center;flex:none}.aura[data-nav=side] #brand{display:none}.aura[data-nav=side] .nav{flex:1 1 auto;width:100%;flex-direction:column;align-items:center;gap:2px;padding:4px 0;background:none;box-shadow:none;border-radius:0;overflow-x:hidden;overflow-y:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}.aura[data-nav=side] .nav button{display:grid;justify-items:center;gap:3px;width:62px;min-height:0;padding:7px 2px 6px;border-radius:18px;font-size:10px;line-height:1.1;white-space:normal;text-align:center}.aura[data-nav=side] .nav-ico{display:block;line-height:0}.aura[data-nav=side] .nav-ico svg{width:20px;height:20px}.aura[data-nav=side] .nav [aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent;color:var(--accent)}.aura[data-nav=side] .top-right{flex-direction:column;gap:8px;flex:none}.aura[data-nav=side] .connection{display:inline-flex;font-size:0;gap:0}}@media(min-width:760px) and (max-height:860px){.aura[data-nav=side] .nav{gap:0}.aura[data-nav=side] .nav button{padding:5px 2px 4px;gap:2px;font-size:9.5px}.aura[data-nav=side] .nav-ico svg{width:19px;height:19px}.aura[data-nav=side]>.top{gap:6px;padding:10px 0 8px}}
+.preset.arm{outline:2px dashed var(--accent);outline-offset:2px}.person-ava{overflow:hidden;font-weight:600;font-size:14px;color:var(--accent)}.person-ava img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.entity[data-away=true] .person-ava{opacity:.55;filter:grayscale(1)}.rooms-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}.floor-sum{font-size:12px;color:var(--muted);font-weight:450}.tile.ac-tile{grid-column:span 2}.ac-panel{display:grid;gap:12px;width:100%;margin-top:4px}.ac-modes{display:flex;flex-wrap:wrap;gap:8px}.ac-modes .preset{padding:8px 12px;font-size:12.5px}.ac-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}.ac-step{display:flex;align-items:center;gap:8px}.ac-step b{min-width:104px;text-align:center;color:var(--ink);font-weight:550}.ac-step .round{width:32px;height:32px}.ac-presets{display:flex;flex-wrap:wrap;gap:6px}.ac-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}.overview[data-n='5'],.overview[data-n='6']{grid-template-columns:repeat(3,minmax(0,1fr))}.blind-art{width:100%;max-width:220px;align-self:center;color:var(--ink)}.blind-art .shade{fill:color-mix(in srgb,var(--ink) 9%,transparent)}.blind-art .slat{stroke-opacity:.45}.blind-art .glass{fill:color-mix(in srgb,#7aa7e0 14%,transparent)}.tile.blind.moving .slat{stroke-dasharray:3 3;animation:pipe 1.2s linear infinite}.blind-ctl{display:flex;align-items:center;gap:8px;width:100%}.air{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:15px}.air-hero{justify-content:center;gap:8px}.air-hero .label{white-space:nowrap}.air-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--aq);box-shadow:0 0 0 5px color-mix(in srgb,var(--aq) 18%,transparent);margin-right:10px;vertical-align:middle}.air-rows{display:grid;gap:10px;align-content:center}.air-row{display:grid;grid-template-columns:64px 1fr 92px;align-items:center;gap:12px;font-size:12.5px}.air-row b{font-weight:550}.air-row small{color:var(--muted);text-align:right}.pollen .air-row{grid-template-columns:96px 1fr 132px}.air-bar{height:6px;border-radius:6px;background:var(--low);box-shadow:var(--sunken-sm);overflow:hidden}.air-bar i{display:block;height:100%;border-radius:inherit;background:var(--aq)}@media(max-width:700px){.air{grid-template-columns:1fr}}.blind-art .slat.unsure{stroke-dasharray:4 4}.tile.blind.off .blind-art{opacity:.4}.cover-pos{flex:1;min-width:0;accent-color:var(--hot)}@media(max-width:950px){.overview[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.ac-tile{grid-column:1 / -1}}@media(min-width:760px){.aura[data-nav=side]{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:26px;padding-left:14px;padding-right:26px;padding-top:14px}.aura[data-nav=side]>*{grid-column:2;min-width:0;width:100%;max-width:1192px;justify-self:center}.aura[data-nav=side]>.top{grid-column:1;grid-row:1 / span 40;position:sticky;top:calc(var(--header-height,0px) / var(--aura-zoom,1) + 14px);align-self:start;justify-self:stretch;max-width:none;box-sizing:border-box;height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 28px);min-height:0;margin:0;padding:14px 0 10px;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;border-radius:30px;background:var(--low);box-shadow:var(--sunken-sm)}.aura[data-nav=side] .brand{justify-content:center;flex:none}.aura[data-nav=side] #brand{display:none}.aura[data-nav=side] .nav{flex:1 1 auto;width:100%;flex-direction:column;align-items:center;gap:2px;padding:4px 0;background:none;box-shadow:none;border-radius:0;overflow-x:hidden;overflow-y:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}.aura[data-nav=side] .nav button{display:grid;justify-items:center;gap:3px;width:62px;min-height:0;padding:7px 2px 6px;border-radius:18px;font-size:10px;line-height:1.1;white-space:normal;text-align:center}.aura[data-nav=side] .nav-ico{display:block;line-height:0}.aura[data-nav=side] .nav-ico svg{width:20px;height:20px}.aura[data-nav=side] .nav [aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent;color:var(--accent)}.aura[data-nav=side] .top-right{flex-direction:column;gap:8px;flex:none}.aura[data-nav=side] .connection{display:inline-flex;font-size:0;gap:0}}@media(min-width:760px) and (max-height:860px){.aura[data-nav=side] .nav{gap:0}.aura[data-nav=side] .nav button{padding:5px 2px 4px;gap:2px;font-size:9.5px}.aura[data-nav=side] .nav-ico svg{width:19px;height:19px}.aura[data-nav=side]>.top{gap:6px;padding:10px 0 8px}}
 @media(max-width:950px){.heat-grid,.heat-foot,.heat-foot.no-gas{grid-template-columns:1fr}}
 @media(max-width:600px){.heat-rooms{grid-template-columns:1fr}}
 
@@ -1431,6 +1431,9 @@ const EN = {
   'Zegar':'Clock','24 h':'24 h','12 h (AM/PM)':'12 h (AM/PM)',
   'Czujnik':'Sensor','Zamek':'Lock','Ogień':'Fire','Gotowanie':'Cooking','Kąpiel':'Bath','Pranie':'Laundry',
   'Pełny ekran (bez paska i menu Home Assistanta)':'Full screen (no Home Assistant header or sidebar)','Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.':'The Home Assistant menu comes back with “Show HA menu” in the Dashboard tile.','Wygaszacz ekranu':'Screensaver','Wyłączony':'Off','{n} s':'{n} s','{n} min':'{n} min','Zegar i pogoda':'Clock and weather','Czarny ekran':'Black screen','Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.':'After this time without touch, a clock or a black screen appears. Tap to return. The doorbell and alarms close it too.','Pokaż teraz':'Show now','Stuknij, aby wrócić':'Tap to return',
+  'Pyłki':'Pollen','Bardzo niski':'Very low','Bardzo wysoki':'Very high','Leszczyna':'Hazel','Olsza':'Alder','Brzoza':'Birch','Jesion':'Ash','Oliwka':'Olive','Trawy':'Grass','Żyto':'Rye','Bylica':'Mugwort','Ambrozja':'Ragweed','Zarodniki grzybów':'Mould spores','Drzewa':'Trees','Chwasty':'Weeds',
+  'Najwięcej: {list}':'Most: {list}','jutro: {l}':'tomorrow: {l}','Dziś brak pylenia':'No pollen in the air today','Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.':'No pollen data. Open-Meteo provides it only for Europe and during the pollen season.',
+  'Pyłki z internetu':'Pollen from the internet','Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.':'For the Weather tab, when Home Assistant has no pollen integration (e.g. DWD). Aura then sends the approximate home location from Home Assistant to Open-Meteo. Europe only, during the pollen season.'
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -1458,6 +1461,36 @@ const AQ_SCALE = {pm25:[13,35,55,75,110],pm10:[20,50,80,110,150],nitrogen_dioxid
 const AQ_LEVELS = ['Bardzo dobra','Dobra','Umiarkowana','Dostateczna','Zła','Bardzo zła'];
 const AQ_COLORS = ['#3fae7a','#86b84a','#d4a72c','#e0883a','#cf4a3c','#8d2c4f'];
 const AQ_ENUM = {very_good:0,good:1,moderate:2,sufficient:3,bad:4,very_bad:5};
+// pyłki: poziomy 0–5 (brak … bardzo wysoki), rodzaje rozpoznawane po słowach w id, nazwie i kluczu tłumaczenia (po fold)
+const POLLEN_LEVELS = ['Brak','Bardzo niski','Niski','Średni','Wysoki','Bardzo wysoki'];
+const POLLEN_COLORS = ['#9aa3a8','#86b84a','#b3bf3a','#d4a72c','#e0883a','#cf4a3c'];
+const POLLEN_TYPES = [
+  ['hazel','Leszczyna',/hazel|hasel|leszczyn|corylus/],['alder','Olsza',/alder|(^|[^a-z])erle|olsz|alnus/],['birch','Brzoza',/birch|birke|brzoz|betula/],
+  ['ash','Jesion',/(^|[^a-z])ash(_|\s|$)|esche|jesion|fraxinus/],['olive','Oliwka',/olive|(^|[^a-z])olea|oliw|olbaum/],['grass','Trawy',/grass|grase?r|graeser|traw|poaceae/],
+  ['rye','Żyto',/(^|[^a-z])rye|roggen|zyto|secale/],['mugwort','Bylica',/mugwort|beifu|bylic|artemisia/],['ragweed','Ambrozja',/ragweed|ambros|ambroz/],
+  ['mold','Zarodniki grzybów',/mold|mould|schimmel|alternaria|pilzspor|plesn|zarodnik/],['tree','Drzewa',/tree|baum|drzew/],['weed','Chwasty',/weed|kraut|chwast/]];
+// integracje, których czujniki pyłków mają znaną skalę liczbową (maksimum skali)
+const POLLEN_SCALE = {dwd_pollenflug:3,polleninformation_at:4,pollenlevels:5,iqvia:12};
+const POLLEN_PLATFORMS = /^(dwd_pollenflug|pollenlevels|polleninformation_at|polleninformation|pollenwatch|kleenex_pollenradar|pollen_hu|pollens|iqvia|accuweather|tomorrowio)$/;
+const POLLEN_SOURCES = {dwd_pollenflug:'DWD',pollenlevels:'Google',polleninformation_at:'Polleninformation.at',polleninformation:'Polleninformation.at',pollenwatch:'Pollenwatch',kleenex_pollenradar:'Kleenex',pollen_hu:'pollen.hu',pollens:'Pollens',iqvia:'IQVIA',accuweather:'AccuWeather',tomorrowio:'Tomorrow.io'};
+// Open-Meteo (CAMS Europa): ziarna/m³, progi dzienne jak w skali NAB (niski, średni, wysoki, bardzo wysoki)
+const POLLEN_WEB = {alder:'tree',birch:'tree',olive:'tree',grass:'grass',mugwort:'weed',ragweed:'weed'};
+const POLLEN_WEB_SCALE = {tree:[1,15,90,1500],grass:[1,5,20,200],weed:[1,10,50,500]};
+// słowa stanów i opisów (en/de/pl): none, very_low, low, medium, high, very_high
+const pollenWord = value => {
+  const s = fold(value).replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+  if (!s) return null;
+  if (/keine? bis (gering|niedrig)/.test(s)) return 1;
+  if (/^(none|keine?|kein|brak|nicht|no pollen)$|keine belastung|^brak /.test(s)) return 0;
+  if (/very low|sehr (gering|niedrig|schwach)|bardzo nis/.test(s)) return 1;
+  if (/(gering|niedrig) bis (mittel|ma(ß|ss)ig)/.test(s)) return 2;
+  if (/mittel\w* bis hoch/.test(s)) return 4;
+  if (/very high|extreme|sehr (hoch|stark)|bardzo wysok/.test(s)) return 5;
+  if (/high|hoch|stark|wysok/.test(s)) return 4;
+  if (/medium|moderate|mittel|ma(ß|ss)ig|sredn|umiark/.test(s)) return 3;
+  if (/low|gering|niedrig|schwach|nisk/.test(s)) return 2;
+  return null;
+};
 const acModeLabels = {auto:'Auto',heat_cool:'Grzej/chłodź',heat:'Grzej',cool:'Chłodź',dry:'Osusz',fan_only:'Wentylator'};
 const acModeGlyph = {auto:'spark',heat_cool:'thermo',heat:'fire',cool:'snow',dry:'water',fan_only:'fan'};
 const acValueLabels = {auto:'Auto',low:'Niski',medium:'Średni',high:'Wysoki','medium low':'Średnio-niski','medium high':'Średnio-wysoki',middle:'Średni',quiet:'Cichy',turbo:'Turbo',strong:'Mocny',
@@ -7027,6 +7060,135 @@ class AuraDomu extends HTMLElement {
     return this.block('Jakość powietrza','fan',`<div class="air"><article class="tile air-hero" style="--aq:${col}"><span class="label">${icon('fan')}${escapeHTML(T('Na zewnątrz'))}</span><span class="big-value"><i class="air-dot"></i>${escapeHTML(lab)}</span>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}</article>${rows ? `<div class="air-rows">${rows}</div>` : ''}</div>`);
   }
 
+  /* ---------- pyłki (zakładka Pogoda) ---------- */
+  // `pollen: {entities: [...]}`, bez konfiguracji: czujniki pyłków z integracji HA (DWD, Google Pollen, AccuWeather, Tomorrow.io…);
+  // bez nich, po włączeniu w Ustawieniach (albo `pollen: {web: true}`), dane z Open-Meteo dla lokalizacji domu z HA; `pollen: false` wyłącza
+  pollenCfg() { const C = this.config?.pollen; return C === false ? false : isObj(C) ? C : Array.isArray(C) ? {entities:C} : {}; }
+  pollenWebOn() {
+    const C = this.pollenCfg();
+    if (C === false) return false;
+    const u = this.uiPrefs().pollen_web;
+    return typeof u === 'boolean' ? u : C.web === true;
+  }
+  pollenLevel(row,platform) {
+    const a = row.attrs || {}, v = Number(row.state);
+    const word = pollenWord(row.state);
+    if (word != null && !Number.isFinite(v)) return word;
+    if (Number.isFinite(v) && v <= 0) return 0;
+    for (const k of ['level','category']) { const w = typeof a[k] === 'string' ? pollenWord(a[k]) : null; if (w != null) return w; }
+    if (!Number.isFinite(v)) return null;
+    const max = POLLEN_SCALE[platform];
+    if (max === 3) return [0,1,2,2,3,4,4][Math.max(0,Math.min(6,Math.round(v * 2)))];
+    if (max === 4) return [0,2,3,4,5][Math.max(0,Math.min(4,Math.round(v)))];
+    if (max === 5) return Math.max(0,Math.min(5,Math.round(v)));
+    if (max) { const r = v / max; return r <= 0.4 ? 2 : r <= 0.6 ? 3 : r <= 0.8 ? 4 : 5; }
+    return null;
+  }
+  // poziom na jutro z atrybutów (DWD: state_tomorrow, Google Pollen: tomorrow_value / tomorrow_category)
+  pollenTomorrow(row,platform) {
+    const a = row.attrs || {};
+    if (typeof a.tomorrow_category === 'string' && pollenWord(a.tomorrow_category) != null) return pollenWord(a.tomorrow_category);
+    const v = a.state_tomorrow ?? a.tomorrow_value;
+    return v == null || v === '' ? null : this.pollenLevel({state:String(v),attrs:{}},platform);
+  }
+  pollenRows() {
+    const C = this.pollenCfg();
+    if (C === false) return [];
+    const S = this._hass?.states || {}, R = this._hass?.entities || {};
+    const typeOf = text => POLLEN_TYPES.find(([,,re])=>re.test(text));
+    const SKIP = /forecast_?\d|_d[123]$|tomorrow(?!_?io)|morgen|jutro|in_2_days|uebermorgen|hourly|stundlich|plants_in_season|top_pollen|(^|_)region|(^|_)date|last_upd|next_upd|asthma|disease|cold_flu|count/;
+    const OVERALL = /overall|allergy_?risk|allergierisiko|gesamt|allergy_index|(^|_)total/;
+    let list;
+    const own = listOf(C.entities);
+    if (own.length) list = own.map(i=>({...i,row:this.row(i.entity)})).filter(x=>x.row).map(x=>({...x,platform:R[x.entity]?.platform || ''}));
+    else {
+      const all = Object.keys(S).filter(id=>id.startsWith('sensor.') && !R[id]?.hidden_by && !R[id]?.hidden && !R[id]?.disabled_by && !R[id]?.entity_category).map(id=>{
+        const e = R[id] || {}, row = this.row(id);
+        if (!row || ['date','timestamp'].includes(row.attrs.device_class)) return null;
+        const key = fold(`${id.split('.')[1]} ${e.translation_key || ''}`), text = fold(`${key} ${row.attrs.friendly_name || ''} ${row.attrs.icon || e.icon || ''}`);
+        if (SKIP.test(key) || !(/pollen|pylk|pylen|allerg/.test(text) || POLLEN_PLATFORMS.test(e.platform || '') && /pollen|allerg/.test(text))) return null;
+        return {entity:id,row,platform:e.platform || ''};
+      }).filter(Boolean);
+      // jedna integracja: wygrywa ta z największą liczbą działających odczytów z poziomem
+      const by = new Map();
+      all.forEach(x=>{ if (!by.has(x.platform)) by.set(x.platform,[]); by.get(x.platform).push(x); });
+      const score = l => l.filter(x=>available(x.row) && this.pollenLevel(x.row,x.platform) != null).length;
+      list = [...by.values()].filter(l=>score(l) > 0).sort((a,b)=>score(b) - score(a))[0] || [];
+    }
+    const seen = new Set(), out = [];
+    for (const x of list) {
+      if (!available(x.row)) continue;
+      const id = x.row.id.split('.')[1], text = fold(`${id} ${R[x.row.id]?.translation_key || ''} ${x.row.attrs.friendly_name || ''}`);
+      const t = typeOf(text), overall = !t && OVERALL.test(text);
+      const key = x.type || (overall ? 'overall' : t ? t[0] : `x:${x.row.id}`);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const raw = String(x.name || x.row.attrs.friendly_name || id).replace(/^\s*pollen(flug)?\s+/i,'').replace(/\s+\d+\s*$/,'');
+      out.push({key,overall:key === 'overall',name:x.name ? this.displayText(x.name) : t ? T(t[1]) : raw,row:x.row,platform:x.platform,level:this.pollenLevel(x.row,x.platform),tomorrow:this.pollenTomorrow(x.row,x.platform)});
+    }
+    return out;
+  }
+  // Open-Meteo: zapytanie z przeglądarki, raz na godzinę; współrzędne zaokrąglone do ok. 1 km
+  pollenWeb() {
+    const c = this._hass?.config || {}, lat = Number(c.latitude), lon = Number(c.longitude);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < 27 || lat > 72 || lon < -32 || lon > 45) return {outside:true};
+    const at = `${lat.toFixed(2)},${lon.toFixed(2)}`, now = Date.now(), P = this._pollenWeb;
+    if (P && P.at === at && (P.loading || now - P.time < (P.data ? 36e5 : 9e5))) return P;
+    const get = this._fetch || (typeof fetch === 'function' ? fetch : null);
+    if (!get) return {outside:true};
+    const keys = Object.keys(POLLEN_WEB);
+    const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&hourly=${keys.map(k=>`${k}_pollen`).join(',')}&forecast_days=2&timezone=auto`;
+    const state = this._pollenWeb = {at,time:now,loading:true,data:P?.at === at ? P.data : null};
+    Promise.resolve().then(()=>get(url)).then(r=>r.ok ? r.json() : Promise.reject(r.status)).then(j=>{
+      const H = j?.hourly || {}, data = {};
+      for (const k of keys) {
+        const vals = Array.isArray(H[`${k}_pollen`]) ? H[`${k}_pollen`] : [];
+        const mean = part => { const v = part.filter(n=>typeof n === 'number' && Number.isFinite(n)); return v.length ? v.reduce((s,n)=>s + n,0) / v.length : null; };
+        data[k] = [mean(vals.slice(0,24)),mean(vals.slice(24,48))];
+      }
+      Object.assign(state,{loading:false,data,time:Date.now()});
+    }).catch(()=>Object.assign(state,{loading:false,time:Date.now()})).then(()=>{ if (this.ui?.page === 'weather' && this.shadowRoot) this.renderWeather(); });
+    return state;
+  }
+  pollenWebRows(w) {
+    const lvl = (k,v) => { if (v == null) return null; const t = POLLEN_WEB_SCALE[POLLEN_WEB[k]], i = t.findIndex(n=>v < n); return i < 0 ? 5 : i === 0 ? 0 : i + 1; };
+    return Object.keys(POLLEN_WEB).filter(k=>w.data?.[k]?.[0] != null).map(k=>{
+      const [today,tomorrow] = w.data[k], t = POLLEN_TYPES.find(([key])=>key === k);
+      return {key:k,name:T(t[1]),value:today,level:lvl(k,today),tomorrow:lvl(k,tomorrow),platform:'open_meteo'};
+    });
+  }
+  pollenBlock() {
+    if (this.pollenCfg() === false) return '';
+    let rows = this.pollenRows(), src = rows.map(x=>POLLEN_SOURCES[x.platform] || '').find(Boolean) || '', note = '';
+    if (!rows.length) {
+      if (!this.pollenWebOn()) return '';
+      const w = this.pollenWeb();
+      if (w.outside) return '';
+      rows = this.pollenWebRows(w);
+      src = 'Open-Meteo · CAMS';
+      if (!rows.length) {
+        if (!w.data) return '';
+        note = T('Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.');
+      }
+    }
+    const overall = rows.find(x=>x.overall), types = rows.filter(x=>!x.overall);
+    const known = types.filter(x=>x.level != null);
+    const level = overall?.level ?? (known.length ? Math.max(...known.map(x=>x.level)) : null);
+    const top = [...known].sort((a,b)=>b.level - a.level).filter(x=>x.level >= 2 && x.level === Math.max(...known.map(y=>y.level))).slice(0,3).map(x=>x.name);
+    const lab = level != null ? T(POLLEN_LEVELS[level]) : note ? '—' : overall ? this.stateText(overall.row) : '—';
+    const col = level != null ? POLLEN_COLORS[level] : 'var(--muted)';
+    const sub = [top.length ? T('Najwięcej: {list}',{list:top.join(', ')}) : '',src].filter(Boolean).join(' · ');
+    // wiersze: rodzaje, które dziś pylą (najsilniejsze najpierw); poziom nieznany, gdy integracja podaje tylko liczbę bez skali
+    const shown = types.filter(x=>x.level == null || x.level > 0).sort((a,b)=>(b.level ?? -1) - (a.level ?? -1)).slice(0,8);
+    const list = shown.map(x=>{
+      const pct = x.level != null ? Math.max(6,x.level / 5 * 100) : 0;
+      const text = [x.level != null ? T(POLLEN_LEVELS[x.level]) : x.row ? this.stateText(x.row) : '—',x.tomorrow != null ? T('jutro: {l}',{l:T(POLLEN_LEVELS[x.tomorrow]).toLowerCase()}) : ''].filter(Boolean).join(' · ');
+      return `<div class="air-row" style="--aq:${x.level != null ? POLLEN_COLORS[x.level] : 'var(--muted)'}"><b>${escapeHTML(x.name)}</b><span class="air-bar"><i style="width:${pct.toFixed(0)}%"></i></span><small>${escapeHTML(text)}</small></div>`;
+    }).join('');
+    const empty = note ? `<p class="note-line">${escapeHTML(note)}</p>` : !list && level === 0 ? `<p class="note-line">${escapeHTML(T('Dziś brak pylenia'))}</p>` : '';
+    return this.block('Pyłki','tree',`<div class="air pollen"><article class="tile air-hero" style="--aq:${col}"><span class="label">${icon('tree')}${escapeHTML(T('Dziś'))}</span><span class="big-value"><i class="air-dot"></i>${escapeHTML(lab)}</span>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}</article>${list ? `<div class="air-rows">${list}</div>` : empty}</div>`);
+  }
+
   /* ---------- zakładka Pogoda ---------- */
   weatherRow() {
     const r = this.row(this.config?.weather_entity);
@@ -7139,7 +7301,7 @@ class AuraDomu extends HTMLElement {
         !Object.hasOwn(this.forecast || {},type) && Date.now() - this.fcStarted < 15000;
       return `<p class="empty">${T(pending ? 'Czekam na prognozę z Home Assistant…' : 'Prognoza niedostępna w Home Assistant.')}</p>`;
     };
-    this.setHTML('#weather-body',`${hero}<div class="block">${stats}</div>${this.airBlock()}${this.block('Najbliższe godziny','clock',hours || forecastEmpty('hourly',2))}${this.block('Kolejne dni','weather',days || forecastEmpty('daily',1))}<p class="note-line">${escapeHTML(a.attribution || '')}</p>`);
+    this.setHTML('#weather-body',`${hero}<div class="block">${stats}</div>${this.airBlock()}${this.pollenBlock()}${this.block('Najbliższe godziny','clock',hours || forecastEmpty('hourly',2))}${this.block('Kolejne dni','weather',days || forecastEmpty('daily',1))}<p class="note-line">${escapeHTML(a.attribution || '')}</p>`);
   }
 
   /* ---------- zakładka Ogrzewanie (jak w Home Pulse: kocioł, obiegi, tryby, czas pracy) ---------- */
@@ -7747,6 +7909,7 @@ class AuraDomu extends HTMLElement {
       ${line('Listy zakupów',names(strList(U.todo_lists),entLabel,'Wszystkie listy z Home Assistant'),pickBtn('todo_lists',T('Wybierz listy')))}
       ${line('Domownicy',names(strList(U.people),entLabel,'Wszystkie osoby z Home Assistant'),pickBtn('people',T('Wybierz osoby')))}
       ${line('Adres na zakładce Osoby',T('Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.'),`<div class="modes">${[[false,'Ukryty'],[true,'Widoczny']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="persons_address" data-val="${v}" aria-pressed="${this.personAddressOn({}) === v}">${escapeHTML(T(l))}</button>`).join('')}</div>`)}
+      ${this.pollenCfg() === false ? '' : line('Pyłki z internetu',T('Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.'),`<div class="modes">${[[false,'Wyłączone'],[true,'Włączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="pollen_web" data-val="${v}" aria-pressed="${this.pollenWebOn() === v}">${icon(v ? 'tree' : 'power')}${T(l)}</button>`).join('')}</div>`)}
       ${line('Kalendarze',names(strList(U.calendars),entLabel,'Wszystkie kalendarze'),pickBtn('calendars',T('Wybierz kalendarze')))}
       ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}
       ${line('Kalendarz koszy','',pickBtn('bins_calendar',single('bins_calendar')))}
@@ -8257,7 +8420,7 @@ class AuraDomu extends HTMLElement {
     }
     if (['card-up','card-down','card-toggle'].includes(act)) this.editCards(act,button.dataset.val);
     if (act === 'cal-hide-save') { const v = String(this.$('.cal-hide')?.value || '').trim().slice(0,200); this.setPrefs(q=>{ if (v) q.ui.cal_hide = v; else delete q.ui.cal_hide; }); this.toast(T('Zapisano')); }
-    if (act === 'ui-flag' && ['persons_address'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'ui-flag' && ['persons_address','pollen_web'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if (act === 'ui-move' || act === 'ui-del') this.setPrefs(q=>{
       const key = button.dataset.key, list = strList(q.ui[key]), i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
       if (i < 0) return;
