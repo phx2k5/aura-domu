@@ -1158,6 +1158,7 @@
     "Za chwilę wszystkie pokoje dostaną {t}°.": "Gleich werden alle Räume auf {t}° gestellt.",
     "Przyciski ustawiają od razu wszystkie pokoje (dwa stuknięcia). Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.": "Die Tasten stellen alle Räume auf einmal ein (zweimal antippen). Mit Plus und Minus änderst du die Temperatur in allen Räumen gleichzeitig.",
     "Wszystkie pokoje: {t}°": "Alle Räume: {t}°",
-    "Termostaty ogrzewania: {n} · sterowanie w zakładce {t}": "Heizungsthermostate: {n} · steuern im Reiter {t}"
+    "Termostaty ogrzewania: {n} · sterowanie w zakładce {t}": "Heizungsthermostate: {n} · steuern im Reiter {t}",
+    "żaden": "keiner"
   }
 }
