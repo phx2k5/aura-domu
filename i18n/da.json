@@ -1194,6 +1194,22 @@
     "Kopie zapasowe HA": "HA-sikkerhedskopier",
     "Zapisano plik z kopią ustawień.": "Sikkerhedskopifilen er gemt.",
     "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Filen kunne ikke gemmes. Brug “Sikkerhedskopiér indstillinger”.",
-    "Nie udało się odczytać pliku.": "Filen kunne ikke læses."
+    "Nie udało się odczytać pliku.": "Filen kunne ikke læses.",
+    "Komunikaty": "Beskeder",
+    "Komunikaty na Domu": "Beskeder på Hjem",
+    "Komunikaty Home Assistanta": "Home Assistant-meddelelser",
+    "Komunikat Home Assistanta": "Home Assistant-meddelelse",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "For eksempel en ny enhed eller et mislykket login. × fjerner den også i HA.",
+    "Długo otwarte okna i drzwi": "Vinduer og døre, der har stået åbne længe",
+    "Po {n} min otwarcia": "Efter {n} min åben",
+    "Koniec programu AGD": "Apparat færdigt",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Vaskemaskine, tørretumbler, opvaskemaskine, kaffemaskine, ovn",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Linjen over “Nu” viser kun det, der kræver opmærksomhed, og forsvinder, når der ikke er noget. Gemmes: din HA-konto.",
+    "Własne komunikaty": "Egne beskeder",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "En sensor eller hjælper fra HA, f.eks. “Post i postkassen”, eller en skabelonsensor med en liste over beskeder. Beskeden vises, så længe den er tændt eller har indhold.",
+    "od {n} min": "i {n} min",
+    "od {n} godz.": "i {n} t",
+    "Usuń komunikat: {n}": "Fjern meddelelse: {n}",
+    "Nie udało się usunąć komunikatu.": "Meddelelsen kunne ikke fjernes."
   }
 }

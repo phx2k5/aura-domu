@@ -1222,6 +1222,22 @@
     "Kopie zapasowe HA": "ข้อมูลสำรอง HA",
     "Zapisano plik z kopią ustawień.": "บันทึกไฟล์สำรองแล้ว",
     "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "บันทึกไฟล์ไม่สำเร็จ ใช้ “สำรองการตั้งค่า” แทน",
-    "Nie udało się odczytać pliku.": "อ่านไฟล์ไม่สำเร็จ"
+    "Nie udało się odczytać pliku.": "อ่านไฟล์ไม่สำเร็จ",
+    "Komunikaty": "การแจ้งเตือน",
+    "Komunikaty na Domu": "การแจ้งเตือนบนหน้าบ้าน",
+    "Komunikaty Home Assistanta": "การแจ้งเตือนของ Home Assistant",
+    "Komunikat Home Assistanta": "การแจ้งเตือนของ Home Assistant",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "เช่น อุปกรณ์ใหม่ หรือการเข้าสู่ระบบที่ล้มเหลว × จะลบการแจ้งเตือนใน HA ด้วย",
+    "Długo otwarte okna i drzwi": "หน้าต่างและประตูที่เปิดค้างไว้นาน",
+    "Po {n} min otwarcia": "หลังเปิดไว้ {n} นาที",
+    "Koniec programu AGD": "เครื่องใช้ไฟฟ้าทำงานเสร็จ",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "เครื่องซักผ้า เครื่องอบผ้า เครื่องล้างจาน เครื่องชงกาแฟ เตาอบ",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "แถบเหนือ “ตอนนี้” แสดงเฉพาะสิ่งที่ต้องใส่ใจ และจะหายไปเมื่อไม่มีอะไร บันทึกใน: บัญชี HA ของคุณ",
+    "Własne komunikaty": "การแจ้งเตือนของคุณเอง",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "เซนเซอร์หรือตัวช่วยจาก HA เช่น “มีจดหมายในตู้” หรือเซนเซอร์เทมเพลตที่มีรายการข้อความแจ้ง ข้อความแจ้งจะแสดงขณะที่เปิดอยู่หรือมีเนื้อหา",
+    "od {n} min": "มา {n} นาที",
+    "od {n} godz.": "มา {n} ชม.",
+    "Usuń komunikat: {n}": "ลบการแจ้งเตือน: {n}",
+    "Nie udało się usunąć komunikatu.": "ลบการแจ้งเตือนไม่สำเร็จ"
   }
 }

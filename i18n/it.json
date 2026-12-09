@@ -1223,6 +1223,22 @@
     "Kopie zapasowe HA": "Backup di HA",
     "Zapisano plik z kopią ustawień.": "File di backup salvato.",
     "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Impossibile salvare il file. Usa «Backup impostazioni».",
-    "Nie udało się odczytać pliku.": "Impossibile leggere il file."
+    "Nie udało się odczytać pliku.": "Impossibile leggere il file.",
+    "Komunikaty": "Avvisi",
+    "Komunikaty na Domu": "Avvisi su Casa",
+    "Komunikaty Home Assistanta": "Notifiche di Home Assistant",
+    "Komunikat Home Assistanta": "Notifica di Home Assistant",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "Ad esempio un nuovo dispositivo o un accesso non riuscito. × la elimina anche in HA.",
+    "Długo otwarte okna i drzwi": "Finestre e porte aperte a lungo",
+    "Po {n} min otwarcia": "Dopo {n} min di apertura",
+    "Koniec programu AGD": "Elettrodomestico terminato",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Lavatrice, asciugatrice, lavastoviglie, macchina del caffè, forno",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "La barra sopra «Adesso» mostra solo ciò che richiede attenzione e scompare quando non c’è nulla. Salvato: il tuo account HA.",
+    "Własne komunikaty": "Avvisi personali",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "Un sensore o un helper di HA, ad esempio «Posta nella cassetta», o un sensore template con un elenco di avvisi. L’avviso compare finché è acceso o ha un contenuto.",
+    "od {n} min": "da {n} min",
+    "od {n} godz.": "da {n} h",
+    "Usuń komunikat: {n}": "Elimina notifica: {n}",
+    "Nie udało się usunąć komunikatu.": "Impossibile eliminare la notifica."
   }
 }

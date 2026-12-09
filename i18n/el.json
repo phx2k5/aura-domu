@@ -1194,6 +1194,22 @@
     "Kopie zapasowe HA": "Αντίγραφα ασφαλείας HA",
     "Zapisano plik z kopią ustawień.": "Το αρχείο αντιγράφου αποθηκεύτηκε.",
     "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Δεν ήταν δυνατή η αποθήκευση του αρχείου. Χρησιμοποιήστε «Αντίγραφο ασφαλείας ρυθμίσεων».",
-    "Nie udało się odczytać pliku.": "Δεν ήταν δυνατή η ανάγνωση του αρχείου."
+    "Nie udało się odczytać pliku.": "Δεν ήταν δυνατή η ανάγνωση του αρχείου.",
+    "Komunikaty": "Ειδοποιήσεις",
+    "Komunikaty na Domu": "Ειδοποιήσεις στο Σπίτι",
+    "Komunikaty Home Assistanta": "Ειδοποιήσεις του Home Assistant",
+    "Komunikat Home Assistanta": "Ειδοποίηση του Home Assistant",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "Π.χ. μια νέα συσκευή ή μια αποτυχημένη σύνδεση. Το × τη διαγράφει και στο HA.",
+    "Długo otwarte okna i drzwi": "Παράθυρα και πόρτες ανοιχτά για πολύ",
+    "Po {n} min otwarcia": "Μετά από {n} λεπτά ανοιχτό",
+    "Koniec programu AGD": "Η συσκευή τελείωσε",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Πλυντήριο, στεγνωτήριο, πλυντήριο πιάτων, καφετιέρα, φούρνος",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Η μπάρα πάνω από το «Τώρα» δείχνει μόνο ό,τι χρειάζεται προσοχή και εξαφανίζεται όταν δεν υπάρχει τίποτα. Αποθήκευση: ο λογαριασμός σας στο HA.",
+    "Własne komunikaty": "Δικές σας ειδοποιήσεις",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "Ένας αισθητήρας ή βοηθός από το HA, π.χ. «Γράμματα στο γραμματοκιβώτιο», ή ένας αισθητήρας προτύπου με λίστα ειδοποιήσεων. Η ειδοποίηση εμφανίζεται όσο είναι ενεργός ή έχει περιεχόμενο.",
+    "od {n} min": "εδώ και {n} λεπτά",
+    "od {n} godz.": "εδώ και {n} ώρες",
+    "Usuń komunikat: {n}": "Διαγραφή ειδοποίησης: {n}",
+    "Nie udało się usunąć komunikatu.": "Δεν ήταν δυνατή η διαγραφή της ειδοποίησης."
   }
 }

@@ -1222,6 +1222,22 @@
     "Kopie zapasowe HA": "Zálohy HA",
     "Zapisano plik z kopią ustawień.": "Soubor se zálohou uložen.",
     "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Soubor se nepodařilo uložit. Použijte „Zálohovat nastavení“.",
-    "Nie udało się odczytać pliku.": "Soubor se nepodařilo přečíst."
+    "Nie udało się odczytać pliku.": "Soubor se nepodařilo přečíst.",
+    "Komunikaty": "Upozornění",
+    "Komunikaty na Domu": "Upozornění na Domů",
+    "Komunikaty Home Assistanta": "Oznámení Home Assistantu",
+    "Komunikat Home Assistanta": "Oznámení Home Assistantu",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "Například nové zařízení nebo neúspěšné přihlášení. × ho smaže i v HA.",
+    "Długo otwarte okna i drzwi": "Dlouho otevřená okna a dveře",
+    "Po {n} min otwarcia": "Po {n} min otevření",
+    "Koniec programu AGD": "Spotřebič dokončil",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Pračka, sušička, myčka, kávovar, trouba",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Lišta nad „Teď“ ukazuje jen to, co vyžaduje pozornost, a zmizí, když nic není. Uloženo: váš účet HA.",
+    "Własne komunikaty": "Vlastní upozornění",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "Senzor nebo pomocník z HA, např. „Pošta ve schránce“, nebo šablonový senzor se seznamem upozornění. Upozornění se zobrazí, dokud je zapnutý nebo má obsah.",
+    "od {n} min": "{n} min",
+    "od {n} godz.": "{n} h",
+    "Usuń komunikat: {n}": "Smazat oznámení: {n}",
+    "Nie udało się usunąć komunikatu.": "Oznámení se nepodařilo smazat."
   }
 }
