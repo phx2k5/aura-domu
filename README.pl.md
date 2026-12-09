@@ -11,6 +11,8 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Polski</b> · <a href="https://krystianokris.github.io/aura-domu/demo/">Demo w przeglądarce</a></p>
 
+> **Fork z zakładką Osoby.** To rozwidlenie projektu [krystianokris/aura-domu](https://github.com/krystianokris/aura-domu) (licencja MIT, autor oryginału: krystianokris). Dodaje opcjonalną zakładkę **Osoby** z baterią telefonu, aktualnym adresem i odczytami zdrowia, zobacz [Osoby](#osoby). Opis po niemiecku: [docs/PERSONEN.de.md](docs/PERSONEN.de.md).
+
 ![Aura domu — strona główna](docs/screenshots/home.webp)
 
 Miękki, „wypukły” wygląd (neumorfizm), jasny i ciemny motyw, rysowane sceny zamiast zdjęć i kafelki, które przy wejściu na zakładkę wyłaniają się z wklęsłych dołków. Działa na komputerze, tablecie na ścianie i telefonie.
@@ -76,6 +78,34 @@ Dane z **[Team Tracker](https://github.com/vasqued2/ha-teamtracker)**, darmowej 
 Jak zacząć: zainstaluj Team Tracker, dodaj w nim swoją drużynę (ligę, np. Ekstraklasa, Premier League, La Liga, Bundesliga, Serie A, Ligue 1 albo Liga Portugal, i drużynę), a zakładka **Piłka** pojawi się sama. Bez Team Trackera jej nie zobaczysz. W **Ustawieniach → Sport** wybierasz F1, piłkę, oba albo nic, ulubioną drużynę, **tryb bez spoilerów** i herby. Opcjonalny kafelek meczu może się pokazać w „Teraz” na Domu.
 
 ![Piłka nożna](docs/screenshots/football.webp)
+
+### Osoby
+Na górze *W domu 2/6* z chipem *W domu: …* (tylko gdy ktoś jest w domu) i przygaszonym *Poza domem: …*; długie listy są skracane (*Anna, Ben +4*). Karta dla każdej osoby: imię, zdjęcie, strefa, **bateria telefonu** (z informacją o ładowaniu, na czerwono, gdy jest słaba), a tuż pod nią **gdzie jest osoba**: nazwa strefy HA (Dom, Praca, Szkoła…) z adresem pod spodem, a poza strefami kod pocztowy i miejscowość z ulicą pod spodem. Stuknięcie otwiera osobę z mapą. Dane pochodzą z aplikacji Home Assistant (Companion). Opcjonalne **odczyty zdrowia** dla każdej osoby, np. tętno, SpO₂ albo kroki, pokazują się tylko po wskazaniu ich w konfiguracji. Wszystko jest wykrywane samo: Aura bierze `device_trackers` każdej encji `person.*`, znajduje telefon w rejestrze urządzeń i jego czujniki `battery_level`, `battery_state` i `geocoded_location` (bez rejestru szuka `sensor.<tracker>_battery_level` itd., a na końcu atrybutu `battery_level` trackera). Zakładka pojawia się tylko wtedy, gdy w HA są osoby. Ukryjesz ją przez `hidden_tabs: [persons]` albo `persons: false`.
+
+W aplikacji Companion włącz czujniki **Poziom baterii**, **Stan baterii** i **Lokalizacja geokodowana** (Ustawienia → Aplikacja Companion → Zarządzaj czujnikami). Odczyty zdrowia na Androidzie dają czujniki Health Connect tej samej aplikacji (np. tętno, saturacja, kroki).
+
+```yaml
+persons:                       # opcjonalnie; domyślnie wszystkie person.* (albo lista `people`)
+  - entity: person.anna
+    name: Mama                 # opcjonalnie, domyślnie nazwa z HA
+    battery: sensor.pixel_8_battery_level         # opcjonalnie; false ukrywa wiersz
+    battery_state: sensor.pixel_8_battery_state   # opcjonalnie, do informacji o ładowaniu
+    location: sensor.pixel_8_geocoded_location    # opcjonalnie; false ukrywa wiersz
+    health:                    # opcjonalnie, widoczne tylko po wpisaniu
+      - entity: sensor.pixel_8_heart_rate
+        name: Tętno
+      - entity: sensor.pixel_8_oxygen_saturation
+        name: SpO₂
+        icon: mdi:water-percent   # symbol Aury (heart, steps, water, moon, fire…) albo dowolna ikona mdi:
+      - entity: sensor.pixel_8_daily_steps
+        name: Kroki
+        unit: kroków              # opcjonalnie, zastępuje jednostkę czujnika
+  - person.ben                  # krótko: wszystko wykrywane samo
+```
+
+**Instalacja zamiast oryginału:** skopiuj `dist/aura-domu.js` z tego forka do `/config/www/aura-domu.js`, w Ustawienia → Pulpity → ⋮ → Zasoby ustaw `/local/aura-domu.js?v=0.19.2-personen6` (Moduł JavaScript) i usuń wersję z Marketplace, żeby nie ładowały się dwie karty. Przy każdej nowej wersji zmień liczbę po `?v=`.
+
+![Osoby](docs/screenshots/persons.webp)
 
 ### Ustawienia
 Motyw (jasny, ciemny, jak w systemie), **język** (jedna lista: jak w Home Assistant, Polski, English, Deutsch, Română, Nederlands, Français, Čeština, Svenska, Italiano, Ελληνικά), **animacje** (zawsze, stop po 2 min bez dotyku, wyłączone), **włączanie i wyłączanie zakładek** (zapamiętuje je każde urządzenie, jak motyw; `hidden_tabs` ustawia domyślne dla wszystkich), **gotowa konfiguracja** do skopiowania i wejście do ustawień Home Assistanta.
@@ -221,7 +251,7 @@ Więcej przykładów:
 | `home_header` | Domyślna górna część Domu: `auto` (domyślnie, dopasowuje się do niskich, szerokich ekranów), `full`, `compact` albo `hidden`. Wybór w **Ustawienia → Ten ekran** ma pierwszeństwo na danym urządzeniu. |
 | `scale` | Domyślna wielkość całej karty w procentach: `80`, `90`, `100` (domyślnie), `110` albo `120`. Wybór w **Ustawienia → Ten ekran** ma pierwszeństwo na danym urządzeniu. |
 | `room_menu` | Ustaw `true`, aby pokazać szybkie menu na kafelkach pokoi (domyślnie wyłączone). Stuknięcie małej ikony albo przytrzymanie żarówki otwiera okrągłe menu świateł, temperatury lub rolet. Nigdy nie ma w nim bram, drzwi, zamków ani nierozpoznanych napędów. Wybór w **Ustawienia → Ten ekran** ma pierwszeństwo na danym urządzeniu. |
-| `hidden_tabs` | Ukryte zakładki: `rooms`, `climate`, `heating`, `covers`, `media`, `weather`, `calendar`, `energy`, `security`, `bins`, `f1`. |
+| `hidden_tabs` | Ukryte zakładki: `rooms`, `climate`, `heating`, `covers`, `media`, `weather`, `calendar`, `energy`, `security`, `persons`, `bins`, `f1`, `football`. |
 | `media_pins` | Odtwarzacze domyślnie przypięte do Domu, np. `[media_player.radio_kuchnia]` (najwyżej 3). Wybór w zakładce Multimedia ma pierwszeństwo na danym urządzeniu. |
 | `tab_order` | Domyślna kolejność zakładek, np. `[energy, rooms, climate]`. Pozostałe zakładki są dalej w zwykłej kolejności. Dom jest zawsze pierwszy, a Ustawienia ostatnie. Wybór w **Ustawienia → Zakładki w menu** ma pierwszeństwo na danym urządzeniu. |
 | `event_entities` | Własne zdarzenia na kuli: `{sensor.x: {to: "done", title: "…", text: "…"}}`. |
@@ -229,6 +259,9 @@ Więcej przykładów:
 | `nav_bottom` | Cztery zakładki dolnego paska, np. `[home, rooms, heating, energy]`; reszta jest pod „Więcej”. |
 | `air_quality` | `{entities: [...]}` — czujniki jakości powietrza na zewnątrz dla zakładki Pogoda; domyślnie wykrywane z GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap…; `false` wyłącza. |
 | `idle_animations` | Po ilu sekundach bez dotyku zatrzymać animacje w pętli (domyślnie `120`; `0` = zawsze w ruchu; `false` = bez animacji w pętli). Dotyk, dzwonek albo alarm je budzi. Na danym urządzeniu można to zmienić w **Ustawienia → Animacje**. |
+| `persons` | Zakładka **Osoby**: lista `{entity, name, battery, battery_state, location, health}`; każde pole poza `entity` jest opcjonalne i wykrywane z aplikacji Companion; `false` wyłącza zakładkę. Domyślnie lista `people` albo wszystkie `person.*`. |
+| `persons_header` | Góra zakładki Osoby: `auto` (domyślnie: *W domu 2/6* z chipem *W domu: …* i przygaszonym *Poza domem: …*, skrócone np. *Anna, Ben +4*), `summary` (sama liczba) albo `none` (bez obrazka). Wybór z koła zębatego obok tytułu wygrywa na danym ekranie. |
+| `persons_since` | `true` dopisuje na kartach Osób, od kiedy osoba jest w danej strefie (*Poza domem od 08:25*). Domyślnie wyłączone. |
 | `people` | Domownicy do chipu na ekranie Dom (*W domu 3/4*) i na zakładce Ochrona; domyślnie wszystkie `person.*`; `people: false` je ukrywa. |
 | `language` | `pl`, `en`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it` albo `el`. Domyślnie język z profilu użytkownika HA, a gdy nie jest dostępny, `en`. Wybór w **Ustawienia → Język** na danym urządzeniu ma pierwszeństwo. |
 | `labels` | Opcjonalne tłumaczenia własnych nazw i opisów, np. `labels: {en: {Salon: Living room}}`. Kluczem jest dokładny oryginalny napis. Bez wpisu karta pokazuje oryginał. |

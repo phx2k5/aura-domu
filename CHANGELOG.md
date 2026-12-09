@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (fork): People tab
+
+- PL: **Zakładka Osoby** (opcjonalna): imię, strefa i od kiedy, bateria telefonu z ładowaniem i aktualny adres z aplikacji Home Assistant; czujniki wykrywane same z `device_trackers` osoby. Opcjonalne odczyty zdrowia (`health`). Konfiguracja `persons:`, ukrycie `hidden_tabs: [persons]` albo `persons: false`.
+- EN: **People tab** (optional): name, zone and since when, phone battery with charging state and the current address from the Home Assistant Companion app; sensors are detected from each person's `device_trackers`. Optional health readings (`health`). Configure with `persons:`, hide with `hidden_tabs: [persons]` or `persons: false`.
+- DE: **Reiter Personen** (optional): Name, Zone und seit wann, Handy-Akku mit Ladezustand und aktuelle Adresse aus der Home-Assistant-Companion-App; Sensoren werden über die `device_trackers` der Person automatisch erkannt. Optionale Gesundheitswerte (`health`). Konfiguration über `persons:`, ausblenden mit `hidden_tabs: [persons]` oder `persons: false`.
+
 ## 0.19.2
 
 - PL: **Zegar 12 / 24 h.** Domyślnie jak w profilu użytkownika HA; w Ustawieniach → Ten ekran można wybrać 24 h albo 12 h (AM/PM) na danym urządzeniu. Dotyczy zegara i wszystkich godzin w Aurze.

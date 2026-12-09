@@ -79,10 +79,25 @@ put('cover.sypialnia_roleta', 'closed', {friendly_name: L('Roleta', 'Blind'), cu
 put('cover.dziecko_roleta', 'open', {friendly_name: L('Roleta', 'Blind'), current_position: 35, supported_features: 15});
 put('cover.brama', 'closed', {friendly_name: L('Brama wjazdowa', 'Driveway gate'), device_class: 'gate', supported_features: 11});
 put('lock.drzwi_wejsciowe', 'locked', {friendly_name: L('Drzwi wejściowe', 'Front door')});
-put('person.ania', 'home', {friendly_name: L('Ania', 'Anna')});
-put('person.tomek', 'home', {friendly_name: L('Tomek', 'Tom')});
+put('person.ania', 'home', {friendly_name: L('Ania', 'Anna'), device_trackers: ['device_tracker.telefon_ani']});
+put('person.tomek', 'home', {friendly_name: L('Tomek', 'Tom'), device_trackers: ['device_tracker.telefon_tomka']});
 put('person.zosia', 'home', {friendly_name: L('Zosia', 'Sophie')});
-put('person.babcia', L('Praca', 'Work'), {friendly_name: L('Babcia', 'Grandma')});
+put('person.babcia', L('Praca', 'Work'), {friendly_name: L('Babcia', 'Grandma'), device_trackers: ['device_tracker.telefon_babci']});
+// --- telefony z aplikacją Home Assistant (zakładka Osoby): bateria, stan ładowania, adres z geokodowania ---
+const geo = (id, street, no, city, country) => put(id, `${street} ${no}, ${city}, ${country}`, {friendly_name: 'Geocoded location', Thoroughfare: street, 'Sub Thoroughfare': no, Locality: city, Country: country});
+put('device_tracker.telefon_ani', 'home', {source_type: 'gps'});
+sens('sensor.telefon_ani_battery_level', 78, '%', 'battery', L('Bateria', 'Battery'));
+put('sensor.telefon_ani_battery_state', 'discharging', {});
+geo('sensor.telefon_ani_geocoded_location', L('Ogrodowa', 'Garden Lane'), '12', L('Kraków', 'Oxford'), L('Polska', 'United Kingdom'));
+put('device_tracker.telefon_tomka', 'home', {source_type: 'gps'});
+sens('sensor.telefon_tomka_battery_level', 23, '%', 'battery', L('Bateria', 'Battery'));
+put('sensor.telefon_tomka_battery_state', 'charging', {});
+geo('sensor.telefon_tomka_geocoded_location', L('Ogrodowa', 'Garden Lane'), '12', L('Kraków', 'Oxford'), L('Polska', 'United Kingdom'));
+put('device_tracker.telefon_babci', 'not_home', {source_type: 'gps', battery_level: 64});
+geo('sensor.telefon_babci_geocoded_location', L('Rynek Główny', 'High Street'), '3', L('Kraków', 'Oxford'), L('Polska', 'United Kingdom'));
+sens('sensor.ania_heart_rate', 64, 'bpm', null, L('Tętno', 'Heart rate'));
+sens('sensor.ania_oxygen_saturation', 98, '%', null, 'SpO₂');
+sens('sensor.ania_daily_steps', 6240, null, null, L('Kroki', 'Steps'));
 put('camera.wejscie', 'idle', {friendly_name: L('Wejście', 'Entrance'), entity_picture: 'cam-entrance.svg'});
 put('camera.salon', 'idle', {friendly_name: L('Kamera salon', 'Living room camera'), entity_picture: 'cam-living.svg'});
 
@@ -225,6 +240,9 @@ const config = {
     locks: [{entity: 'lock.drzwi_wejsciowe', name: L('Drzwi wejściowe', 'Front door')}, {entity: 'cover.brama', name: L('Brama wjazdowa', 'Driveway gate')}],
     cameras: [{name: L('Wejście', 'Entrance'), entity: 'camera.wejscie', motion: 'binary_sensor.wejscie_ruch', person: 'binary_sensor.wejscie_osoba'}],
     batteries: [{entity: 'sensor.okno_kuchnia_bateria', name: L('Okno · kuchnia', 'Window · kitchen')}, {entity: 'sensor.okno_salon_bateria', name: L('Okno · salon', 'Window · living room')}, {entity: 'sensor.czujnik_czadu_bateria', name: L('Czujnik czadu', 'CO detector')}, {entity: 'sensor.zalanie_pralka_bateria', name: L('Wyciek · pralka', 'Leak · washer')}]},
+  persons: ['person.ania', 'person.tomek', 'person.zosia', 'person.babcia'].map(entity => entity === 'person.ania'
+    ? {entity, health: [{entity: 'sensor.ania_heart_rate', name: L('Tętno', 'Heart rate')}, {entity: 'sensor.ania_oxygen_saturation', name: 'SpO₂'}, {entity: 'sensor.ania_daily_steps', name: L('Kroki', 'Steps'), icon: 'steps'}]}
+    : {entity}),
   air_quality: {entities: ['sensor.stacja_aqi', 'sensor.stacja_pm2_5', 'sensor.stacja_pm10', 'sensor.stacja_no2', 'sensor.stacja_o3', 'sensor.stacja_so2']},
   bins: {types: {czarny: L('odpady zmieszane', 'general waste'), 'brązowy': L('bio', 'food & garden'), zielony: L('recykling', 'recycling')}},
 };

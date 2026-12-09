@@ -39,6 +39,31 @@ svg{display:block}
 button svg{flex:none}
 [hidden]{display:none!important}
 
+/* ---------- zakładka Osoby: telefon z aplikacją HA (bateria, adres) i opcjonalne czujniki zdrowia ---------- */
+.cards.person-cards{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.person-card .card-body{gap:12px}
+.person-head{display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-width:0}
+.person-head .entity-icon{width:58px;height:58px;border-radius:18px;font-size:22px}
+.person-head .person-txt{display:flex;flex-direction:column;min-width:0;gap:2px}
+.person-head .person-name{font-size:24px;font-weight:480;letter-spacing:-.03em;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.person-head small{color:var(--muted);font-size:12px}
+.person-card[data-away=true] .person-ava{filter:grayscale(.6);opacity:.85}
+.person-lines{display:grid;gap:7px;width:100%}
+.person-line{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;border-radius:15px;padding:8px 12px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);text-align:left;min-width:0}
+.person-line:active{box-shadow:var(--sunken-sm)}
+.person-line>svg,.person-line>ha-icon{width:18px;height:18px;--mdc-icon-size:18px;color:var(--symbol);flex:none}
+.person-line[data-warn=true]>svg{color:var(--bad)}
+.person-line .pl-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.person-line b{font-weight:550;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.person-line small{color:var(--muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.person-line .pl-val{font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+.person-bar{display:block;width:100%;height:5px;border-radius:9px;background:var(--concave);box-shadow:var(--sunken-sm);overflow:hidden;margin-top:5px}
+.person-bar i{display:block;height:100%;border-radius:inherit;background:var(--good)}
+.person-bar[data-level=mid] i{background:var(--warn)}.person-bar[data-level=low] i{background:var(--bad)}
+.person-health{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:7px;width:100%}
+.person-health .person-line{min-height:46px}
+.state-chip.away{opacity:.72}.state-chip.away svg{color:var(--warn)}
+
 /* ---------- materiał: jedna paleta, jedno światło ---------- */
 .aura{
   --base:#e8ebef;--high:#f6f8fa;--low:#e2e6eb;--edge:#ffffffb2;--glint:#ffffffba;--lift:#ffffffd9;--drop:#21314935;--inset:#26384e24;--tint:#f5cdb7;
@@ -998,6 +1023,8 @@ const glyphs = {
   blinds:'M4 4.5h16 M5.5 4.5v15h13v-15 M5.5 8.5h13 M5.5 12.5h13 M5.5 16.5h13 M12 19.5v2',
   lock:'M7.5 11V8a4.5 4.5 0 0 1 9 0v3 M5.5 11h13v9.5h-13z M12 14.5v2.5',
   person:'M12 11.5a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6z M4.5 20.5a7.5 7.5 0 0 1 15 0',
+  heart:'M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z',
+  steps:'M8.5 3.5c1.8 0 2.6 2 2.3 4.4-.3 2-1 3.2-2.3 3.2s-2-1.2-2.3-3.2C5.9 5.5 6.7 3.5 8.5 3.5z M6.6 13.5h3.8l-.3 2.6a1.6 1.6 0 0 1-3.2 0z M15.5 8c1.8 0 2.6 2 2.3 4.4-.3 2-1 3.2-2.3 3.2s-2-1.2-2.3-3.2c-.3-2.4.5-4.4 2.3-4.4z M13.6 18h3.8l-.3 1.6a1.6 1.6 0 0 1-3.2 0z',
   calendar:'M4 6.5h16v13.5H4z M4 10.5h16 M8.5 4v4.5m7-4.5v4.5 M8 14h2m3 0h2m-7 3h2',
   vacuum:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M7.5 9.5h9 M12 14.5h.01 M12 4v2.5',
   home:'M3 11 12 3l9 8v9H3z M9 20v-6h6v6', rooms:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -1056,6 +1083,7 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Osoby':'People','osoba':'person','osób':'people','Bateria telefonu':'Phone battery','Ładuje się':'Charging','od {t}':'since {t}','Brak czujnika lokalizacji':'No location sensor','W domu: {n}':'At home: {n}','Poza domem: {n}':'Away: {n}','Włącz w aplikacji HA: {s}':'Enable in the HA app: {s}','Brak osób w Home Assistant.':'No people in Home Assistant.',
   'Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.':'Select the total sensor or its components to avoid counting power twice.',
   'Wybrane czujniki mocy':'Selected power sensors',
   'Zapisz':'Save','Miesiąc':'Month',
@@ -1574,11 +1602,11 @@ const notLight = row => {
 // lista samych identyfikatorów encji (bez zamiany na obiekty)
 const strList = v => (Array.isArray(v) ? v : v ? [v] : []).filter(x=>typeof x === 'string');
 const listOf = value => (Array.isArray(value) ? value : value ? [value] : []).map(item=>typeof item === 'string' ? {entity:item} : item).filter(item=>item && typeof item.entity === 'string');
-const pages = {home:'', rooms:'pokoje', climate:'klimat', heating:'ogrzewanie', covers:'rolety', media:'multimedia', weather:'pogoda', calendar:'kalendarz', energy:'energia', security:'ochrona', bins:'kosze', f1:'f1', football:'pilka', settings:'ustawienia'};
-const resizableHeroTabs = ['rooms','climate','covers','heating','media','weather','calendar','energy','bins','f1','football','settings'];
+const pages = {home:'', rooms:'pokoje', climate:'klimat', heating:'ogrzewanie', covers:'rolety', media:'multimedia', weather:'pogoda', calendar:'kalendarz', energy:'energia', security:'ochrona', persons:'osoby', bins:'kosze', f1:'f1', football:'pilka', settings:'ustawienia'};
+const resizableHeroTabs = ['rooms','climate','covers','heating','media','weather','calendar','energy','persons','bins','f1','football','settings'];
 const heroSizes = {large:['Duży','sun'], small:['Mały','more'], hidden:['Ukryty','power']};
 
-const tabNames = {rooms:'Pokoje',climate:'Klimat',heating:'Ogrzewanie',covers:'Rolety',media:'Multimedia',weather:'Pogoda',calendar:'Kalendarz',energy:'Energia',security:'Ochrona',bins:'Kosze',f1:'F1',football:'Piłka nożna'};
+const tabNames = {rooms:'Pokoje',climate:'Klimat',heating:'Ogrzewanie',covers:'Rolety',media:'Multimedia',weather:'Pogoda',calendar:'Kalendarz',energy:'Energia',security:'Ochrona',persons:'Osoby',bins:'Kosze',f1:'F1',football:'Piłka nożna'};
 /* F1: encje integracji F1 Sensor (jak w Home Pulse); nadpisywane przez `f1: {...}` w konfiguracji karty */
 const F1_DEF = {next:'sensor.f1_next_race',drivers:'sensor.f1_driver_standings',teams:'sensor.f1_constructor_standings',last:'sensor.f1_last_race_results',
   weather:'sensor.f1_weather',season:'sensor.f1_current_season',week:'binary_sensor.f1_race_week',nospoil:'switch.f1_no_spoiler_mode',
@@ -1827,6 +1855,15 @@ const tabIllustrations = {
     <g transform="translate(338 128)"><path class="surface" d="M7 20h63l-6 90H13Z"/><path class="plane" d="M2 20h74l-4-11H6Z"/><path d="M23 9V3h30v6m-29 25v59m26-59v59"/><circle class="surface" cx="18" cy="111" r="7"/><circle class="surface" cx="60" cy="111" r="7"/></g>
     <g transform="translate(432 110)"><path class="tint" d="M8 22h76l-7 104H15Z"/><path class="plane" d="M1 22h89l-5-13H7Z"/><path d="M26 9V2h37v7m-34 31v68m33-68v68"/><circle class="surface" cx="20" cy="127" r="8"/><circle class="surface" cx="72" cy="127" r="8"/></g>
     <g transform="translate(538 146)"><path class="surface" d="M5 17h56l-5 73H11Z"/><path class="plane" d="M1 17h64l-4-9H5Z"/><path d="M20 8V2h26v6m-25 21v48m23-48v48"/><circle class="surface" cx="15" cy="92" r="6"/><circle class="surface" cx="52" cy="92" r="6"/></g>`},
+  persons: {light:[430,140,150],art:`
+    <path class="far" d="M40 248h720m-622-20 26 40m540-40-30 42"/>
+    <path class="ground" d="M90 238c190-8 420-10 640-4"/>
+    <path class="far" d="M470 236c40-30 90-40 150-36m-430 36c-30-22-70-30-120-28"/>
+    <g transform="translate(300 92)"><circle class="surface" cx="40" cy="30" r="26"/><path class="plane" d="M0 146v-34a40 40 0 0 1 80 0v34Z"/><path d="M22 146v-30m36 30v-30"/></g>
+    <g transform="translate(398 112)"><circle class="tint" cx="34" cy="26" r="22"/><path class="surface" d="M0 126v-28a34 34 0 0 1 68 0v28Z"/><path d="M18 126v-24m32 24v-24"/></g>
+    <g transform="translate(540 70)"><path class="tint" d="M36 0a36 36 0 0 1 36 36c0 28-36 70-36 70S0 64 0 36A36 36 0 0 1 36 0Z"/><circle class="surface" cx="36" cy="36" r="13"/><path class="far" d="M8 132c18-10 38-10 56 0"/></g>
+    <g transform="translate(196 118)"><rect class="surface" x="0" y="0" width="54" height="96" rx="10"/><path d="M19 10h16m-16 76h16"/><rect class="tint" x="12" y="30" width="30" height="40" rx="4"/><path d="M27 38v24"/></g>
+    <path class="far" d="M250 160c30-24 50-28 60-26m278 36c-30 14-56 18-80 14"/>`},
   settings: {light:[517,135,112],art:`
     <path class="far" d="M222 246h493m-447-22-21 38m413-37 24 34"/>
     <rect class="surface" x="341" y="96" width="280" height="138" rx="16"/>
@@ -2223,7 +2260,7 @@ class AuraDomu extends HTMLElement {
   mount() {
     this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><main class="aura">
       <div class="top-sentinel" aria-hidden="true"></div><header class="top"><button class="brand" data-go="home" aria-label="${T('Dom')}"><span class="brand-mark" aria-hidden="true"></span><span id="brand">Aura domu</span></button>
-        <button class="nav-arrow left" data-act="nav-scroll" data-dir="-1" aria-label="${T('Przewiń zakładki w lewo')}">‹</button><nav class="nav" aria-label="${T('Widoki dashboardu')}"><button data-go="home" title="${T('Dom')}"><span class="nav-ico">${icon('home')}</span><span class="nav-txt">${T('Dom')}</span></button><button data-go="rooms" title="${T('Pokoje')}"><span class="nav-ico">${icon('rooms')}</span><span class="nav-txt">${T('Pokoje')}</span></button><button data-go="climate" title="${T('Klimat')}"><span class="nav-ico">${icon('thermo')}</span><span class="nav-txt">${T('Klimat')}</span></button><button data-go="heating" hidden title="${T('Ogrzewanie')}"><span class="nav-ico">${icon('fire')}</span><span class="nav-txt">${T('Ogrzewanie')}</span></button><button data-go="covers" hidden title="${T('Rolety')}"><span class="nav-ico">${icon('blinds')}</span><span class="nav-txt">${T('Rolety')}</span></button><button data-go="media" hidden title="${T('Multimedia')}"><span class="nav-ico">${icon('film')}</span><span class="nav-txt">${T('Multimedia')}</span></button><button data-go="weather" hidden title="${T('Pogoda')}"><span class="nav-ico">${icon('weather')}</span><span class="nav-txt">${T('Pogoda')}</span></button><button data-go="calendar" hidden title="${T('Kalendarz')}"><span class="nav-ico">${icon('calendar')}</span><span class="nav-txt">${T('Kalendarz')}</span></button><button data-go="energy" title="${T('Energia')}"><span class="nav-ico">${icon('bolt')}</span><span class="nav-txt">${T('Energia')}</span></button><button data-go="security" title="${T('Ochrona')}"><span class="nav-ico">${icon('shield')}</span><span class="nav-txt">${T('Ochrona')}</span></button><button data-go="bins" hidden title="${T('Kosze')}"><span class="nav-ico">${icon('bin')}</span><span class="nav-txt">${T('Kosze')}</span></button><button data-go="f1" hidden title="F1"><span class="nav-ico">${icon('flag')}</span><span class="nav-txt">F1</span></button><button data-go="football" hidden title="${T('Piłka nożna')}"><span class="nav-ico">${icon('ball')}</span><span class="nav-txt">${T('Piłka')}</span></button><button data-go="settings" title="${T('Ustawienia')}"><span class="nav-ico">${icon('settings')}</span><span class="nav-txt">${T('Ustawienia')}</span></button><button class="nav-more" data-act="nav-more" title="${T('Więcej')}"><span class="nav-ico">${icon('more')}</span><span class="nav-txt">${T('Więcej')}</span></button></nav><button class="nav-arrow right" data-act="nav-scroll" data-dir="1" aria-label="${T('Przewiń zakładki w prawo')}">›</button>
+        <button class="nav-arrow left" data-act="nav-scroll" data-dir="-1" aria-label="${T('Przewiń zakładki w lewo')}">‹</button><nav class="nav" aria-label="${T('Widoki dashboardu')}"><button data-go="home" title="${T('Dom')}"><span class="nav-ico">${icon('home')}</span><span class="nav-txt">${T('Dom')}</span></button><button data-go="rooms" title="${T('Pokoje')}"><span class="nav-ico">${icon('rooms')}</span><span class="nav-txt">${T('Pokoje')}</span></button><button data-go="climate" title="${T('Klimat')}"><span class="nav-ico">${icon('thermo')}</span><span class="nav-txt">${T('Klimat')}</span></button><button data-go="heating" hidden title="${T('Ogrzewanie')}"><span class="nav-ico">${icon('fire')}</span><span class="nav-txt">${T('Ogrzewanie')}</span></button><button data-go="covers" hidden title="${T('Rolety')}"><span class="nav-ico">${icon('blinds')}</span><span class="nav-txt">${T('Rolety')}</span></button><button data-go="media" hidden title="${T('Multimedia')}"><span class="nav-ico">${icon('film')}</span><span class="nav-txt">${T('Multimedia')}</span></button><button data-go="weather" hidden title="${T('Pogoda')}"><span class="nav-ico">${icon('weather')}</span><span class="nav-txt">${T('Pogoda')}</span></button><button data-go="calendar" hidden title="${T('Kalendarz')}"><span class="nav-ico">${icon('calendar')}</span><span class="nav-txt">${T('Kalendarz')}</span></button><button data-go="energy" title="${T('Energia')}"><span class="nav-ico">${icon('bolt')}</span><span class="nav-txt">${T('Energia')}</span></button><button data-go="security" title="${T('Ochrona')}"><span class="nav-ico">${icon('shield')}</span><span class="nav-txt">${T('Ochrona')}</span></button><button data-go="persons" hidden title="${T('Osoby')}"><span class="nav-ico">${icon('person')}</span><span class="nav-txt">${T('Osoby')}</span></button><button data-go="bins" hidden title="${T('Kosze')}"><span class="nav-ico">${icon('bin')}</span><span class="nav-txt">${T('Kosze')}</span></button><button data-go="f1" hidden title="F1"><span class="nav-ico">${icon('flag')}</span><span class="nav-txt">F1</span></button><button data-go="football" hidden title="${T('Piłka nożna')}"><span class="nav-ico">${icon('ball')}</span><span class="nav-txt">${T('Piłka')}</span></button><button data-go="settings" title="${T('Ustawienia')}"><span class="nav-ico">${icon('settings')}</span><span class="nav-txt">${T('Ustawienia')}</span></button><button class="nav-more" data-act="nav-more" title="${T('Więcej')}"><span class="nav-ico">${icon('more')}</span><span class="nav-txt">${T('Więcej')}</span></button></nav><button class="nav-arrow right" data-act="nav-scroll" data-dir="1" aria-label="${T('Przewiń zakładki w prawo')}">›</button>
         <div class="top-right"><span class="connection" id="connection"></span><button class="mini settings-shortcut" data-go="settings" aria-label="${escapeHTML(T('Ustawienia'))}" title="${escapeHTML(T('Ustawienia'))}">${icon('settings')}</button><button class="theme" data-act="theme"></button></div>
       </header>
       <section id="home"><div class="stage" aria-label="${T('Status domu')}"><div class="stage-copy"><span class="date"></span><time class="clock" aria-label="${T('Aktualny czas')}"></time><h1 class="headline">${T('Dom')}</h1><p id="summary" aria-live="polite"></p></div>
@@ -2249,6 +2286,7 @@ class AuraDomu extends HTMLElement {
       <section id="calendar" class="inner" hidden data-hero-size="${this.pageHeroSize('calendar')}">${this.pageHeroHeading('calendar','Kalendarz')}${pageScene('calendar')}<div id="calendar-body"></div></section>
       <section id="energy" class="inner" hidden data-hero-size="${this.pageHeroSize('energy')}">${this.pageHeroHeading('energy','Energia')}<div class="weather-hero illustrated-hero energy-hero sizeable-hero" data-scene="energy"><div class="wx-copy" id="energy-hero-copy"></div>${illustrateTab('energy')}</div><div id="energy-flow" class="flow-wrap" hidden></div><div id="energy-body"></div><div id="energy-cost-settings"></div><div id="energy-cost-results" aria-live="polite"></div></section>
       <section id="security" class="inner" hidden><h1 class="page-title">${T('Ochrona')}</h1><div id="security-body"></div><div id="security-cams"></div><div id="security-rest"></div></section>
+      <section id="persons" class="inner" hidden data-hero-size="${this.pageHeroSize('persons')}">${this.pageHeroHeading('persons','Osoby')}${pageScene('persons')}<div id="persons-body"></div></section>
       <section id="bins" class="inner" hidden data-hero-size="${this.pageHeroSize('bins')}">${this.pageHeroHeading('bins','Kosze')}${pageScene('bins')}<div id="bins-body"></div></section>
       <section id="f1" class="inner" hidden data-hero-size="${this.pageHeroSize('f1')}">${this.pageHeroHeading('f1','Formuła 1')}<div class="heat-top" id="f1-pills"></div><div id="f1-body"></div></section>
       <section id="football" class="inner" hidden data-hero-size="${this.pageHeroSize('football')}">${this.pageHeroHeading('football','Piłka nożna')}<div class="heat-top" id="football-pills"></div><div id="football-body"></div></section>
@@ -4013,6 +4051,7 @@ class AuraDomu extends HTMLElement {
       case 'f1': return Boolean(this.row(this.f1E().next));
       case 'football': return this.footballTeams().length > 0;
       case 'security': return Boolean(this.securityConfig());
+      case 'persons': return this.personCards().length > 0;
       case 'energy': return Boolean(this.config?.energy_page || this.config?.energy || this.config?.power_entity || this.energySources() || this.evList().length || this.energyExtras().gas.length || this.energyExtras().devices.length);
       default: return true;
     }
@@ -4071,7 +4110,7 @@ class AuraDomu extends HTMLElement {
     this.renderRing();
     const tab = page === 'room' ? 'rooms' : page;
     this.shadowRoot.querySelectorAll('.nav [data-go], .settings-shortcut').forEach(button=>button.dataset.go === tab ? button.setAttribute('aria-current','page') : button.removeAttribute('aria-current'));
-    for (const section of ['home','rooms','room','climate','heating','covers','media','weather','calendar','energy','security','bins','f1','football','settings']) this.$(`#${section}`).hidden = section !== page;
+    for (const section of ['home','rooms','room','climate','heating','covers','media','weather','calendar','energy','security','persons','bins','f1','football','settings']) this.$(`#${section}`).hidden = section !== page;
     for (const key of Object.keys(tabNames)) this.$(`.nav [data-go=${key}]`).hidden = !this.tabVisible(key);
     {
       const navEl = this.$('.nav'), bottom = this.navMode() === 'bottom', order = this.tabOrder();
@@ -4149,6 +4188,7 @@ class AuraDomu extends HTMLElement {
     if (page === 'weather') this.renderWeather();
     if (page === 'calendar') this.renderCalendar();
     if (page === 'bins') this.renderBins();
+    if (page === 'persons') this.renderPersons();
     if (page === 'f1') this.renderF1();
     if (page === 'football') this.renderFootball();
     if (this.editing) this.renderEditor();
@@ -4238,7 +4278,8 @@ class AuraDomu extends HTMLElement {
   pageHeroSize(key) {
     let saved = this.pageHeroSizes?.[key];
     if (saved == null) try { saved = localStorage.getItem(`aura-domu:hero-size:${key}`); } catch {}
-    return Object.hasOwn(heroSizes,saved) ? saved : 'large';
+    // Osoby: `persons_header: none` chowa obrazek domyślnie (wybór z koła zębatego na ekranie dalej wygrywa)
+    return Object.hasOwn(heroSizes,saved) ? saved : key === 'persons' && this.config?.persons_header === 'none' ? 'hidden' : 'large';
   }
 
   setPageHeroSize(key,size) {
@@ -4267,7 +4308,7 @@ class AuraDomu extends HTMLElement {
   }
 
   renderPageScene(key, label, value, note = '', chips = [], active = false) {
-    const tags = chips.filter(([,text])=>text).map(([glyph,text])=>`<span class="state-chip">${icon(glyph)}${escapeHTML(text)}</span>`).join('');
+    const tags = chips.filter(([,text])=>text).map(([glyph,text,cls])=>`<span class="state-chip${cls ? ` ${cls}` : ''}">${icon(glyph)}${escapeHTML(text)}</span>`).join('');
     this.setHTML(`#${key}-scene-copy`,`<span class="date" data-active="${active}">${escapeHTML(T(label))}</span>
       <strong class="page-scene-value">${escapeHTML(value)}</strong>${note ? `<p class="note-line">${escapeHTML(note)}</p>` : ''}
       ${tags ? `<div class="chips">${tags}</div>` : ''}`);
@@ -4373,6 +4414,143 @@ class AuraDomu extends HTMLElement {
     const ava = pic ? `<img src="${escapeHTML(pic)}" alt="" loading="lazy" onerror="this.remove()">` : escapeHTML(String(name).trim().charAt(0).toUpperCase());
     const where = !available(row) ? T('Brak odczytu') : stateLabels[row.state] ? stl(row.state) : this.displayText(row.state);
     return `<article class="entity" data-on="${home}" data-away="${!home}"><button class="entity-main" data-act="details" data-id="${escapeHTML(row.id)}"><span class="entity-icon person-ava">${ava}</span><span class="entity-text"><span class="entity-name">${escapeHTML(name)}</span><span class="entity-state">${escapeHTML(where)}</span></span></button></article>`;
+  }
+  /* ---------- zakładka Osoby: kto gdzie jest, bateria telefonu, adres i opcjonalne czujniki zdrowia ---------- */
+  // `persons: [{entity, name, battery, battery_state, location, health: [{entity, name, icon, unit}]}]` — każde pole poza entity
+  // jest opcjonalne (`false` ukrywa wiersz). Bez listy: osoby z `people` / Ustawień / wszystkie person.*, a bateria i adres
+  // z czujników aplikacji Home Assistant (Companion) na urządzeniu z `device_trackers` tej osoby. `persons: false` wyłącza zakładkę.
+  personCards() {
+    return this.memo('personCards',()=>{
+      const P = this.config?.persons;
+      if (P === false) return [];
+      const own = (Array.isArray(P) ? P : []).map(x=>typeof x === 'string' ? {entity:x} : x).filter(x=>isObj(x) && typeof x.entity === 'string');
+      const items = own.length ? own : this.peopleRows().map(r=>({entity:r.id}));
+      return items.map(item=>this.personInfo(item)).filter(Boolean);
+    });
+  }
+  // czujniki aplikacji HA dla osoby: to samo urządzenie co jej tracker (rejestr encji), a bez rejestru nazwy w stylu
+  // sensor.<tracker>_battery_level / _battery_state / _geocoded_location
+  personPhone(row) {
+    const S = this._hass?.states || {}, R = this._hass?.entities || {};
+    const trackers = strList(row?.attrs?.device_trackers).filter(id=>id.startsWith('device_tracker.'));
+    const src = row?.attrs?.source;
+    if (typeof src === 'string' && src.startsWith('device_tracker.') && !trackers.includes(src)) trackers.unshift(src);
+    // najpierw tracker aplikacji (GPS), potem pozostałe (np. router)
+    trackers.sort((a,b)=>Number(R[b]?.platform === 'mobile_app') - Number(R[a]?.platform === 'mobile_app'));
+    const out = {tracker:trackers[0] || ''};
+    const sensors = id => Object.values(R).filter(e=>e?.device_id === id && typeof e.entity_id === 'string' && e.entity_id.startsWith('sensor.') && S[e.entity_id] && !e.disabled_by).map(e=>e.entity_id);
+    const pick = (list,test) => list.find(test) || '';
+    for (const t of trackers) {
+      const dev = R[t]?.device_id, list = dev ? sensors(dev) : [], obj = t.split('.')[1];
+      const named = suffix => S[`sensor.${obj}_${suffix}`] ? `sensor.${obj}_${suffix}` : '';
+      const battery = pick(list,id=>/_battery_level$/.test(id)) || pick(list,id=>S[id].attributes?.device_class === 'battery' && S[id].attributes?.unit_of_measurement === '%') || named('battery_level');
+      const state = pick(list,id=>/_battery_state$/.test(id)) || named('battery_state');
+      const location = pick(list,id=>/_geocoded_location$/.test(id)) || pick(list,id=>{ const a = S[id].attributes || {}; return 'Thoroughfare' in a || 'Locality' in a; }) || named('geocoded_location');
+      if (!out.battery && battery) out.battery = battery;
+      if (!out.battery_state && state) out.battery_state = state;
+      if (!out.location && location) out.location = location;
+      if (out.battery && out.location) break;
+    }
+    return out;
+  }
+  personInfo(item) {
+    const row = this.row(item.entity);
+    if (!row || (row.hidden && !Array.isArray(this.config?.persons))) return null;
+    const auto = this.personPhone(row);
+    const ref = key => item[key] === false ? '' : typeof item[key] === 'string' ? item[key] : auto[key] || '';
+    const health = listOf(item.health).filter(h=>this.row(h.entity));
+    return {row,item,name:typeof item.name === 'string' && item.name ? this.displayText(item.name) : row.alias ? this.displayText(row.alias) : this.displayText(row.attrs.friendly_name || this.labelFor(row)),
+      battery:ref('battery'),battery_state:ref('battery_state'),location:ref('location'),tracker:auto.tracker,health};
+  }
+  // bateria w %: czujnik, a bez niego atrybut battery_level trackera
+  personBattery(p) {
+    if (p.item.battery === false) return null;
+    const b = this.row(p.battery);
+    if (b && available(b) && Number.isFinite(Number(b.state))) return {pct:Math.round(Number(b.state)),id:b.id};
+    const t = this.row(p.tracker), v = Number(t?.attrs?.battery_level ?? t?.attrs?.battery);
+    return t && Number.isFinite(v) && (t.attrs.battery_level ?? t.attrs.battery) !== '' ? {pct:Math.round(v),id:t.id} : null;
+  }
+  personCharging(p) {
+    const s = this.row(p.battery_state)?.state, b = this.row(p.battery)?.attrs || {};
+    return s === 'charging' || s === 'full' || b.is_charging === true || b['Is Charging'] === true;
+  }
+  // adres „Ulica 12, Miasto” z atrybutów czujnika geokodowania (Android i iOS), a bez nich jego stan
+  personAddress(p) {
+    const r = this.row(p.location);
+    if (!r || !available(r)) return null;
+    const a = r.attrs || {}, txt = v => typeof v === 'string' && v.trim() && v.trim() !== 'null' ? v.trim() : '';
+    const street = [txt(a.Thoroughfare),txt(a['Sub Thoroughfare'])].filter(Boolean).join(' ') || txt(a.Name);
+    const town = txt(a.Locality) || txt(a['Sub Administrative Area']) || txt(a['Administrative Area']);
+    const city = [txt(a['Postal Code']),town].filter(Boolean).join(' ');
+    if (r.domain === 'sensor' && (street || town)) return {street,city:city || txt(a.Country),id:r.id};
+    // zwykły tekst (np. „Ulica 1, 00-001 Miasto, Kraj”): pierwsza część to ulica, dalej kod pocztowy i miejscowość
+    const parts = String(r.domain === 'sensor' ? r.state : this.stateText(r)).split(/\s*[,\n]\s*/).filter(Boolean);
+    const country = txt(a.Country);
+    if (parts.length > 2 && country && parts[parts.length - 1] === country) parts.pop();
+    if (parts.length === 1) return {street:'',city:parts[0],id:r.id};
+    return {street:parts[0] || '',city:parts.slice(1).join(', '),id:r.id};
+  }
+  personWhere(row) {
+    if (!available(row)) return T('Brak odczytu');
+    if (row.state === 'home') return T('W domu');
+    if (row.state === 'not_home') return T('Poza domem');
+    const zone = Object.values(this._hass?.states || {}).find(z=>z.entity_id?.startsWith('zone.') && (z.entity_id === `zone.${row.state}` || z.attributes?.friendly_name === row.state));
+    return this.displayText(zone?.attributes?.friendly_name || row.state);
+  }
+  personSince(row) {
+    const at = Date.parse(this._hass?.states?.[row.id]?.last_changed || '');
+    if (!Number.isFinite(at)) return '';
+    const tz = this._hass?.config?.time_zone, day = d => new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(d);
+    const when = day(new Date(at)) === day(new Date()) ? this.time(at) : new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:tz}).format(at);
+    return T('od {t}',{t:when});
+  }
+  healthGlyph(h,r) {
+    if (typeof h.icon === 'string' && glyphs[h.icon]) return icon(h.icon);
+    if (typeof h.icon === 'string' && /^[a-z]+:[a-z0-9-]+$/.test(h.icon)) return `<ha-icon icon="${escapeHTML(h.icon)}"></ha-icon>`;
+    const t = fold(`${h.name || ''} ${r.id} ${r.name} ${r.attrs.unit_of_measurement || ''}`);
+    return icon(/heart|herz|puls|bpm|tetno/.test(t) ? 'heart' : /step|schritt|krok/.test(t) ? 'steps' : /spo2|oxygen|sauerstoff|tlen|saturat/.test(t) ? 'water' : /sleep|schlaf|sen\b/.test(t) ? 'moon' : /calor|kalor|kcal/.test(t) ? 'fire' : 'sensor');
+  }
+  healthLine(h) {
+    const r = this.row(h.entity);
+    const val = !available(r) ? '—' : typeof h.unit === 'string' && Number.isFinite(Number(r.state)) ? format(r.state,h.unit) : this.stateText(r);
+    const name = typeof h.name === 'string' && h.name ? this.displayText(h.name) : this.labelFor(r);
+    return `<button class="person-line" data-act="details" data-id="${escapeHTML(r.id)}" title="${escapeHTML(r.id)}">${this.healthGlyph(h,r)}<span class="pl-txt"><small>${escapeHTML(name)}</small><span class="pl-val">${escapeHTML(val)}</span></span></button>`;
+  }
+  personCard(p) {
+    const {row} = p, home = row.state === 'home', pic = safePic(row.attrs.entity_picture);
+    const ava = pic ? `<img src="${escapeHTML(pic)}" alt="" loading="lazy" onerror="this.remove()">` : escapeHTML(String(p.name).trim().charAt(0).toUpperCase());
+    // od kiedy w tej strefie: tylko z `persons_since: true`, przy nazwie strefy (np. „Poza domem od 08:25”)
+    const since = this.config?.persons_since === true ? this.personSince(row) : '';
+    const head = `<button class="person-head" data-act="details" data-id="${escapeHTML(row.id)}" title="${escapeHTML(row.id)}"><span class="entity-icon person-ava">${ava}</span><span class="person-txt"><span class="person-name">${escapeHTML(p.name)}</span></span></button>`;
+    const lines = [];
+    const bat = this.personBattery(p);
+    if (bat) {
+      const pct = Math.max(0,Math.min(100,bat.pct)), level = pct <= 15 ? 'low' : pct <= 35 ? 'mid' : 'ok', charging = this.personCharging(p);
+      lines.push(`<button class="person-line" data-act="details" data-id="${escapeHTML(bat.id)}" data-warn="${level === 'low' && !charging}" title="${escapeHTML(bat.id)}">${icon(charging ? 'bolt' : 'battery')}<span class="pl-txt"><b>${escapeHTML(T('Bateria telefonu'))} · ${escapeHTML(format(pct,'%'))}</b>${charging ? `<small>${escapeHTML(T('Ładuje się'))}</small>` : ''}<span class="person-bar" data-level="${level}"><i style="width:${pct}%"></i></span></span></button>`);
+    }
+    // miejsce: kod i miejscowość (pod spodem ulica); stuknięcie otwiera osobę w HA, czyli mapę
+    if (p.item.location !== false && (p.location || p.tracker)) {
+      const ad = p.location ? this.personAddress(p) : null;
+      const obj = (p.tracker || '').split('.')[1];
+      // w strefie HA (dom, praca, szkoła…) najpierw jej nazwa, pod nią adres; poza strefami kod i miejscowość, pod nimi ulica
+      const zone = available(row) && row.state !== 'not_home' ? this.personWhere(row) : '';
+      const addr = ad ? [ad.city,ad.street].filter(Boolean).join(', ') : '';
+      const main = zone || (ad ? ad.city || ad.street : p.location ? T('Brak odczytu') : T('Brak czujnika lokalizacji'));
+      const sub = zone ? addr : ad ? (ad.city ? ad.street : '') : p.location ? '' : T('Włącz w aplikacji HA: {s}',{s:obj ? `sensor.${obj}_geocoded_location` : 'Geocoded location'});
+      lines.push(`<button class="person-line" data-act="details" data-id="${escapeHTML(row.id)}" title="${escapeHTML(p.location || row.id)}">${icon('pin')}<span class="pl-txt"><b>${escapeHTML(main)}</b>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}</span></button>`);
+    }
+    const health = p.health.length ? `<div class="person-health">${p.health.map(h=>this.healthLine(h)).join('')}</div>` : '';
+    return `<article class="tile person-card${home ? ' active' : ''}" data-away="${!home}"><span class="label">${icon('person')}${escapeHTML([this.personWhere(row),since].filter(Boolean).join(' '))}</span><div class="card-body">${head}${lines.length ? `<div class="person-lines">${lines.join('')}</div>` : ''}${health}</div></article>`;
+  }
+  renderPersons() {
+    const list = this.personCards(), athome = list.filter(p=>p.row.state === 'home').length;
+    // `persons_header`: auto (domyślnie) — liczba osób w domu i imiona (osobno w domu i poza domem, przy wielu skrócone);
+    // summary — sama liczba; none — bez obrazka na górze. Miejsce każdej osoby jest na jej karcie.
+    const mode = ['auto','summary','none'].includes(this.config?.persons_header) ? this.config.persons_header : 'auto';
+    const names = group => group.length > 3 ? `${group.slice(0,2).map(p=>p.name).join(', ')} +${group.length - 2}` : group.map(p=>p.name).join(', ');
+    const home = list.filter(p=>p.row.state === 'home'), away = list.filter(p=>p.row.state !== 'home');
+    this.renderPageScene('persons','Osoby',T('W domu {n}/{m}',{n:athome,m:list.length}),'',mode === 'auto' ? [['home',home.length ? T('W domu: {n}',{n:names(home)}) : ''],['pin',away.length ? T('Poza domem: {n}',{n:names(away)}) : '','away']] : [],athome > 0);
+    this.setHTML('#persons-body',list.length ? `<div class="cards person-cards">${list.map(p=>this.personCard(p)).join('')}</div>` : `<p class="empty">${T('Brak osób w Home Assistant.')}</p>`);
   }
   // rolety w pokojach (bez bram i drzwi garażowych): średnie otwarcie i przyciski dla wszystkich
   // tylko pewne rolety; bramy, drzwi, markizy, okna i urządzenia nierozpoznane nigdy nie są sterowane razem z nimi
@@ -6584,7 +6762,7 @@ class AuraDomu extends HTMLElement {
     const order = this.tabOrder();
     const toggles = order.map((key,i)=>[key,tabNames[key],i]).map(([key,name,i])=>{
       const avail = this.tabAvailable(key), on = avail && !hidden.includes(key);
-      return `<div class="f1-row${on ? '' : ' done'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[{rooms:'rooms',climate:'thermo',heating:'fire',covers:'blinds',media:'film',weather:'weather',calendar:'calendar',energy:'bolt',security:'shield',bins:'bin',f1:'flag',football:'ball'}[key]]}"/></svg><div><b>${escapeHTML(T(name))}</b><small>${T(avail ? (on ? 'widoczna w menu' : 'ukryta') : 'brak danych w Home Assistant')}</small></div>
+      return `<div class="f1-row${on ? '' : ' done'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[{rooms:'rooms',climate:'thermo',heating:'fire',covers:'blinds',media:'film',weather:'weather',calendar:'calendar',energy:'bolt',security:'shield',persons:'person',bins:'bin',f1:'flag',football:'ball'}[key]]}"/></svg><div><b>${escapeHTML(T(name))}</b><small>${T(avail ? (on ? 'widoczna w menu' : 'ukryta') : 'brak danych w Home Assistant')}</small></div>
         <button class="round" data-act="tab-up" data-val="${key}" aria-label="${escapeHTML(T('Przesuń wyżej: {n}',{n:T(name)}))}" ${i === 0 ? 'disabled' : ''}>▲</button><button class="round" data-act="tab-down" data-val="${key}" aria-label="${escapeHTML(T('Przesuń niżej: {n}',{n:T(name)}))}" ${i === order.length - 1 ? 'disabled' : ''}>▼</button>
         <button class="toggle" data-act="tab-toggle" data-tab="${key}" aria-pressed="${on}" aria-label="${T(on ? 'Ukryj zakładkę {n}' : 'Pokaż zakładkę {n}',{n:escapeHTML(T(name))})}" ${!avail ? 'disabled' : ''}>${icon('power')}</button></div>`;
     }).join('');
