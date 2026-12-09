@@ -1241,6 +1241,7 @@ const EN = {
   'Harmonogram':'Schedule','Oszczędnie':'Save','Dogrzej':'Heat up','Harmonogram: termostaty wracają do swoich harmonogramów.':'Schedule: the thermostats return to their own schedules.','Ciepło: wszystkie pokoje {b}°.':'Warm: all rooms {b}°.','Oszczędnie: wszystkie pokoje {b}°.':'Save: all rooms {b}°.','Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.':'Heat up: every room {b}° warmer than now, no automatic return.','Za chwilę wszystkie pokoje dostaną {t}°.':'All rooms get {t}° in a moment.','Przyciski ustawiają od razu wszystkie pokoje (dwa stuknięcia). Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.':'The buttons set every room at once (tap twice). Plus and minus change the temperature in all rooms together.','Wszystkie pokoje: {t}°':'All rooms: {t}°',
   'Termostaty ogrzewania: {n} · sterowanie w zakładce {t}':'Heating thermostats: {n} · control them in the {t} tab',
   'żaden':'none',
+  'Pozostałe pomieszczenia':'Other rooms',
   'Nie grzeje':'Not heating','nie grzeje':'not heating',
   'Rodzaj domu':'Home type','Dom z kotłem':'House with boiler','Mieszkanie bez kotła':'Flat without boiler','Zakładka Ogrzewanie ma ten sam układ. Dom: kocioł i czas pracy kotła. Mieszkanie: przegląd pokoi i czas grzania zamiast kotła.':'The Heating tab keeps the same layout. House: boiler and boiler run time. Flat: room overview and heating time instead of the boiler.','Ogrzewanie dziś':'Heating today','gdy grzeje choć jeden pokój':'while at least one room heats',
   'Termostaty':'Thermostats','Ogrzewanie i klimatyzacja':'Heating and air conditioning','Klimatyzacja':'Air conditioning','Brak świateł. Przełącznik ścienny oznaczysz jako „Światło” w oknie urządzenia.':'No lights. You can mark a wall switch as “Light” in its device window.','Światła niedostępne':'Lights unavailable','niedostępne: {n}':'unavailable: {n}','Pokoje grzeją':'Rooms heating','Przegląd':'Overview','średnia temperatura pokoi':'average room temperature','Średnia zadana':'Average target','Najchłodniej':'Coldest',
@@ -4255,7 +4256,16 @@ class AuraDomu extends HTMLElement {
   }
   hiddenTabs() {
     const base = Array.isArray(this.config?.hidden_tabs) ? this.config.hidden_tabs : [], prefs = this.tabPrefs();
-    return Object.keys(tabNames).filter(key=>typeof prefs[key] === 'boolean' ? prefs[key] : base.includes(key));
+    // bez klimatyzacji Klimat powtarzałby Ogrzewanie: ukryty automatycznie (Ogrzewanie przejmuje wilgotność i pokoje
+    // bez termostatu); własny wybór w Ustawieniach albo `hidden_tabs` ma pierwszeństwo
+    return Object.keys(tabNames).filter(key=>typeof prefs[key] === 'boolean' ? prefs[key] : base.includes(key) || key === 'climate' && this.climateMerged(prefs,base));
+  }
+  climateMerged(prefs = this.tabPrefs(),base = Array.isArray(this.config?.hidden_tabs) ? this.config.hidden_tabs : []) {
+    if (!this.tabAvailable('heating') || (typeof prefs.heating === 'boolean' ? prefs.heating : base.includes('heating'))) return false;
+    return this.memo('climateMerged',()=>{
+      const heat = new Set([...this.heatRooms().flatMap(r=>[r.climate,r.floor_climate]),this.heatCfg()?.source].filter(Boolean));
+      return !this.getModel().rows.some(r=>r.domain === 'climate' && !r.vehicle && !r.hidden && (this.isAC(r) || !heat.has(r.id)));
+    });
   }
   toggleTab(key) {
     const prefs = this.tabPrefs();
@@ -5021,9 +5031,17 @@ class AuraDomu extends HTMLElement {
   }
 
   /* ---------- zakładka Klimat ---------- */
-  renderClimate(rooms) {
+  // Ogrzewanie bez zakładki Klimat: przycisk „Temperatura domu” i pokoje bez termostatu grzejnika (np. łazienka z czujnikiem)
+  heatClimateExtras() {
+    if (this.tabVisible('climate')) return {btn:'',rooms:''};
+    const heat = new Set(this.heatRooms().flatMap(r=>[r.climate,r.floor_climate]).filter(Boolean));
+    const other = this.getModel().rooms.filter(r=>r.id !== '__unassigned' && !listOf(r.cfg?.climate).some(item=>heat.has(item.entity)));
+    const tiles = other.map(r=>this.climateRoomTile(r)).join('');
+    return {btn:`<button class="mini" data-act="clim-settings">${icon('settings')}${T('Temperatura domu')}</button>`,rooms:tiles ? this.block('Pozostałe pomieszczenia','rooms',`<div class="rooms">${tiles}</div>`) : ''};
+  }
+  // kafelek pokoju z temperaturą i wilgotnością (Klimat, a bez Klimatu także Ogrzewanie)
+  climateRoomTile(room) {
     const unit = this.tempUnit();
-    const tiles = rooms.map(room=>{
       const temp = this.roomTemp(room);
       const humidity = this.reading(room.cfg?.humidity);
       // pokój z czujnikiem bez wartości zostaje na liście z „—”, żeby było widać, że czujnik nie odpowiada
@@ -5035,7 +5053,10 @@ class AuraDomu extends HTMLElement {
       const target = this.roomTarget(room);
       const note = [temp == null && humidity == null && T('Brak odczytu'),target != null && `${T('cel')} ${format(target,'°')}`,humidity != null && `${T('wilgotność')} ${format(humidity)}%`,heating && T('grzeje'),open.length && T('okno otwarte')].filter(Boolean).join(' · ');
       return `<button class="tile room${heating ? ' active' : ''}" data-room="${escapeHTML(room.id)}"><span class="label">${icon(roomIcon(room.name))}${escapeHTML(this.displayText(room.name))}</span><span><span class="value">${temp != null ? escapeHTML(format(temp,unit)) : '—'}</span>${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span><span class="arrow">${icon('arrow')}</span></button>`;
-    }).join('');
+  }
+  renderClimate(rooms) {
+    const unit = this.tempUnit();
+    const tiles = rooms.map(room=>this.climateRoomTile(room)).join('');
     const seen = new Set();
     const items = [...listOf(this.config?.climate),...rooms.flatMap(room=>listOf(room.cfg?.climate))].filter(item=>!seen.has(item.entity) && seen.add(item.entity));
     // własne pokoje: termostaty spoza list zostają poza zakładką, ale klimatyzator (który Dom i tak pokazuje) dopisujemy
@@ -7222,7 +7243,8 @@ class AuraDomu extends HTMLElement {
       <article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div><p class="note-line">${escapeHTML(note)}</p></div></article>
       <article class="tile"><span class="label">${icon('clock')}${T('Praca kotła dziś')}</span><div class="card-body"><span class="big-value">${m == null ? '—' : `${Math.floor(m / 60)} h ${m % 60} min`}</span><small>${T(p.boiler && this.row(p.boiler) ? 'według kotła' : 'według żądań termostatu')}</small></div></article></div>`;
     const top = `<div class="heat-top">${chip('weather',`${T('Na zewnątrz')} ${out != null && Number.isFinite(out) ? format(out,unit) : '—'}`)}${chip('thermo',`${T('Tryb systemu')}: ${mode}`)}${chip('fire',`${T('Kocioł')}: ${T(unk ? 'brak odczytu' : on ? 'grzeje' : 'czuwa')}`)}</div>`;
-    this.setHTML('#heating-body',`${top}<div class="heat-grid">${boiler}<div class="heat-rooms">${roomTiles}</div></div>${foot}`);
+    const ex = this.heatClimateExtras();
+    this.setHTML('#heating-body',`${top.replace(/<\/div>$/,`${ex.btn}</div>`)}<div class="heat-grid">${boiler}<div class="heat-rooms">${roomTiles}</div></div>${foot}${ex.rooms}`);
   }
 
   // tryby Komfort / Eco / Boost dla wszystkich pokoi (zakładka Ogrzewanie bez kotła)
@@ -7315,7 +7337,8 @@ class AuraDomu extends HTMLElement {
       ${this.heatModesTile()}
       <article class="tile"><span class="label">${icon('clock')}${T('Ogrzewanie dziś')}</span><div class="card-body"><span class="big-value">${m == null ? '—' : `${Math.floor(m / 60)} h ${m % 60} min`}</span><small>${T('gdy grzeje choć jeden pokój')}</small></div></article></div>`;
     const top = `<div class="heat-top">${chip('weather',`${T('Na zewnątrz')} ${out != null && Number.isFinite(out) ? format(out,unit) : '—'}`)}${mk ? chip('thermo',`${T('Tryb ogrzewania')}: ${modeName}`) : ''}</div>`;
-    this.setHTML('#heating-body',`${top}<div class="heat-grid">${summary}<div class="heat-rooms">${roomTiles}</div></div>${foot}`);
+    const ex = this.heatClimateExtras();
+    this.setHTML('#heating-body',`${top.replace(/<\/div>$/,`${ex.btn}</div>`)}<div class="heat-grid">${summary}<div class="heat-rooms">${roomTiles}</div></div>${foot}${ex.rooms}`);
   }
 
   /* ---------- zakładka Ustawienia (jak w Home Pulse: wyjście do HA tylko stąd) ---------- */
@@ -8013,7 +8036,7 @@ class AuraDomu extends HTMLElement {
     await this.call(`${id}:${cmd}`,'lock',cmd,{entity_id:id},'Zamek nie przyjął polecenia.');
   }
 
-  openGroup(group) { if (group === 'shopping') { this.openTodo(); return; } this.navigate({lights:'rooms',climate:'climate',energy:'energy',security:'security',covers:'covers',bins:'bins',football:'football'}[group] || 'home'); }
+  openGroup(group) { if (group === 'shopping') { this.openTodo(); return; } this.navigate({lights:'rooms',climate:!this.tabVisible('climate') && this.tabVisible('heating') ? 'heating' : 'climate',energy:'energy',security:'security',covers:'covers',bins:'bins',football:'football'}[group] || 'home'); }
 
   details(id) {
     if (this.config?.demo) {
