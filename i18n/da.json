@@ -1210,6 +1210,21 @@
     "od {n} min": "i {n} min",
     "od {n} godz.": "i {n} t",
     "Usuń komunikat: {n}": "Fjern meddelelse: {n}",
-    "Nie udało się usunąć komunikatu.": "Meddelelsen kunne ikke fjernes."
+    "Nie udało się usunąć komunikatu.": "Meddelelsen kunne ikke fjernes.",
+    "Szybka konfiguracja": "Hurtig opsætning",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Fundet: {a} og {b}. Er det rigtigt?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Fundet: {a}. Er det rigtigt?",
+    "mieszkanie bez kotła": "lejlighed uden kedel",
+    "dom z kotłem": "hus med kedel",
+    "klimatyzacja jest": "aircondition findes",
+    "brak klimatyzacji": "ingen aircondition",
+    "Tak, zgadza się": "Ja, det er rigtigt",
+    "Popraw": "Ret",
+    "Później": "Senere",
+    "Zmienisz to później w Ustawieniach.": "Du kan ændre det senere i Indstillinger.",
+    "Klimatyzacja w domu": "Aircondition i hjemmet",
+    "Jest": "Findes",
+    "Uruchom ponownie": "Kør igen",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Spørger om boligtype og aircondition. Gemmes på din HA-konto."
   }
 }

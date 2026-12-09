@@ -1297,6 +1297,21 @@
     "od {n} min": "seit {n} Min.",
     "od {n} godz.": "seit {n} Std.",
     "Usuń komunikat: {n}": "Meldung entfernen: {n}",
-    "Nie udało się usunąć komunikatu.": "Die Meldung konnte nicht entfernt werden."
+    "Nie udało się usunąć komunikatu.": "Die Meldung konnte nicht entfernt werden.",
+    "Szybka konfiguracja": "Schnelle Einrichtung",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Erkannt: {a} und {b}. Stimmt das?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Erkannt: {a}. Stimmt das?",
+    "mieszkanie bez kotła": "Wohnung ohne Heizkessel",
+    "dom z kotłem": "Haus mit Heizkessel",
+    "klimatyzacja jest": "Klimaanlage vorhanden",
+    "brak klimatyzacji": "keine Klimaanlage",
+    "Tak, zgadza się": "Ja, stimmt",
+    "Popraw": "Ändern",
+    "Później": "Später",
+    "Zmienisz to później w Ustawieniach.": "Du kannst das später in den Einstellungen ändern.",
+    "Klimatyzacja w domu": "Klimaanlage im Haushalt",
+    "Jest": "Vorhanden",
+    "Uruchom ponownie": "Erneut starten",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Fragt nach Wohnart und Klimaanlage. Gespeichert in deinem HA-Konto."
   }
 }

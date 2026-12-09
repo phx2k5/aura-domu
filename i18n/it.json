@@ -1239,6 +1239,21 @@
     "od {n} min": "da {n} min",
     "od {n} godz.": "da {n} h",
     "Usuń komunikat: {n}": "Elimina notifica: {n}",
-    "Nie udało się usunąć komunikatu.": "Impossibile eliminare la notifica."
+    "Nie udało się usunąć komunikatu.": "Impossibile eliminare la notifica.",
+    "Szybka konfiguracja": "Configurazione rapida",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Rilevato: {a} e {b}. È corretto?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Rilevato: {a}. È corretto?",
+    "mieszkanie bez kotła": "appartamento senza caldaia",
+    "dom z kotłem": "casa con caldaia",
+    "klimatyzacja jest": "climatizzazione presente",
+    "brak klimatyzacji": "nessuna climatizzazione",
+    "Tak, zgadza się": "Sì, è corretto",
+    "Popraw": "Modifica",
+    "Później": "Più tardi",
+    "Zmienisz to później w Ustawieniach.": "Puoi cambiarlo in seguito nelle Impostazioni.",
+    "Klimatyzacja w domu": "Climatizzazione in casa",
+    "Jest": "Presente",
+    "Uruchom ponownie": "Riavvia",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Chiede il tipo di abitazione e la climatizzazione. Salvato nel tuo account HA."
   }
 }

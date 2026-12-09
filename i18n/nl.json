@@ -1236,6 +1236,21 @@
     "od {n} min": "al {n} min",
     "od {n} godz.": "al {n} uur",
     "Usuń komunikat: {n}": "Melding verwijderen: {n}",
-    "Nie udało się usunąć komunikatu.": "Kon de melding niet verwijderen."
+    "Nie udało się usunąć komunikatu.": "Kon de melding niet verwijderen.",
+    "Szybka konfiguracja": "Snelle installatie",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Gevonden: {a} en {b}. Klopt dat?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Gevonden: {a}. Klopt dat?",
+    "mieszkanie bez kotła": "appartement zonder ketel",
+    "dom z kotłem": "huis met ketel",
+    "klimatyzacja jest": "airco aanwezig",
+    "brak klimatyzacji": "geen airco",
+    "Tak, zgadza się": "Ja, klopt",
+    "Popraw": "Aanpassen",
+    "Później": "Later",
+    "Zmienisz to później w Ustawieniach.": "Je kunt dit later wijzigen in Instellingen.",
+    "Klimatyzacja w domu": "Airco in huis",
+    "Jest": "Aanwezig",
+    "Uruchom ponownie": "Opnieuw starten",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Vraagt naar woningtype en airco. Opgeslagen in je HA-account."
   }
 }

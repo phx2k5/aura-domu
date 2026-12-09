@@ -1210,6 +1210,21 @@
     "od {n} min": "εδώ και {n} λεπτά",
     "od {n} godz.": "εδώ και {n} ώρες",
     "Usuń komunikat: {n}": "Διαγραφή ειδοποίησης: {n}",
-    "Nie udało się usunąć komunikatu.": "Δεν ήταν δυνατή η διαγραφή της ειδοποίησης."
+    "Nie udało się usunąć komunikatu.": "Δεν ήταν δυνατή η διαγραφή της ειδοποίησης.",
+    "Szybka konfiguracja": "Γρήγορη ρύθμιση",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Εντοπίστηκε: {a} και {b}. Είναι σωστό;",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Εντοπίστηκε: {a}. Είναι σωστό;",
+    "mieszkanie bez kotła": "διαμέρισμα χωρίς λέβητα",
+    "dom z kotłem": "σπίτι με λέβητα",
+    "klimatyzacja jest": "υπάρχει κλιματισμός",
+    "brak klimatyzacji": "δεν υπάρχει κλιματισμός",
+    "Tak, zgadza się": "Ναι, είναι σωστό",
+    "Popraw": "Αλλαγή",
+    "Później": "Αργότερα",
+    "Zmienisz to później w Ustawieniach.": "Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.",
+    "Klimatyzacja w domu": "Κλιματισμός στο σπίτι",
+    "Jest": "Υπάρχει",
+    "Uruchom ponownie": "Εκτέλεση ξανά",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Ρωτά για τον τύπο κατοικίας και τον κλιματισμό. Αποθηκεύεται στον λογαριασμό σας HA."
   }
 }
