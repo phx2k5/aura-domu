@@ -943,7 +943,6 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .heat-room.flow .valve-bar i{background:linear-gradient(0deg,var(--warn),var(--hot));box-shadow:0 0 8px color-mix(in srgb,var(--hot) 60%,transparent)}
 @keyframes pipe{to{background-position:0 -200%}}
 .heat-foot{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:17px;margin-top:17px}
-.heat-foot.no-gas{grid-template-columns:1.6fr 1fr}
 .heat-foot .tile{min-height:130px;justify-content:flex-start}
 .heat-foot.no-gas{grid-template-columns:1.6fr 1fr}.heat-foot.rooms-foot{grid-template-columns:1fr 1.6fr}.heat-foot.rooms-foot.no-gas{grid-template-columns:1fr}
 .heat-foot.rooms-foot{grid-template-columns:1fr 1.6fr 1.2fr}.heat-foot.rooms-foot.no-gas{grid-template-columns:1.6fr 1.2fr}.plan-tile .card-body{gap:6px}.plan-tile .mini{align-self:flex-start;margin-top:6px}.heat-plan{margin-top:17px}.heat-plan .tile{min-height:0}.heat-plan .card-body{gap:6px}.heat-plan .mini{align-self:flex-start;margin-top:6px}.hp-form{display:grid;gap:12px;margin:8px 0 4px}.hp-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hp-rooms{display:grid;gap:10px}.hp-room{padding:10px 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm)}.hp-room > small{color:var(--muted);font-size:12px}.hp-room .ac-row b{color:var(--ink)}
