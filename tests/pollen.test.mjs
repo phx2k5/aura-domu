@@ -159,7 +159,11 @@ test('Open-Meteo: integration data wins, outside Europe nothing is sent, empty s
   winter._fetch = fake;
   winter.pollenBlock();
   await settle();
-  assert.match(text(winter.pollenBlock()),/Keine Pollendaten\. Open-Meteo liefert sie nur für Europa/);
+  const html = winter.pollenBlock();
+  assert.match(text(html),/Keine Pollendaten\. Open-Meteo liefert sie nur für Europa/);
+  // the note sits inside the tile, the tile spans the whole row
+  assert.match(html,/class="air pollen solo"/);
+  assert.match(html,/<article[^>]*>(?:(?!<\/article>).)*Keine Pollendaten/s);
   // the switch in Settings can turn the YAML default off again
   winter.setPrefs(q=>{ q.ui.pollen_web = false; });
   assert.equal(winter.pollenBlock(),'');
@@ -196,4 +200,17 @@ test('the Weather tab renders the block after air quality and Settings shows the
   const s = Object.values(html).join('');
   assert.match(s,/Pollenflug aus dem Internet/);
   assert.match(s,/data-key="pollen_web" data-val="false" aria-pressed="true"/);
+});
+
+test('no pollen today: the hint is inside the tile, not next to it', () => {
+  const dwd = (name,state) => ({id:`sensor.pollenflug_${name}_124`,state,attrs:{friendly_name:`Pollenflug ${name} 124`},platform:'dwd_pollenflug'});
+  const c = card([dwd('birke','0'),dwd('graeser','0')],{},{language:'de'});
+  const html = c.pollenBlock();
+  assert.match(html,/class="air pollen solo"/);
+  assert.match(html,/<article[^>]*>(?:(?!<\/article>).)*Keine(?:(?!<\/article>).)*Heute kein Pollenflug(?:(?!<\/article>).)*<\/article><\/div>/s);
+  assert.doesNotMatch(html,/note-line/);
+  // with types in the air the rows stay next to the tile and there is no hint
+  const busy = card([dwd('birke','2'),dwd('graeser','0')],{},{language:'de'}).pollenBlock();
+  assert.doesNotMatch(busy,/solo|pollen-hint/);
+  assert.match(busy,/air-rows/);
 });
