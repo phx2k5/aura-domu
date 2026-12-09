@@ -296,3 +296,9 @@ test('dom z kotłem: tryby Komfort/Eco/Boost jak w oryginale, bez „Wszystkie p
   assert.match(tile, />Komfort</); assert.match(tile, />Eco</); assert.match(tile, />Boost</);
   assert.doesNotMatch(tile, /heat-all|Ciepło/);
 });
+
+test('Klima: Hinweis auf den Reiter Heizung hat ein kleines Symbol (CSS-Größe gesetzt)', async () => {
+  const fs = await import('node:fs');
+  const src = fs.readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.match(src, /\.tile\.heat-link svg\{width:20px;height:20px/);
+});
