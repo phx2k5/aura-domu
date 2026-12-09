@@ -4548,7 +4548,7 @@ class AuraDomu extends HTMLElement {
     const cards = {
       // bez żadnego światła kafelek nic nie mówi („0 świateł”): znika jak Rolety bez rolet
       lights:lights.length ? this.card('lights',lightsOn.length > 0,lightsBody,drawing('light'),true) : '',
-      climate:this.card('climate',heating,houseT.mode === 'thermostat' ? this.climateBody(climateRow) : this.houseTempBody(houseT),'',true),
+      climate:this.card('climate',heating,houseT.mode === 'thermostat' ? this.climateBody(climateRow) : this.houseTempBody(houseT,true),'',true),
       energy:this.card('energy',available(energy) || flowHome != null,energyBody,'',true),
       security:this.card('security',urgent.length > 0 || open.length > 0 || missing.length > 0 || openingsMissing > 0 || entrancesMissing || unlocked.length > 0,securityBody,drawing('shield'),true),
       covers:cs ? this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true) : '',
