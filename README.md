@@ -305,7 +305,7 @@ HA settings are then reached from the card's **Settings** tab. To edit the dashb
 
 **Too much or too little in a room.** In zero-config mode the card uses your areas. Copy the ready configuration, remove what you don't need and add what is missing.
 
-**Does the card change anything on its own?** No. It only controls what you tap, and changing a heating mode needs a second tap. It never edits your dashboard configuration.
+**Does the card change anything on its own?** No. It only controls what you tap. Opening a gate, a door or a lock, and starting or stopping an appliance, need a second tap. It never edits your dashboard configuration.
 
 ## Feedback
 This is a beta — every comment helps: [report a bug or suggest a change](../../issues/new/choose). With a bug, please include the card version (the browser console shows `AURA-DOMU v…`), your HA version and the relevant part of your config, without passwords or tokens.

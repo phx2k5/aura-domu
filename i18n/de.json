@@ -611,8 +611,6 @@
     "włączona": "an",
     "wył.": "aus",
     "Dodaj pokoje w „heating_page → rooms”.": "Füge unter „heating_page → rooms“ Räume hinzu.",
-    "Stuknij ponownie, aby ustawić.": "Zum Übernehmen noch einmal antippen.",
-    "Tryb zmienia termostaty dopiero po drugim stuknięciu.": "Zum Umschalten den Modus zweimal antippen.",
     "koszt": "Kosten",
     "Tryb ogrzewania": "Heizmodus",
     "Praca kotła dziś": "Kessellaufzeit heute",
@@ -1153,7 +1151,7 @@
     "Oszczędnie: wszystkie pokoje {b}°.": "Sparen: alle Räume auf {b}°.",
     "Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.": "Aufheizen: alle Räume {b}° wärmer als jetzt, ohne automatisches Zurückstellen.",
     "Za chwilę wszystkie pokoje dostaną {t}°.": "Gleich werden alle Räume auf {t}° gestellt.",
-    "Przyciski ustawiają od razu wszystkie pokoje (dwa stuknięcia). Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.": "Die Tasten stellen alle Räume auf einmal ein (zweimal antippen). Mit Plus und Minus änderst du die Temperatur in allen Räumen gleichzeitig.",
+    "Przyciski ustawiają od razu wszystkie pokoje. Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.": "Die Tasten stellen alle Räume auf einmal ein. Mit Plus und Minus änderst du die Temperatur in allen Räumen gleichzeitig.",
     "Wszystkie pokoje: {t}°": "Alle Räume: {t}°",
     "żaden": "keiner",
     "Zakładka Ogrzewanie ma ten sam układ. Dom: kocioł i czas pracy kotła. Mieszkanie: przegląd pokoi zamiast kotła.": "Der Tab „Heizung“ sieht in beiden Fällen gleich aus. Haus: Heizkessel und Kessellaufzeit. Wohnung: Raumübersicht statt Heizkessel."
