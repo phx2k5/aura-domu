@@ -1,0 +1,87 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {cardWith} from './harness.mjs';
+import {makeHass} from './fixtures.mjs';
+
+const plain = v => JSON.parse(JSON.stringify(v));
+const ago = min => new Date(Date.now() - min * 6e4).toISOString();
+const home = () => {
+  const hass = makeHass({
+    areas:[{id:'flur', name:'Flur'}],
+    entities:[
+      {id:'sensor.my_notices', name:'My notices', state:'2', attrs:{notices:[
+        'Gate open',
+        {title:'Storm warning', message:'Gusts up to **90 km/h** until 18:00', severity:'severe', icon:'mdi:weather-lightning'},
+      ]}},
+      {id:'sensor.gate_text', name:'Gate', state:'Gate open for 12 min'},
+      {id:'sensor.quiet', name:'Quiet', state:'none'},
+      {id:'sensor.json_state', name:'JSON state', state:'["Bins out tonight", {"name":"Water leak", "level":"warning"}]'},
+      {id:'sensor.dwd', name:'DWD', state:'1', attrs:{active:[{headline:'Frost', description:'Down to -5 °C', level:3}], items:['ignored']}},
+      {id:'sensor.empty', name:'Empty', state:'0', attrs:{notices:[]}},
+      {id:'sensor.zahl', name:'Zahl', state:'3'},
+    ],
+  });
+  hass.states['sensor.gate_text'].last_changed = ago(12);
+  return hass;
+};
+const card = (config = {}) => {
+  const c = cardWith(home(), config);
+  c.queue = () => {};
+  return c;
+};
+const own = c => c.noticeList(c.getModel().rows).filter(n=>n.kind === 'own');
+
+test('własne źródła: skrót `notices: [sensor.x]`, lista w atrybucie (teksty i obiekty), ważność i ikona', () => {
+  const c = card({notices:['sensor.my_notices']});
+  // pozostałe źródła zostają domyślnie włączone
+  assert.equal(c.noticeOn('ha'), true);
+  const list = own(c);
+  assert.deepEqual(plain(list.map(n=>[n.title,n.text,n.sev])), [
+    ['Storm warning','Gusts up to 90 km/h until 18:00','alert'],
+    ['Gate open','',''],
+  ]);
+  assert.equal(list[0].glyph, 'mdi:weather-lightning');
+  assert.equal(list[1].glyph, 'spark');
+  const html = c.noticesHTML(list);
+  assert.match(html, /data-sev="alert"><span class="notice-ico"><ha-icon icon="mdi:weather-lightning"><\/ha-icon>/);
+  assert.match(html, /data-act="notice-off" data-val="own:sensor\.my_notices:[a-z0-9]+"/);
+  // ostrzeżenie (alert) stoi przed długo otwartymi oknami i komunikatami HA
+  assert.equal(c.noticeList(c.getModel().rows)[0].title, 'Storm warning');
+});
+
+test('własne źródła: stan tekstowy, stan „nic”, lista JSON w stanie, wskazany atrybut, pusta lista', () => {
+  let c = card({notices:{entities:['sensor.gate_text','sensor.quiet','sensor.empty']}});
+  assert.deepEqual(plain(own(c).map(n=>[n.title,n.text])), [['Gate','Gate open for 12 min']]);
+  c = card({notices:{entities:[{entity:'sensor.json_state', icon:'bin'}]}});
+  assert.deepEqual(plain(own(c).map(n=>[n.title,n.sev,n.glyph])), [['Bins out tonight','','bin'],['Water leak','warn','bin']]);
+  c = card({notices:{entities:[{entity:'sensor.dwd', attribute:'active', severity:'warning'}]}});
+  assert.deepEqual(plain(own(c).map(n=>[n.title,n.text,n.sev,n.glyph])), [['Frost','Down to -5 °C','warn','bell']]);
+  // bez wskazanego atrybutu: typowy atrybut z listą (items)
+  c = card({notices:'sensor.dwd'});
+  assert.deepEqual(plain(own(c).map(n=>n.title)), ['ignored']);
+});
+
+test('własne źródła: × ukrywa jeden wpis listy, wraca dopiero po zmianie treści', () => {
+  const c = card({notices:['sensor.my_notices']});
+  const gate = own(c).find(n=>n.title === 'Gate open');
+  c.dismissNotice(gate.key);
+  assert.deepEqual(plain(own(c).map(n=>n.title)), ['Storm warning']);
+  // inna kolejność w liście albo nowy wpis nie przywraca ukrytego
+  const s = c._hass.states['sensor.my_notices'];
+  c._hass.states['sensor.my_notices'] = {...s, last_changed:ago(0), attributes:{notices:['Window kitchen open', ...s.attributes.notices]}};
+  c.invalidate();
+  assert.deepEqual(plain(own(c).map(n=>n.title).sort()), ['Storm warning','Window kitchen open']);
+  c._hass.states['sensor.my_notices'] = {...s, attributes:{notices:['Gate open again']}};
+  c.invalidate();
+  assert.deepEqual(plain(own(c).map(n=>n.title)), ['Gate open again']);
+});
+
+test('własne źródła w Ustawieniach: czujnik z listą także przy stanie liczbowym', () => {
+  const c = card();
+  const opts = c.pickOptions('ui','notice_entities').options.map(([id])=>id);
+  assert.ok(opts.includes('sensor.my_notices'));
+  assert.ok(opts.includes('sensor.gate_text'));
+  assert.ok(!opts.includes('sensor.zahl'));
+  c.setPrefs(q=>{ q.ui.notice_entities = ['sensor.my_notices']; });
+  assert.equal(own(c).length, 2);
+});

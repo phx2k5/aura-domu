@@ -1158,7 +1158,7 @@
     "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Tvättmaskin, torktumlare, diskmaskin, kaffemaskin, ugn",
     "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Raden ovanför ”Nu” visar bara det som behöver uppmärksamhet och försvinner när inget finns. Sparas: ditt HA-konto.",
     "Własne komunikaty": "Egna aviseringar",
-    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "En sensor eller hjälpare från HA, t.ex. ”Post i brevlådan”. Aviseringen visas så länge den är på.",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "En sensor eller hjälpare från HA, t.ex. ”Post i brevlådan”, eller en mallsensor med en lista över aviseringar. Aviseringen visas så länge den är på eller har innehåll.",
     "od {n} min": "i {n} min",
     "od {n} godz.": "i {n} h",
     "Usuń komunikat: {n}": "Ta bort avisering: {n}",

@@ -1158,7 +1158,7 @@
     "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Πλυντήριο, στεγνωτήριο, πλυντήριο πιάτων, καφετιέρα, φούρνος",
     "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Η μπάρα πάνω από το «Τώρα» δείχνει μόνο ό,τι χρειάζεται προσοχή και εξαφανίζεται όταν δεν υπάρχει τίποτα. Αποθήκευση: ο λογαριασμός σας στο HA.",
     "Własne komunikaty": "Δικές σας ειδοποιήσεις",
-    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "Ένας αισθητήρας ή βοηθός από το HA, π.χ. «Γράμματα στο γραμματοκιβώτιο». Η ειδοποίηση εμφανίζεται όσο είναι ενεργός.",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "Ένας αισθητήρας ή βοηθός από το HA, π.χ. «Γράμματα στο γραμματοκιβώτιο», ή ένας αισθητήρας προτύπου με λίστα ειδοποιήσεων. Η ειδοποίηση εμφανίζεται όσο είναι ενεργός ή έχει περιεχόμενο.",
     "od {n} min": "εδώ και {n} λεπτά",
     "od {n} godz.": "εδώ και {n} ώρες",
     "Usuń komunikat: {n}": "Διαγραφή ειδοποίησης: {n}",

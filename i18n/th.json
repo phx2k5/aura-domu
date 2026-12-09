@@ -1186,7 +1186,7 @@
     "Pralka, suszarka, zmywarka, ekspres, piekarnik": "เครื่องซักผ้า เครื่องอบผ้า เครื่องล้างจาน เครื่องชงกาแฟ เตาอบ",
     "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "แถบเหนือ “ตอนนี้” แสดงเฉพาะสิ่งที่ต้องใส่ใจ และจะหายไปเมื่อไม่มีอะไร บันทึกใน: บัญชี HA ของคุณ",
     "Własne komunikaty": "การแจ้งเตือนของคุณเอง",
-    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "เซนเซอร์หรือตัวช่วยจาก HA เช่น “มีจดหมายในตู้” การแจ้งเตือนจะแสดงตราบที่เปิดอยู่",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "เซนเซอร์หรือตัวช่วยจาก HA เช่น “มีจดหมายในตู้” หรือเซนเซอร์เทมเพลตที่มีรายการข้อความแจ้ง ข้อความแจ้งจะแสดงขณะที่เปิดอยู่หรือมีเนื้อหา",
     "od {n} min": "มา {n} นาที",
     "od {n} godz.": "มา {n} ชม.",
     "Usuń komunikat: {n}": "ลบการแจ้งเตือน: {n}",

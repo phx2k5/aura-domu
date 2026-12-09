@@ -245,7 +245,7 @@ rooms:
 | `confirm_toggles` | Ask before switching (tap again within 5 s): `true` for all lights and switches, or a list of entities, e.g. `[light.hall, switch.heater]`. You can also turn it on for one device in the card: **Customise** → tap the device → **Confirm before switching**. Off by default. |
 | `media_pins` | Media players pinned to Home by default, for example `[media_player.kitchen_radio]` (up to 3). A choice made on the Media tab wins on that device. |
 | `tab_order` | Default order of the tabs, for example `[energy, rooms, climate]`. Tabs you don't list follow in the usual order. Home is always first and Settings last. A choice made in **Settings → Menu tabs** wins on that device. |
-| `notices` | Notices bar on Home. `false` turns it off; `{ha: false, open: false, done: false}` turns off single sources; `open_minutes: 10` sets when an open window or door shows; `entities: [binary_sensor.mailbox, {entity: input_boolean.guests, text: "Guests are here"}]` adds your own. Choices in Settings win. |
+| `notices` | Notices bar on Home. `false` turns it off; `{ha: false, open: false, done: false}` turns off single sources; `open_minutes: 10` sets when an open window or door shows; `entities: [binary_sensor.mailbox, {entity: input_boolean.guests, text: "Guests are here"}]` adds your own; `notices: [sensor.my_notices]` is the short form for own sources only (see [Own notices](#own-notices)). Choices in Settings win. |
 | `event_entities` | Custom orb events: `{sensor.x: {to: "done", title: "…", text: "…"}}`. |
 | `nav` | Menu layout: `top` (default), `side` (icon rail on the left, from 760 px wide) or `bottom` (tab bar for phones with *More*). Each device can override it in **Settings → Menu**. |
 | `nav_bottom` | The four tabs of the bottom bar, e.g. `[home, rooms, heating, energy]`; the rest are under *More*. |
@@ -259,6 +259,40 @@ rooms:
 | `language` | `en`, `pl`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el` or `da`. Default: the language of your HA profile, or `en` if it is not available. A choice made in **Settings → Language** on a device wins over this. |
 | `labels` | Optional translations for your own names and descriptions. For example, `labels: {en: {Salon: Living room}}`. Use the exact original text as the key. Missing labels keep the original name. |
 | `load_font` | `false` disables the Inter Tight font from Google Fonts. |
+
+### Own notices
+Anything you can put in a template can show up in the notices bar, for example weather warnings or "gate open". Add the sensor with `notices: [sensor.my_notices]` (short form) or in `notices.entities`, or pick it in **Settings → Notices on Home**.
+
+- An `on`/`off` entity (binary sensor, `input_boolean`, switch) shows while it is on.
+- A sensor with text shows its state, unless the state is empty, `off`, `none`, `ok` or `0`.
+- A sensor with a **list** shows one notice per item. The list is read from the attribute `notices` (also `messages`, `warnings`, `alerts`, `items`), from the attribute you name with `attribute:`, or from a JSON list in the state. An item is a text or `{title, text, severity, icon}`; `message`/`description` work for the text, `level` for the severity.
+- `severity: warning` colours the icon orange, `severity: alert` red and puts the notice first. `icon` is an `mdi:` icon or one of Aura's icons. Both can also be set per entity in YAML.
+- × hides a notice on this account until its content changes.
+
+```yaml
+template:
+  - sensor:
+      - name: My notices
+        unique_id: my_notices
+        state: "{{ this.attributes.notices | default([]) | count }}"
+        attributes:
+          notices: >
+            {% set n = [] %}
+            {% if is_state('cover.gate', 'open') %}
+              {% set n = n + [{'title': 'Gate open', 'icon': 'mdi:gate-open', 'severity': 'warning'}] %}
+            {% endif %}
+            {% if is_state('binary_sensor.storm_warning', 'on') %}
+              {% set n = n + [{'title': 'Storm warning', 'text': state_attr('binary_sensor.storm_warning', 'headline'), 'severity': 'alert'}] %}
+            {% endif %}
+            {{ n }}
+```
+
+```yaml
+notices:
+  entities:
+    - sensor.my_notices
+    - {entity: sensor.dwd_warnings, attribute: warnings, severity: warning, icon: mdi:weather-lightning}
+```
 
 ### Energy costs
 Open **Energy → Energy cost settings** to enter a fixed price per kWh, choose the currency and optionally provide IDs for grid import, total home consumption or cumulative electricity cost. Existing HA Energy grid sources are used automatically. Supported HA-generated cost statistics and explicit cost statistics take precedence over estimates. The current price of a dynamic tariff, such as Octopus Agile, is displayed where available without being applied to historical usage.

@@ -1185,7 +1185,7 @@
     "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Mașină de spălat, uscător, mașină de spălat vase, espressor, cuptor",
     "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Bara de deasupra „Acum” arată doar ce cere atenție și dispare când nu e nimic. Salvat: contul tău HA.",
     "Własne komunikaty": "Notificări proprii",
-    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "Un senzor sau ajutor din HA, de exemplu „Poștă în cutie”. Notificarea apare cât timp e pornit.",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "Un senzor sau ajutor din HA, de exemplu „Poștă în cutie”, sau un senzor șablon cu o listă de notificări. Notificarea apare cât timp e pornit sau are conținut.",
     "od {n} min": "de {n} min",
     "od {n} godz.": "de {n} h",
     "Usuń komunikat: {n}": "Șterge notificarea: {n}",

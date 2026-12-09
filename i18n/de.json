@@ -1184,7 +1184,7 @@
     "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Waschmaschine, Trockner, Spülmaschine, Kaffeemaschine, Backofen",
     "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Die Leiste über „Jetzt“ zeigt nur, was Aufmerksamkeit braucht, und verschwindet, wenn nichts ansteht. Gespeichert: dein HA-Konto.",
     "Własne komunikaty": "Eigene Hinweise",
-    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "Ein Sensor oder Helfer aus HA, zum Beispiel „Post im Briefkasten“. Der Hinweis erscheint, solange er eingeschaltet ist.",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "Ein Sensor oder Helfer aus HA, zum Beispiel „Post im Briefkasten“, oder ein Template-Sensor mit einer Liste von Hinweisen. Der Hinweis erscheint, solange er eingeschaltet ist oder Inhalt hat.",
     "od {n} min": "seit {n} Min.",
     "od {n} godz.": "seit {n} Std.",
     "Usuń komunikat: {n}": "Meldung entfernen: {n}",

@@ -325,6 +325,10 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .notice-ico svg{width:18px;height:18px}
 .notice[data-kind=open] .notice-ico{color:var(--warn)}
 .notice[data-kind=done] .notice-ico{color:var(--good)}
+.notice[data-sev=warn] .notice-ico{color:var(--warn)}
+.notice[data-sev=alert] .notice-ico{color:var(--bad)}
+.notice[data-sev=alert]{border-color:color-mix(in srgb,var(--bad) 45%,var(--edge))}
+.notice-ico ha-icon{--mdc-icon-size:18px;display:flex}
 .notice-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .notice-txt b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .notice-txt small{color:var(--muted);font-size:12px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -1471,7 +1475,7 @@ const EN = {
   'Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.':'For example a new device or a failed login. × also dismisses it in HA.',
   'Długo otwarte okna i drzwi':'Windows and doors left open','Po {n} min otwarcia':'After {n} min open','Koniec programu AGD':'Appliance finished','Pralka, suszarka, zmywarka, ekspres, piekarnik':'Washer, dryer, dishwasher, coffee machine, oven',
   'Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.':'The bar above "Now" shows only what needs attention and disappears when there is nothing. Saved: your HA account.',
-  'Własne komunikaty':'Own notices','Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.':'A sensor or helper from HA, for example "Mail in the box". The notice shows while it is on.',
+  'Własne komunikaty':'Own notices','Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.':'A sensor or helper from HA, for example "Mail in the box", or a template sensor with a list of notices. The notice shows while it is on or has content.',
   'od {n} min':'for {n} min','od {n} godz.':'for {n} h','Usuń komunikat: {n}':'Dismiss notification: {n}','Nie udało się usunąć komunikatu.':'Could not dismiss the notification.',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
@@ -1525,6 +1529,25 @@ const APPLIANCE_KINDS = [[/zmywar|dishwash|geschirr|spulmaschine|spuler/,'dishwa
 // koniec programu AGD (stan czujnika po fold): Home Connect, Miele, LG, Samsung oraz nazwy PL/DE
 const APPLIANCE_ENDED = /^(finished|complete|completed|program_finished|program_ended|end|ended|zakonczono|koniec|beendet|fertig)$/;
 const APPLIANCE_DONE = {dryer:'Suszenie zakończone',dishwasher:'Zmywanie zakończone',coffee:'Kawa gotowa',oven:'Pieczenie zakończone',washer:'Pranie zakończone'};
+// własne komunikaty: stan czujnika, który znaczy „nic do pokazania”, ikony z HA (mdi:…) i atrybuty z listą
+const NOTICE_QUIET = /^(off|none|idle|0|false|closed|standby|ok|no|nein|brak|keine|\[\]|)$/;
+const NOTICE_MDI = /^[a-z]+:[a-z0-9-]+$/;
+const NOTICE_ATTRS = ['notices','notifications','messages','warnings','alerts','items','list'];
+// krótki skrót tekstu: klucz ukrycia komunikatu z listy (wraca dopiero, gdy zmieni się jego treść)
+const hashText = s => { let h = 5381; for (const ch of String(s)) h = (h * 33 ^ ch.codePointAt(0)) >>> 0; return h.toString(36); };
+// lista komunikatów z czujnika: wskazany atrybut, typowy atrybut z listą albo stan z listą JSON; null = brak listy
+const noticeItems = (r,attr) => {
+  const parse = v => { if (typeof v !== 'string' || !/^\s*\[/.test(v)) return v; try { return JSON.parse(v); } catch { return v; } };
+  let raw = typeof attr === 'string' && attr ? parse(r.attrs[attr]) : NOTICE_ATTRS.map(k=>r.attrs[k]).find(Array.isArray);
+  if (raw == null && !attr) raw = parse(r.state);
+  if (!Array.isArray(raw)) return null;
+  const str = v => typeof v === 'string' || typeof v === 'number' ? plainNote(v) : '';
+  return raw.map(x=>{
+    if (!isObj(x)) return {title:str(x),text:''};
+    const title = str(x.title) || str(x.name) || str(x.headline) || str(x.event), body = str(x.text) || str(x.message) || str(x.description);
+    return {title:title || body,text:title ? body : '',severity:x.severity ?? x.level ?? x.priority,icon:x.icon};
+  }).filter(x=>x.title);
+};
 // komunikat HA (markdown) jako zwykły tekst: linki, pogrubienia, nagłówki i kod bez znaczników
 const plainNote = s => String(s ?? '').replace(/!?\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/<[^>]*>/g,'').replace(/\*\*|__|`|^#+\s*/gm,'').replace(/\s+/g,' ').trim();
 // Home Connect (Bosch, Siemens): bez nazwy rodzaj z kodu modelu, np. SN63… zmywarka, WT… suszarka, TI… ekspres, HB… piekarnik
@@ -2822,7 +2845,7 @@ class AuraDomu extends HTMLElement {
       }
       if (id === 'people') return multi('Domownicy',ents(r=>r.domain === 'person').map(r=>[r.id,this.labelFor(r)]));
       if (id === 'calendars') return multi('Kalendarze',ents(r=>r.domain === 'calendar').map(r=>[r.id,this.labelFor(r)]));
-      if (id === 'notice_entities') return multi('Własne komunikaty',ents(r=>['binary_sensor','input_boolean','switch'].includes(r.domain) || ['sensor','input_text','input_select'].includes(r.domain) && !Number.isFinite(Number(r.state)) && !r.attrs.device_class).map(r=>[r.id,`${this.labelFor(r)} · ${this.stateText(r)}`]));
+      if (id === 'notice_entities') return multi('Własne komunikaty',ents(r=>['binary_sensor','input_boolean','switch'].includes(r.domain) || ['sensor','input_text','input_select'].includes(r.domain) && (!Number.isFinite(Number(r.state)) && !r.attrs.device_class || NOTICE_ATTRS.some(k=>Array.isArray(r.attrs[k])))).map(r=>[r.id,`${this.labelFor(r)} · ${this.stateText(r)}`]));
       if (id === 'todo_lists') return multi('Listy zakupów',ents(r=>r.domain === 'todo').map(r=>[r.id,this.labelFor(r)]),10);
       if (id === 'quick') return multi('Szybkie akcje',ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)).map(r=>[r.id,`${this.labelFor(r)} · ${this.displayText(r.roomName)}`]),12);
       if (id === 'home_rooms') return multi('Pokoje na Domu',(this.allRooms || []).map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),60);
@@ -4316,7 +4339,8 @@ class AuraDomu extends HTMLElement {
   /* ---------- komunikaty na Domu: komunikaty HA, długo otwarte okna i drzwi, koniec programu AGD, własne czujniki ---------- */
   // YAML: `notices: false` wyłącza wszystko, `notices: {ha, open, done, open_minutes, entities}` ustawia domyślne.
   // Wybór w Ustawieniach (konto HA) ma pierwszeństwo przed YAML.
-  noticeCfg() { const c = this.config?.notices; return c === false ? {ha:false,open:false,done:false} : isObj(c) ? c : {}; }
+  // skrót: `notices: [sensor.moje_komunikaty]` albo `notices: sensor.x` = tylko własne źródła (pozostałe zostają domyślne)
+  noticeCfg() { const c = this.config?.notices; return c === false ? {ha:false,open:false,done:false} : Array.isArray(c) ? {entities:c} : typeof c === 'string' && ENTITY_REF.test(c) ? {entities:[c]} : isObj(c) ? c : {}; }
   noticeOn(key) { const u = this.uiPrefs()[`notice_${key}`]; return typeof u === 'boolean' ? u : this.noticeCfg()[key] !== false; }
   noticeMinutes() { const n = Number(this.noticeCfg().open_minutes); return this.noticeCfg().open_minutes != null && Number.isFinite(n) && n >= 0 && n <= 1440 ? n : 10; }
   // własne komunikaty: YAML (encja albo {entity, text}) i wybór z Ustawień
@@ -4387,21 +4411,32 @@ class AuraDomu extends HTMLElement {
         out.push({key,glyph:{coffee:'coffee',oven:'fire'}[d.type] || 'wash',title:T(APPLIANCE_DONE[d.type] || 'Pranie zakończone'),text:[room.name && this.displayText(room.name),this.time(at)].filter(Boolean).join(' · '),at,kind:'done',dismiss:true});
       }
     }
-    for (const e of this.noticeEntities()) {
-      const r = this.row(e.entity);
-      if (!r || !available(r)) continue;
-      const binary = ['binary_sensor','input_boolean','switch','light','fan'].includes(r.domain);
-      if (binary ? r.state !== 'on' : /^(off|none|idle|0|false|closed|standby|)$/.test(fold(r.state))) continue;
-      const at = this.changedAt(r.id), key = `own:${r.id}@${at}`;
-      if (seen.has(key)) continue;
-      const own = typeof e.text === 'string' && e.text.trim() ? e.text.trim().slice(0,80) : '';
-      out.push({key,glyph:typeof e.icon === 'string' && glyphs[e.icon] ? e.icon : 'spark',title:own || this.labelFor(r),text:binary ? (at ? since(at) : '') : this.stateText(r),at,kind:'own',dismiss:true});
-    }
-    const rank = {open:0,ha:1,done:2,own:3};
-    return out.sort((a,b)=>rank[a.kind] - rank[b.kind] || b.at - a.at);
+    for (const e of this.noticeEntities()) out.push(...this.ownNotices(e,seen,since));
+    // własny komunikat z ważnością „alarm” (np. ostrzeżenie przed burzą) idzie na początek
+    const rank = n => n.sev === 'alert' ? -1 : {open:0,ha:1,done:2,own:3}[n.kind];
+    return out.sort((a,b)=>rank(a) - rank(b) || b.at - a.at);
+  }
+  // własne źródło: włącznik/pomocnik (gdy włączony), czujnik z tekstem w stanie albo lista w atrybucie
+  // (np. szablon z ostrzeżeniami pogodowymi). Lista: teksty albo obiekty {title, text, severity, icon}.
+  ownNotices(e,seen,since) {
+    const r = this.row(e.entity);
+    if (!r || !available(r)) return [];
+    const sev = v => { const f = fold(v); return /^(alert|alarm|critical|error|danger|severe|extreme|high|red|4)$/.test(f) ? 'alert' : /^(warn|warning|moderate|medium|orange|yellow|3)$/.test(f) ? 'warn' : ''; };
+    const glyphOf = (...v) => v.find(g=>typeof g === 'string' && (glyphs[g] || NOTICE_MDI.test(g)));
+    const base = sev(e.severity), own = typeof e.text === 'string' && e.text.trim() ? e.text.trim().slice(0,80) : '';
+    const list = noticeItems(r,e.attribute);
+    if (list) return list.slice(0,10).map(it=>{
+      const s = sev(it.severity) || base, key = `own:${r.id}:${hashText(`${it.title}\u0000${it.text}`)}`;
+      return seen.has(key) ? null : {key,glyph:glyphOf(it.icon,e.icon) || (s ? 'bell' : 'spark'),title:it.title.slice(0,80),text:it.text.length > 160 ? `${it.text.slice(0,157)}…` : it.text,at:this.changedAt(r.id),kind:'own',sev:s,dismiss:true};
+    }).filter(Boolean);
+    const binary = ['binary_sensor','input_boolean','switch','light','fan'].includes(r.domain);
+    if (binary ? r.state !== 'on' : NOTICE_QUIET.test(fold(r.state))) return [];
+    const at = this.changedAt(r.id), key = `own:${r.id}@${at}`;
+    if (seen.has(key)) return [];
+    return [{key,glyph:glyphOf(e.icon,r.attrs.icon) || (base ? 'bell' : 'spark'),title:own || this.labelFor(r),text:binary ? (at ? since(at) : '') : this.stateText(r),at,kind:'own',sev:base,dismiss:true}];
   }
   noticesHTML(list) {
-    return list.slice(0,8).map(n=>`<div class="notice" data-kind="${n.kind}"><span class="notice-ico">${icon(n.glyph)}</span><span class="notice-txt"><b>${escapeHTML(n.title)}</b>${n.text ? `<small>${escapeHTML(n.text)}</small>` : ''}</span>`
+    return list.slice(0,8).map(n=>`<div class="notice" data-kind="${n.kind}"${n.sev ? ` data-sev="${n.sev}"` : ''}><span class="notice-ico">${glyphs[n.glyph] ? icon(n.glyph) : `<ha-icon icon="${escapeHTML(n.glyph)}"></ha-icon>`}</span><span class="notice-txt"><b>${escapeHTML(n.title)}</b>${n.text ? `<small>${escapeHTML(n.text)}</small>` : ''}</span>`
       + (n.go ? `<button class="mini" data-go="${n.go}">${T('Pokaż')}</button>` : '')
       + (n.dismiss ? `<button class="round" data-act="notice-off" data-val="${escapeHTML(n.key)}" aria-label="${escapeHTML(T(n.kind === 'ha' ? 'Usuń komunikat: {n}' : 'Ukryj: {n}',{n:n.title}))}" ${this.pending.has(`notice:${n.key}`) ? 'disabled' : ''}>×</button>` : '') + '</div>').join('');
   }
@@ -7537,7 +7572,7 @@ class AuraDomu extends HTMLElement {
       ['open','door','Długo otwarte okna i drzwi',T('Po {n} min otwarcia',{n:this.noticeMinutes()})],['done','wash','Koniec programu AGD',T('Pralka, suszarka, zmywarka, ekspres, piekarnik')]];
     const noticeTile = `<article class="tile wide-tile"><span class="label">${icon('bell')}${T('Komunikaty na Domu')}</span><div class="card-body"><p class="note-line">${T('Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.')}</p>
       <div class="card-list">${noticeSrc.map(([k,g,l,n])=>{ const on = this.noticeOn(k); return `<div class="f1-row${on ? '' : ' done'}">${icon(g)}<div><b>${escapeHTML(T(l))}</b><small>${escapeHTML(n)}</small></div><button class="toggle" data-act="notice-src" data-val="${k}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj: {n}' : 'Pokaż: {n}',{n:T(l)}))}">${icon('power')}</button></div>`; }).join('')}</div>
-      ${line('Własne komunikaty',T('Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.'),`<p class="note-line">${escapeHTML(names(strList(U.notice_entities),entLabel,'Brak'))}</p>${pickBtn('notice_entities',strList(U.notice_entities).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}</div></article>`;
+      ${line('Własne komunikaty',T('Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.'),`<p class="note-line">${escapeHTML(names(strList(U.notice_entities),entLabel,'Brak'))}</p>${pickBtn('notice_entities',strList(U.notice_entities).length ? T('Edytuj') : `+ ${T('Dodaj')}`)}`)}</div></article>`;
     // czujniki energii: własne z Ustawień, a bez nich te z panelu Energia HA (do odwrócenia kierunku)
     const E = this.prefs().energy, src = this.energySources() || {grid:[],solar:[],battery:[],home:null};
     const flipped = new Set([...strList(this.config?.energy_page?.invert),...strList(E.invert)]);

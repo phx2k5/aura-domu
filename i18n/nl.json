@@ -1184,7 +1184,7 @@
     "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Wasmachine, droger, vaatwasser, koffiemachine, oven",
     "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "De balk boven ‘Nu’ toont alleen wat aandacht nodig heeft en verdwijnt als er niets is. Opgeslagen: je HA-account.",
     "Własne komunikaty": "Eigen meldingen",
-    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "Een sensor of helper uit HA, bijvoorbeeld ‘Post in de brievenbus’. De melding verschijnt zolang hij aan staat.",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "Een sensor of helper uit HA, bijvoorbeeld ‘Post in de brievenbus’, of een sjabloonsensor met een lijst meldingen. De melding verschijnt zolang hij aan staat of inhoud heeft.",
     "od {n} min": "al {n} min",
     "od {n} godz.": "al {n} uur",
     "Usuń komunikat: {n}": "Melding verwijderen: {n}",

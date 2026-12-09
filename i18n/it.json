@@ -1187,7 +1187,7 @@
     "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Lavatrice, asciugatrice, lavastoviglie, macchina del caffè, forno",
     "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "La barra sopra «Adesso» mostra solo ciò che richiede attenzione e scompare quando non c’è nulla. Salvato: il tuo account HA.",
     "Własne komunikaty": "Avvisi personali",
-    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "Un sensore o un helper di HA, ad esempio «Posta nella cassetta». L’avviso compare finché è acceso.",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "Un sensore o un helper di HA, ad esempio «Posta nella cassetta», o un sensore template con un elenco di avvisi. L’avviso compare finché è acceso o ha un contenuto.",
     "od {n} min": "da {n} min",
     "od {n} godz.": "da {n} h",
     "Usuń komunikat: {n}": "Elimina notifica: {n}",

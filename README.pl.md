@@ -255,7 +255,7 @@ Więcej przykładów:
 | `confirm_toggles` | Pytaj przed przełączeniem (stuknij ponownie w ciągu 5 s): `true` dla wszystkich świateł i przełączników albo lista encji, np. `[light.hall, switch.heater]`. Możesz to też włączyć dla jednego urządzenia w karcie: **Dostosuj** → stuknij urządzenie → **Pytaj przed przełączeniem**. Domyślnie wyłączone. |
 | `media_pins` | Odtwarzacze domyślnie przypięte do Domu, np. `[media_player.radio_kuchnia]` (najwyżej 3). Wybór w zakładce Multimedia ma pierwszeństwo na danym urządzeniu. |
 | `tab_order` | Domyślna kolejność zakładek, np. `[energy, rooms, climate]`. Pozostałe zakładki są dalej w zwykłej kolejności. Dom jest zawsze pierwszy, a Ustawienia ostatnie. Wybór w **Ustawienia → Zakładki w menu** ma pierwszeństwo na danym urządzeniu. |
-| `notices` | Pasek komunikatów na Domu. `false` wyłącza go; `{ha: false, open: false, done: false}` wyłącza pojedyncze źródła; `open_minutes: 10` — po ilu minutach pokazać otwarte okno albo drzwi; `entities: [binary_sensor.skrzynka, {entity: input_boolean.goscie, text: "Goście w domu"}]` dodaje własne. Wybór w Ustawieniach ma pierwszeństwo. |
+| `notices` | Pasek komunikatów na Domu. `false` wyłącza go; `{ha: false, open: false, done: false}` wyłącza pojedyncze źródła; `open_minutes: 10` — po ilu minutach pokazać otwarte okno albo drzwi; `entities: [binary_sensor.skrzynka, {entity: input_boolean.goscie, text: "Goście w domu"}]` dodaje własne; `notices: [sensor.moje_komunikaty]` to skrót tylko dla własnych źródeł (zob. [Własne komunikaty](#własne-komunikaty)). Wybór w Ustawieniach ma pierwszeństwo. |
 | `event_entities` | Własne zdarzenia na kuli: `{sensor.x: {to: "done", title: "…", text: "…"}}`. |
 | `nav` | Układ menu: `top` (domyślnie), `side` (pasek z ikonami po lewej, od 760 px szerokości) albo `bottom` (dolny pasek na telefon z „Więcej”). Każde urządzenie może to zmienić w **Ustawienia → Menu**. |
 | `nav_bottom` | Cztery zakładki dolnego paska, np. `[home, rooms, heating, energy]`; reszta jest pod „Więcej”. |
@@ -269,6 +269,40 @@ Więcej przykładów:
 | `language` | `pl`, `en`, `de`, `ro`, `nl`, `fr`, `cs`, `sv`, `it`, `el` albo `da`. Domyślnie język z profilu użytkownika HA, a gdy nie jest dostępny, `en`. Wybór w **Ustawienia → Język** na danym urządzeniu ma pierwszeństwo. |
 | `labels` | Opcjonalne tłumaczenia własnych nazw i opisów, np. `labels: {en: {Salon: Living room}}`. Kluczem jest dokładny oryginalny napis. Bez wpisu karta pokazuje oryginał. |
 | `load_font` | `false` wyłącza font Inter Tight z Google Fonts. |
+
+### Własne komunikaty
+Wszystko, co da się zapisać w szablonie, może trafić do paska komunikatów, np. ostrzeżenia pogodowe albo „brama otwarta”. Czujnik dodajesz skrótem `notices: [sensor.moje_komunikaty]`, w `notices.entities` albo w **Ustawieniach → Komunikaty na Domu**.
+
+- Encja `on`/`off` (czujnik binarny, `input_boolean`, przełącznik) pokazuje się, gdy jest włączona.
+- Czujnik z tekstem pokazuje swój stan, chyba że stan jest pusty, `off`, `none`, `ok` albo `0`.
+- Czujnik z **listą** pokazuje jeden komunikat na każdy wpis. Lista jest czytana z atrybutu `notices` (także `messages`, `warnings`, `alerts`, `items`), z atrybutu podanego w `attribute:` albo z listy JSON w stanie. Wpis to tekst albo `{title, text, severity, icon}`; na tekst działa też `message`/`description`, na ważność `level`.
+- `severity: warning` barwi ikonę na pomarańczowo, `severity: alert` na czerwono i stawia komunikat na początku. `icon` to ikona `mdi:` albo jedna z ikon Aury. Oba da się też ustawić dla całej encji w YAML.
+- × ukrywa komunikat na tym koncie, aż zmieni się jego treść.
+
+```yaml
+template:
+  - sensor:
+      - name: Moje komunikaty
+        unique_id: moje_komunikaty
+        state: "{{ this.attributes.notices | default([]) | count }}"
+        attributes:
+          notices: >
+            {% set n = [] %}
+            {% if is_state('cover.brama', 'open') %}
+              {% set n = n + [{'title': 'Brama otwarta', 'icon': 'mdi:gate-open', 'severity': 'warning'}] %}
+            {% endif %}
+            {% if is_state('binary_sensor.ostrzezenie_burza', 'on') %}
+              {% set n = n + [{'title': 'Ostrzeżenie przed burzą', 'text': state_attr('binary_sensor.ostrzezenie_burza', 'headline'), 'severity': 'alert'}] %}
+            {% endif %}
+            {{ n }}
+```
+
+```yaml
+notices:
+  entities:
+    - sensor.moje_komunikaty
+    - {entity: sensor.ostrzezenia_dwd, attribute: warnings, severity: warning, icon: mdi:weather-lightning}
+```
 
 ### Koszty energii
 Otwórz **Energia → Ustawienia kosztów energii**, aby wpisać stałą cenę za kWh, walutę i opcjonalne identyfikatory poboru z sieci, zużycia domu lub narastającego kosztu. Aura automatycznie odczytuje skonfigurowane źródła sieci w HA Energy. Zapisane statystyki kosztu HA oraz jawnie wskazane statystyki mają pierwszeństwo przed szacunkiem. Cenę dynamiczną, np. Octopus Agile, Aura pokazuje, gdy odczyt jest dostępny. Nie wycenia nią wcześniejszego zużycia.

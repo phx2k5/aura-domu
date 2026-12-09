@@ -1187,7 +1187,7 @@
     "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Práčka, sušička, umývačka, kávovar, rúra",
     "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "Lišta nad „Teraz“ ukazuje len to, čo si vyžaduje pozornosť, a zmizne, keď nič nie je. Uložené: váš účet HA.",
     "Własne komunikaty": "Vlastné upozornenia",
-    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "Senzor alebo pomocník z HA, napr. „Pošta v schránke“. Upozornenie sa zobrazí, kým je zapnutý.",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "Senzor alebo pomocník z HA, napr. „Pošta v schránke“, alebo šablónový senzor so zoznamom upozornení. Upozornenie sa zobrazí, kým je zapnutý alebo má obsah.",
     "od {n} min": "{n} min",
     "od {n} godz.": "{n} h",
     "Usuń komunikat: {n}": "Vymazať oznámenie: {n}",
