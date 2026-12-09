@@ -1184,6 +1184,22 @@
     "Klimatyzacja w domu": "Airco in huis",
     "Jest": "Aanwezig",
     "Uruchom ponownie": "Opnieuw starten",
-    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Vraagt naar woningtype en airco. Opgeslagen in je HA-account."
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Vraagt naar woningtype en airco. Opgeslagen in je HA-account.",
+    "Komunikaty": "Meldingen",
+    "Komunikaty na Domu": "Meldingen op Thuis",
+    "Komunikaty Home Assistanta": "Home Assistant-meldingen",
+    "Komunikat Home Assistanta": "Home Assistant-melding",
+    "Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.": "Bijvoorbeeld een nieuw apparaat of een mislukte aanmelding. × verwijdert de melding ook in HA.",
+    "Długo otwarte okna i drzwi": "Lang open ramen en deuren",
+    "Po {n} min otwarcia": "Na {n} min open",
+    "Koniec programu AGD": "Apparaat klaar",
+    "Pralka, suszarka, zmywarka, ekspres, piekarnik": "Wasmachine, droger, vaatwasser, koffiemachine, oven",
+    "Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.": "De balk boven ‘Nu’ toont alleen wat aandacht nodig heeft en verdwijnt als er niets is. Opgeslagen: je HA-account.",
+    "Własne komunikaty": "Eigen meldingen",
+    "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”. Komunikat pojawia się, gdy jest włączony.": "Een sensor of helper uit HA, bijvoorbeeld ‘Post in de brievenbus’. De melding verschijnt zolang hij aan staat.",
+    "od {n} min": "al {n} min",
+    "od {n} godz.": "al {n} uur",
+    "Usuń komunikat: {n}": "Melding verwijderen: {n}",
+    "Nie udało się usunąć komunikatu.": "Kon de melding niet verwijderen."
   }
 }
