@@ -1203,6 +1203,13 @@
     "Pokaż na mapie": "Zobraziť na mape",
     "Wybierz zwierzęta": "Vybrať zvieratá",
     "Widoczne": "Zobrazené",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS lokátor alebo dvierka pre mačku, zobrazené na karte Osoby ako člen domácnosti. Bez výberu: lokátory zvierat nájdené v HA."
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS lokátor alebo dvierka pre mačku, zobrazené na karte Osoby ako člen domácnosti. Bez výberu: lokátory zvierat nájdené v HA.",
+    "Zapisz jako plik": "Uložiť ako súbor",
+    "Wczytaj z pliku": "Načítať zo súboru",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Zálohy Home Assistanta (Nastavenia → Systém → Zálohy) obsahujú aj tieto nastavenia, takže ich automatické zálohy HA chránia bez ďalšieho nastavovania.",
+    "Kopie zapasowe HA": "Zálohy HA",
+    "Zapisano plik z kopią ustawień.": "Súbor so zálohou uložený.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Súbor sa nepodarilo uložiť. Použite „Zálohovať nastavenia“.",
+    "Nie udało się odczytać pliku.": "Súbor sa nepodarilo prečítať."
   }
 }

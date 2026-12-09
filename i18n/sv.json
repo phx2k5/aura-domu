@@ -1187,7 +1187,14 @@
     "Pokaż na mapie": "Visa på karta",
     "Wybierz zwierzęta": "Välj husdjur",
     "Widoczne": "Synliga",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS-spårare eller kattlucka, visas på fliken Personer som en i hushållet. Utan val: djurspårare som finns i HA."
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "GPS-spårare eller kattlucka, visas på fliken Personer som en i hushållet. Utan val: djurspårare som finns i HA.",
+    "Zapisz jako plik": "Spara som fil",
+    "Wczytaj z pliku": "Läs in från fil",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Säkerhetskopior i Home Assistant (Inställningar → System → Säkerhetskopior) innehåller också dessa inställningar, så automatiska HA-säkerhetskopior skyddar dem utan extra inställningar.",
+    "Kopie zapasowe HA": "HA-säkerhetskopior",
+    "Zapisano plik z kopią ustawień.": "Säkerhetskopian sparades som fil.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Det gick inte att spara filen. Använd ”Säkerhetskopiera inställningar”.",
+    "Nie udało się odczytać pliku.": "Det gick inte att läsa filen."
   },
   "countries": {
     "Australia": "Australien",

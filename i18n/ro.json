@@ -1214,7 +1214,14 @@
     "Pokaż na mapie": "Arată pe hartă",
     "Wybierz zwierzęta": "Alege animalele",
     "Widoczne": "Vizibile",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Tracker GPS sau ușiță pentru pisică, afișat în fila Persoane ca un membru al casei. Fără alegere: trackerele pentru animale găsite în HA."
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Tracker GPS sau ușiță pentru pisică, afișat în fila Persoane ca un membru al casei. Fără alegere: trackerele pentru animale găsite în HA.",
+    "Zapisz jako plik": "Salvează ca fișier",
+    "Wczytaj z pliku": "Restaurează din fișier",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Backupurile Home Assistant (Setări → Sistem → Backupuri) includ și aceste setări, deci backupurile automate HA le protejează fără configurare suplimentară.",
+    "Kopie zapasowe HA": "Backupuri HA",
+    "Zapisano plik z kopią ustawień.": "Fișierul de backup a fost salvat.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Fișierul nu a putut fi salvat. Folosește „Creează o copie de rezervă”.",
+    "Nie udało się odczytać pliku.": "Fișierul nu a putut fi citit."
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

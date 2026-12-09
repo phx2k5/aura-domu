@@ -1187,6 +1187,13 @@
     "Pokaż na mapie": "Voir sur la carte",
     "Wybierz zwierzęta": "Choisir les animaux",
     "Widoczne": "Affichés",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Traceur GPS ou chatière, affiché dans l’onglet Personnes comme un membre du foyer. Sans choix : traceurs d’animaux trouvés dans HA."
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Traceur GPS ou chatière, affiché dans l’onglet Personnes comme un membre du foyer. Sans choix : traceurs d’animaux trouvés dans HA.",
+    "Zapisz jako plik": "Enregistrer en fichier",
+    "Wczytaj z pliku": "Restaurer depuis un fichier",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "Les sauvegardes de Home Assistant (Paramètres → Système → Sauvegardes) contiennent aussi ces réglages : les sauvegardes automatiques de HA les protègent sans configuration supplémentaire.",
+    "Kopie zapasowe HA": "Sauvegardes HA",
+    "Zapisano plik z kopią ustawień.": "Fichier de sauvegarde enregistré.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Impossible d’enregistrer le fichier. Utilisez « Sauvegarder les réglages ».",
+    "Nie udało się odczytać pliku.": "Impossible de lire le fichier."
   }
 }

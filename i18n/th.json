@@ -1215,6 +1215,13 @@
     "Pokaż na mapie": "แสดงบนแผนที่",
     "Wybierz zwierzęta": "เลือกสัตว์เลี้ยง",
     "Widoczne": "แสดง",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "ตัวติดตาม GPS หรือประตูแมว แสดงในแท็บบุคคลเหมือนสมาชิกในบ้าน หากไม่เลือก: ตัวติดตามสัตว์เลี้ยงที่พบใน HA"
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "ตัวติดตาม GPS หรือประตูแมว แสดงในแท็บบุคคลเหมือนสมาชิกในบ้าน หากไม่เลือก: ตัวติดตามสัตว์เลี้ยงที่พบใน HA",
+    "Zapisz jako plik": "บันทึกเป็นไฟล์",
+    "Wczytaj z pliku": "กู้คืนจากไฟล์",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "ข้อมูลสำรองของ Home Assistant (การตั้งค่า → ระบบ → ข้อมูลสำรอง) มีการตั้งค่าเหล่านี้ด้วย การสำรองอัตโนมัติของ HA จึงปกป้องได้โดยไม่ต้องตั้งค่าเพิ่ม",
+    "Kopie zapasowe HA": "ข้อมูลสำรอง HA",
+    "Zapisano plik z kopią ustawień.": "บันทึกไฟล์สำรองแล้ว",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "บันทึกไฟล์ไม่สำเร็จ ใช้ “สำรองการตั้งค่า” แทน",
+    "Nie udało się odczytać pliku.": "อ่านไฟล์ไม่สำเร็จ"
   }
 }

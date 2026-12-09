@@ -1216,6 +1216,13 @@
     "Pokaż na mapie": "Mostra sulla mappa",
     "Wybierz zwierzęta": "Scegli gli animali",
     "Widoczne": "Visibili",
-    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Localizzatore GPS o gattaiola, mostrato nella scheda Persone come un membro della casa. Senza scelta: localizzatori per animali trovati in HA."
+    "Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.": "Localizzatore GPS o gattaiola, mostrato nella scheda Persone come un membro della casa. Senza scelta: localizzatori per animali trovati in HA.",
+    "Zapisz jako plik": "Salva come file",
+    "Wczytaj z pliku": "Ripristina da file",
+    "Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.": "I backup di Home Assistant (Impostazioni → Sistema → Backup) includono anche queste impostazioni, quindi i backup automatici di HA le proteggono senza altre configurazioni.",
+    "Kopie zapasowe HA": "Backup di HA",
+    "Zapisano plik z kopią ustawień.": "File di backup salvato.",
+    "Nie udało się zapisać pliku. Użyj „Kopia ustawień”.": "Impossibile salvare il file. Usa «Backup impostazioni».",
+    "Nie udało się odczytać pliku.": "Impossibile leggere il file."
   }
 }
