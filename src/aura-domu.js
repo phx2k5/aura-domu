@@ -1590,6 +1590,8 @@ const APPLIANCE_ENDED = /^(finished|complete|completed|program_finished|program_
 const APPLIANCE_DONE = {dryer:'Suszenie zakończone',dishwasher:'Zmywanie zakończone',coffee:'Kawa gotowa',oven:'Pieczenie zakończone',washer:'Pranie zakończone'};
 // własne komunikaty: stan czujnika, który znaczy „nic do pokazania”, ikony z HA (mdi:…) i atrybuty z listą
 const NOTICE_QUIET = /^(off|none|idle|0|false|closed|standby|ok|no|nein|brak|keine|\[\]|)$/;
+const NOTICE_ALERT = /^(smoke|gas|carbon_monoxide|moisture|safety|tamper|heat)$/;
+const NOTICE_WARN = /^(problem|door|window|garage_door|opening|lock|cold|vibration)$/;
 const NOTICE_MDI = /^[a-z]+:[a-z0-9-]+$/;
 const NOTICE_ATTRS = ['notices','notifications','messages','warnings','alerts','items','list'];
 // krótki skrót tekstu: klucz ukrycia komunikatu z listy (wraca dopiero, gdy zmieni się jego treść)
@@ -4683,9 +4685,10 @@ class AuraDomu extends HTMLElement {
       }
     }
     for (const e of this.noticeEntities()) out.push(...this.ownNotices(e,seen,since));
-    // własny komunikat z ważnością „alarm” (np. ostrzeżenie przed burzą) idzie na początek
-    const rank = n => n.sev === 'alert' ? -1 : {open:0,ha:1,done:2,own:3}[n.kind];
-    return out.sort((a,b)=>rank(a) - rank(b) || b.at - a.at);
+    // kolejność w trzech stopniach bez ustawiania: alarm, ostrzeżenie, informacja; w stopniu wg rodzaju, potem najnowsze.
+    // Długo otwarte okno to ostrzeżenie, komunikat HA i koniec programu to informacja, własne źródło wg severity.
+    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,ha:1,done:2,own:3};
+    return out.sort((a,b)=>level(a) - level(b) || rank[a.kind] - rank[b.kind] || b.at - a.at);
   }
   // własne źródło: włącznik/pomocnik (gdy włączony), czujnik z tekstem w stanie albo lista w atrybucie
   // (np. szablon z ostrzeżeniami pogodowymi). Lista: teksty albo obiekty {title, text, severity, icon}.
@@ -4705,7 +4708,9 @@ class AuraDomu extends HTMLElement {
     const at = this.changedAt(r.id), key = `own:${r.id}@${at}`;
     if (seen.has(key)) return [];
     // czujnik z tekstem w stanie: krótki tekst jest tytułem (nazwa czujnika pod spodem), długi idzie do opisu
-    const sv = sev(e.severity) || sev(r.attrs.severity), state = binary ? '' : plainNote(this.stateText(r)), short = state.length <= 60;
+    // bez severity: czujnik binarny ostrzega wg swojej klasy (dym, gaz, czad, zalanie = alarm; problem, otwarcie = ostrzeżenie)
+    const auto = r.domain === 'binary_sensor' ? NOTICE_ALERT.test(r.attrs.device_class || '') ? 'alert' : NOTICE_WARN.test(r.attrs.device_class || '') ? 'warn' : '' : '';
+    const sv = sev(e.severity) || sev(r.attrs.severity) || auto, state = binary ? '' : plainNote(this.stateText(r)), short = state.length <= 60;
     return [{key,glyph:glyphOf(e.icon,r.attrs.icon) || (sv ? 'bell' : 'spark'),title:own || (!binary && short ? state : this.labelFor(r)),text:binary ? (at ? since(at) : '') : own ? state : short ? this.labelFor(r) : state.length > 160 ? `${state.slice(0,157)}…` : state,at,kind:'own',sev:sv,dismiss:true}];
   }
   noticesHTML(list) {

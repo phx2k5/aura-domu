@@ -19,6 +19,8 @@ const home = () => {
       {id:'sensor.dwd', name:'DWD', state:'1', attrs:{active:[{headline:'Frost', description:'Down to -5 °C', level:3}], items:['ignored']}},
       {id:'sensor.empty', name:'Empty', state:'0', attrs:{notices:[]}},
       {id:'sensor.zahl', name:'Zahl', state:'3'},
+      {id:'binary_sensor.rauch', name:'Rauchmelder', state:'on', attrs:{device_class:'smoke'}},
+      {id:'input_boolean.post', name:'Post', state:'on'},
       {id:'sensor.hinweise_startseite', name:'Hinweise Startseite', state:''},
       {id:'sensor.hinweise_liste', name:'Hinweise Liste', state:'3', attrs:{notices:[
         {text:'Unwetterwarnung: Sturmböen bis 85 km/h', icon:'mdi:weather-windy', severity:'warning'},
@@ -59,7 +61,7 @@ test('własne źródła: stan tekstowy, stan „nic”, lista JSON w stanie, wsk
   let c = card({notices:{entities:['sensor.gate_text','sensor.quiet','sensor.empty']}});
   assert.deepEqual(plain(own(c).map(n=>[n.title,n.text])), [['Gate open for 12 min','Gate']]);
   c = card({notices:{entities:[{entity:'sensor.json_state', icon:'bin'}]}});
-  assert.deepEqual(plain(own(c).map(n=>[n.title,n.sev,n.glyph])), [['Bins out tonight','','bin'],['Water leak','warn','bin']]);
+  assert.deepEqual(plain(own(c).map(n=>[n.title,n.sev,n.glyph])), [['Water leak','warn','bin'],['Bins out tonight','','bin']]);
   c = card({notices:{entities:[{entity:'sensor.dwd', attribute:'active', severity:'warning'}]}});
   assert.deepEqual(plain(own(c).map(n=>[n.title,n.text,n.sev,n.glyph])), [['Frost','Down to -5 °C','warn','bell']]);
   // bez wskazanego atrybutu: typowy atrybut z listą (items)
@@ -111,4 +113,13 @@ test('własne źródła: czujnik szablonu z tekstem w stanie (pusty = brak) i li
       ['Wäsche fertig','','mdi:washing-machine'],
     ]);
   }
+});
+
+test('kolejność: alarm, ostrzeżenie, informacja bez ustawiania; klasa czujnika binarnego daje ważność', () => {
+  const c = card({notices:{entities:['input_boolean.post','sensor.json_state','binary_sensor.rauch','sensor.my_notices']}});
+  const list = c.noticeList(c.getModel().rows);
+  assert.deepEqual(plain(list.map(n=>n.sev || '')), ['alert','alert','warn','','','']);
+  assert.deepEqual(plain(list.slice(0,2).map(n=>n.title).sort()), ['Rauchmelder','Storm warning']);
+  assert.deepEqual(plain(list.slice(0,2).map(n=>n.sev)), ['alert','alert']);
+  assert.equal(list[2].sev, 'warn');
 });
