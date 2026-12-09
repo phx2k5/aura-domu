@@ -282,21 +282,30 @@ Wszystko, co da się zapisać w szablonie, może trafić do paska komunikatów, 
 
 ```yaml
 template:
-  - sensor:
+  - triggers:
+      - trigger: state
+        entity_id: [cover.brama, binary_sensor.ostrzezenie_burza]
+      - trigger: homeassistant
+        event: start
+    variables:
+      notices: >
+        {% set n = [] %}
+        {% if is_state('cover.brama', 'open') %}
+          {% set n = n + [{'title': 'Brama otwarta', 'icon': 'mdi:gate-open', 'severity': 'warning'}] %}
+        {% endif %}
+        {% if is_state('binary_sensor.ostrzezenie_burza', 'on') %}
+          {% set n = n + [{'title': 'Ostrzeżenie przed burzą', 'text': state_attr('binary_sensor.ostrzezenie_burza', 'headline'), 'severity': 'alert'}] %}
+        {% endif %}
+        {{ n }}
+    sensor:
       - name: Moje komunikaty
         unique_id: moje_komunikaty
-        state: "{{ this.attributes.notices | default([]) | count }}"
+        state: "{{ notices | count }}"
         attributes:
-          notices: >
-            {% set n = [] %}
-            {% if is_state('cover.brama', 'open') %}
-              {% set n = n + [{'title': 'Brama otwarta', 'icon': 'mdi:gate-open', 'severity': 'warning'}] %}
-            {% endif %}
-            {% if is_state('binary_sensor.ostrzezenie_burza', 'on') %}
-              {% set n = n + [{'title': 'Ostrzeżenie przed burzą', 'text': state_attr('binary_sensor.ostrzezenie_burza', 'headline'), 'severity': 'alert'}] %}
-            {% endif %}
-            {{ n }}
+          notices: "{{ notices }}"
 ```
+
+Lista powstaje raz w `variables`, więc stan (liczba komunikatów) i atrybut zawsze się zgadzają. W `entity_id` wpisz encje, od których zależą komunikaty.
 
 ```yaml
 notices:
