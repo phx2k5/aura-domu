@@ -2400,6 +2400,7 @@ class AuraDomu extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.artWatch?.disconnect(); this.artWatch = null; this.artFit = null;
     this.stopPrefs();
     this.topObserver?.disconnect();
     (this.topRecheck || []).forEach(clearTimeout); this.topRecheck = null;
@@ -2497,6 +2498,8 @@ class AuraDomu extends HTMLElement {
     const range = document.createRange();
     for (const art of this.shadowRoot.querySelectorAll('.tile > .tile-art')) {
       const tile = art.parentElement;
+      // kafelek może zmienić szerokość bez nowego renderu (np. pięć kart w rzędzie po dopasowaniu Domu)
+      if (globalThis.ResizeObserver) { this.artWatch ||= new ResizeObserver(()=>{ cancelAnimationFrame(this.artFrame); this.artFrame = requestAnimationFrame(()=>this.fitArt()); }); this.artWatch.observe(tile); }
       if (!tile.offsetParent) continue;
       const key = `${tile.clientWidth}x${tile.clientHeight}|${tile.className}|${tile.textContent}`;
       if (this.artFit.get(art) === key) continue;
