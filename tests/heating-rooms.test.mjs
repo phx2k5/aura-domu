@@ -78,24 +78,6 @@ test('mieszkanie: głowice z presetami eco/none dostają Auto i preset Eco', () 
   assert.equal(c.heatCurrent(), 'auto');
 });
 
-test('mieszkanie: „Ogrzewanie dziś” z historii termostatów pokoi, nakładające się okresy liczone raz', async () => {
-  const c = cardWith(apartment(), {});
-  const day = new Date(); day.setHours(0,0,0,0); const t = h => day.getTime() / 1000 + h * 3600;
-  let asked;
-  c._hass.callWS = async msg => { asked = msg.entity_ids; return {
-    'climate.wohn': [{s:'heat', a:{hvac_action:'heating'}, lu:t(1)}, {s:'heat', a:{hvac_action:'idle'}, lu:t(3)}],
-    'climate.schlaf': [{s:'heat', a:{hvac_action:'heating'}, lu:t(2)}, {s:'heat', a:{hvac_action:'idle'}, lu:t(4)}, {s:'off', a:{}, lu:t(5)}],
-  }; };
-  c.queue = () => {};
-  await c.heatHistory();
-  assert.deepEqual(plain(asked).sort(), ['climate.schlaf','climate.wohn']);
-  assert.equal(c.heatRunMs, 3 * 3600 * 1000);
-  const {body} = render(c);
-  assert.match(body, /Ogrzewanie dziś/);
-  assert.match(body, /3 h 0 min/);
-  assert.doesNotMatch(body, /Gaz dziś/);
-});
-
 test('mieszkanie po niemiecku: Übersicht, bez Heizkessel', () => {
   const c = cardWith(apartment('de'), {});
   const {body} = render(c);
@@ -174,6 +156,8 @@ test('mieszkanie: zakładka Ogrzewanie widoczna jak w domu (ten sam układ), prz
   assert.equal(c.tabVisible('heating'), false);
   const {body} = render(cardWith(apartment(), {}));
   assert.match(body, /class="heat-grid"/);
+  assert.match(body, /class="heat-foot rooms-foot no-gas"/);
+  assert.doesNotMatch(body, /Heizdauer heute|Ogrzewanie dziś|Praca kotła/); // in der Wohnung keine Laufzeit-Kachel
   assert.match(body, /class="heat-foot no-gas"/);
   const foot = body.slice(body.indexOf('class="heat-foot'), body.indexOf('class="heat-plan"'));
   assert.equal((foot.match(/<article class="tile"><span class="label">/g) || []).length, 2); // bez licznika gazu: tryby i czas grzania
