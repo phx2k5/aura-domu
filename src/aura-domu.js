@@ -332,6 +332,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .notice[data-sev=warn] .notice-ico{color:var(--warn)}
 .notice[data-sev=alert] .notice-ico{color:var(--bad)}
 .notice[data-sev=alert]{border-color:color-mix(in srgb,var(--bad) 45%,var(--edge))}
+.pick-dialog .pick-search{margin:0 18px 10px;width:calc(100% - 36px);box-sizing:border-box;flex:none}
+.pick-opt[hidden]{display:none}
 .notice-ico ha-icon{--mdc-icon-size:18px;display:flex}
 .notice-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .notice-txt b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2755,7 +2757,9 @@ class AuraDomu extends HTMLElement {
       if (nav?.contains(ev.target) && !nav.contains(ev.relatedTarget)) { this.navOpen = false; this.queue(); }
     });
     this.root.addEventListener('keydown', ev => { if (ev.key === 'Escape' && this.navOpen) { this.navOpen = false; this.queue(); requestAnimationFrame(()=>this.$('.nav-more')?.focus({preventScroll:true})); } });
-    this.root.addEventListener('input', ev => { if (ev.target.matches('.cover-pos')) ev.target.style.setProperty('--pos',ev.target.value); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); } });
+    this.root.addEventListener('input', ev => { if (ev.target.matches('.cover-pos')) ev.target.style.setProperty('--pos',ev.target.value); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); }
+      // okno wyboru: filtr po nazwie i id encji (bez przebudowy listy, zaznaczenia zostają)
+      if (ev.target.matches('.pick-search')) { const q = fold(ev.target.value); for (const b of ev.target.parentNode?.querySelectorAll?.('.pick-opt') || []) b.hidden = Boolean(q) && !fold(`${b.textContent} ${b.dataset.val}`).includes(q); } });
     this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
     this.picking = null;
     const pick = this.$('.pick-dialog');
@@ -3088,7 +3092,8 @@ class AuraDomu extends HTMLElement {
       const U = this.uiPrefs(), rows = this.getModel().rows.filter(r=>!r.hidden), byName = (a,b)=>collator.compare(this.labelFor(a),this.labelFor(b));
       const save = list => this.setPrefs(q=>{ if (list.length) q.ui[id] = list; else delete q.ui[id]; });
       const multi = (title,options,max = 30) => ({title:T(title),multi:true,selected:strList(U[id]).filter(v=>options.some(([o])=>o === v)),options,max,save});
-      const ents = test => rows.filter(test).sort(byName).slice(0,300);
+      // duże instalacje: dużo pozycji (wyszukiwarka w oknie wyboru), żeby np. pomocnik na „W” nie wypadł z listy
+      const ents = test => rows.filter(test).sort(byName).slice(0,1500);
       const entLabelOf = e => { const r = this.row(e); return r ? this.labelFor(r) : e; };
       if (id.startsWith('icon:')) {
         const ent = id.slice(5);
@@ -3098,7 +3103,7 @@ class AuraDomu extends HTMLElement {
       if (id === 'pets') return multi('Zwierzęta',ents(r=>['device_tracker','person'].includes(r.domain) || r.domain === 'binary_sensor' && r.attrs.device_class === 'presence')
         .map(r=>[r.id,`${this.labelFor(r)} · ${r.domain === 'binary_sensor' ? (r.state === 'on' ? T('W domu') : r.state === 'off' ? T('Na zewnątrz') : T('Brak odczytu')) : this.personWhere(r)}`]),10);
       if (id === 'calendars') return multi('Kalendarze',ents(r=>r.domain === 'calendar').map(r=>[r.id,this.labelFor(r)]));
-      if (id === 'notice_entities') return multi('Własne komunikaty',ents(r=>['binary_sensor','input_boolean','switch'].includes(r.domain) || ['sensor','input_text','input_select'].includes(r.domain) && (!Number.isFinite(Number(r.state)) && !r.attrs.device_class || NOTICE_ATTRS.some(k=>Array.isArray(r.attrs[k])))).map(r=>[r.id,`${this.labelFor(r)} · ${this.stateText(r)}`]));
+      if (id === 'notice_entities') return multi('Własne komunikaty',ents(r=>['binary_sensor','input_boolean','switch'].includes(r.domain) || ['sensor','input_text','input_select'].includes(r.domain) && (!Number.isFinite(Number(r.state)) && !r.attrs.device_class || NOTICE_ATTRS.some(k=>Array.isArray(r.attrs[k])))).map(r=>[r.id,[this.labelFor(r),r.roomName && this.displayText(r.roomName),this.stateText(r)].filter(Boolean).join(' · ')]));
       if (id === 'todo_lists') return multi('Listy zakupów',ents(r=>r.domain === 'todo').map(r=>[r.id,this.labelFor(r)]),10);
       if (id === 'quick') return multi('Szybkie akcje',ents(r=>QUICK_DOMAINS.includes(r.domain) && !this.readOnly(r.id)).map(r=>[r.id,`${this.labelFor(r)} · ${this.displayText(r.roomName)}`]),12);
       if (id === 'home_rooms') return multi('Pokoje na Domu',(this.allRooms || []).map(r=>[String(r.id),String(this.displayText(r.name || r.id))]),60);
@@ -3156,7 +3161,7 @@ class AuraDomu extends HTMLElement {
     this.picking = {kind,id,selected:p.multi ? new Set(p.selected) : null};
     if (dlg.dataset) dlg.dataset.back = kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : '.ed-room';
     dlg.innerHTML = `<div class="pick-head"><h2 id="pick-title">${escapeHTML(p.title)}</h2><button class="round" data-act="pick-close" aria-label="${escapeHTML(T('Zamknij'))}">×</button></div>
-      <div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}"><span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
+      ${p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T('Szukaj urządzenia…'))}" aria-label="${escapeHTML(T('Szukaj urządzenia…'))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}"><span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
     // wiele czujników: zaznaczenie zapisuje się od razu, „Zakończ wybór” u góry tylko zamyka okno
     if (p.multi) dlg.querySelector('.pick-head .round')?.insertAdjacentHTML('beforebegin',`<button class="mini" data-act="pick-close">${escapeHTML(T('Zakończ wybór'))}</button>`);
     dlg.showModal();

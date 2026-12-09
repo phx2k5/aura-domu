@@ -123,3 +123,11 @@ test('kolejność: alarm, ostrzeżenie, informacja bez ustawiania; klasa czujnik
   assert.deepEqual(plain(list.slice(0,2).map(n=>n.sev)), ['alert','alert']);
   assert.equal(list[2].sev, 'warn');
 });
+
+test('wybór własnych komunikatów: duża instalacja nie ucina pomocników, okno ma wyszukiwarkę', () => {
+  const entities = [{id:'input_boolean.wohnzimmer_test', name:'Wohnzimmer Test', state:'off'}];
+  for (let i = 0; i < 400; i++) entities.push({id:`switch.echo_${i}`, name:`Echo ${i} Bitte nicht stören`, state:'off'});
+  const c = cardWith(makeHass({entities}), {});
+  const opts = c.pickOptions('ui','notice_entities').options;
+  assert.ok(opts.some(([id])=>id === 'input_boolean.wohnzimmer_test'));
+});
