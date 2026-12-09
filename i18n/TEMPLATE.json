@@ -1167,6 +1167,27 @@
     "Czarny ekran": "Black screen",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "After this time without touch, a clock or a black screen appears. Tap to return. The doorbell and alarms close it too.",
     "Pokaż teraz": "Show now",
-    "Stuknij, aby wrócić": "Tap to return"
+    "Stuknij, aby wrócić": "Tap to return",
+    "Pyłki": "Pollen",
+    "Bardzo niski": "Very low",
+    "Bardzo wysoki": "Very high",
+    "Leszczyna": "Hazel",
+    "Olsza": "Alder",
+    "Brzoza": "Birch",
+    "Jesion": "Ash",
+    "Oliwka": "Olive",
+    "Trawy": "Grass",
+    "Żyto": "Rye",
+    "Bylica": "Mugwort",
+    "Ambrozja": "Ragweed",
+    "Zarodniki grzybów": "Mould spores",
+    "Drzewa": "Trees",
+    "Chwasty": "Weeds",
+    "Najwięcej: {list}": "Most: {list}",
+    "jutro: {l}": "tomorrow: {l}",
+    "Dziś brak pylenia": "No pollen in the air today",
+    "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "No pollen data. Open-Meteo provides it only for Europe and during the pollen season.",
+    "Pyłki z internetu": "Pollen from the internet",
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "For the Weather tab, when Home Assistant has no pollen integration (e.g. DWD). Aura then sends the approximate home location from Home Assistant to Open-Meteo. Europe only, during the pollen season."
   }
 }

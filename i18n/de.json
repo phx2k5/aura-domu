@@ -1246,6 +1246,27 @@
     "Czarny ekran": "Schwarzer Bildschirm",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Wenn so lange niemand den Bildschirm berührt, erscheint eine Uhr oder ein schwarzer Bildschirm. Zum Zurückkehren einfach antippen. Türklingel und Alarm beenden ihn ebenfalls.",
     "Pokaż teraz": "Jetzt anzeigen",
-    "Stuknij, aby wrócić": "Zum Zurückkehren antippen"
+    "Stuknij, aby wrócić": "Zum Zurückkehren antippen",
+    "Pyłki": "Pollenflug",
+    "Bardzo niski": "Sehr niedrig",
+    "Bardzo wysoki": "Sehr hoch",
+    "Leszczyna": "Hasel",
+    "Olsza": "Erle",
+    "Brzoza": "Birke",
+    "Jesion": "Esche",
+    "Oliwka": "Olive",
+    "Trawy": "Gräser",
+    "Żyto": "Roggen",
+    "Bylica": "Beifuß",
+    "Ambrozja": "Ambrosia",
+    "Zarodniki grzybów": "Schimmelpilze",
+    "Drzewa": "Bäume",
+    "Chwasty": "Kräuter",
+    "Najwięcej: {list}": "Am stärksten: {list}",
+    "jutro: {l}": "morgen: {l}",
+    "Dziś brak pylenia": "Heute kein Pollenflug",
+    "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Keine Pollendaten. Open-Meteo liefert sie nur für Europa und während der Pollensaison.",
+    "Pyłki z internetu": "Pollenflug aus dem Internet",
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Für den Reiter Wetter, wenn Home Assistant keine Pollen-Integration hat (z. B. DWD). Aura sendet dann den ungefähren Standort deines Zuhauses aus Home Assistant an Open-Meteo. Nur Europa, während der Pollensaison."
   }
 }
