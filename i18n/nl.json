@@ -1388,6 +1388,11 @@
     "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Soorten uit je afvalkalender verschijnen vanzelf. Mist er een? Typ een woord uit de afspraaknaam en voeg toe. Tik op een soort om naam, kleur of icoon te wijzigen.",
     "Dodaj rodzaj": "Soort toevoegen",
     "Słowo z nazwy terminu, np. Bio": "Woord uit de afspraaknaam, bijv. GFT",
-    "Słowo kluczowe: {n}": "Trefwoord: {n}"
+    "Słowo kluczowe: {n}": "Trefwoord: {n}",
+    "Dostępne aktualizacje: {n}": "Updates beschikbaar: {n}",
+    "Koniec programu: do zamknięcia": "Programma klaar: tot wegklikken",
+    "Bez tego komunikat znika po 12 godz.": "Anders verdwijnt de melding na 12 uur.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Alleen voor beheerders. Tikken opent Instellingen → Updates.",
+    "Aktualizacje": "Updates"
   }
 }

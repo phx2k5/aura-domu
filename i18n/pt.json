@@ -1362,6 +1362,11 @@
     "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Os tipos do calendário de resíduos aparecem sozinhos. Falta algum? Escreva uma palavra do nome do evento e adicione. Toque num tipo para mudar o nome, a cor ou o ícone.",
     "Dodaj rodzaj": "Adicionar tipo",
     "Słowo z nazwy terminu, np. Bio": "Palavra do nome do evento, p. ex. Bio",
-    "Słowo kluczowe: {n}": "Palavra-chave: {n}"
+    "Słowo kluczowe: {n}": "Palavra-chave: {n}",
+    "Dostępne aktualizacje: {n}": "Atualizações disponíveis: {n}",
+    "Koniec programu: do zamknięcia": "Programa terminado: até fechar",
+    "Bez tego komunikat znika po 12 godz.": "Caso contrário, o aviso desaparece após 12 h.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Só para administradores. Tocar abre Definições → Atualizações.",
+    "Aktualizacje": "Atualizações"
   }
 }

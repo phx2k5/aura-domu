@@ -1391,6 +1391,11 @@
     "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Druhy z kalendára odpadu sa zobrazia samy. Niektorý chýba? Zadajte slovo z názvu udalosti a pridajte ho. Ťuknutím na druh zmeníte názov, farbu alebo ikonu.",
     "Dodaj rodzaj": "Pridať druh",
     "Słowo z nazwy terminu, np. Bio": "Slovo z názvu udalosti, napr. Bio",
-    "Słowo kluczowe: {n}": "Kľúčové slovo: {n}"
+    "Słowo kluczowe: {n}": "Kľúčové slovo: {n}",
+    "Dostępne aktualizacje: {n}": "Dostupné aktualizácie: {n}",
+    "Koniec programu: do zamknięcia": "Koniec programu: do zatvorenia",
+    "Bez tego komunikat znika po 12 godz.": "Inak upozornenie zmizne po 12 h.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Len pre správcov. Ťuknutie otvorí Nastavenia → Aktualizácie.",
+    "Aktualizacje": "Aktualizácie"
   }
 }

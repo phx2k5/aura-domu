@@ -1362,6 +1362,11 @@
     "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Les types de votre calendrier des déchets apparaissent tout seuls. Il en manque un ? Saisissez un mot du nom de l'événement et ajoutez-le. Touchez un type pour changer son nom, sa couleur ou son icône.",
     "Dodaj rodzaj": "Ajouter un type",
     "Słowo z nazwy terminu, np. Bio": "Mot du nom de l'événement, p. ex. Bio",
-    "Słowo kluczowe: {n}": "Mot-clé : {n}"
+    "Słowo kluczowe: {n}": "Mot-clé : {n}",
+    "Dostępne aktualizacje: {n}": "Mises à jour disponibles : {n}",
+    "Koniec programu: do zamknięcia": "Fin de programme : jusqu’à fermeture",
+    "Bez tego komunikat znika po 12 godz.": "Sinon l’alerte disparaît après 12 h.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Réservé aux administrateurs. Un appui ouvre Paramètres → Mises à jour.",
+    "Aktualizacje": "Mises à jour"
   }
 }

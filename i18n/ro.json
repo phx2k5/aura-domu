@@ -1389,7 +1389,12 @@
     "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Tipurile din calendarul de deșeuri apar singure. Lipsește unul? Scrieți un cuvânt din numele evenimentului și adăugați-l. Atingeți un tip pentru a schimba numele, culoarea sau pictograma.",
     "Dodaj rodzaj": "Adaugă tip",
     "Słowo z nazwy terminu, np. Bio": "Cuvânt din numele evenimentului, de ex. Bio",
-    "Słowo kluczowe: {n}": "Cuvânt cheie: {n}"
+    "Słowo kluczowe: {n}": "Cuvânt cheie: {n}",
+    "Dostępne aktualizacje: {n}": "Actualizări disponibile: {n}",
+    "Koniec programu: do zamknięcia": "Program terminat: până la închidere",
+    "Bez tego komunikat znika po 12 godz.": "Altfel notificarea dispare după 12 h.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Doar pentru administratori. Atingerea deschide Setări → Actualizări.",
+    "Aktualizacje": "Actualizări"
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",
