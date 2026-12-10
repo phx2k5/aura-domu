@@ -246,7 +246,7 @@ const config = {
   ],
   climate: [{entity: 'climate.salon', name: L('Termostat · salon', 'Thermostat · living room')}, {entity: 'climate.sypialnia_klima', name: L('Klimatyzacja · sypialnia', 'Air conditioner · bedroom')}],
   // ?heating=rooms: mieszkanie bez kotła (same głowice), do zrzutu ekranu zakładki Ogrzewanie w mieszkaniu
-  heating_page: {...(q.get('heating') === 'rooms' ? {system: 'rooms'} : {}), source: 'climate.salon', source_name: L('Termostat', 'Thermostat'), boiler_name: L('Kocioł', 'Boiler'), comfort: {main: 22, rooms: 21.5}, eco: {rooms: 18}, boost: 1,
+  heating_page: {...(q.get('heating') === 'rooms' ? {system: 'rooms'} : {}), ...(q.get('heat_hide') ? {hide_tiles: q.get('heat_hide').split(',')} : {}), source: 'climate.salon', source_name: L('Termostat', 'Thermostat'), boiler_name: L('Kocioł', 'Boiler'), comfort: {main: 22, rooms: 21.5}, eco: {rooms: 18}, boost: 1,
     rooms: [{name: L('Salon', 'Living room'), climate: 'climate.salon', sub: L('Termostat', 'Thermostat'), humidity: 'sensor.salon_wilgotnosc'}, {name: L('Kuchnia', 'Kitchen'), climate: 'climate.kuchnia_glowica', humidity: 'sensor.kuchnia_wilgotnosc'}, {name: L('Pokój dziecka', "Kids' room"), climate: 'climate.dziecko_glowica', humidity: 'sensor.dziecko_wilgotnosc'}]},
   energy_page: {power: 'sensor.dom_moc', ev: [{name: L('Auto', 'Car'), soc: 'sensor.auto_bateria', power: 'sensor.auto_ladowanie_moc', range: 'sensor.auto_zasieg', charging: 'binary_sensor.auto_laduje'}], el_today: 'sensor.prad_dzis', gas_today_kwh: 'sensor.gaz_dzis', gas_today_m3: 'sensor.gaz_m3', water_yday: 'sensor.woda_wczoraj',
     devices: [{name: L('Pralka', 'Washer'), today: 'sensor.pralka_energia', power: 'sensor.pralka_moc'}, {name: L('Lodówka', 'Fridge'), today: 'sensor.lodowka_energia'}]},

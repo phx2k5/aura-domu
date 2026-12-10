@@ -1373,6 +1373,8 @@
     "do {t}": "indtil {t}",
     "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Efter dette tidspunkt viser Aura den næste tømning i stedet for dagens.",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}“ ligner en lampe. Vis som lys?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Vises nu som lys. Du kan ændre det under „Tilpas“."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Vises nu som lys. Du kan ændre det under „Tilpas“.",
+    "Kafelki w zakładce Ogrzewanie": "Felter på fanen Opvarmning",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Slå de felter fra, du ikke har brug for. Gemmes på din HA-konto."
   }
 }

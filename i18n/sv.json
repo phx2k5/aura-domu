@@ -1373,7 +1373,9 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Endast för administratörer. Ett tryck öppnar Inställningar → Uppdateringar.",
     "Aktualizacje": "Uppdateringar",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "”{n}” ser ut som en lampa. Visa som lampa?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Visas nu som lampa. Du kan ändra det under ”Anpassa”."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Visas nu som lampa. Du kan ändra det under ”Anpassa”.",
+    "Kafelki w zakładce Ogrzewanie": "Rutor på fliken Uppvärmning",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Stäng av rutor du inte behöver. Sparas i ditt HA-konto."
   },
   "countries": {
     "Australia": "Australien",

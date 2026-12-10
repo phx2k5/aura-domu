@@ -1402,6 +1402,8 @@
     "do {t}": "do {t}",
     "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Po tejto hodine Aura ukáže ďalší odvoz namiesto dnešného.",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}“ vyzerá ako lampa. Zobraziť ako svetlo?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Zobrazené ako svetlo. Zmeníte to v „Prispôsobiť“."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Zobrazené ako svetlo. Zmeníte to v „Prispôsobiť“.",
+    "Kafelki w zakładce Ogrzewanie": "Dlaždice na karte Kúrenie",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Vypnite dlaždice, ktoré nepotrebujete. Uložené vo vašom účte HA."
   }
 }

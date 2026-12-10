@@ -1373,6 +1373,8 @@
     "do {t}": "jusqu’à {t}",
     "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Après cette heure, Aura affiche la prochaine collecte au lieu de celle du jour.",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "« {n} » ressemble à une lampe. L’afficher comme lumière ?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Affiché comme lumière. Modifiable dans « Personnaliser »."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Affiché comme lumière. Modifiable dans « Personnaliser ».",
+    "Kafelki w zakładce Ogrzewanie": "Tuiles de l’onglet Chauffage",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Désactivez les tuiles dont vous n’avez pas besoin. Enregistré dans votre compte HA."
   }
 }

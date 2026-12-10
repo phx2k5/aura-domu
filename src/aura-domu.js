@@ -991,7 +991,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .heat-foot{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:17px;margin-top:17px}
 .heat-foot .tile{min-height:130px;justify-content:flex-start}
 .heat-foot.no-gas{grid-template-columns:1.6fr 1fr}.heat-foot.rooms-foot{grid-template-columns:1fr 1.6fr}.heat-foot.rooms-foot.no-gas{grid-template-columns:1fr}
-.heat-foot.rooms-foot{grid-template-columns:1fr 1.6fr 1.2fr}.heat-foot.rooms-foot.no-gas{grid-template-columns:1.6fr 1.2fr}.plan-tile .card-body{gap:6px}.plan-tile .mini{align-self:flex-start;margin-top:6px}.heat-plan{margin-top:17px}.heat-plan .tile{min-height:0}.heat-plan .card-body{gap:6px}.heat-plan .mini{align-self:flex-start;margin-top:6px}.hp-form{display:grid;gap:12px;margin:8px 0 4px}.hp-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hp-rooms{display:grid;gap:10px}.hp-room{padding:10px 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm)}.hp-room > small{color:var(--muted);font-size:12px}.hp-room .ac-row b{color:var(--ink)}
+.heat-foot.custom{grid-template-columns:var(--foot)}.heat-foot.rooms-foot{grid-template-columns:1fr 1.6fr 1.2fr}.heat-foot.rooms-foot.no-gas{grid-template-columns:1.6fr 1.2fr}.plan-tile .card-body{gap:6px}.plan-tile .mini{align-self:flex-start;margin-top:6px}.heat-plan{margin-top:17px}.heat-plan .tile{min-height:0}.heat-plan .card-body{gap:6px}.heat-plan .mini{align-self:flex-start;margin-top:6px}.hp-form{display:grid;gap:12px;margin:8px 0 4px}.hp-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hp-rooms{display:grid;gap:10px}.hp-room{padding:10px 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm)}.hp-room > small{color:var(--muted);font-size:12px}.hp-room .ac-row b{color:var(--ink)}
 .tile.heat-link{flex-direction:row;align-items:center;gap:12px;width:100%;min-height:0;margin-top:15px;padding:14px 18px;color:var(--ink);text-align:left;font-size:13.5px}.tile.heat-link svg{width:20px;height:20px;color:var(--hot);flex:none}.heat-link span:first-of-type{flex:1}.heat-link-go{color:var(--muted);font-size:18px}
 .preset.arm{outline:2px dashed var(--accent);outline-offset:2px}.person-ava{overflow:hidden;font-weight:600;font-size:14px;color:var(--accent)}.person-ava img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.entity[data-away=true] .person-ava{opacity:.55;filter:grayscale(1)}.rooms-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}.floor-sum{font-size:12px;color:var(--muted);font-weight:450}.tile.ac-tile{grid-column:span 2}.ac-panel{display:grid;gap:12px;width:100%;margin-top:4px}.ac-modes{display:flex;flex-wrap:wrap;gap:8px}.ac-modes .preset{padding:8px 12px;font-size:12.5px}.ac-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}.ac-step{display:flex;align-items:center;gap:8px}.ac-step b{min-width:104px;text-align:center;color:var(--ink);font-weight:550}.ac-step .round{width:32px;height:32px}.ac-presets{display:flex;flex-wrap:wrap;gap:6px}.ac-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}.overview[data-n='5'],.overview[data-n='6']{grid-template-columns:repeat(3,minmax(0,1fr))}.blind-art{width:100%;max-width:220px;align-self:center;color:var(--ink)}.blind-art .shade{fill:color-mix(in srgb,var(--ink) 9%,transparent)}.blind-art .slat{stroke-opacity:.45}.blind-art .glass{fill:color-mix(in srgb,#7aa7e0 14%,transparent)}.tile.blind.moving .slat{stroke-dasharray:3 3;animation:pipe 1.2s linear infinite}.blind-ctl{display:flex;align-items:center;gap:8px;width:100%}.air{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:15px}.air-hero{justify-content:center;gap:8px}.air-hero .label{white-space:nowrap}.air-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--aq);box-shadow:0 0 0 5px color-mix(in srgb,var(--aq) 18%,transparent);margin-right:10px;vertical-align:middle}.air-rows{display:grid;gap:10px;align-content:center}.air-row{display:grid;grid-template-columns:64px 1fr 92px;align-items:center;gap:12px;font-size:12.5px}.air-row b{font-weight:550}.air-row small{color:var(--muted);text-align:right}.pollen .air-row{grid-template-columns:96px 1fr 132px}.air.solo{grid-template-columns:1fr}.pollen-hint{margin:0;font-size:13px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}.air-bar{height:6px;border-radius:6px;background:var(--low);box-shadow:var(--sunken-sm);overflow:hidden}.air-bar i{display:block;height:100%;border-radius:inherit;background:var(--aq)}@media(max-width:700px){.air{grid-template-columns:1fr}}.blind-art .slat.unsure{stroke-dasharray:4 4}.tile.blind.off .blind-art{opacity:.4}.cover-pos{flex:1;min-width:0;height:36px;margin:0;padding:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;touch-action:pan-y;--fill:calc(var(--pos,50) * 1%)}
 .cover-pos::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--hot) var(--fill),transparent var(--fill)),var(--low);box-shadow:var(--sunken-sm)}
@@ -1002,7 +1002,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .blind-ctl.has-slider{flex-wrap:wrap;justify-content:space-around;row-gap:12px}.blind-ctl.has-slider .cover-pos{flex:1 1 100%;width:100%}
 .blind-presets{display:flex;flex-wrap:wrap;gap:6px;width:100%}.blind-presets .mini{flex:1 1 0;justify-content:center;min-width:0;padding-inline:6px}.blind-presets .mini.on{color:var(--accent)}
 .cover-pos:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:14px}@media(max-width:950px){.overview[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.ac-tile{grid-column:1 / -1}}@media(min-width:760px){.aura[data-nav=side]{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:26px;padding-left:14px;padding-right:26px;padding-top:14px}.aura[data-nav=side]>*{grid-column:2;min-width:0;width:100%;max-width:1192px;justify-self:center}.aura[data-nav=side]>.top{grid-column:1;grid-row:1 / span 40;position:sticky;top:calc(var(--header-height,0px) / var(--aura-zoom,1) + 14px);align-self:start;justify-self:stretch;max-width:none;box-sizing:border-box;height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 28px);min-height:0;margin:0;padding:14px 0 10px;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:10px;border-radius:30px;background:var(--low);box-shadow:var(--sunken-sm)}.aura[data-nav=side] .brand{justify-content:center;flex:none}.aura[data-nav=side] #brand{display:none}.aura[data-nav=side] .nav{flex:1 1 auto;width:100%;flex-direction:column;align-items:center;gap:2px;padding:4px 0;background:none;box-shadow:none;border-radius:0;overflow-x:hidden;overflow-y:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}.aura[data-nav=side] .nav button{display:grid;justify-items:center;gap:3px;width:62px;min-height:0;padding:7px 2px 6px;border-radius:18px;font-size:10px;line-height:1.1;white-space:normal;text-align:center}.aura[data-nav=side] .nav-ico{display:block;line-height:0}.aura[data-nav=side] .nav-ico svg{width:20px;height:20px}.aura[data-nav=side] .nav [aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent;color:var(--accent)}.aura[data-nav=side] .top-right{flex-direction:column;gap:8px;flex:none}.aura[data-nav=side] .connection{display:inline-flex;font-size:0;gap:0}}@media(min-width:760px) and (max-height:860px){.aura[data-nav=side] .nav{gap:0}.aura[data-nav=side] .nav button{padding:5px 2px 4px;gap:2px;font-size:9.5px}.aura[data-nav=side] .nav-ico svg{width:19px;height:19px}.aura[data-nav=side]>.top{gap:6px;padding:10px 0 8px}}
-@media(max-width:950px){.heat-grid,.heat-foot,.heat-foot.no-gas,.heat-foot.rooms-foot,.heat-foot.rooms-foot.no-gas{grid-template-columns:1fr}}
+@media(max-width:950px){.heat-grid,.heat-foot,.heat-foot.no-gas,.heat-foot.rooms-foot,.heat-foot.rooms-foot.no-gas,.heat-foot.custom{grid-template-columns:1fr}}
 @media(max-width:600px){.heat-rooms{grid-template-columns:1fr}}
 
 /* ---------- wejście do pokoju: kafelki wyrastają z wklęsłego kółka ---------- */
@@ -1359,7 +1359,7 @@ const EN = {
   'Eco: {s} oszczędnie, pozostałe pokoje {b}°.':'Eco: {s} economy, other rooms {b}°.','Boost: wszystkie pokoje +{b}° od obecnej zadanej, bez automatycznego powrotu.':'Boost: all rooms +{b}° above their current target, no automatic return.',
   '{m} ustawiony':'{m} set','Termostat nie przyjął zmiany.':'The thermostat rejected the change.','Termostat':'Thermostat','Wyłączone':'Off','instalacja na żywo':'live system','Kocioł':'Boiler','Czuwa':'Standby','Żądanie ciepła':'Heat demand','TAK – grzeje':'YES – heating','Nie – czuwa':'No – standby',
   'Aktywne obiegi':'Active circuits','Pompa obiegowa':'Circulation pump','pracuje':'running','stop':'stopped','grzejnik':'radiator','Podłogówka':'Floor heating','włączona':'on','wył.':'off','Dodaj pokoje w „heating_page → rooms”.':'Add rooms under “heating_page → rooms”.',
-  'koszt':'cost','Tryb ogrzewania':'Heating mode','Praca kotła dziś':'Boiler runtime today','według kotła':'from the boiler',
+  'koszt':'cost','Tryb ogrzewania':'Heating mode','Kafelki w zakładce Ogrzewanie':'Tiles on the Heating tab','Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.':'Turn off the tiles you do not need. Saved in your HA account.','Praca kotła dziś':'Boiler runtime today','według kotła':'from the boiler',
   'według żądań termostatu':'from thermostat demand','pokoje proszą o ciepło':'rooms calling for heat','Pokoje proszą o ciepło':'Rooms calling for heat','stan wg: {s}':'status from: {s}','Tryb systemu':'System mode','czuwa':'standby',
   'Harmonogram':'Schedule','Oszczędnie':'Save','Dogrzej':'Heat up','Harmonogram: termostaty wracają do swoich harmonogramów.':'Schedule: the thermostats return to their own schedules.','Ciepło: wszystkie pokoje {b}°.':'Warm: all rooms {b}°.','Oszczędnie: wszystkie pokoje {b}°.':'Save: all rooms {b}°.','Dogrzej: wszystkie pokoje o {b}° cieplej niż teraz, bez automatycznego powrotu.':'Heat up: every room {b}° warmer than now, no automatic return.','Za chwilę wszystkie pokoje dostaną {t}°.':'All rooms get {t}° in a moment.','Przyciski ustawiają od razu wszystkie pokoje. Plus i minus zmieniają temperaturę we wszystkich pokojach naraz.':'The buttons set every room at once. Plus and minus change the temperature in all rooms together.','Wszystkie pokoje: {t}°':'All rooms: {t}°',
   'Aura plan ogrzewania':'Aura heating plan','Utworzone w Aura domu (Ogrzewanie → Plan ogrzewania). Zmieniaj tam, tu zmiany zostaną nadpisane.':'Created by Aura domu (Heating → Heating plan). Change it there; edits here will be overwritten.','Godziny „od” i „do” muszą się różnić.':'The two times must be different.','Plan ogrzewania zapisany':'Heating plan saved','Nie udało się zapisać planu w Home Assistant.':'Could not save the plan in Home Assistant.','Plan ogrzewania usunięty':'Heating plan deleted','Plan ogrzewania':'Heating plan','Ustaw plan':'Set up a plan','Brak planu':'No plan','Np. w nocy oszczędnie, rano znów ciepło. Przełącza Home Assistant, także gdy panel jest zamknięty.':'For example save at night and warm again in the morning. Home Assistant switches, even when the dashboard is closed.','Ustawić może tylko administrator HA.':'Only an HA administrator can set it up.','{a}: Ciepło {w}°, poza tym Oszczędnie {s}°':'{a}: Warm {w}°, otherwise Save {s}°','Ustawiony na innym koncie HA':'Set up in another HA account','Wstrzymany':'Paused','Teraz Ciepło · od {t} Oszczędnie':'Now Warm · Save from {t}','Teraz Ciepło':'Now Warm','Teraz Oszczędnie · od {t} Ciepło':'Now Save · Warm from {t}','Teraz Oszczędnie':'Now Save','Zmień plan':'Change plan','Aura zapisze w Home Assistant pomocnika „Harmonogram” i automatyzację „Aura plan ogrzewania”. Przełączają termostaty także przy zamkniętym panelu. Ręczna zmiana na termostacie obowiązuje do następnej godziny z planu.':'Aura saves a “Schedule” helper and an automation “Aura heating plan” in Home Assistant. They switch the thermostats even when the dashboard is closed. A manual change on a thermostat lasts until the next time in the plan.','Usuń plan':'Delete plan','Wstrzymaj plan':'Pause plan','Włącz plan':'Turn plan on','Nie udało się przełączyć planu.':'Could not switch the plan.','Ciepło od':'Warm from','Oszczędnie od':'Save from',
@@ -1734,6 +1734,7 @@ const PREF_CLEAN = {
     : id === 'notice_seen' ? (Array.isArray(v) && v.length <= 40 && v.every(x=>typeof x === 'string' && x.length <= 200) ? v : undefined)
     : id === 'bin_kinds' ? cleanBinKinds(v)
     : id === 'bins_today_until' ? (v === 'all' || typeof v === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined)
+    : id === 'heat_hide' ? (Array.isArray(v) && v.every(x=>HEAT_TILES.includes(x)) ? [...new Set(v)] : undefined)
     : id === 'tab_names' ? (isObj(v) && Object.entries(v).every(([k,n])=>Object.hasOwn(tabNames,k) && typeof n === 'string' && n.trim() && n.length <= 24) ? v : undefined)
     : prim(v) ? v : undefined,
 };
@@ -1956,6 +1957,7 @@ const heroSizes = {large:['Duży','sun'], small:['Mały','more'], hidden:['Ukryt
 
 // #37: przyciski pozycji na kafelku rolety; domyślnie 25/50/75, w ustawieniach rolety własny wybór (pusty = bez przycisków)
 const COVER_PRESETS = [25,50,75], COVER_PRESET_OPTIONS = [10,20,25,30,40,50,60,70,75,80,90];
+const HEAT_TILES = ['modes','runtime','plan'];
 const tabNames = {rooms:'Pokoje',climate:'Domowy komfort',heating:'Ogrzewanie',covers:'Rolety',media:'Multimedia',weather:'Pogoda',calendar:'Kalendarz',energy:'Energia',security:'Ochrona',persons:'Osoby',bins:'Kosze',f1:'F1',football:'Piłka nożna'};
 /* F1: encje integracji F1 Sensor (jak w Home Pulse); nadpisywane przez `f1: {...}` w konfiguracji karty */
 const F1_DEF = {next:'sensor.f1_next_race',drivers:'sensor.f1_driver_standings',teams:'sensor.f1_constructor_standings',last:'sensor.f1_last_race_results',
@@ -8885,15 +8887,43 @@ class AuraDomu extends HTMLElement {
     const modes = this.heatModes().map(([k,n,g])=>`<button class="preset" data-act="heat-mode" data-mode="${k}" aria-pressed="${cur === k}" ${this.pending.has(`heat:${k}`) ? 'disabled' : ''}>${icon(g)}${T(n)}</button>`).join('');
     const note = this.heatDone || cur ? this.heatPlan(this.heatDone || cur)[0] : '';
     const m = this.heatRunMs != null ? Math.round(this.heatRunMs / 60000) : null;
-    const foot = `<div class="heat-foot${gasTile ? '' : ' no-gas'}">
-      ${gasTile ? `<article class="tile"><span class="label">${icon('fire')}${T('Gaz dziś')}</span><div class="card-body"><span class="big-value">${escapeHTML(gasKwh ? this.stateText(gasKwh) : gasStats)}</span>${gasCost ? `<small>${T('koszt')} ${escapeHTML(money(gasCost))}</small>` : ''}</div></article>` : ''}
-      <article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div><p class="note-line">${escapeHTML(note)}</p></div></article>
-      <article class="tile"><span class="label">${icon('clock')}${T('Praca kotła dziś')}</span><div class="card-body"><span class="big-value">${m == null ? '—' : `${Math.floor(m / 60)} h ${m % 60} min`}</span><small>${T(p.boiler && this.row(p.boiler) ? 'według kotła' : 'według żądań termostatu')}</small></div></article></div>`;
+    const hide = this.heatHidden();
+    const foot = this.heatFoot(`heat-foot${gasTile ? '' : ' no-gas'}`,[
+      [gasTile ? `<article class="tile"><span class="label">${icon('fire')}${T('Gaz dziś')}</span><div class="card-body"><span class="big-value">${escapeHTML(gasKwh ? this.stateText(gasKwh) : gasStats)}</span>${gasCost ? `<small>${T('koszt')} ${escapeHTML(money(gasCost))}</small>` : ''}</div></article>` : '','1fr'],
+      [hide.has('modes') ? '' : `<article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div><p class="note-line">${escapeHTML(note)}</p></div></article>`,'1.6fr'],
+      [hide.has('runtime') ? '' : `<article class="tile"><span class="label">${icon('clock')}${T('Praca kotła dziś')}</span><div class="card-body"><span class="big-value">${m == null ? '—' : `${Math.floor(m / 60)} h ${m % 60} min`}</span><small>${T(p.boiler && this.row(p.boiler) ? 'według kotła' : 'według żądań termostatu')}</small></div></article>`,'1fr']
+    ],hide.size > 0);
     const top = `<div class="heat-top">${chip('weather',`${T('Na zewnątrz')} ${out != null && Number.isFinite(out) ? format(out,unit) : '—'}`)}${chip('thermo',`${T('Tryb systemu')}: ${mode}`)}${chip('fire',`${T('Kocioł')}: ${T(unk ? 'brak odczytu' : on ? 'grzeje' : 'czuwa')}`)}</div>`;
     const ex = this.heatClimateExtras();
-    this.setHTML('#heating-body',`${top.replace(/<\/div>$/,`${ex.btn}</div>`)}<div class="heat-grid">${boiler}<div class="heat-rooms">${roomTiles}</div></div>${foot}${this.hpTile()}${ex.rooms}`);
+    this.setHTML('#heating-body',`${top.replace(/<\/div>$/,`${ex.btn}</div>`)}<div class="heat-grid">${boiler}<div class="heat-rooms">${roomTiles}</div></div>${foot}${hide.has('plan') ? (this.hpSync(), '') : this.hpTile()}${ex.rooms}`);
   }
 
+  // kafelki zakładki Ogrzewanie, które można wyłączyć: tryby, czas pracy kotła, plan. Domyślnie wszystkie widoczne.
+  // Wybór z Ustawień (konto HA, `ui.heat_hide`) ma pierwszeństwo przed YAML `heating_page.hide_tiles: [modes, runtime, plan]`
+  heatHidden() {
+    const u = this.uiPrefs().heat_hide, y = this.heatCfg()?.hide_tiles ?? this.config?.heating_page?.hide_tiles;
+    const list = Array.isArray(u) ? u : Array.isArray(y) ? y : typeof y === 'string' ? y.split(/[\s,]+/) : [];
+    return new Set(list.map(k=>String(k).trim()).filter(k=>HEAT_TILES.includes(k)));
+  }
+  // dolny rząd: bez ukrytych kafelków bez zmian (jak dotąd); po ukryciu kolumny tylko dla tych, które zostały
+  heatFoot(cls,tiles,custom) {
+    const left = tiles.filter(([h])=>h);
+    if (!custom) return `<div class="${cls}">
+      ${tiles.map(([h])=>h).join('\n      ')}</div>`;
+    return left.length ? `<div class="heat-foot custom" style="--foot:${left.map(([,w])=>w).join(' ')}">${left.map(([h])=>h).join('')}</div>` : '';
+  }
+  heatTilesTile() {
+    if (!this.heatCfg()) return '';
+    const hide = this.heatHidden(), boiler = this.heatSystem() !== 'rooms';
+    const list = [['modes','thermo','Tryb ogrzewania'],...(boiler ? [['runtime','clock','Praca kotła dziś']] : []),['plan','clock','Plan ogrzewania']];
+    const rows = list.map(([key,glyph,label])=>{
+      const on = !hide.has(key);
+      return `<div class="f1-row${on ? '' : ' done'}">${icon(glyph)}<div><b>${escapeHTML(T(label))}</b></div>
+        <button class="toggle" data-act="heat-tile" data-val="${key}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj kartę: {n}' : 'Pokaż kartę: {n}',{n:T(label)}))}">${icon('power')}</button></div>`;
+    }).join('');
+    return `<article class="tile wide-tile" id="heat-tiles"><span class="label">${icon('fire')}${T('Kafelki w zakładce Ogrzewanie')}</span><div class="card-body">
+      <p class="note-line">${T('Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${rows}</div></div></article>`;
+  }
   // tryby Komfort / Eco / Boost dla wszystkich pokoi (zakładka Ogrzewanie bez kotła)
   heatModesTile() {
     const mk = this.heatCurrent(), rooms = this.heatSystem() === 'rooms', M = this.heatModesCfg();
@@ -8978,9 +9008,13 @@ class AuraDomu extends HTMLElement {
     const gasKwh = this.row(p.gas_kwh || this.config?.energy_page?.gas_today_kwh), gasCost = this.row(p.gas_cost || this.config?.energy_page?.gas_cost);
     // ten sam układ co z kotłem, bez czasu pracy kotła: w mieszkaniu „jak długo grzał któryś pokój” nic nie mówi
     // (brak kosztu kotła), więc dół to gaz (gdy jest licznik) i tryby
-    const foot = `<div class="heat-foot rooms-foot${gasKwh ? '' : ' no-gas'}">
-      ${gasKwh ? `<article class="tile"><span class="label">${icon('fire')}${T('Gaz dziś')}</span><div class="card-body"><span class="big-value">${escapeHTML(this.stateText(gasKwh))}</span>${gasCost ? `<small>${T('koszt')} ${escapeHTML(money(gasCost))}</small>` : ''}</div></article>` : ''}
-      ${this.heatModesTile()}${this.hpTile(true)}</div>`;
+    const hide = this.heatHidden();
+    if (hide.has('plan')) this.hpSync();
+    const foot = this.heatFoot(`heat-foot rooms-foot${gasKwh ? '' : ' no-gas'}`,[
+      [gasKwh ? `<article class="tile"><span class="label">${icon('fire')}${T('Gaz dziś')}</span><div class="card-body"><span class="big-value">${escapeHTML(this.stateText(gasKwh))}</span>${gasCost ? `<small>${T('koszt')} ${escapeHTML(money(gasCost))}</small>` : ''}</div></article>` : '','1fr'],
+      [hide.has('modes') ? '' : this.heatModesTile(),'1.6fr'],
+      [hide.has('plan') ? '' : this.hpTile(true),'1.2fr']
+    ],hide.size > 0);
     const top = `<div class="heat-top">${chip('weather',`${T('Na zewnątrz')} ${out != null && Number.isFinite(out) ? format(out,unit) : '—'}`)}${mk ? chip('thermo',`${T('Tryb ogrzewania')}: ${modeName}`) : ''}</div>`;
     const ex = this.heatClimateExtras();
     this.setHTML('#heating-body',`${top.replace(/<\/div>$/,`${ex.btn}</div>`)}<div class="heat-grid">${summary}<div class="heat-rooms">${roomTiles}</div></div>${foot}${ex.rooms}`);
@@ -9175,7 +9209,7 @@ class AuraDomu extends HTMLElement {
         ${jump('screen','Ten ekran','sun')}${jump('home','Karty na Domu','home')}${jump('tabs','Zakładki w menu','rooms')}${jump('devices','Urządzenia w Aura','device')}
       </nav>
       <div class="settings-top${calendarTile ? '' : ' solo'}">${section('screen',screen)}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>
-      ${section('home',homeTile + homeData + noticeTile)}${section('tabs',tabs)}${this.sportTile()}${roomTile}${this.houseTempTile()}${this.homeTypeTile()}${this.setupTile()}${energyTile}${this.pvForecastSettings()}${aura}${section('devices',devs)}${gen}
+      ${section('home',homeTile + homeData + noticeTile)}${section('tabs',tabs)}${this.sportTile()}${roomTile}${this.houseTempTile()}${this.homeTypeTile()}${this.heatTilesTile()}${this.setupTile()}${energyTile}${this.pvForecastSettings()}${aura}${section('devices',devs)}${gen}
       <div class="settings-bottom">${dash}${ha}</div>
     </div>`);
     if (typed != null && this.$('.prefs-in') && !this.$('.prefs-in').value) this.$('.prefs-in').value = typed;
@@ -9741,6 +9775,11 @@ class AuraDomu extends HTMLElement {
     if (act === 'setup-ac' && this.setupDraft) { this.setupDraft.ac = button.dataset.val === '1'; this.queue(); }
     if (act === 'setup-save' && this.setupDraft) this.setupApply(this.setupDraft);
     if (act === 'setup-again') { this.setupSkip = false; this.setupDraft = null; this.setPrefs(q=>{ q.ui.setup_done = false; }); this.navigate('home'); }
+    if (act === 'heat-tile' && HEAT_TILES.includes(button.dataset.val)) {
+      const k = button.dataset.val, list = [...this.heatHidden()], next = list.includes(k) ? list.filter(x=>x !== k) : [...list,k];
+      const yaml = this.heatCfg()?.hide_tiles ?? this.config?.heating_page?.hide_tiles;
+      this.setPrefs(p=>{ if (next.length || yaml != null) p.ui.heat_hide = next; else delete p.ui.heat_hide; });
+    }
     if (act === 'home-type' && ['auto','house','apartment'].includes(button.dataset.mode)) this.setPrefs(p=>{ if (button.dataset.mode === 'auto') delete p.rooms['@home']; else p.rooms['@home'] = {type:button.dataset.mode}; });
     if (act === 'clim-mode' && ['thermostat','room','all','selected'].includes(button.dataset.mode)) this.setPrefs(p=>{ const o = {...(isObj(p.rooms['@climate']) ? p.rooms['@climate'] : {})}; if (button.dataset.mode === 'thermostat') delete o.mode; else o.mode = button.dataset.mode; if (Object.keys(o).length) p.rooms['@climate'] = o; else delete p.rooms['@climate']; });
     if (act === 'clim-room' && button.dataset.val) this.setPrefs(p=>{ p.rooms['@climate'] = {...(isObj(p.rooms['@climate']) ? p.rooms['@climate'] : {}),mode:'room',room:button.dataset.val.slice(0,64)}; });

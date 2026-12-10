@@ -763,6 +763,8 @@
     "Dodaj pokoje w „heating_page → rooms”.": "Add rooms under “heating_page → rooms”.",
     "koszt": "cost",
     "Tryb ogrzewania": "Heating mode",
+    "Kafelki w zakładce Ogrzewanie": "Tiles on the Heating tab",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Turn off the tiles you do not need. Saved in your HA account.",
     "Praca kotła dziś": "Boiler runtime today",
     "według kotła": "from the boiler",
     "według żądań termostatu": "from thermostat demand",

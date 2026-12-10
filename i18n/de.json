@@ -1399,6 +1399,8 @@
     "do {t}": "bis {t}",
     "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Ab dieser Uhrzeit zeigt Aura die nächste Abholung statt der heutigen.",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}“ sieht nach einer Lampe aus. Als Licht anzeigen?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Wird jetzt als Licht angezeigt. Ändern kannst du das unter „Anpassen“."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Wird jetzt als Licht angezeigt. Ändern kannst du das unter „Anpassen“.",
+    "Kafelki w zakładce Ogrzewanie": "Kacheln im Reiter Heizung",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Schalte Kacheln aus, die du nicht brauchst. Gespeichert in deinem HA-Konto."
   }
 }

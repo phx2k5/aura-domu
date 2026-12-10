@@ -1401,6 +1401,8 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "สำหรับผู้ดูแลระบบเท่านั้น แตะเพื่อเปิด การตั้งค่า → อัปเดต",
     "Aktualizacje": "อัปเดต",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "“{n}” ดูเหมือนโคมไฟ แสดงเป็นไฟไหม?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "แสดงเป็นไฟแล้ว เปลี่ยนได้ใน “ปรับแต่ง”"
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "แสดงเป็นไฟแล้ว เปลี่ยนได้ใน “ปรับแต่ง”",
+    "Kafelki w zakładce Ogrzewanie": "ไทล์ในแท็บระบบทำความร้อน",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "ปิดไทล์ที่คุณไม่ต้องการ บันทึกในบัญชี HA ของคุณ"
   }
 }

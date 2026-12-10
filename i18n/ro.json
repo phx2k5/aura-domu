@@ -1400,7 +1400,9 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Doar pentru administratori. Atingerea deschide Setări → Actualizări.",
     "Aktualizacje": "Actualizări",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}” pare o lampă. Afișezi ca lumină?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Afișat ca lumină. Poți schimba asta în „Personalizează”."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Afișat ca lumină. Poți schimba asta în „Personalizează”.",
+    "Kafelki w zakładce Ogrzewanie": "Plăci în fila Încălzire",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Dezactivați plăcile de care nu aveți nevoie. Salvat în contul dvs. HA."
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

@@ -1373,6 +1373,8 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Μόνο για διαχειριστές. Το πάτημα ανοίγει Ρυθμίσεις → Ενημερώσεις.",
     "Aktualizacje": "Ενημερώσεις",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "Το «{n}» μοιάζει με λάμπα. Να εμφανίζεται ως φως;",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Εμφανίζεται ως φως. Μπορείτε να το αλλάξετε στο «Προσαρμογή»."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Εμφανίζεται ως φως. Μπορείτε να το αλλάξετε στο «Προσαρμογή».",
+    "Kafelki w zakładce Ogrzewanie": "Πλακίδια στην καρτέλα Θέρμανση",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Απενεργοποιήστε τα πλακίδια που δεν χρειάζεστε. Αποθηκεύεται στον λογαριασμό σας HA."
   }
 }

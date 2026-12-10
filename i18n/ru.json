@@ -1373,6 +1373,8 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Только для администраторов. Нажатие открывает Настройки → Обновления.",
     "Aktualizacje": "Обновления",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "«{n}» похоже на лампу. Показывать как свет?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Показывается как свет. Изменить можно в «Настроить»."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Показывается как свет. Изменить можно в «Настроить».",
+    "Kafelki w zakładce Ogrzewanie": "Плитки на вкладке «Отопление»",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Отключите плитки, которые вам не нужны. Сохраняется в вашей учётной записи HA."
   }
 }

@@ -1373,6 +1373,8 @@
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Só para administradores. Tocar abre Definições → Atualizações.",
     "Aktualizacje": "Atualizações",
     "„{n}” wygląda na lampę. Pokazać jako światło?": "“{n}” parece um candeeiro. Mostrar como luz?",
-    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Mostrado como luz. Pode alterar em “Personalizar”."
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Mostrado como luz. Pode alterar em “Personalizar”.",
+    "Kafelki w zakładce Ogrzewanie": "Blocos no separador Aquecimento",
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Desative os blocos de que não precisa. Guardado na sua conta HA."
   }
 }
