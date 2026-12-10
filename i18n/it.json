@@ -1396,6 +1396,10 @@
     "Koniec programu: do zamknięcia": "Fine programma: fino alla chiusura",
     "Bez tego komunikat znika po 12 godz.": "Altrimenti l’avviso scompare dopo 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Solo per amministratori. Toccando si apre Impostazioni → Aggiornamenti.",
-    "Aktualizacje": "Aggiornamenti"
+    "Aktualizacje": "Aggiornamenti",
+    "Dzisiejszy odbiór": "Raccolta di oggi",
+    "Cały dzień": "Tutto il giorno",
+    "do {t}": "fino alle {t}",
+    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Dopo quest’ora Aura mostra la prossima raccolta invece di quella di oggi."
   }
 }

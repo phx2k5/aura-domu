@@ -1367,6 +1367,10 @@
     "Koniec programu: do zamknięcia": "Program færdigt: indtil det lukkes",
     "Bez tego komunikat znika po 12 godz.": "Ellers forsvinder beskeden efter 12 t.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Kun for administratorer. Tryk åbner Indstillinger → Opdateringer.",
-    "Aktualizacje": "Opdateringer"
+    "Aktualizacje": "Opdateringer",
+    "Dzisiejszy odbiór": "Dagens tømning",
+    "Cały dzień": "Hele dagen",
+    "do {t}": "indtil {t}",
+    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Efter dette tidspunkt viser Aura den næste tømning i stedet for dagens."
   }
 }

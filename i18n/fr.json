@@ -1367,6 +1367,10 @@
     "Koniec programu: do zamknięcia": "Fin de programme : jusqu’à fermeture",
     "Bez tego komunikat znika po 12 godz.": "Sinon l’alerte disparaît après 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Réservé aux administrateurs. Un appui ouvre Paramètres → Mises à jour.",
-    "Aktualizacje": "Mises à jour"
+    "Aktualizacje": "Mises à jour",
+    "Dzisiejszy odbiór": "Collecte du jour",
+    "Cały dzień": "Toute la journée",
+    "do {t}": "jusqu’à {t}",
+    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Après cette heure, Aura affiche la prochaine collecte au lieu de celle du jour."
   }
 }

@@ -1395,6 +1395,10 @@
     "Koniec programu: do zamknięcia": "Konec programu: do zavření",
     "Bez tego komunikat znika po 12 godz.": "Jinak upozornění zmizí po 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Jen pro správce. Klepnutí otevře Nastavení → Aktualizace.",
-    "Aktualizacje": "Aktualizace"
+    "Aktualizacje": "Aktualizace",
+    "Dzisiejszy odbiór": "Dnešní svoz",
+    "Cały dzień": "Celý den",
+    "do {t}": "do {t}",
+    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Po této hodině Aura ukáže další svoz místo dnešního."
   }
 }
