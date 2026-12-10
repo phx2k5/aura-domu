@@ -1358,6 +1358,26 @@
     "Z integracji {n}": "Aus der Integration {n}",
     "Prognoza PV": "PV-Prognose",
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Erwarteter Solarertrag für heute und morgen, im Energie-Reiter. Andere Sensoren legst du in YAML fest: energy_page.forecast.",
-    "Pokaż prognozę PV": "PV-Prognose anzeigen"
+    "Pokaż prognozę PV": "PV-Prognose anzeigen",
+    "Rodzaje odpadów": "Müllarten",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Name, Farbe und Symbol für jede Art aus dem Kalender. Leeres Feld: Name aus dem Kalender.",
+    "Kolor": "Farbe",
+    "Nazwa": "Name",
+    "Przywróć: {n}": "Zurücksetzen: {n}",
+    "oliwkowy": "oliv",
+    "turkusowy": "türkis",
+    "pomarańczowy": "orange",
+    "Kosz": "Tonne",
+    "Worek": "Sack",
+    "Liść": "Blatt",
+    "Kartka": "Papier",
+    "Butelka": "Flasche",
+    "Choinka": "Weihnachtsbaum",
+    "Meble": "Möbel",
+    "Elektronika": "Elektronik",
+    "choinki": "Weihnachtsbäume",
+    "odpady wielkogabarytowe": "Sperrmüll",
+    "elektroodpady": "Elektroschrott",
+    "odpady niebezpieczne": "Schadstoffe"
   }
 }

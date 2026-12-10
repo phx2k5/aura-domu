@@ -1340,6 +1340,26 @@
     "Ważność: {n}": "Importance: {n}",
     "od {n} godz.": "for {n} h",
     "Usuń komunikat: {n}": "Dismiss notification: {n}",
-    "Nie udało się usunąć komunikatu.": "Could not dismiss the notification."
+    "Nie udało się usunąć komunikatu.": "Could not dismiss the notification.",
+    "Rodzaje odpadów": "Waste types",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Name, colour and icon for each type in the calendar. Empty field: name from the calendar.",
+    "Kolor": "Colour",
+    "Nazwa": "Name",
+    "Przywróć: {n}": "Reset: {n}",
+    "oliwkowy": "olive",
+    "turkusowy": "teal",
+    "pomarańczowy": "orange",
+    "Kosz": "Bin",
+    "Worek": "Bag",
+    "Liść": "Leaf",
+    "Kartka": "Paper",
+    "Butelka": "Bottle",
+    "Choinka": "Christmas tree",
+    "Meble": "Furniture",
+    "Elektronika": "Electronics",
+    "choinki": "Christmas trees",
+    "odpady wielkogabarytowe": "bulky waste",
+    "elektroodpady": "electronics",
+    "odpady niebezpieczne": "hazardous waste"
   }
 }

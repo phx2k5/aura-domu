@@ -1360,6 +1360,26 @@
     "Z integracji {n}": "จากการเชื่อมต่อ {n}",
     "Prognoza PV": "พยากรณ์โซลาร์",
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "ผลผลิตโซลาร์ที่คาดไว้สำหรับวันนี้และพรุ่งนี้ ในแท็บพลังงาน เซ็นเซอร์อื่นตั้งค่าใน YAML: energy_page.forecast",
-    "Pokaż prognozę PV": "แสดงพยากรณ์โซลาร์"
+    "Pokaż prognozę PV": "แสดงพยากรณ์โซลาร์",
+    "Rodzaje odpadów": "ประเภทขยะ",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "ชื่อ สี และไอคอนของแต่ละประเภทจากปฏิทิน ช่องว่าง: ใช้ชื่อจากปฏิทิน",
+    "Kolor": "สี",
+    "Nazwa": "ชื่อ",
+    "Przywróć: {n}": "รีเซ็ต: {n}",
+    "oliwkowy": "เขียวมะกอก",
+    "turkusowy": "ฟ้าอมเขียว",
+    "pomarańczowy": "ส้ม",
+    "Kosz": "ถังขยะ",
+    "Worek": "ถุง",
+    "Liść": "ใบไม้",
+    "Kartka": "กระดาษ",
+    "Butelka": "ขวด",
+    "Choinka": "ต้นคริสต์มาส",
+    "Meble": "เฟอร์นิเจอร์",
+    "Elektronika": "อิเล็กทรอนิกส์",
+    "choinki": "ต้นคริสต์มาส",
+    "odpady wielkogabarytowe": "ขยะชิ้นใหญ่",
+    "elektroodpady": "ขยะอิเล็กทรอนิกส์",
+    "odpady niebezpieczne": "ขยะอันตราย"
   }
 }

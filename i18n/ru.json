@@ -1332,6 +1332,26 @@
     "Ważność: {n}": "Importance: {n}",
     "od {n} godz.": "for {n} h",
     "Usuń komunikat: {n}": "Dismiss notification: {n}",
-    "Nie udało się usunąć komunikatu.": "Could not dismiss the notification."
+    "Nie udało się usunąć komunikatu.": "Could not dismiss the notification.",
+    "Rodzaje odpadów": "Виды отходов",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Название, цвет и значок для каждого вида из календаря. Пустое поле: название из календаря.",
+    "Kolor": "Цвет",
+    "Nazwa": "Название",
+    "Przywróć: {n}": "Сбросить: {n}",
+    "oliwkowy": "оливковый",
+    "turkusowy": "бирюзовый",
+    "pomarańczowy": "оранжевый",
+    "Kosz": "Бак",
+    "Worek": "Мешок",
+    "Liść": "Лист",
+    "Kartka": "Бумага",
+    "Butelka": "Бутылка",
+    "Choinka": "Ёлка",
+    "Meble": "Мебель",
+    "Elektronika": "Электроника",
+    "choinki": "ёлки",
+    "odpady wielkogabarytowe": "крупногабаритные отходы",
+    "elektroodpady": "электроника",
+    "odpady niebezpieczne": "опасные отходы"
   }
 }

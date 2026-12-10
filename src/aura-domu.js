@@ -916,7 +916,10 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .bins-next:hover .bin-art .lid{transform:rotate(-14deg)}
 .bin-body{fill:var(--bin);fill-opacity:.85;stroke:currentColor}
 .bin-dot{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;background:var(--bin);box-shadow:inset 0 -3px 6px #0004,0 0 0 2px color-mix(in srgb,var(--bin) 35%,transparent)}
-.bin-dot svg{width:17px;height:17px;color:#fff}
+.bin-dot svg{width:17px;height:17px;color:#fff}.bin-dot ha-icon{--mdc-icon-size:17px;color:#fff;display:flex}
+.bin-kinds .f1-row{flex-wrap:wrap}.bin-kinds .f1-row > div{flex:1 1 140px}.bin-kinds .ed-input{width:100%;min-width:0}
+.bin-kinds .bin-dot{width:34px;height:34px;border:0;cursor:pointer}.bin-kinds .bin-dot svg{color:#fff}
+.bin-swatch{display:block;width:18px;height:18px;border-radius:50%;background:var(--bin);box-shadow:inset 0 -2px 4px #0004}
 .bin-dots{display:inline-flex;gap:4px}
 .overview .bin-dots{flex-wrap:wrap;max-width:100%;gap:6px}
 .bin-type{color:var(--accent);font-weight:500}
@@ -1157,7 +1160,7 @@ const glyphs = {
   power:'M12 2v9 M7 5a8 8 0 1 0 10 0', arrow:'M5 12h14m-6-6 6 6-6 6', sensor:'M3 12h4l3-7 4 14 3-7h4', device:'M4 5h16v12H4z M8 21h8m-4-4v4',
   fan:'M12 12c-6 0-8-5-4-7 3-1 5 2 4 7 4-4 9-3 8 1-1 4-5 3-8-1-1 6-5 8-7 4-1-3 2-5 7-4z', water:'M12 3c2 4 6 7 6 12a6 6 0 0 1-12 0c0-5 4-8 6-12z',
   bell:'M4 18h16l-2-4V9a6 6 0 0 0-12 0v5z M10 21h4', spark:'M12 3v4m0 10v4M3 12h4m10 0h4 M6 6l2.5 2.5m7 7L18 18M6 18l2.5-2.5m7-7L18 6',
-  tree:'M12 3 6 10h3l-5 6h16l-5-6h3z M12 16v5', sunrise:'M3 18h18 M7 18a5 5 0 0 1 10 0 M12 4v4 M5 9l2 2m12-2-2 2',
+  tree:'M12 3 6 10h3l-5 6h16l-5-6h3z M12 16v5', bag:'M9 4h6l-1.5 3c3.5 1.5 5.5 5 5.5 8.5A4.5 4.5 0 0 1 14.5 20h-5A4.5 4.5 0 0 1 5 15.5C5 12 7 8.5 10.5 7z M10.5 7h3', leaf:'M5 19C5 10 10 5 19 5c0 9-5 14-14 14z M5 19l8-8', paper:'M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5', bottle:'M10 3h4v4l2 3v11H8V10l2-3z M8 14h8', warn:'M12 4 3 20h18z M12 10v5 M12 17.5v.5', sunrise:'M3 18h18 M7 18a5 5 0 0 1 10 0 M12 4v4 M5 9l2 2m12-2-2 2',
   settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15l1.6 1.2-2 3.5-1.9-.8a7 7 0 0 1-1.6.9L15.2 22h-4l-.3-2.2a7 7 0 0 1-1.6-.9l-1.9.8-2-3.5L7 15a7 7 0 0 1 0-1.9L5.4 12l2-3.5 1.9.8a7 7 0 0 1 1.6-.9L11.2 6h4l.3 2.2a7 7 0 0 1 1.6.9l1.9-.8 2 3.5-1.6 1.2a7 7 0 0 1 0 2z',
   fire:'M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 0-3 0-5 0-7z',
   flag:'M5 21V3.5 M5 4h14v9H5 M5 4h3.5v3H5zM12 4h3.5v3H12zM8.5 7H12v3H8.5zM15.5 7H19v3h-3.5zM5 10h3.5v3H5zM12 10h3.5v3H12z', trophy:'M8 4h8v5a4 4 0 0 1-8 0z M8 6H5a3 3 0 0 0 3 4 M16 6h3a3 3 0 0 1-3 4 M12 13v4 M8 21h8 M9 17h6v4H9z',
@@ -1542,6 +1545,7 @@ const EN = {
   'Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.':'The bar above "Now" shows only what needs attention and disappears when there is nothing. Saved: your HA account.',
   'Własne komunikaty':'Own notices','Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.':'A sensor or helper from HA, for example "Mail in the box", or a template sensor with a list of notices. The notice shows while it is on or has content.',
   'od {n} min':'for {n} min','Informacja':'Info','Ostrzeżenie':'Warning','Ważne':'Important','Wybrane':'Chosen','Ważność: {n}':'Importance: {n}','od {n} godz.':'for {n} h','Usuń komunikat: {n}':'Dismiss notification: {n}','Nie udało się usunąć komunikatu.':'Could not dismiss the notification.',
+  'Rodzaje odpadów':'Waste types','Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.':'Name, colour and icon for each type in the calendar. Empty field: name from the calendar.','Kolor':'Colour','Nazwa':'Name','Przywróć: {n}':'Reset: {n}','oliwkowy':'olive','turkusowy':'teal','pomarańczowy':'orange','Kosz':'Bin','Worek':'Bag','Liść':'Leaf','Kartka':'Paper','Butelka':'Bottle','Choinka':'Christmas tree','Meble':'Furniture','Elektronika':'Electronics','Ostrzeżenie':'Warning','choinki':'Christmas trees','odpady wielkogabarytowe':'bulky waste','elektroodpady':'electronics','odpady niebezpieczne':'hazardous waste',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -1706,6 +1710,7 @@ const PREF_CLEAN = {
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
     : id === 'notice_sev' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,x])=>ENTITY_REF.test(k) && ['info','warn','alert'].includes(x)) ? v : undefined)
     : id === 'notice_seen' ? (Array.isArray(v) && v.length <= 40 && v.every(x=>typeof x === 'string' && x.length <= 200) ? v : undefined)
+    : id === 'bin_kinds' ? cleanBinKinds(v)
     : id === 'tab_names' ? (isObj(v) && Object.entries(v).every(([k,n])=>Object.hasOwn(tabNames,k) && typeof n === 'string' && n.trim() && n.length <= 24) ? v : undefined)
     : prim(v) ? v : undefined,
 };
@@ -1968,6 +1973,36 @@ const BIN_BY_NAME = [
   [/paper|card|papier|papir|papp|\bpap\b|papel|carta|karton|kartong|\bppk\b|papír|hârtie|hartie/i,'papier','#2f6fd0'],
   [/general|refuse|rubbish|residual|landfill|household|zmiesz|\brest|hausmüll|hausmuell|husholdning|hushåll|hushall|ordures|indifferenziat|secco|směs|smes|zmes|menajer/i,'odpady zmieszane','#26272b']
 ];
+/* collections that are not a regular bin (Christmas trees, bulky waste, electronics, hazardous waste): own colour and icon. Checked before BIN_BY_NAME. */
+const BIN_SPECIAL = [
+  [/weihnachtsb|tannenb|christbaum|christmas ?tree|xmas ?tree|choink|sapin|kerstbo|alber[oi] di natale|vánoční strom|vanocni strom|vianočn|vianocn|juletr|julgran|brad de crăciun|ёлк|елк/i,'choinki','#2f7d4a','tree'],
+  [/sperrm|sperrgut|bulky|bulk waste|large items|gabaryt|encombrant|grofvuil|grof huisvuil|ingombrant|objemn|storskrald|grovavfall|grovafall|voluminoase/i,'odpady wielkogabarytowe','#7a5c44','sofa'],
+  [/elektr|electr|e-waste|\bweee\b|\braee\b|\bdeee\b/i,'elektroodpady','#5b6b7a','plug'],
+  [/schadstoff|problemabfall|problemmüll|problemmuell|sondermüll|sondermuell|sonderabfall|hazardous|niebezpieczn|déchets dangereux|dechets dangereux|pericolos|nebezpečn|nebezpecn|farligt avfall|farlig avfall|klein chemisch/i,'odpady niebezpieczne','#c0392b','warn']
+];
+// sacks instead of bins (Gelber Sack, recycling bag): bag icon, the type still comes from BIN_BY_NAME
+const BIN_BAG = /\bsack|säcke|saecke|\bbags?\b|\bworek|\bworki|\bsacs?\b|\bzak(?:ken)?\b|\bsekk|\bpåse|\bpose\b/i;
+// colour words in event names that BIN_KIND does not know (German, Dutch, French, Italian): colour only, no type
+const BIN_COLOUR_WORDS = [[/\b(?:schwarz|zwart|noire?s?|nero|nera)/i,'#26272b'],[/\b(?:braun|bruin|brune?s?|marrone)/i,'#8b5a2b'],[/\b(?:grün|gruen|groen|verte?s?|verde)/i,'#2f8a45'],[/\b(?:blau|blauw|bleue?s?|blu)\b|\bblaue/i,'#2f6fd0'],[/\b(?:grau|graue|grijs|grise?s?|grigio|grigia)/i,'#8a8a8a'],[/\b(?:rot|rote|roter|rood|rouge|rosso|rossa)\b/i,'#c0392b'],[/\b(?:orange|oranje|arancion)/i,'#e07b1b'],[/\b(?:lila|violett|paars|violet)/i,'#7a4fb0']];
+// own colours and icons per waste type (Settings or YAML bins.kinds)
+const BIN_COLOURS = [['black','#26272b','czarny'],['grey','#8a8a8a','szary'],['brown','#8b5a2b','brązowy'],['green','#2f8a45','zielony'],['olive','#6d7d2a','oliwkowy'],['teal','#2a8a86','turkusowy'],['blue','#2f6fd0','niebieski'],['yellow','#e0b21b','żółty'],['orange','#e07b1b','pomarańczowy'],['red','#c0392b','czerwony'],['purple','#7a4fb0','fioletowy']];
+const BIN_ICONS = [['bin','Kosz'],['bag','Worek'],['leaf','Liść'],['paper','Kartka'],['bottle','Butelka'],['tree','Choinka'],['sofa','Meble'],['plug','Elektronika'],['warn','Ostrzeżenie']];
+const binColour = v => { const t = String(v ?? '').trim(); if (/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(t)) return t; const c = BIN_COLOURS.find(([k])=>k === t.toLowerCase()); return c ? c[1] : ''; };
+const binIcon = v => { const t = String(v ?? '').trim(); return BIN_ICONS.some(([k])=>k === t) || /^mdi:[a-z0-9-]{1,60}$/.test(t) ? t : ''; };
+const binGlyph = b => /^mdi:/.test(b?.icon || '') ? `<ha-icon icon="${escapeHTML(b.icon)}"></ha-icon>` : icon(b?.icon || 'bin');
+const cleanBinKinds = v => {
+  if (!isObj(v)) return undefined;
+  const out = {};
+  for (const [k,o] of Object.entries(v).slice(0,40)) {
+    if (!k || k.length > 80 || !isObj(o)) continue;
+    const x = {};
+    if (typeof o.name === 'string' && o.name.trim()) x.name = o.name.trim().slice(0,40);
+    if (binColour(o.color)) x.color = String(o.color).trim();
+    if (binIcon(o.icon)) x.icon = o.icon;
+    if (Object.keys(x).length) out[k] = x;
+  }
+  return out;
+};
 const BIN_PRESETS = [[/peterborough/i,{czarny:'odpady zmieszane','brązowy':'odpady ogrodowe',zielony:'recykling'}]];
 const W_ACC = {'poniedziałek':'w poniedziałek','wtorek':'we wtorek','środa':'w środę','czwartek':'w czwartek','piątek':'w piątek','sobota':'w sobotę','niedziela':'w niedzielę'};
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
@@ -1981,7 +2016,7 @@ function toYaml(v,ind = '') {
 const andList = a => a.length <= 1 ? a.join('') : `${a.slice(0,-1).join(', ')} ${LANG === 'pl' ? 'i' : I18N[LANG]?.and || 'and'} ${a.at(-1)}`;
 const binArt = (k,i = 0) => `<svg viewBox="0 0 64 86" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="--bin:${k.col}" aria-hidden="true">
   <path class="lid" d="M7 15h50l-3-7H10z" fill="var(--bin)" fill-opacity=".95"/><path d="M27 8V5h10v3"/>
-  <path class="bin-body" d="M10 17h44l-4.5 56a4 4 0 0 1-4 3.7H18.5a4 4 0 0 1-4-3.7z"/><path d="M22 28v38M32 28v38M42 28v38" stroke-opacity=".35"/>
+  <path class="bin-body" d="M10 17h44l-4.5 56a4 4 0 0 1-4 3.7H18.5a4 4 0 0 1-4-3.7z"/>${k.icon && k.icon !== 'bin' && glyphs[k.icon] ? `<path d="${glyphs[k.icon]}" transform="translate(17 32) scale(1.25)" stroke="var(--bin)" stroke-width="1.6" class="bin-emblem"/>` : '<path d="M22 28v38M32 28v38M42 28v38" stroke-opacity=".35"/>'}
   <circle cx="20" cy="79" r="5" fill="var(--base)"/><circle cx="20" cy="79" r="1.4" fill="currentColor"/></svg>`;
 const weatherLabels = {'clear-night':'Pogodna noc',cloudy:'Pochmurno',exceptional:'Wyjątkowe warunki',fog:'Mgła',hail:'Grad',lightning:'Burza','lightning-rainy':'Burza z deszczem',partlycloudy:'Częściowe zachmurzenie',pouring:'Ulewa',rainy:'Deszcz',snowy:'Śnieg','snowy-rainy':'Deszcz ze śniegiem',sunny:'Słonecznie',windy:'Wietrznie','windy-variant':'Wietrznie, chmury'};
 const weatherGlyph = {'clear-night':'moon',cloudy:'weather',exceptional:'spark',fog:'fog',hail:'snow',lightning:'storm','lightning-rainy':'storm',partlycloudy:'partly',pouring:'rain',rainy:'rain',snowy:'snow','snowy-rainy':'snow',sunny:'sun',windy:'wind','windy-variant':'wind'};
@@ -2869,6 +2904,7 @@ class AuraDomu extends HTMLElement {
       if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o) o[ev.target.dataset.k] = ev.target.value.slice(0,5); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editEntity(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; }); return; }
       if (ev.target.matches('.prefs-file-in')) { void this.readPrefsFile(ev.target); return; }
+      if (ev.target.matches('.bin-kind-name')) { this.setBinKind(ev.target.dataset.key,'name',ev.target.value.trim().slice(0,40)); return; }
       if (this.editMode && this.ui.page === 'room') return;
       if (ev.target.matches('.dim')) void this.dim(ev.target.dataset.id,Number(ev.target.value));
       if (ev.target.matches('.cover-pos')) this.coverPos(ev.target.dataset.id,Number(ev.target.value));
@@ -3163,6 +3199,12 @@ class AuraDomu extends HTMLElement {
       // duże instalacje: dużo pozycji (wyszukiwarka w oknie wyboru), żeby np. pomocnik na „W” nie wypadł z listy
       const ents = test => rows.filter(test).sort(byName).slice(0,1500);
       const entLabelOf = e => { const r = this.row(e); return r ? this.labelFor(r) : e; };
+      if (id.startsWith('binicon:') || id.startsWith('bincol:')) {
+        const key = id.slice(id.indexOf(':') + 1), b = this.binKindsList().find(x=>x.key === key), own = isObj(U.bin_kinds?.[key]) ? U.bin_kinds[key] : {};
+        if (!b) return null;
+        if (id.startsWith('bincol:')) return {title:`${T('Kolor')}: ${b.name}`,value:binColour(own.color) ? String(own.color) : '',options:[['',`${T('Automatycznie')}`],...BIN_COLOURS.map(([k,,l])=>[k,cap(T(l))])]};
+        return {title:`${T('Ikona')}: ${b.name}`,value:binIcon(own.icon) && !/^mdi:/.test(own.icon) ? own.icon : '',options:[['',T('Automatycznie')],...BIN_ICONS.map(([g,l])=>[g,T(l)])]};
+      }
       if (id.startsWith('icon:')) {
         const ent = id.slice(5);
         return {title:`${T('Ikona')}: ${entLabelOf(ent)}`,value:U.quick_icons?.[ent] || '',options:[['',T('Automatycznie')],...QUICK_ICONS.map(([g,l])=>[g,T(l)])]};
@@ -3227,7 +3269,7 @@ class AuraDomu extends HTMLElement {
     const p = this.pickOptions(kind,id), dlg = this.$('.pick-dialog');
     if (!p || !dlg || dlg.open) return;
     this.picking = {kind,id,selected:p.multi ? new Set(p.selected) : null};
-    if (dlg.dataset) dlg.dataset.back = kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : '.ed-room';
+    if (dlg.dataset) dlg.dataset.back = kind === 'lang' ? '.lang-pick' : kind === 'media' ? `.media-kind[data-id="${id.replace(/["\\]/g,'')}"]` : kind === 'energy' ? `[data-act=energy-add][data-key=${id}]` : kind === 'price' ? '.price-pick' : kind === 'cost' ? `[data-pick=cost][data-id=${id}]` : kind === 'ui' ? `[data-pick=ui][data-id="${id.replace(/["\\]/g,m=>`\\${m}`)}"]` : kind === 'sockpow' ? '.sockpow-pick' : kind === 'devicon' ? '.devicon-pick' : '.ed-room';
     dlg.innerHTML = `<div class="pick-head"><h2 id="pick-title">${escapeHTML(p.title)}</h2><button class="round" data-act="pick-close" aria-label="${escapeHTML(T('Zamknij'))}">×</button></div>
       ${p.options.length > 12 ? `<input class="ed-input pick-search" type="search" placeholder="${escapeHTML(T('Szukaj urządzenia…'))}" aria-label="${escapeHTML(T('Szukaj urządzenia…'))}">` : ''}<div class="pick-list" role="group" aria-labelledby="pick-title">${p.options.map(([v,name])=>`<button class="pick-opt" data-act="pick-set" data-val="${escapeHTML(v)}" aria-pressed="${p.multi ? p.selected.includes(v) : v === p.value}"><span>${escapeHTML(name)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`).join('')}</div>${p.multi && kind === 'energy' ? `<p class="note-line pick-note">${T('Wybierz czujnik zbiorczy albo jego składowe, żeby nie liczyć poboru dwa razy.')}</p>` : ''}`;
     // wiele czujników: zaznaczenie zapisuje się od razu, „Zakończ wybór” u góry tylko zamyka okno
@@ -3288,7 +3330,8 @@ class AuraDomu extends HTMLElement {
     }
     if (pick.kind === 'devicon') this.editEntity(pick.id,o=>{ if (val) o.icon = val; else delete o.icon; });
     if (pick.kind === 'sockpow') this.editEntity(pick.id,o=>{ if (val) o.power = val; else delete o.power; });
-    if (pick.kind === 'ui' && pick.id.startsWith('icon:')) this.setPrefs(q=>{ const m = {...(isObj(q.ui.quick_icons) ? q.ui.quick_icons : {})}, e = pick.id.slice(5); if (val) m[e] = val; else delete m[e]; if (Object.keys(m).length) q.ui.quick_icons = m; else delete q.ui.quick_icons; });
+    if (pick.kind === 'ui' && /^bin(?:icon|col):/.test(pick.id)) this.setBinKind(pick.id.slice(pick.id.indexOf(':') + 1),pick.id.startsWith('bincol:') ? 'color' : 'icon',val);
+    else if (pick.kind === 'ui' && pick.id.startsWith('icon:')) this.setPrefs(q=>{ const m = {...(isObj(q.ui.quick_icons) ? q.ui.quick_icons : {})}, e = pick.id.slice(5); if (val) m[e] = val; else delete m[e]; if (Object.keys(m).length) q.ui.quick_icons = m; else delete q.ui.quick_icons; });
     else if (pick.kind === 'ui') this.setPrefs(q=>{ if (val) q.ui[pick.id] = val; else delete q.ui[pick.id]; });
     if (pick.kind === 'cost') this.setPrefs(p=>{ if (val) p.energy[pick.id] = val; else delete p.energy[pick.id]; });
     if (pick.kind === 'price') this.setPrefs(p=>{ if (val) p.energy.price_chart = val; else delete p.energy.price_chart; });
@@ -7634,19 +7677,40 @@ class AuraDomu extends HTMLElement {
     return calendar || (sensor && S[sensor]) || manual.length ? {calendar,calendars,sensor:S[sensor] ? sensor : '',manual} : null;
   }
   binKind(text) {
-    const txt = String(text || '').trim(), src = this.binSource();
+    const txt = String(text || '').trim(), base = this.binBase(txt), r = this.binRule(txt,base.key);
+    if (!r) return base;
+    return {...base,adj:r.name || base.adj,name:r.name || base.name,col:r.col || base.col,icon:r.icon || base.icon,own:true};
+  }
+  binBase(txt) {
+    const src = this.binSource();
     const types = this.config?.bins?.types || BIN_PRESETS.find(([re])=>re.test(src?.calendar || ''))?.[1] || {};
+    const bag = BIN_BAG.test(txt) ? 'bag' : 'bin';
     const k = BIN_KIND.find(([re])=>re.test(txt));
-    if (k) return {key:k[1],adj:T(k[1]),name:T('{c} kosz',{c:cap(T(k[1]))}),col:k[2],type:T(types[k[1]] || '')};
-    const w = BIN_BY_NAME.find(([re])=>re.test(txt));
-    return {key:txt.toLowerCase(),adj:txt,name:txt,col:w ? w[2] : '#8a8a8a',type:w ? T(w[1]) : ''};
+    if (k) return {key:k[1],adj:T(k[1]),name:T('{c} kosz',{c:cap(T(k[1]))}),col:k[2],type:T(types[k[1]] || ''),icon:bag,src:txt};
+    const sp = BIN_SPECIAL.find(([re])=>re.test(txt));
+    if (sp) return {key:txt.toLowerCase(),adj:txt,name:txt,col:sp[2],type:T(sp[1]),icon:sp[3],src:txt};
+    const w = BIN_BY_NAME.find(([re])=>re.test(txt)), c = !w && BIN_COLOUR_WORDS.find(([re])=>re.test(txt));
+    return {key:txt.toLowerCase(),adj:txt,name:txt,col:w ? w[2] : c ? c[1] : '#8a8a8a',type:w ? T(w[1]) : '',icon:bag,src:txt};
+  }
+  // own name, colour and icon: Settings (per waste type, exact) win over YAML bins.kinds (exact name first, then a word in the name)
+  binRule(txt,key) {
+    const t = txt.toLowerCase(), own = this.uiPrefs().bin_kinds, K = this.config?.bins?.kinds;
+    const str = v => typeof v === 'string' ? v.trim() : '';
+    // YAML: list of {match, name, color, icon} (without match the name is the match) or a map {match: {name, color, icon}}
+    const yaml = (Array.isArray(K) ? K.filter(isObj).map(o=>({m:o.match ?? o.name,name:o.match != null ? str(o.name) : '',o})) : isObj(K) ? Object.entries(K).filter(([,o])=>isObj(o)).map(([m,o])=>({m,name:str(o.name),o})) : [])
+      .map(r=>({...r,words:(Array.isArray(r.m) ? r.m : [r.m]).map(w=>String(w ?? '').trim().toLowerCase()).filter(Boolean)})).filter(r=>r.words.length);
+    const y = yaml.find(r=>r.words.includes(t) || r.words.includes(key)) || yaml.find(r=>r.words.some(w=>t.includes(w)));
+    const p = isObj(own) && isObj(own[key]) ? own[key] : null;
+    if (!p && !y) return null;
+    const first = f => [p,y?.o].map(o=>o ? f(o) : '').find(Boolean) || '';
+    return {name:str(p?.name).slice(0,40) || y?.name || '',col:first(o=>binColour(o.color ?? o.colour)),icon:first(o=>binIcon(o.icon))};
   }
   binManual(item,i) {
     const text = String(item.color || item.colour || item.name || '');
     const kind = this.binKind(text), known = BIN_KIND.some(([re])=>re.test(text));
     const hex = /^#[0-9a-f]{3,8}$/i.test(String(item.color || '')) ? item.color : null;
     const named = item.name ? String(item.name) : null;
-    return {key:`manual-${i}`,adj:known ? kind.adj : named || kind.adj,name:named || kind.name,col:hex || kind.col,type:item.type != null ? String(item.type) : kind.type};
+    return {key:`manual-${i}`,adj:known ? kind.adj : named || kind.adj,name:named || kind.name,col:hex || kind.col,type:item.type != null ? String(item.type) : kind.type,icon:binIcon(item.icon) || kind.icon};
   }
   // data RRRR-MM-DD w strefie HA; jeden formatter zamiast nowego przy każdym wywołaniu
   dayKey(d) {
@@ -7706,7 +7770,31 @@ class AuraDomu extends HTMLElement {
   binRel(n) { return n === 0 ? T('dziś') : n === 1 ? T('jutro') : T('za {n} dni',{n}); }
   binDate(k,opts) { const [y,m,d] = k.split('-').map(Number); return new Date(Date.UTC(y,m - 1,d,12)).toLocaleDateString(loc(),{...opts,timeZone:'UTC'}); }
   binWhat(bins) { return bins.length > 1 ? cap(andList(bins.map(b=>b.adj))) : bins[0].name; }
-  binDots(bins) { return `<span class="bin-dots">${bins.map(b=>`<span class="bin-dot" style="--bin:${b.col}">${icon('bin')}</span>`).join('')}</span>`; }
+  // waste types seen in the schedule (own schedule entries excluded, they have their own settings in YAML)
+  binKindsList() { return this.memo('binKinds',()=>{ const seen = new Map(); this.binCollections().forEach(d=>d.bins.forEach(b=>{ if (!b.key.startsWith('manual-') && !seen.has(b.key)) seen.set(b.key,b); })); return [...seen.values()].slice(0,30); }); }
+  setBinKind(key,field,val) {
+    if (!key || key.length > 80) return;
+    this.setPrefs(q=>{
+      const m = {...(isObj(q.ui.bin_kinds) ? q.ui.bin_kinds : {})}, o = {...(isObj(m[key]) ? m[key] : {})};
+      if (val) o[field] = val; else delete o[field];
+      if (Object.keys(o).length) m[key] = o; else delete m[key];
+      if (Object.keys(m).length) q.ui.bin_kinds = m; else delete q.ui.bin_kinds;
+    });
+  }
+  binKindsPref(line) {
+    const list = this.tabAvailable('bins') ? this.binKindsList() : [];
+    if (!list.length) return '';
+    const own = isObj(this.uiPrefs().bin_kinds) ? this.uiPrefs().bin_kinds : {};
+    const rows = list.map(b=>{
+      const o = isObj(own[b.key]) ? own[b.key] : null, orig = this.binBase(b.src || b.name).name, n = escapeHTML(b.name), k = escapeHTML(b.key);
+      return `<div class="f1-row"><button class="bin-dot" style="--bin:${b.col}" data-act="pick" data-pick="ui" data-id="binicon:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Ikona')}: ${b.name}`)}">${binGlyph(b)}</button>
+        <div><input class="ed-input bin-kind-name" data-key="${k}" value="${escapeHTML(o?.name || '')}" placeholder="${escapeHTML(b.name)}" maxlength="40" aria-label="${escapeHTML(`${T('Nazwa')}: ${orig}`)}"><small>${escapeHTML([b.name !== orig ? orig : '',b.type && fold(b.type) !== fold(orig) ? cap(b.type) : ''].filter(Boolean).join(' · ') || '\u00a0')}</small></div>
+        <button class="round" style="--bin:${b.col}" data-act="pick" data-pick="ui" data-id="bincol:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Kolor')}: ${n}`)}"><span class="bin-swatch"></span></button>
+        ${o ? `<button class="round" data-act="bin-kind-reset" data-val="${k}" aria-label="${escapeHTML(T('Przywróć: {n}',{n:b.name}))}">×</button>` : ''}</div>`;
+    }).join('');
+    return line('Rodzaje odpadów',T('Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.'),`<div class="card-list bin-kinds">${rows}</div>`);
+  }
+  binDots(bins) { return `<span class="bin-dots">${bins.map(b=>`<span class="bin-dot" style="--bin:${b.col}">${binGlyph(b)}</span>`).join('')}</span>`; }
 
   binHomeCard(next) {
     const artwork = drawing('bins');
@@ -7729,7 +7817,7 @@ class AuraDomu extends HTMLElement {
     const title = 'Najbliższy odbiór';
     if (!x) this.renderPageScene('bins',title,T(src?.calendar && (this.binBusy || !this.binCalAt) ? 'Wczytuję harmonogram odbiorów…' : 'Brak nadchodzących odbiorów'),sourceName);
     if (!x) { this.setHTML('#bins-body',`<p class="empty">${T(src?.calendar && (this.binBusy || !this.binCalAt) ? 'Wczytuję harmonogram odbiorów…' : 'Kalendarz nie ma żadnych przyszłych odbiorów.')}</p>`); return; }
-    const types = bins => cap(andList(bins.map(b=>b.type).filter(Boolean)));
+    const types = bins => cap(andList(bins.filter(b=>b.type && !(bins.length === 1 && fold(b.type) === fold(b.name))).map(b=>b.type)));
     const [y,m,d] = x.k.split('-').map(Number);
     const eve = new Date(Date.UTC(y,m - 1,d - 1,12)).toLocaleDateString(loc(),{weekday:'long',timeZone:'UTC'});
     const tip = x.n === 0 ? T('Odbiór jest dziś. Kosze powinny już stać przy drodze.') : x.n === 1 ? T('Wystaw dziś wieczorem.') : LANG === 'pl' ? `Wystaw ${W_ACC[eve] || 'dzień wcześniej'} wieczorem.` : T('Wystaw {d} wieczorem.',{d:eve});
@@ -7742,7 +7830,7 @@ class AuraDomu extends HTMLElement {
       <small>${escapeHTML(cap(this.binDate(x.k,{weekday:'long',day:'numeric',month:'long'})))}</small><span class="bin-tip">${icon('clock')}${escapeHTML(tip)}</span></div></article>`;
     const kinds = {};
     list.forEach(d=>d.bins.forEach(b=>{ if (!kinds[b.key]) kinds[b.key] = {b,d}; }));
-    const per = `<div class="bin-rows">${Object.values(kinds).map(({b,d})=>`<div class="bin-row${d.n <= 1 ? ' soon' : ''}">${this.binDots([b])}<div><b>${escapeHTML(b.name)}</b><small>${escapeHTML([b.type ? cap(b.type) : '',cap(this.binDate(d.k,{weekday:'long',day:'numeric',month:'long'}))].filter(Boolean).join(' · '))}</small></div><span class="when">${escapeHTML(this.binRel(d.n))}</span></div>`).join('')}</div>`;
+    const per = `<div class="bin-rows">${Object.values(kinds).map(({b,d})=>`<div class="bin-row${d.n <= 1 ? ' soon' : ''}">${this.binDots([b])}<div><b>${escapeHTML(b.name)}</b><small>${escapeHTML([b.type && fold(b.type) !== fold(b.name) ? cap(b.type) : '',cap(this.binDate(d.k,{weekday:'long',day:'numeric',month:'long'}))].filter(Boolean).join(' · '))}</small></div><span class="when">${escapeHTML(this.binRel(d.n))}</span></div>`).join('')}</div>`;
     const later = list.slice(1,9);
     const upcoming = later.length ? `<div class="bin-rows">${later.map(d=>`<div class="bin-row"><span class="bin-date"><b>${escapeHTML(this.binDate(d.k,{day:'numeric'}))}</b><small>${escapeHTML(this.binDate(d.k,{month:'short'}).replace('.',''))}</small></span>${this.binDots(d.bins)}<div><b>${escapeHTML(this.binWhat(d.bins))}</b><small>${escapeHTML([types(d.bins),cap(this.binDate(d.k,{weekday:'long'})),this.binRel(d.n)].filter(Boolean).join(' · '))}</small></div></div>`).join('')}</div>` : `<p class="empty">${T('Kolejne terminy pojawią się, gdy rada je opublikuje.')}</p>`;
     this.setHTML('#bins-body',`${next}${this.block('Najbliższe terminy dla każdego kosza','bin',per)}${this.block('Nadchodzące odbiory','clock',upcoming)}<p class="note-line">${T('Źródło')}: ${escapeHTML(sourceName)}</p>`);
@@ -8840,6 +8928,7 @@ class AuraDomu extends HTMLElement {
       ${line('Kalendarze',names(strList(U.calendars),entLabel,'Wszystkie kalendarze'),pickBtn('calendars',T('Wybierz kalendarze')))}
       ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}
       ${line('Kalendarze koszy',`${names(strList(U.bins_calendar),entLabel,'Automatycznie')}. ${T('Możesz wybrać kilka, np. osobny kalendarz dla każdego kosza.')}`,pickBtn('bins_calendar',T('Wybierz kalendarze')))}
+      ${this.binKindsPref(line)}
       ${line('Temperatura na zewnątrz','',pickBtn('outdoor_temp',single('outdoor_temp')))}
       ${line('Powitanie',T('Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.'),pickBtn('greeting_entity',single('greeting_entity')))}
       ${line('Duża liczba na kafelku Energia',T('Np. pobór z sieci zamiast poboru domu. Wykres pod liczbą pokazuje ten sam czujnik.'),pickBtn('energy_tile',single('energy_tile')))}</div></article>`;
@@ -9435,6 +9524,7 @@ class AuraDomu extends HTMLElement {
       this.queue();
     }
     if (['card-up','card-down','card-toggle'].includes(act)) this.editCards(act,button.dataset.val);
+    if (act === 'bin-kind-reset') { this.setPrefs(q=>{ const m = {...(isObj(q.ui.bin_kinds) ? q.ui.bin_kinds : {})}; delete m[button.dataset.val]; if (Object.keys(m).length) q.ui.bin_kinds = m; else delete q.ui.bin_kinds; }); return; }
     if (act === 'cal-hide-save') { const v = String(this.$('.cal-hide')?.value || '').trim().slice(0,200); this.setPrefs(q=>{ if (v) q.ui.cal_hide = v; else delete q.ui.cal_hide; }); this.toast(T('Zapisano')); }
     if (act === 'notice-off' && button.dataset.val) this.dismissNotice(button.dataset.val);
     if (act === 'notice-sev' && ENTITY_REF.test(button.dataset.val || '')) {

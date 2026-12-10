@@ -1361,6 +1361,26 @@
     "Z integracji {n}": "Dall’integrazione {n}",
     "Prognoza PV": "Previsione FV",
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Produzione solare prevista per oggi e domani, nella scheda Energia. Altri sensori si impostano in YAML: energy_page.forecast.",
-    "Pokaż prognozę PV": "Mostra previsione FV"
+    "Pokaż prognozę PV": "Mostra previsione FV",
+    "Rodzaje odpadów": "Tipi di rifiuti",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Nome, colore e icona per ogni tipo del calendario. Campo vuoto: nome dal calendario.",
+    "Kolor": "Colore",
+    "Nazwa": "Nome",
+    "Przywróć: {n}": "Ripristina: {n}",
+    "oliwkowy": "oliva",
+    "turkusowy": "turchese",
+    "pomarańczowy": "arancione",
+    "Kosz": "Bidone",
+    "Worek": "Sacco",
+    "Liść": "Foglia",
+    "Kartka": "Carta",
+    "Butelka": "Bottiglia",
+    "Choinka": "Albero di Natale",
+    "Meble": "Mobili",
+    "Elektronika": "Elettronica",
+    "choinki": "alberi di Natale",
+    "odpady wielkogabarytowe": "ingombranti",
+    "elektroodpady": "RAEE",
+    "odpady niebezpieczne": "rifiuti pericolosi"
   }
 }

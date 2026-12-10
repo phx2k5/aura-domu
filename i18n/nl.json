@@ -1358,6 +1358,26 @@
     "Z integracji {n}": "Uit de integratie {n}",
     "Prognoza PV": "Zonneprognose",
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Verwachte zonne-opbrengst voor vandaag en morgen, op het tabblad Energie. Andere sensoren stel je in YAML in: energy_page.forecast.",
-    "Pokaż prognozę PV": "Zonneprognose tonen"
+    "Pokaż prognozę PV": "Zonneprognose tonen",
+    "Rodzaje odpadów": "Afvalsoorten",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Naam, kleur en icoon voor elke soort uit de kalender. Leeg veld: naam uit de kalender.",
+    "Kolor": "Kleur",
+    "Nazwa": "Naam",
+    "Przywróć: {n}": "Herstellen: {n}",
+    "oliwkowy": "olijfgroen",
+    "turkusowy": "turquoise",
+    "pomarańczowy": "oranje",
+    "Kosz": "Container",
+    "Worek": "Zak",
+    "Liść": "Blad",
+    "Kartka": "Papier",
+    "Butelka": "Fles",
+    "Choinka": "Kerstboom",
+    "Meble": "Meubels",
+    "Elektronika": "Elektronica",
+    "choinki": "kerstbomen",
+    "odpady wielkogabarytowe": "grofvuil",
+    "elektroodpady": "elektronica",
+    "odpady niebezpieczne": "klein chemisch afval"
   }
 }

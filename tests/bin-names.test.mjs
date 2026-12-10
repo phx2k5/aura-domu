@@ -36,7 +36,7 @@ test('waste types are recognised in many languages, not only English and Polish'
 
 test('unknown waste types stay grey and keep their name', () => {
   const c = card();
-  for (const name of ['Sperrmüll','Elektroschrott','Something else']) {
+  for (const name of ['Something else','Abholung']) {
     const k = c.binKind(name);
     assert.equal(k.col, '#8a8a8a', name);
     assert.equal(k.type, '', name);

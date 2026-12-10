@@ -1361,6 +1361,26 @@
     "Z integracji {n}": "Z integrácie {n}",
     "Prognoza PV": "Predpoveď FVE",
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Očakávaná výroba z panelov na dnes a zajtra, na karte Energia. Iné senzory nastavíte v YAML: energy_page.forecast.",
-    "Pokaż prognozę PV": "Zobraziť predpoveď FVE"
+    "Pokaż prognozę PV": "Zobraziť predpoveď FVE",
+    "Rodzaje odpadów": "Druhy odpadu",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Názov, farba a ikona pre každý druh z kalendára. Prázdne pole: názov z kalendára.",
+    "Kolor": "Farba",
+    "Nazwa": "Názov",
+    "Przywróć: {n}": "Obnoviť: {n}",
+    "oliwkowy": "olivová",
+    "turkusowy": "tyrkysová",
+    "pomarańczowy": "oranžová",
+    "Kosz": "Kôš",
+    "Worek": "Vrece",
+    "Liść": "List",
+    "Kartka": "Papier",
+    "Butelka": "Fľaša",
+    "Choinka": "Vianočný stromček",
+    "Meble": "Nábytok",
+    "Elektronika": "Elektronika",
+    "choinki": "vianočné stromčeky",
+    "odpady wielkogabarytowe": "objemný odpad",
+    "elektroodpady": "elektroodpad",
+    "odpady niebezpieczne": "nebezpečný odpad"
   }
 }
