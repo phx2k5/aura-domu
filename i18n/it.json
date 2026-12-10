@@ -1391,6 +1391,11 @@
     "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "I tipi dal calendario dei rifiuti compaiono da soli. Ne manca uno? Scrivi una parola dal nome dell'evento e aggiungilo. Tocca un tipo per cambiare nome, colore o icona.",
     "Dodaj rodzaj": "Aggiungi tipo",
     "Słowo z nazwy terminu, np. Bio": "Parola dal nome dell'evento, es. Umido",
-    "Słowo kluczowe: {n}": "Parola chiave: {n}"
+    "Słowo kluczowe: {n}": "Parola chiave: {n}",
+    "Dostępne aktualizacje: {n}": "Aggiornamenti disponibili: {n}",
+    "Koniec programu: do zamknięcia": "Fine programma: fino alla chiusura",
+    "Bez tego komunikat znika po 12 godz.": "Altrimenti l’avviso scompare dopo 12 h.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Solo per amministratori. Toccando si apre Impostazioni → Aggiornamenti.",
+    "Aktualizacje": "Aggiornamenti"
   }
 }

@@ -1362,6 +1362,11 @@
     "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Виды из календаря вывоза появляются сами. Какого-то нет? Введите слово из названия события и добавьте. Нажмите на вид, чтобы изменить название, цвет или значок.",
     "Dodaj rodzaj": "Добавить вид",
     "Słowo z nazwy terminu, np. Bio": "Слово из названия события, напр. Био",
-    "Słowo kluczowe: {n}": "Ключевое слово: {n}"
+    "Słowo kluczowe: {n}": "Ключевое слово: {n}",
+    "Dostępne aktualizacje: {n}": "Доступны обновления: {n}",
+    "Koniec programu: do zamknięcia": "Программа завершена: до закрытия",
+    "Bez tego komunikat znika po 12 godz.": "Иначе уведомление исчезнет через 12 ч.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Только для администраторов. Нажатие открывает Настройки → Обновления.",
+    "Aktualizacje": "Обновления"
   }
 }

@@ -1390,6 +1390,11 @@
     "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "ประเภทจากปฏิทินขยะจะแสดงเอง ถ้าขาด ให้พิมพ์คำจากชื่อกิจกรรมแล้วเพิ่ม แตะประเภทเพื่อเปลี่ยนชื่อ สี หรือไอคอน",
     "Dodaj rodzaj": "เพิ่มประเภท",
     "Słowo z nazwy terminu, np. Bio": "คำจากชื่อกิจกรรม เช่น Bio",
-    "Słowo kluczowe: {n}": "คำสำคัญ: {n}"
+    "Słowo kluczowe: {n}": "คำสำคัญ: {n}",
+    "Dostępne aktualizacje: {n}": "มีอัปเดต: {n}",
+    "Koniec programu: do zamknięcia": "โปรแกรมเสร็จ: จนกว่าจะปิด",
+    "Bez tego komunikat znika po 12 godz.": "มิฉะนั้นข้อความแจ้งจะหายไปหลัง 12 ชม.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "สำหรับผู้ดูแลระบบเท่านั้น แตะเพื่อเปิด การตั้งค่า → อัปเดต",
+    "Aktualizacje": "อัปเดต"
   }
 }

@@ -1362,6 +1362,11 @@
     "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Typer fra din affaldskalender vises af sig selv. Mangler der en? Skriv et ord fra begivenhedens navn, og tilføj den. Tryk på en type for at ændre navn, farve eller ikon.",
     "Dodaj rodzaj": "Tilføj type",
     "Słowo z nazwy terminu, np. Bio": "Ord fra begivenhedens navn, fx Bio",
-    "Słowo kluczowe: {n}": "Nøgleord: {n}"
+    "Słowo kluczowe: {n}": "Nøgleord: {n}",
+    "Dostępne aktualizacje: {n}": "Opdateringer tilgængelige: {n}",
+    "Koniec programu: do zamknięcia": "Program færdigt: indtil det lukkes",
+    "Bez tego komunikat znika po 12 godz.": "Ellers forsvinder beskeden efter 12 t.",
+    "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Kun for administratorer. Tryk åbner Indstillinger → Opdateringer.",
+    "Aktualizacje": "Opdateringer"
   }
 }

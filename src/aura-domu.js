@@ -1551,7 +1551,7 @@ const EN = {
   'Długo otwarte okna i drzwi':'Windows and doors left open','Po {n} min otwarcia':'After {n} min open','Koniec programu AGD':'Appliance finished','Pralka, suszarka, zmywarka, ekspres, piekarnik':'Washer, dryer, dishwasher, coffee machine, oven',
   'Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.':'The bar above "Now" shows only what needs attention and disappears when there is nothing. Saved: your HA account.',
   'Własne komunikaty':'Own notices','Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.':'A sensor or helper from HA, for example "Mail in the box", or a template sensor with a list of notices. The notice shows while it is on or has content.',
-  'od {n} min':'for {n} min','Informacja':'Info','Ostrzeżenie':'Warning','Ważne':'Important','Wybrane':'Chosen','Ważność: {n}':'Importance: {n}','od {n} godz.':'for {n} h','Usuń komunikat: {n}':'Dismiss notification: {n}','Nie udało się usunąć komunikatu.':'Could not dismiss the notification.',
+  'od {n} min':'for {n} min','Informacja':'Info','Aktualizacje':'Updates','Dostępne aktualizacje: {n}':'Updates available: {n}','Koniec programu: do zamknięcia':'Appliance finished: keep until dismissed','Bez tego komunikat znika po 12 godz.':'Otherwise the notice disappears after 12 h.','Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.':'Only for administrators. Tapping opens Settings → Updates.','Ostrzeżenie':'Warning','Ważne':'Important','Wybrane':'Chosen','Ważność: {n}':'Importance: {n}','od {n} godz.':'for {n} h','Usuń komunikat: {n}':'Dismiss notification: {n}','Nie udało się usunąć komunikatu.':'Could not dismiss the notification.',
   'Wybrane: {n}':'Chosen: {n}','Rodzaje odpadów':'Waste types','Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.':'Types from your bin calendar appear by themselves. One missing? Type a word from the event name and add it. Tap a type to change its name, colour or icon.','Dodaj rodzaj':'Add type','Słowo z nazwy terminu, np. Bio':'Word from the event name, e.g. Bio','Słowo kluczowe: {n}':'Keyword: {n}','W kalendarzu: {n}':'In the calendar: {n}','Kolor':'Colour','Nazwa':'Name','Przywróć: {n}':'Reset: {n}','oliwkowy':'olive','turkusowy':'teal','pomarańczowy':'orange','Kosz':'Bin','Worek':'Bag','Liść':'Leaf','Kartka':'Paper','Butelka':'Bottle','Choinka':'Christmas tree','Meble':'Furniture','Elektronika':'Electronics','Ostrzeżenie':'Warning','choinki':'Christmas trees','odpady wielkogabarytowe':'bulky waste','elektroodpady':'electronics','odpady niebezpieczne':'hazardous waste',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
@@ -1639,6 +1639,9 @@ const APPLIANCE_DONE = {dryer:'Suszenie zakończone',dishwasher:'Zmywanie zakoń
 const NOTICE_QUIET = /^(off|none|idle|0|false|closed|standby|ok|no|nein|brak|keine|\[\]|)$/;
 const NOTICE_ALERT = /^(smoke|gas|carbon_monoxide|moisture|safety|tamper|heat)$/;
 const NOTICE_WARN = /^(problem|door|window|garage_door|opening|lock|cold|vibration)$/;
+const NOTICE_OFF = ['updates','done_keep'];
+// stan urządzenia AGD w trakcie programu: kasuje zapamiętany koniec poprzedniego
+const NOTICE_RUNNING = /^(run|running|in_use|inuse|washing|drying|rinse|rinsing|spin|spinning|heating|delayedstart|delayed_start|delayed|pause|paused|program_running|active|busy|starting|on)$/;
 const NOTICE_MDI = /^[a-z]+:[a-z0-9-]+$/;
 const NOTICE_ATTRS = ['notices','notifications','messages','warnings','alerts','items','list'];
 // krótki skrót tekstu: klucz ukrycia komunikatu z listy (wraca dopiero, gdy zmieni się jego treść)
@@ -4773,7 +4776,14 @@ class AuraDomu extends HTMLElement {
   // Wybór w Ustawieniach (konto HA) ma pierwszeństwo przed YAML.
   // skrót: `notices: [sensor.moje_komunikaty]` albo `notices: sensor.x` = tylko własne źródła (pozostałe zostają domyślne)
   noticeCfg() { const c = this.config?.notices; return c === false ? {ha:false,open:false,done:false} : Array.isArray(c) ? {entities:c} : typeof c === 'string' && ENTITY_REF.test(c) ? {entities:[c]} : isObj(c) ? c : {}; }
-  noticeOn(key) { const u = this.uiPrefs()[`notice_${key}`]; return typeof u === 'boolean' ? u : this.noticeCfg()[key] !== false; }
+  // aktualizacje i „do zamknięcia” są domyślnie wyłączone, reszta włączona
+  noticeOn(key) { const u = this.uiPrefs()[`notice_${key}`]; return typeof u === 'boolean' ? u : NOTICE_OFF.includes(key) ? this.noticeCfg()[key] === true : this.noticeCfg()[key] !== false; }
+  // koniec programu: pamięć chwili zakończenia na tym urządzeniu (czujniki jak WashData pokazują „finished” tylko kilka minut)
+  doneMemo() {
+    if (!this.doneMem) { try { const v = JSON.parse(localStorage.getItem('aura-domu:done-memo') || '{}'); this.doneMem = isObj(v) ? v : {}; } catch { this.doneMem = {}; } }
+    return this.doneMem;
+  }
+  saveDoneMemo() { try { localStorage.setItem('aura-domu:done-memo',JSON.stringify(this.doneMem || {})); } catch {} }
   noticeMinutes() { const n = Number(this.noticeCfg().open_minutes); return this.noticeCfg().open_minutes != null && Number.isFinite(n) && n >= 0 && n <= 1440 ? n : 10; }
   // własne komunikaty: YAML (encja albo {entity, text}) i wybór z Ustawień
   noticeEntities() {
@@ -4835,20 +4845,34 @@ class AuraDomu extends HTMLElement {
       out.push({key:`ha:${id}`,glyph:'bell',title:title || T('Komunikat Home Assistanta'),text:text.length > 160 ? `${text.slice(0,157)}…` : text,at:Date.parse(n.created_at) || 0,kind:'ha',dismiss:true});
     }
     if (this.noticeOn('done')) {
-      const done = new Set();
+      const done = new Set(), memo = this.doneMemo(), keep = this.noticeOn('done_keep');
+      let changed = false;
       for (const room of this.getModel().roomsCfg) for (const d of Array.isArray(room.devices) ? room.devices : []) {
         const r = isObj(d) && APPLIANCE_KINDS.some(([,k])=>k === d.type) && this.row(d.status);
-        if (!r || done.has(r.id) || !APPLIANCE_ENDED.test(fold(r.state))) continue;
+        if (!r || done.has(r.id)) continue;
         done.add(r.id);
-        const at = this.changedAt(r.id), key = `done:${r.id}@${at}`;
-        if (!at || now - at > 12 * 36e5 || seen.has(key)) continue;
+        // koniec: zapamiętany; nowy program kasuje pamięć; stan „wyłączona/gotowa” po końcu zostawia komunikat
+        let at;
+        if (APPLIANCE_ENDED.test(fold(r.state))) { at = this.changedAt(r.id); if (at && memo[r.id] !== at) { memo[r.id] = at; changed = true; } }
+        else if (memo[r.id] && !NOTICE_RUNNING.test(fold(r.state))) at = memo[r.id];
+        else { if (memo[r.id]) { delete memo[r.id]; changed = true; } continue; }
+        const key = `done:${r.id}@${at}`;
+        if (!at || !keep && now - at > 12 * 36e5 || seen.has(key)) continue;
         out.push({key,glyph:{coffee:'coffee',oven:'fire'}[d.type] || 'wash',title:T(APPLIANCE_DONE[d.type] || 'Pranie zakończone'),text:[room.name && this.displayText(room.name),this.time(at)].filter(Boolean).join(' · '),at,kind:'done',dismiss:true});
       }
+      for (const [id,at] of Object.entries(memo)) if (!done.has(id) || !Number.isFinite(at) || now - at > 30 * 864e5) { delete memo[id]; changed = true; }
+      if (changed) this.saveDoneMemo();
+    }
+    // dostępne aktualizacje: tylko dla administratorów (inni i tak nie mogą ich zainstalować), domyślnie wyłączone
+    if (this.noticeOn('updates') && this._hass?.user?.is_admin) {
+      const ups = rows.filter(r=>r.domain === 'update' && r.state === 'on' && !r.hidden).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
+      const key = `updates:${hashText(ups.map(r=>`${r.id}=${r.attrs.latest_version || ''}`).join('|'))}`;
+      if (ups.length && !seen.has(key)) out.push({key,glyph:'settings',title:T('Dostępne aktualizacje: {n}',{n:ups.length}),text:few(ups),at:Math.max(...ups.map(r=>this.changedAt(r.id))),kind:'updates',ha:'/config/updates',dismiss:true});
     }
     for (const e of this.noticeEntities()) out.push(...this.ownNotices(e,seen,since));
     // kolejność w trzech stopniach bez ustawiania: alarm, ostrzeżenie, informacja; w stopniu wg rodzaju, potem najnowsze.
     // Długo otwarte okno to ostrzeżenie, komunikat HA i koniec programu to informacja, własne źródło wg severity.
-    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,ha:1,done:2,own:3};
+    const level = n => ({alert:0,warn:1}[n.sev || (n.kind === 'open' ? 'warn' : '')] ?? 2), rank = {open:0,ha:1,done:2,updates:3,own:4};
     return out.sort((a,b)=>level(a) - level(b) || rank[a.kind] - rank[b.kind] || b.at - a.at);
   }
   // własne źródło: włącznik/pomocnik (gdy włączony), czujnik z tekstem w stanie albo lista w atrybucie
@@ -4879,6 +4903,7 @@ class AuraDomu extends HTMLElement {
   noticesHTML(list) {
     return list.slice(0,8).map(n=>`<div class="notice" data-kind="${n.kind}"${n.sev ? ` data-sev="${n.sev}"` : ''}><span class="notice-ico">${glyphs[n.glyph] ? icon(n.glyph) : `<ha-icon icon="${escapeHTML(n.glyph)}"></ha-icon>`}</span><span class="notice-txt"><b>${escapeHTML(n.title)}</b>${n.text ? `<small>${escapeHTML(n.text)}</small>` : ''}</span>`
       + (n.go ? `<button class="mini" data-go="${n.go}">${T('Pokaż')}</button>` : '')
+      + (n.ha ? `<button class="mini" data-act="notice-ha" data-val="${escapeHTML(n.ha)}">${T('Pokaż')}</button>` : '')
       + (n.dismiss ? `<button class="round" data-act="notice-off" data-val="${escapeHTML(n.key)}" aria-label="${escapeHTML(T(n.kind === 'ha' ? 'Usuń komunikat: {n}' : 'Ukryj: {n}',{n:n.title}))}" ${this.pending.has(`notice:${n.key}`) ? 'disabled' : ''}>×</button>` : '') + '</div>').join('');
   }
 
@@ -8984,7 +9009,9 @@ class AuraDomu extends HTMLElement {
       ${line('Duża liczba na kafelku Energia',T('Np. pobór z sieci zamiast poboru domu. Wykres pod liczbą pokazuje ten sam czujnik.'),pickBtn('energy_tile',single('energy_tile')))}</div></article>`;
     // komunikaty na Domu: źródła do wyłączenia i własne czujniki (np. poczta w skrzynce)
     const noticeSrc = [['ha','bell','Komunikaty Home Assistanta',T('Np. nowe urządzenie albo nieudane logowanie. × usuwa komunikat także w HA.')],
-      ['open','door','Długo otwarte okna i drzwi',T('Po {n} min otwarcia',{n:this.noticeMinutes()})],['done','wash','Koniec programu AGD',T('Pralka, suszarka, zmywarka, ekspres, piekarnik')]];
+      ['open','door','Długo otwarte okna i drzwi',T('Po {n} min otwarcia',{n:this.noticeMinutes()})],['done','wash','Koniec programu AGD',T('Pralka, suszarka, zmywarka, ekspres, piekarnik')],
+      ['done_keep','check','Koniec programu: do zamknięcia',T('Bez tego komunikat znika po 12 godz.')],
+      ...(this._hass?.user?.is_admin ? [['updates','settings','Aktualizacje',T('Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.')]] : [])];
     // własne komunikaty: każdy z przyciskiem ważności (Info → Ostrzeżenie → Ważne); bez wyboru pokazuje stopień automatyczny
     const SEV = {info:['Informacja','spark'],warn:['Ostrzeżenie','bell'],alert:['Ważne','bell']};
     const ownSev = strList(U.notice_entities).map(id=>{
@@ -9583,7 +9610,8 @@ class AuraDomu extends HTMLElement {
       const id = button.dataset.val, cur = button.closest('[data-sev]')?.dataset.sev, next = {info:'warn',warn:'alert',alert:'info'}[cur] || 'warn';
       this.setPrefs(q=>{ q.ui.notice_sev = {...(isObj(q.ui.notice_sev) ? q.ui.notice_sev : {}),[id]:next}; });
     }
-    if (act === 'notice-src' && ['ha','open','done'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
+    if (act === 'notice-ha' && button.dataset.val === '/config/updates') this.openHaPage('/config/updates');
+    if (act === 'notice-src' && ['ha','open','done','done_keep','updates'].includes(button.dataset.val)) { const k = button.dataset.val, on = this.noticeOn(k); this.setPrefs(q=>{ q.ui[`notice_${k}`] = !on; }); }
     if (act === 'ui-flag' && ['persons_address','pollen_web','pets_hidden','bins_tab'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if (act === 'ui-move' || act === 'ui-del') this.setPrefs(q=>{
       const key = button.dataset.key, list = strList(q.ui[key]), i = list.indexOf(button.dataset.val), j = i + Number(button.dataset.dir || 0);
