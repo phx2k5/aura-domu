@@ -33,7 +33,7 @@ test('Settings hints wrap long words and keep a gap to the button below', async 
 test('Settings headings are bold, hints stay small and plain', async () => {
   const {readFile} = await import('node:fs/promises');
   const src = await readFile(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
-  const rule = src.match(/#settings \.ui-pref>p:first-child,#settings \.tile \.note-line\.set-label\{([^}]*)\}/)?.[1] || '';
+  const rule = src.match(/#settings \.ui-pref>p:first-child,#settings \.tile \.card-body>p:not\(\[class\]\),#settings \.tile \.note-line\.set-label\{([^}]*)\}/)?.[1] || '';
   assert.match(rule, /font-weight:600/);
   const html = settingsHTML(cardWith(hass(), {}));
   for (const l of ['Język', 'Zegar', 'Menu', 'Animacje']) assert.match(html, new RegExp(`<p class="note-line set-label">${l}</p>`), l);

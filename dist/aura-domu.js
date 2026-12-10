@@ -561,7 +561,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .entity[data-off=true] .entity-icon{color:var(--symbol);opacity:.7}
 .note-line{color:var(--muted);font-size:11px;margin-top:8px;max-width:40ch}
 #settings .tile .note-line{max-width:none;margin-bottom:4px;min-width:0;overflow-wrap:anywhere}
-#settings .ui-pref>p:first-child,#settings .tile .note-line.set-label{color:var(--ink);font-size:13px;font-weight:600;margin-bottom:6px}
+#settings .ui-pref>p:first-child,#settings .tile .card-body>p:not([class]),#settings .tile .note-line.set-label{color:var(--ink);font-size:13px;font-weight:600;margin-bottom:6px}
 #settings .tile .note-line.set-label{margin-top:14px}
 #settings .tile .preset{gap:6px;min-height:34px;padding:0 13px;border-radius:13px;font-size:12px}
 #settings .tile .preset svg{width:14px;height:14px}
