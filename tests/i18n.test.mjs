@@ -18,7 +18,7 @@ function card(language, stored) {
 }
 
 test('kod języka HA trafia do dostępnego języka karty, nieznany do angielskiego', () => {
-  for (const [ha, want] of [['ro','ro'],['ro_RO','ro'],['ro-RO','ro'],['pl','pl'],['en-US','en'],['nl-BE','nl'],['nl','nl'],['da','da'],['da-DK','da'],['th','th'],['th-TH','th'],['de','de'],['de-AT','de'],['de_DE','de'],['fr','fr'],['fr-CA','fr'],['fr_FR','fr'],['cs','cs'],['cs-CZ','cs'],['sv','sv'],['sv-SE','sv'],['sv_SE','sv'],['it','it'],['it-IT','it'],['it_CH','it'],['el','el'],['el-GR','el'],['sk','sk'],['sk-SK','sk']]) {
+  for (const [ha, want] of [['ro','ro'],['ro_RO','ro'],['ro-RO','ro'],['pl','pl'],['en-US','en'],['nl-BE','nl'],['nl','nl'],['da','da'],['da-DK','da'],['th','th'],['th-TH','th'],['de','de'],['de-AT','de'],['de_DE','de'],['fr','fr'],['fr-CA','fr'],['fr_FR','fr'],['cs','cs'],['cs-CZ','cs'],['sv','sv'],['sv-SE','sv'],['sv_SE','sv'],['it','it'],['it-IT','it'],['it_CH','it'],['el','el'],['el-GR','el'],['ru','ru'],['ru-RU','ru'],['pt','pt'],['pt-PT','pt'],['pt-BR','pt'],['sk','sk'],['sk-SK','sk']]) {
     assert.equal(card(ha).c.lang, want, ha);
   }
 });

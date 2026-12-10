@@ -122,6 +122,46 @@
     "0.19.13 fans section, Other category visible": [
       "fans-other-01913.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.14 PRs #46 #48 #50 #59 #60": [
+      "persons.test.mjs",
+      "weather-chip-44.test.mjs",
+      "cover-slider.test.mjs",
+      "settings-file.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.15 PRs #52 #55": [
+      "sun-tile.test.mjs",
+      "calendar-home.test.mjs",
+      "tablet.test.mjs"
+    ],
+    "0.19.16 PRs #61 #65 #66": [
+      "heating-rooms.test.mjs",
+      "security-state.test.mjs",
+      "house-temp.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.17 PRs #47 #49 #56, Settings tiles at the bottom": [
+      "bin-names.test.mjs",
+      "heating-no-gas-pump.test.mjs",
+      "rate-currency.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.18 PRs #54 #64, security jumps #67": [
+      "bins-multi-calendar.test.mjs",
+      "settings-0189.test.mjs",
+      "security-jump-67.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.19 Russian #45, Home comfort tab name": [
+      "i18n.test.mjs",
+      "picker.test.mjs",
+      "fixes-0195.test.mjs"
+    ],
+    "0.19.20 Portuguese #8, blind position buttons #37": [
+      "cover-presets-37.test.mjs",
+      "i18n.test.mjs",
+      "picker.test.mjs"
     ]
   },
   "translationKeys": [

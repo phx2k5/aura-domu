@@ -40,7 +40,7 @@ test('animations off: no tile tilt under the mouse (#15)', () => {
 
 test('own tab name from Settings replaces the label in the menu and the page title', () => {
   const c = cardWith(makeHass({language:'en'}), {});
-  assert.equal(c.tabLabel('climate'), 'Climate');
+  assert.equal(c.tabLabel('climate'), 'Home comfort');
   let prefs = {entities:{}, rooms:{}, cameras:{}, energy:{}, ui:{}};
   c.prefs = () => prefs;
   c.setPrefs = fn => { const q = structuredClone(prefs); fn(q); prefs = q; };

@@ -49,3 +49,25 @@ test('colour names still win over waste type names', () => {
   assert.equal(c.binKind('Black bin').key, 'czarny');
   assert.equal(c.binKind('Green waste').key, 'zielony');
 });
+
+// #43: exactly the waste types returned by Min Renovasjon (Norway), plus common spellings of the combined glass and metal bin
+test('issue #43: Min Renovasjon waste types get the expected kind', () => {
+  const c = card();
+  const expect = {
+    'Restavfall':'General waste',
+    'Matavfall':'Food waste',
+    'Papir/Papp':'Paper',
+    'Plastemballasje':'Metals and plastics',
+    'Glass/Metallemballasje':'Glass',
+    'Glass- og metallemballasje':'Glass',
+    'Glass og metall':'Glass'
+  };
+  for (const [name, ref] of Object.entries(expect)) {
+    const k = c.binKind(name), r = c.binKind(ref);
+    assert.ok(r.type, `${ref} has a type`);
+    assert.equal(k.type, r.type, `${name} -> ${ref}`);
+    assert.equal(k.col, r.col, `${name} colour`);
+  }
+  // glass must not fall into metals and plastics
+  assert.notEqual(c.binKind('Glass/Metallemballasje').type, c.binKind('Metals and plastics').type);
+});

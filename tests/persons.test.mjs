@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cardWith} from './harness.mjs';
 
-const st = (entity_id, state, attributes = {}, last_changed = '2026-12-08T06:00:00Z') => ({entity_id, state, attributes, last_changed});
+const st = (entity_id, state, attributes = {}, last_changed = new Date(Date.now() - 3600e3).toISOString()) => ({entity_id, state, attributes, last_changed});
 const phone = () => {
   const states = {
     'person.anna': st('person.anna','home',{friendly_name:'Anna',device_trackers:['device_tracker.router_anna','device_tracker.pixel_8'],source:'device_tracker.pixel_8'}),

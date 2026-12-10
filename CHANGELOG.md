@@ -1,5 +1,84 @@
 # Changelog
 
+## 0.19.20
+
+- PL: **Nowy język: portugalski** (Português).
+- EN: **New language: Portuguese** (Português).
+- PL: **Rolety: przyciski pozycji dla każdej rolety.** Na kafelku rolety w zakładce Rolety są przyciski, domyślnie 25%, 50% i 75%, które ustawiają tylko tę jedną roletę. Własne wartości (najwyżej 4) albo brak przycisków ustawisz w oknie rolety (Dostosuj → roleta).
+- EN: **Blinds: position buttons for each blind.** The blind tile on the Blinds tab has buttons, by default 25%, 50% and 75%, that move only that blind. Pick your own values (up to 4) or none in the blind's window (Customise → blind).
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.19
+
+- PL: **Nowy język: rosyjski** (Русский).
+- EN: **New language: Russian** (Русский).
+- PL: **Zakładka Klimat nazywa się teraz „Domowy komfort”.** Własna nazwa zakładki ustawiona w Ustawieniach zostaje bez zmian.
+- EN: **The Climate tab is now called "Home comfort".** A tab name you set yourself in Settings stays as it is.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.18
+
+- PL: **Wyszukiwarka w Ustawieniach:** wpisz słowo, a zostaną tylko pasujące kafelki. Enter przewija do pierwszego, Esc czyści pole.
+- EN: **Search in Settings:** type a word and only the matching tiles stay. Enter jumps to the first one, Esc clears the field.
+- PL: **Kilka kalendarzy koszy:** `bins.calendar` może być listą (np. osobny kalendarz dla każdego koloru kosza), także w Ustawienia → Kalendarze koszy.
+- EN: **Several bin calendars:** `bins.calendar` can be a list (e.g. one calendar per bin colour), also in Settings → Bin calendars.
+- PL: **Ochrona:** chip w banerze przewija do sekcji tak, że pierwszy rząd nie chowa się pod paskiem. Chip „N bez odczytu” prowadzi do czujników bez odczytu i na chwilę je podświetla.
+- EN: **Security:** a banner chip scrolls to its section without hiding the first row under the header. The "N without a reading" chip takes you to those sensors and highlights them for a moment.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.17
+
+- PL: **Kosze w wielu językach:** nazwy odpadów po norwesku, szwedzku, duńsku, niemiecku, holendersku, francusku, włosku, czesku, słowacku i rumuńsku dostają właściwy kolor. „Glass/Metallemballasje” to szkło.
+- EN: **Bins in many languages:** waste type names in Norwegian, Swedish, Danish, German, Dutch, French, Italian, Czech, Slovak and Romanian get the right colour. "Glass/Metallemballasje" is glass.
+- PL: **Ogrzewanie bez gazu:** kafelek „Gaz dziś” pokazuje się tylko, gdy jest gaz. Z ustawioną pompą aktywne obiegi idą za pompą, więc nie migają przy palniku włączającym się i wyłączającym.
+- EN: **Heating without gas:** the "Gas today" tile shows only when there is gas. With a pump set, active circuits follow the pump, so they do not blink with an on/off burner.
+- PL: **Cena prądu:** waluta z Home Assistant jest wybrana od razu, a jednostka zależy od kraju (np. ct/kWh w Niemczech). Dostępne PLN, GBP i EUR.
+- EN: **Electricity price:** the currency from Home Assistant is selected by default and the unit follows the country (e.g. ct/kWh in Germany). PLN, GBP and EUR are available.
+- PL: **Ustawienia:** kafelki „Pulpit” i „Home Assistant” są teraz na samym dole.
+- EN: **Settings:** the "Dashboard" and "Home Assistant" tiles are now at the bottom.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.16
+
+- PL: **Ogrzewanie w mieszkaniu bez kotła:** nowe ustawienie Rodzaj domu (Automatycznie, Dom z kotłem, Mieszkanie bez kotła). W mieszkaniu zakładka Ogrzewanie pokazuje przegląd pokoi zamiast kotła, przyciski Ciepło, Oszczędnie, Dogrzej, Harmonogram oraz −/+ dla wszystkich pokoi.
+- EN: **Heating in a flat without a boiler:** new Home type setting (Automatic, House with boiler, Flat without boiler). In a flat the Heating tab shows a room overview instead of the boiler, Warm, Save, Heat up and Schedule buttons, and −/+ for all rooms.
+- PL: **Plan ogrzewania:** administrator ustawia godziny i temperatury (także dla pojedynczych pokoi). Aura zapisuje w HA pomocnika Harmonogram i jedną automatyzację, więc plan działa także przy zamkniętym panelu.
+- EN: **Heating plan:** an administrator sets times and temperatures (also per room). Aura saves a Schedule helper and one automation in HA, so the plan runs even when the dashboard is closed.
+- PL: **Klimat i Ogrzewanie bez powtórzeń:** gdy zakładka Ogrzewanie jest widoczna, Klimat nie pokazuje drugi raz termostatów grzejników, tylko odnośnik.
+- EN: **Climate and Heating without duplicates:** when the Heating tab is visible, Climate no longer repeats the radiator thermostats and links to Heating instead.
+- PL: **Ochrona:** stan alarmu jest zawsze widoczny w zakładce (np. przy niepełnych danych), a kafelek na Domu pokazuje stan jak zakładka oraz liczbę kamer i czujników.
+- EN: **Security:** the alarm state always stays visible on the tab (e.g. with incomplete data), and the Home tile shows the state like the tab plus the number of cameras and sensors.
+- PL: **Kafelek Klimat bez termostatu:** pod średnią temperaturą do 4 pomieszczeń z temperaturą.
+- EN: **Climate tile without a thermostat:** up to 4 rooms with their temperature under the average.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.15
+
+- PL: **Karta Kalendarz na Domu (opcjonalna):** najbliższe wydarzenie i kolejne trzy z kolorami kalendarzy. Włączysz ją w Ustawienia → Karty na Domu → Kalendarz albo przez `calendar` w `overview`. Gdy jest włączona, chip wydarzenia znika z nagłówka.
+- EN: **Calendar card on Home (optional):** the next event and three more, with calendar colours. Turn it on in Settings → Home screen cards → Calendar or add `calendar` to `overview`. When it is on, the event chip disappears from the header.
+- PL: **Pogoda, kafelek Słońce:** duża godzina to najbliższe zdarzenie (wschód lub zachód), drugie jest raz pod spodem, a przy każdym widać dzień (dziś, jutro).
+- EN: **Weather, Sun tile:** the big time is the next event (sunrise or sunset), the other one is shown once below, each with its day (today, tomorrow).
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.14
+
+- PL: **Kopia ustawień w pliku:** w Ustawieniach Aura domu możesz zapisać kopię jako plik `.json` i wczytać ją z pliku, np. na tablecie ściennym. Dotychczasowe przyciski to teraz „Kopiuj jako tekst” i „Wczytaj z tekstu”.
+- EN: **Settings backup as a file:** in Aura domu settings you can save the backup as a `.json` file and restore it from a file, for example on a wall tablet. The existing buttons are now "Copy as text" and "Restore from text".
+- PL: **Rolety:** większy suwak pozycji, wygodniejszy do palca.
+- EN: **Blinds:** a bigger position slider that is easier to use with a finger.
+- PL: **Pogoda na ekranie głównym:** chip pokazuje nazwę pogody dla każdego stanu (np. deszcz ze śniegiem, grad) zamiast surowego tekstu.
+- EN: **Weather on Home:** the chip shows the weather name for every state (e.g. snowy-rainy, hail) instead of the raw text.
+- PL: **Pomoc:** nowe FAQ dla błędów widocznych tylko w aplikacji Home Assistant (wyczyść pamięć podręczną aplikacji), także po niemiecku.
+- EN: **Help:** new FAQ for errors that only show in the Home Assistant app (reset the app's frontend cache), also in German.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
 ## 0.19.13
 
 - PL: **Wentylatory w pokoju:** wentylatory (także przełączniki z kategorią „Wentylator”) mają własną sekcję „Wentylatory” zamiast „Światła”.
