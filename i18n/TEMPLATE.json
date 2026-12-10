@@ -1341,6 +1341,7 @@
     "od {n} godz.": "for {n} h",
     "Usuń komunikat: {n}": "Dismiss notification: {n}",
     "Nie udało się usunąć komunikatu.": "Could not dismiss the notification.",
+    "Wybrane: {n}": "Chosen: {n}",
     "Rodzaje odpadów": "Waste types",
     "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Pick a type, then its name, colour or icon. Empty field: name from the calendar.",
     "Kolor": "Colour",

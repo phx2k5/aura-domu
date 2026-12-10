@@ -1352,7 +1352,8 @@
     "choinki": "julgranar",
     "odpady wielkogabarytowe": "grovavfall",
     "elektroodpady": "elavfall",
-    "odpady niebezpieczne": "farligt avfall"
+    "odpady niebezpieczne": "farligt avfall",
+    "Wybrane: {n}": "Valda: {n}"
   },
   "countries": {
     "Australia": "Australien",

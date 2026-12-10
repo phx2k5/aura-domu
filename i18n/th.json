@@ -1380,6 +1380,7 @@
     "choinki": "ต้นคริสต์มาส",
     "odpady wielkogabarytowe": "ขยะชิ้นใหญ่",
     "elektroodpady": "ขยะอิเล็กทรอนิกส์",
-    "odpady niebezpieczne": "ขยะอันตราย"
+    "odpady niebezpieczne": "ขยะอันตราย",
+    "Wybrane: {n}": "ที่เลือก: {n}"
   }
 }

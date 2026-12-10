@@ -1352,6 +1352,7 @@
     "choinki": "juletræer",
     "odpady wielkogabarytowe": "storskrald",
     "elektroodpady": "elektronikaffald",
-    "odpady niebezpieczne": "farligt affald"
+    "odpady niebezpieczne": "farligt affald",
+    "Wybrane: {n}": "Valgt: {n}"
   }
 }

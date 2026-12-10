@@ -1378,6 +1378,7 @@
     "choinki": "kerstbomen",
     "odpady wielkogabarytowe": "grofvuil",
     "elektroodpady": "elektronica",
-    "odpady niebezpieczne": "klein chemisch afval"
+    "odpady niebezpieczne": "klein chemisch afval",
+    "Wybrane: {n}": "Gekozen: {n}"
   }
 }

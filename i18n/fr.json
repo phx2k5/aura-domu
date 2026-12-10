@@ -1352,6 +1352,7 @@
     "choinki": "sapins de Noël",
     "odpady wielkogabarytowe": "encombrants",
     "elektroodpady": "déchets électroniques",
-    "odpady niebezpieczne": "déchets dangereux"
+    "odpady niebezpieczne": "déchets dangereux",
+    "Wybrane: {n}": "Choisis : {n}"
   }
 }

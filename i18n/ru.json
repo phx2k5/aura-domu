@@ -1352,6 +1352,7 @@
     "choinki": "ёлки",
     "odpady wielkogabarytowe": "крупногабаритные отходы",
     "elektroodpady": "электроника",
-    "odpady niebezpieczne": "опасные отходы"
+    "odpady niebezpieczne": "опасные отходы",
+    "Wybrane: {n}": "Выбрано: {n}"
   }
 }
