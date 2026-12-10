@@ -1358,7 +1358,10 @@
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Sem separador próprio o menu fica mais curto. O cartão em Casa mantém-se.",
     "W zakładce Kalendarz": "No separador Calendário",
     "Osobna zakładka": "Separador próprio",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Cada tipo do calendário de resíduos aparece aqui. Toque num tipo e mude o nome, a cor ou o ícone.",
-    "W kalendarzu: {n}": "No calendário: {n}"
+    "W kalendarzu: {n}": "No calendário: {n}",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Os tipos do calendário de resíduos aparecem sozinhos. Falta algum? Escreva uma palavra do nome do evento e adicione. Toque num tipo para mudar o nome, a cor ou o ícone.",
+    "Dodaj rodzaj": "Adicionar tipo",
+    "Słowo z nazwy terminu, np. Bio": "Palavra do nome do evento, p. ex. Bio",
+    "Słowo kluczowe: {n}": "Palavra-chave: {n}"
   }
 }

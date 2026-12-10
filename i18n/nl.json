@@ -1384,7 +1384,10 @@
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Zonder eigen tabblad blijft het menu korter. De kaart op Thuis blijft.",
     "W zakładce Kalendarz": "In het tabblad Agenda",
     "Osobna zakładka": "Eigen tabblad",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Elke soort uit je afvalkalender staat hier. Tik op een soort en wijzig naam, kleur of icoon.",
-    "W kalendarzu: {n}": "In de kalender: {n}"
+    "W kalendarzu: {n}": "In de kalender: {n}",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Soorten uit je afvalkalender verschijnen vanzelf. Mist er een? Typ een woord uit de afspraaknaam en voeg toe. Tik op een soort om naam, kleur of icoon te wijzigen.",
+    "Dodaj rodzaj": "Soort toevoegen",
+    "Słowo z nazwy terminu, np. Bio": "Woord uit de afspraaknaam, bijv. GFT",
+    "Słowo kluczowe: {n}": "Trefwoord: {n}"
   }
 }

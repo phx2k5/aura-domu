@@ -1384,7 +1384,10 @@
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Ohne eigenen Reiter bleibt das Menü kürzer. Die Kachel auf Zuhause bleibt.",
     "W zakładce Kalendarz": "Im Reiter Kalender",
     "Osobna zakładka": "Eigener Reiter",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Jede Art aus deinem Müllkalender erscheint hier. Art antippen, dann Name, Farbe oder Symbol ändern.",
-    "W kalendarzu: {n}": "Im Kalender: {n}"
+    "W kalendarzu: {n}": "Im Kalender: {n}",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Arten aus deinem Müllkalender erscheinen von selbst. Fehlt eine? Ein Wort aus dem Terminnamen eingeben und hinzufügen. Art antippen, um Name, Farbe oder Symbol zu ändern.",
+    "Dodaj rodzaj": "Art hinzufügen",
+    "Słowo z nazwy terminu, np. Bio": "Wort aus dem Terminnamen, z. B. Bio",
+    "Słowo kluczowe: {n}": "Stichwort: {n}"
   }
 }

@@ -1386,7 +1386,10 @@
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Bez vlastní karty je menu kratší. Dlaždice na Domů zůstane.",
     "W zakładce Kalendarz": "Na kartě Kalendář",
     "Osobna zakładka": "Vlastní karta",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Každý druh z kalendáře odpadu se zobrazí zde. Klepněte na druh a změňte název, barvu nebo ikonu.",
-    "W kalendarzu: {n}": "V kalendáři: {n}"
+    "W kalendarzu: {n}": "V kalendáři: {n}",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Druhy z kalendáře odpadu se zobrazí samy. Některý chybí? Zadejte slovo z názvu události a přidejte ho. Klepnutím na druh změníte název, barvu nebo ikonu.",
+    "Dodaj rodzaj": "Přidat druh",
+    "Słowo z nazwy terminu, np. Bio": "Slovo z názvu události, např. Bio",
+    "Słowo kluczowe: {n}": "Klíčové slovo: {n}"
   }
 }

@@ -1358,7 +1358,10 @@
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Uden egen fane er menuen kortere. Kortet på Hjem bliver.",
     "W zakładce Kalendarz": "I fanen Kalender",
     "Osobna zakładka": "Egen fane",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Hver type fra din affaldskalender vises her. Tryk på en type, og skift navn, farve eller ikon.",
-    "W kalendarzu: {n}": "I kalenderen: {n}"
+    "W kalendarzu: {n}": "I kalenderen: {n}",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Typer fra din affaldskalender vises af sig selv. Mangler der en? Skriv et ord fra begivenhedens navn, og tilføj den. Tryk på en type for at ændre navn, farve eller ikon.",
+    "Dodaj rodzaj": "Tilføj type",
+    "Słowo z nazwy terminu, np. Bio": "Ord fra begivenhedens navn, fx Bio",
+    "Słowo kluczowe: {n}": "Nøgleord: {n}"
   }
 }

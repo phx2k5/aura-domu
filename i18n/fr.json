@@ -1358,7 +1358,10 @@
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Sans onglet à part, le menu est plus court. La carte d'accueil reste.",
     "W zakładce Kalendarz": "Dans l'onglet Calendrier",
     "Osobna zakładka": "Onglet à part",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Chaque type de votre calendrier des déchets apparaît ici. Touchez un type, puis changez son nom, sa couleur ou son icône.",
-    "W kalendarzu: {n}": "Dans le calendrier : {n}"
+    "W kalendarzu: {n}": "Dans le calendrier : {n}",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Les types de votre calendrier des déchets apparaissent tout seuls. Il en manque un ? Saisissez un mot du nom de l'événement et ajoutez-le. Touchez un type pour changer son nom, sa couleur ou son icône.",
+    "Dodaj rodzaj": "Ajouter un type",
+    "Słowo z nazwy terminu, np. Bio": "Mot du nom de l'événement, p. ex. Bio",
+    "Słowo kluczowe: {n}": "Mot-clé : {n}"
   }
 }

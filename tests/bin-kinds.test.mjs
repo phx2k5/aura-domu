@@ -137,3 +137,41 @@ test('drawings: non-bin icons appear on the bin, mdi icons in the dots', () => {
   assert.match(c.binDots([svg]), /<svg/);
   assert.equal(c.binKind('Restmüll').icon, 'bin');
 });
+
+test('types can be added in Settings by a word, before the calendar has them', async () => {
+  const c = setup();
+  await c.loadBinCalendar();
+  const before = c.binKindsList().length;
+  // same as tapping "+ Add type"
+  c.setPrefs(q=>{ q.ui.bin_kinds = {...(q.ui.bin_kinds || {}), glas:{word:true}}; });
+  c.setBinKind('glas','color','teal');
+  c.setBinKind('glas','icon','bottle');
+  const list = c.binKindsList();
+  assert.equal(list.length, before + 1, 'shown as a chip although the calendar has no glass dates');
+  const g = list.find(b=>b.pkey === 'glas');
+  assert.ok(g.added);
+  assert.equal(g.col, '#2a8a86');
+  // later the calendar says "Altglas-Container": the word rule applies and the chip is edited through the word
+  const k = c.binKind('Altglas-Container');
+  assert.equal(k.col, '#2a8a86');
+  assert.equal(k.icon, 'bottle');
+  assert.equal(k.pkey, 'glas');
+  // a word rule colours every matching type, e.g. Bio for "Biotonne"
+  c.setPrefs(q=>{ q.ui.bin_kinds = {...q.ui.bin_kinds, bio:{word:true, color:'brown'}}; });
+  assert.equal(c.binKind('Biotonne').col, '#8b5a2b');
+  const html = c.binKindsPref((t,n,b)=>b);
+  assert.match(html, /data-act="bin-kind-add"/);
+  assert.match(html, />Glas</);
+  c.binKindSel = 'glas';
+  assert.match(c.binKindsPref((t,n,b)=>b), /Stichwort: glas|Słowo kluczowe: glas|Keyword: glas/);
+  assert.deepEqual(JSON.parse(JSON.stringify(c.uiPrefs().bin_kinds.glas)), {color:'teal', icon:'bottle', word:true});
+});
+
+test('the Settings block shows the add field even before any type is known', () => {
+  const c = setup();
+  c.binCollections = () => [];
+  c.binKindsList = () => [];
+  const html = c.binKindsPref((t,n,b)=>b);
+  assert.match(html, /bin-kind-add/);
+  assert.doesNotMatch(html, /bin-kind-edit/);
+});

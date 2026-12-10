@@ -1358,7 +1358,10 @@
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Χωρίς δική τους καρτέλα το μενού είναι πιο σύντομο. Η κάρτα στην Αρχική μένει.",
     "W zakładce Kalendarz": "Στην καρτέλα Ημερολόγιο",
     "Osobna zakładka": "Δική τους καρτέλα",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Κάθε είδος από το ημερολόγιο απορριμμάτων εμφανίζεται εδώ. Πατήστε ένα είδος και αλλάξτε όνομα, χρώμα ή εικονίδιο.",
-    "W kalendarzu: {n}": "Στο ημερολόγιο: {n}"
+    "W kalendarzu: {n}": "Στο ημερολόγιο: {n}",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Τα είδη από το ημερολόγιο απορριμμάτων εμφανίζονται μόνα τους. Λείπει κάποιο; Γράψτε μια λέξη από το όνομα του γεγονότος και προσθέστε το. Πατήστε ένα είδος για όνομα, χρώμα ή εικονίδιο.",
+    "Dodaj rodzaj": "Προσθήκη είδους",
+    "Słowo z nazwy terminu, np. Bio": "Λέξη από το όνομα του γεγονότος, π.χ. Bio",
+    "Słowo kluczowe: {n}": "Λέξη-κλειδί: {n}"
   }
 }

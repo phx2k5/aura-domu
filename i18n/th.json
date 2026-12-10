@@ -1386,7 +1386,10 @@
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "ไม่มีแท็บแยก เมนูจะสั้นลง การ์ดบนหน้าหลักยังอยู่",
     "W zakładce Kalendarz": "ในแท็บปฏิทิน",
     "Osobna zakładka": "แท็บแยก",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "ประเภทขยะทุกแบบจากปฏิทินจะแสดงที่นี่ แตะประเภท แล้วเปลี่ยนชื่อ สี หรือไอคอน",
-    "W kalendarzu: {n}": "ในปฏิทิน: {n}"
+    "W kalendarzu: {n}": "ในปฏิทิน: {n}",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "ประเภทจากปฏิทินขยะจะแสดงเอง ถ้าขาด ให้พิมพ์คำจากชื่อกิจกรรมแล้วเพิ่ม แตะประเภทเพื่อเปลี่ยนชื่อ สี หรือไอคอน",
+    "Dodaj rodzaj": "เพิ่มประเภท",
+    "Słowo z nazwy terminu, np. Bio": "คำจากชื่อกิจกรรม เช่น Bio",
+    "Słowo kluczowe: {n}": "คำสำคัญ: {n}"
   }
 }

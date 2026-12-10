@@ -1358,7 +1358,10 @@
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Без отдельной вкладки меню короче. Карточка на главной остаётся.",
     "W zakładce Kalendarz": "Во вкладке Календарь",
     "Osobna zakładka": "Отдельная вкладка",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Здесь появляется каждый вид из календаря вывоза. Нажмите на вид и измените название, цвет или значок.",
-    "W kalendarzu: {n}": "В календаре: {n}"
+    "W kalendarzu: {n}": "В календаре: {n}",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "Виды из календаря вывоза появляются сами. Какого-то нет? Введите слово из названия события и добавьте. Нажмите на вид, чтобы изменить название, цвет или значок.",
+    "Dodaj rodzaj": "Добавить вид",
+    "Słowo z nazwy terminu, np. Bio": "Слово из названия события, напр. Био",
+    "Słowo kluczowe: {n}": "Ключевое слово: {n}"
   }
 }

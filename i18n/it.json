@@ -1387,7 +1387,10 @@
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Senza una scheda propria il menu è più corto. La scheda in Home resta.",
     "W zakładce Kalendarz": "Nella scheda Calendario",
     "Osobna zakładka": "Scheda propria",
-    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Ogni tipo dal calendario dei rifiuti compare qui. Tocca un tipo, poi cambia nome, colore o icona.",
-    "W kalendarzu: {n}": "Nel calendario: {n}"
+    "W kalendarzu: {n}": "Nel calendario: {n}",
+    "Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.": "I tipi dal calendario dei rifiuti compaiono da soli. Ne manca uno? Scrivi una parola dal nome dell'evento e aggiungilo. Tocca un tipo per cambiare nome, colore o icona.",
+    "Dodaj rodzaj": "Aggiungi tipo",
+    "Słowo z nazwy terminu, np. Bio": "Parola dal nome dell'evento, es. Umido",
+    "Słowo kluczowe: {n}": "Parola chiave: {n}"
   }
 }
