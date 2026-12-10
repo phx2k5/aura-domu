@@ -68,3 +68,16 @@ test('bin calendars never appear twice in the Calendar tab or on Home, also when
   const {c} = setup({config:{calendar:{entities:['calendar.abfall','calendar.family']}}});
   assert.deepEqual(JSON.parse(JSON.stringify(c.calIds().map(x=>x.entity))), ['calendar.family']);
 });
+
+test('only bin calendars picked under Calendars: the other calendars are used, the Calendar tab stays', () => {
+  const {c} = setup({config:{bins:{calendar:['calendar.abfall']}}});
+  c.setPrefs(q=>{ q.ui.calendars = ['calendar.abfall']; });
+  assert.deepEqual(JSON.parse(JSON.stringify(c.calIds().map(x=>x.entity))), ['calendar.family']);
+  assert.equal(c.tabVisible('calendar'), true);
+  assert.equal(c.binsInCalendar(), true);
+  // nothing but the bin calendar in Home Assistant: no Calendar tab, the Bins tab as before
+  const only = setup({family:false, config:{bins:{calendar:['calendar.abfall']}}}).c;
+  only.setPrefs(q=>{ q.ui.calendars = ['calendar.abfall']; });
+  assert.equal(only.tabVisible('calendar'), false);
+  assert.equal(only.tabVisible('bins'), true);
+});
