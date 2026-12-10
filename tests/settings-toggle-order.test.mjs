@@ -39,3 +39,12 @@ test('Settings headings are bold, hints stay small and plain', async () => {
   for (const l of ['Język', 'Zegar', 'Menu', 'Animacje']) assert.match(html, new RegExp(`<p class="note-line set-label">${l}</p>`), l);
   assert.doesNotMatch(html, /<p class="note-line set-label">Te ustawienia/);
 });
+
+test('Settings buttons share one size and keep a gap between rows', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const src = await readFile(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  const mini = src.match(/\n\.mini\{([^}]*)\}/)?.[1] || '', preset = src.match(/#settings \.tile \.preset\{([^}]*)\}/)?.[1] || '';
+  for (const k of ['min-height', 'padding', 'border-radius', 'font-size']) assert.equal(preset.match(new RegExp(`${k}:([^;]+)`))?.[1], mini.match(new RegExp(`${k}:([^;]+)`))?.[1], k);
+  assert.match(src, /#settings \.tile :is\(\.mini,\.preset,\.modes,\.device-actions,input,select\)\+:is\(\.modes,\.device-actions\)\{margin-top:10px\}/);
+  assert.match(src, /@media \(pointer:coarse\)\{#settings \.tile :is\(\.preset,\.mini\)\{min-height:40px\}\}/);
+});

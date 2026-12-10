@@ -563,6 +563,11 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 #settings .tile .note-line{max-width:none;margin-bottom:4px;min-width:0;overflow-wrap:anywhere}
 #settings .ui-pref>p:first-child,#settings .tile .note-line.set-label{color:var(--ink);font-size:13px;font-weight:600;margin-bottom:6px}
 #settings .tile .note-line.set-label{margin-top:14px}
+#settings .tile .preset{gap:6px;min-height:34px;padding:0 13px;border-radius:13px;font-size:12px}
+#settings .tile .preset svg{width:14px;height:14px}
+#settings .tile :is(.mini,.preset,.modes,.device-actions,input,select)+:is(.modes,.device-actions){margin-top:10px}
+#settings .tile :is(input,select)+:is(.mini,.preset){margin-top:10px}
+@media (pointer:coarse){#settings .tile :is(.preset,.mini){min-height:40px}}
 .energy-hint{max-width:60ch;margin:0 0 12px;font-size:12.5px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .cards.blind-cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
