@@ -1379,6 +1379,11 @@
     "odpady wielkogabarytowe": "Sperrmüll",
     "elektroodpady": "Elektroschrott",
     "odpady niebezpieczne": "Schadstoffe",
-    "Wybrane: {n}": "Gewählt: {n}"
+    "Wybrane: {n}": "Gewählt: {n}",
+    "w zakładce Kalendarz": "im Reiter Kalender",
+    "Gdzie pokazać kosze": "Wo Mülltonnen anzeigen",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Ohne eigenen Reiter bleibt das Menü kürzer. Die Kachel auf Zuhause bleibt.",
+    "W zakładce Kalendarz": "Im Reiter Kalender",
+    "Osobna zakładka": "Eigener Reiter"
   }
 }

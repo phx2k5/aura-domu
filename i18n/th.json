@@ -1381,6 +1381,11 @@
     "odpady wielkogabarytowe": "ขยะชิ้นใหญ่",
     "elektroodpady": "ขยะอิเล็กทรอนิกส์",
     "odpady niebezpieczne": "ขยะอันตราย",
-    "Wybrane: {n}": "ที่เลือก: {n}"
+    "Wybrane: {n}": "ที่เลือก: {n}",
+    "w zakładce Kalendarz": "ในแท็บปฏิทิน",
+    "Gdzie pokazać kosze": "แสดงถังขยะที่ไหน",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "ไม่มีแท็บแยก เมนูจะสั้นลง การ์ดบนหน้าหลักยังอยู่",
+    "W zakładce Kalendarz": "ในแท็บปฏิทิน",
+    "Osobna zakładka": "แท็บแยก"
   }
 }

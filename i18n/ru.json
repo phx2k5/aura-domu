@@ -1353,6 +1353,11 @@
     "odpady wielkogabarytowe": "крупногабаритные отходы",
     "elektroodpady": "электроника",
     "odpady niebezpieczne": "опасные отходы",
-    "Wybrane: {n}": "Выбрано: {n}"
+    "Wybrane: {n}": "Выбрано: {n}",
+    "w zakładce Kalendarz": "во вкладке Календарь",
+    "Gdzie pokazać kosze": "Где показывать баки",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Без отдельной вкладки меню короче. Карточка на главной остаётся.",
+    "W zakładce Kalendarz": "Во вкладке Календарь",
+    "Osobna zakładka": "Отдельная вкладка"
   }
 }

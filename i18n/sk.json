@@ -1382,6 +1382,11 @@
     "odpady wielkogabarytowe": "objemný odpad",
     "elektroodpady": "elektroodpad",
     "odpady niebezpieczne": "nebezpečný odpad",
-    "Wybrane: {n}": "Vybrané: {n}"
+    "Wybrane: {n}": "Vybrané: {n}",
+    "w zakładce Kalendarz": "na karte Kalendár",
+    "Gdzie pokazać kosze": "Kde zobraziť koše",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Bez vlastnej karty je menu kratšie. Dlaždica na Domov zostane.",
+    "W zakładce Kalendarz": "Na karte Kalendár",
+    "Osobna zakładka": "Vlastná karta"
   }
 }

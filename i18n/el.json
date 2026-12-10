@@ -1353,6 +1353,11 @@
     "odpady wielkogabarytowe": "ογκώδη απορρίμματα",
     "elektroodpady": "ηλεκτρονικά απόβλητα",
     "odpady niebezpieczne": "επικίνδυνα απόβλητα",
-    "Wybrane: {n}": "Επιλεγμένα: {n}"
+    "Wybrane: {n}": "Επιλεγμένα: {n}",
+    "w zakładce Kalendarz": "στην καρτέλα Ημερολόγιο",
+    "Gdzie pokazać kosze": "Πού εμφανίζονται οι κάδοι",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Χωρίς δική τους καρτέλα το μενού είναι πιο σύντομο. Η κάρτα στην Αρχική μένει.",
+    "W zakładce Kalendarz": "Στην καρτέλα Ημερολόγιο",
+    "Osobna zakładka": "Δική τους καρτέλα"
   }
 }

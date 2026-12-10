@@ -1353,6 +1353,11 @@
     "odpady wielkogabarytowe": "storskrald",
     "elektroodpady": "elektronikaffald",
     "odpady niebezpieczne": "farligt affald",
-    "Wybrane: {n}": "Valgt: {n}"
+    "Wybrane: {n}": "Valgt: {n}",
+    "w zakładce Kalendarz": "i fanen Kalender",
+    "Gdzie pokazać kosze": "Hvor skraldespande vises",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Uden egen fane er menuen kortere. Kortet på Hjem bliver.",
+    "W zakładce Kalendarz": "I fanen Kalender",
+    "Osobna zakładka": "Egen fane"
   }
 }

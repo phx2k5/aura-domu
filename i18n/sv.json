@@ -1353,7 +1353,12 @@
     "odpady wielkogabarytowe": "grovavfall",
     "elektroodpady": "elavfall",
     "odpady niebezpieczne": "farligt avfall",
-    "Wybrane: {n}": "Valda: {n}"
+    "Wybrane: {n}": "Valda: {n}",
+    "w zakładce Kalendarz": "i fliken Kalender",
+    "Gdzie pokazać kosze": "Var kärlen visas",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Utan egen flik blir menyn kortare. Kortet på Hem finns kvar.",
+    "W zakładce Kalendarz": "I fliken Kalender",
+    "Osobna zakładka": "Egen flik"
   },
   "countries": {
     "Australia": "Australien",

@@ -1379,6 +1379,11 @@
     "odpady wielkogabarytowe": "grofvuil",
     "elektroodpady": "elektronica",
     "odpady niebezpieczne": "klein chemisch afval",
-    "Wybrane: {n}": "Gekozen: {n}"
+    "Wybrane: {n}": "Gekozen: {n}",
+    "w zakładce Kalendarz": "in het tabblad Agenda",
+    "Gdzie pokazać kosze": "Waar containers tonen",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Zonder eigen tabblad blijft het menu korter. De kaart op Thuis blijft.",
+    "W zakładce Kalendarz": "In het tabblad Agenda",
+    "Osobna zakładka": "Eigen tabblad"
   }
 }

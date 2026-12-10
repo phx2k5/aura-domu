@@ -1353,6 +1353,11 @@
     "odpady wielkogabarytowe": "monstros",
     "elektroodpady": "resíduos elétricos",
     "odpady niebezpieczne": "resíduos perigosos",
-    "Wybrane: {n}": "Escolhidos: {n}"
+    "Wybrane: {n}": "Escolhidos: {n}",
+    "w zakładce Kalendarz": "no separador Calendário",
+    "Gdzie pokazać kosze": "Onde mostrar os contentores",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Sem separador próprio o menu fica mais curto. O cartão em Casa mantém-se.",
+    "W zakładce Kalendarz": "No separador Calendário",
+    "Osobna zakładka": "Separador próprio"
   }
 }

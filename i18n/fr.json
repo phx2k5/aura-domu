@@ -1353,6 +1353,11 @@
     "odpady wielkogabarytowe": "encombrants",
     "elektroodpady": "déchets électroniques",
     "odpady niebezpieczne": "déchets dangereux",
-    "Wybrane: {n}": "Choisis : {n}"
+    "Wybrane: {n}": "Choisis : {n}",
+    "w zakładce Kalendarz": "dans l'onglet Calendrier",
+    "Gdzie pokazać kosze": "Où afficher les poubelles",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Sans onglet à part, le menu est plus court. La carte d'accueil reste.",
+    "W zakładce Kalendarz": "Dans l'onglet Calendrier",
+    "Osobna zakładka": "Onglet à part"
   }
 }

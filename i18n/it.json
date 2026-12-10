@@ -1382,6 +1382,11 @@
     "odpady wielkogabarytowe": "ingombranti",
     "elektroodpady": "RAEE",
     "odpady niebezpieczne": "rifiuti pericolosi",
-    "Wybrane: {n}": "Scelti: {n}"
+    "Wybrane: {n}": "Scelti: {n}",
+    "w zakładce Kalendarz": "nella scheda Calendario",
+    "Gdzie pokazać kosze": "Dove mostrare i bidoni",
+    "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Senza una scheda propria il menu è più corto. La scheda in Home resta.",
+    "W zakładce Kalendarz": "Nella scheda Calendario",
+    "Osobna zakładka": "Scheda propria"
   }
 }
