@@ -1334,7 +1334,6 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Förväntad solproduktion i dag och i morgon, på fliken Energi. Andra sensorer anges i YAML: energy_page.forecast.",
     "Pokaż prognozę PV": "Visa solprognos",
     "Rodzaje odpadów": "Avfallstyper",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Välj en typ, sedan namn, färg eller ikon. Tomt fält: namn från kalendern.",
     "Kolor": "Färg",
     "Nazwa": "Namn",
     "Przywróć: {n}": "Återställ: {n}",
@@ -1358,7 +1357,9 @@
     "Gdzie pokazać kosze": "Var kärlen visas",
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Utan egen flik blir menyn kortare. Kortet på Hem finns kvar.",
     "W zakładce Kalendarz": "I fliken Kalender",
-    "Osobna zakładka": "Egen flik"
+    "Osobna zakładka": "Egen flik",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Varje typ från din avfallskalender visas här. Tryck på en typ och ändra namn, färg eller ikon.",
+    "W kalendarzu: {n}": "I kalendern: {n}"
   },
   "countries": {
     "Australia": "Australien",

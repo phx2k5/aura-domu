@@ -1326,7 +1326,7 @@
     "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "A sensor or helper from HA, for example \"Mail in the box\", or a template sensor with a list of notices. The notice shows while it is on or has content.",
     "od {n} min": "for {n} min",
     "Informacja": "Info",
-    "Ostrzeżenie": "Warning",
+    "Ostrzeżenie": "Aviso",
     "Ważne": "Important",
     "Wybrane": "Chosen",
     "Ważność: {n}": "Importance: {n}",
@@ -1334,7 +1334,6 @@
     "Usuń komunikat: {n}": "Dismiss notification: {n}",
     "Nie udało się usunąć komunikatu.": "Could not dismiss the notification.",
     "Rodzaje odpadów": "Tipos de resíduos",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Escolha um tipo e depois o nome, a cor ou o ícone. Campo vazio: nome do calendário.",
     "Kolor": "Cor",
     "Nazwa": "Nome",
     "Przywróć: {n}": "Repor: {n}",
@@ -1358,6 +1357,8 @@
     "Gdzie pokazać kosze": "Onde mostrar os contentores",
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Sem separador próprio o menu fica mais curto. O cartão em Casa mantém-se.",
     "W zakładce Kalendarz": "No separador Calendário",
-    "Osobna zakładka": "Separador próprio"
+    "Osobna zakładka": "Separador próprio",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Cada tipo do calendário de resíduos aparece aqui. Toque num tipo e mude o nome, a cor ou o ícone.",
+    "W kalendarzu: {n}": "No calendário: {n}"
   }
 }

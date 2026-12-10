@@ -106,7 +106,7 @@ test('Settings rows, pickers and reset', async () => {
   await c.loadBinCalendar();
   const line = (title,note,body) => `<h3>${title}</h3>${body}`;
   let html = c.binKindsPref(line);
-  assert.equal((html.match(/class="f1-row"/g) || []).length, 1, 'compact: one editor row');
+  assert.equal((html.match(/class="bin-kind-edit"/g) || []).length, 1, "compact: one editor row");
   assert.equal((html.match(/data-act="bin-kind-sel"/g) || []).length, SUMMARIES.length, 'one dot per type');
   assert.match(html, /placeholder="Restmüll"/, 'first type is chosen');
   assert.doesNotMatch(html, /bin-kind-reset/, 'no reset button without own settings');

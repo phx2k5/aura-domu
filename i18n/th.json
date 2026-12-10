@@ -1362,7 +1362,6 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "ผลผลิตโซลาร์ที่คาดไว้สำหรับวันนี้และพรุ่งนี้ ในแท็บพลังงาน เซ็นเซอร์อื่นตั้งค่าใน YAML: energy_page.forecast",
     "Pokaż prognozę PV": "แสดงพยากรณ์โซลาร์",
     "Rodzaje odpadów": "ประเภทขยะ",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "เลือกประเภท แล้วตั้งชื่อ สี หรือไอคอน ช่องว่าง: ใช้ชื่อจากปฏิทิน",
     "Kolor": "สี",
     "Nazwa": "ชื่อ",
     "Przywróć: {n}": "รีเซ็ต: {n}",
@@ -1386,6 +1385,8 @@
     "Gdzie pokazać kosze": "แสดงถังขยะที่ไหน",
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "ไม่มีแท็บแยก เมนูจะสั้นลง การ์ดบนหน้าหลักยังอยู่",
     "W zakładce Kalendarz": "ในแท็บปฏิทิน",
-    "Osobna zakładka": "แท็บแยก"
+    "Osobna zakładka": "แท็บแยก",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "ประเภทขยะทุกแบบจากปฏิทินจะแสดงที่นี่ แตะประเภท แล้วเปลี่ยนชื่อ สี หรือไอคอน",
+    "W kalendarzu: {n}": "ในปฏิทิน: {n}"
   }
 }

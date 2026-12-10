@@ -1334,7 +1334,6 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Forventet solproduktion i dag og i morgen, på fanen Energi. Andre sensorer angives i YAML: energy_page.forecast.",
     "Pokaż prognozę PV": "Vis solprognose",
     "Rodzaje odpadów": "Affaldstyper",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Vælg en type, derefter navn, farve eller ikon. Tomt felt: navn fra kalenderen.",
     "Kolor": "Farve",
     "Nazwa": "Navn",
     "Przywróć: {n}": "Nulstil: {n}",
@@ -1358,6 +1357,8 @@
     "Gdzie pokazać kosze": "Hvor skraldespande vises",
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Uden egen fane er menuen kortere. Kortet på Hjem bliver.",
     "W zakładce Kalendarz": "I fanen Kalender",
-    "Osobna zakładka": "Egen fane"
+    "Osobna zakładka": "Egen fane",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Hver type fra din affaldskalender vises her. Tryk på en type, og skift navn, farve eller ikon.",
+    "W kalendarzu: {n}": "I kalenderen: {n}"
   }
 }

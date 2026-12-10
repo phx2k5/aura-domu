@@ -560,7 +560,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .entity[data-off=true] .entity-state{color:var(--muted);font-style:italic}
 .entity[data-off=true] .entity-icon{color:var(--symbol);opacity:.7}
 .note-line{color:var(--muted);font-size:11px;margin-top:8px;max-width:40ch}
-#settings .wide-tile .note-line{max-width:none}
+#settings .tile .note-line{max-width:none}
 .energy-hint{max-width:60ch;margin:0 0 12px;font-size:12.5px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .cards.blind-cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
@@ -918,8 +918,11 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .bin-body{fill:var(--bin);fill-opacity:.85;stroke:currentColor}
 .bin-dot{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;background:var(--bin);box-shadow:inset 0 -3px 6px #0004,0 0 0 2px color-mix(in srgb,var(--bin) 35%,transparent)}
 .bin-dot svg{width:17px;height:17px;color:#fff}.bin-dot ha-icon{--mdc-icon-size:17px;color:#fff;display:flex}
-.bin-kinds{display:grid;gap:10px}.bin-kinds .f1-row > div{flex:1 1 auto}.bin-kinds .ed-input{width:100%;min-width:0}.bin-kinds .round svg{color:var(--ink)}
-.bin-kind-pick{flex-wrap:wrap;gap:8px}.bin-kind-pick .bin-dot{width:34px;height:34px;border:0;padding:0;cursor:pointer;box-shadow:inset 0 -3px 6px #0004,0 0 0 1px var(--edge)}.bin-kind-pick .bin-dot[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+.bin-kinds{display:grid;gap:10px}.bin-kind-pick{display:flex;flex-wrap:wrap;gap:8px}
+.bin-chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:3px 13px 3px 4px;border-radius:999px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);font-size:12.5px;font-weight:500;color:var(--ink);cursor:pointer;max-width:100%}.bin-chip > span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bin-chip .bin-dot{width:28px;height:28px;box-shadow:inset 0 -2px 5px #0004,0 0 0 1px var(--edge)}.bin-chip .bin-dot svg{width:15px;height:15px}.bin-chip[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+.bin-kind-edit{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}.bin-kind-field{display:grid;gap:4px;flex:1 1 200px;min-width:0;max-width:340px}.bin-kind-field small{color:var(--muted);font-size:11.5px}.bin-kinds .ed-input{width:100%;min-width:0}
+.bin-kind-edit .mini{min-height:40px}.bin-kind-edit .mini svg{width:16px;height:16px}.bin-kind-edit .mini .bin-swatch{width:16px;height:16px}
 .bin-swatch{display:block;width:18px;height:18px;border-radius:50%;background:var(--bin);box-shadow:inset 0 -2px 4px #0004}
 .bin-dots{display:inline-flex;gap:4px}
 .overview .bin-dots{flex-wrap:wrap;max-width:100%;gap:6px}
@@ -1547,7 +1550,7 @@ const EN = {
   'Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.':'The bar above "Now" shows only what needs attention and disappears when there is nothing. Saved: your HA account.',
   'Własne komunikaty':'Own notices','Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.':'A sensor or helper from HA, for example "Mail in the box", or a template sensor with a list of notices. The notice shows while it is on or has content.',
   'od {n} min':'for {n} min','Informacja':'Info','Ostrzeżenie':'Warning','Ważne':'Important','Wybrane':'Chosen','Ważność: {n}':'Importance: {n}','od {n} godz.':'for {n} h','Usuń komunikat: {n}':'Dismiss notification: {n}','Nie udało się usunąć komunikatu.':'Could not dismiss the notification.',
-  'Wybrane: {n}':'Chosen: {n}','Rodzaje odpadów':'Waste types','Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.':'Pick a type, then its name, colour or icon. Empty field: name from the calendar.','Kolor':'Colour','Nazwa':'Name','Przywróć: {n}':'Reset: {n}','oliwkowy':'olive','turkusowy':'teal','pomarańczowy':'orange','Kosz':'Bin','Worek':'Bag','Liść':'Leaf','Kartka':'Paper','Butelka':'Bottle','Choinka':'Christmas tree','Meble':'Furniture','Elektronika':'Electronics','Ostrzeżenie':'Warning','choinki':'Christmas trees','odpady wielkogabarytowe':'bulky waste','elektroodpady':'electronics','odpady niebezpieczne':'hazardous waste',
+  'Wybrane: {n}':'Chosen: {n}','Rodzaje odpadów':'Waste types','Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.':'Every type from your bin calendar shows up here. Tap a type, then change its name, colour or icon.','W kalendarzu: {n}':'In the calendar: {n}','Kolor':'Colour','Nazwa':'Name','Przywróć: {n}':'Reset: {n}','oliwkowy':'olive','turkusowy':'teal','pomarańczowy':'orange','Kosz':'Bin','Worek':'Bag','Liść':'Leaf','Kartka':'Paper','Butelka':'Bottle','Choinka':'Christmas tree','Meble':'Furniture','Elektronika':'Electronics','Ostrzeżenie':'Warning','choinki':'Christmas trees','odpady wielkogabarytowe':'bulky waste','elektroodpady':'electronics','odpady niebezpieczne':'hazardous waste',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -7792,19 +7795,20 @@ class AuraDomu extends HTMLElement {
       if (Object.keys(m).length) q.ui.bin_kinds = m; else delete q.ui.bin_kinds;
     });
   }
-  // compact: one row of coloured dots (one per waste type), the editor below shows only the chosen type
+  // compact: one chip per waste type from the bin calendar (colour, icon, name); the editor below shows only the chosen type
   binKindsPref(line) {
     const list = this.tabAvailable('bins') ? this.binKindsList() : [];
     if (!list.length) return '';
     const own = isObj(this.uiPrefs().bin_kinds) ? this.uiPrefs().bin_kinds : {};
     const b = list.find(x=>x.key === this.binKindSel) || list[0];
-    const dots = list.map(x=>`<button class="bin-dot" style="--bin:${x.col}" data-act="bin-kind-sel" data-val="${escapeHTML(x.key)}" aria-pressed="${x === b}" aria-label="${escapeHTML(x.name)}" title="${escapeHTML(x.name)}">${binGlyph(x)}</button>`).join('');
+    const chips = list.map(x=>`<button class="bin-chip" data-act="bin-kind-sel" data-val="${escapeHTML(x.key)}" aria-pressed="${x === b}"><span class="bin-dot" style="--bin:${x.col}">${binGlyph(x)}</span><span>${escapeHTML(x.name)}</span></button>`).join('');
     const o = isObj(own[b.key]) ? own[b.key] : null, orig = this.binBase(b.src || b.name).name, n = escapeHTML(b.name), k = escapeHTML(b.key);
-    const edit = `<div class="f1-row"><div><input class="ed-input bin-kind-name" data-key="${k}" value="${escapeHTML(o?.name || '')}" placeholder="${escapeHTML(b.name)}" maxlength="40" aria-label="${escapeHTML(`${T('Nazwa')}: ${orig}`)}"><small>${escapeHTML([b.name !== orig ? orig : '',b.type && fold(b.type) !== fold(orig) ? cap(b.type) : ''].filter(Boolean).join(' · ') || '\u00a0')}</small></div>
-      <button class="round" style="--bin:${b.col}" data-act="pick" data-pick="ui" data-id="bincol:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Kolor')}: ${n}`)}"><span class="bin-swatch"></span></button>
-      <button class="round" data-act="pick" data-pick="ui" data-id="binicon:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Ikona')}: ${n}`)}">${binGlyph(b)}</button>
-      ${o ? `<button class="round" data-act="bin-kind-reset" data-val="${k}" aria-label="${escapeHTML(T('Przywróć: {n}',{n:b.name}))}">×</button>` : ''}</div>`;
-    return line('Rodzaje odpadów',T('Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.'),`<div class="bin-kinds"><div class="bin-dots bin-kind-pick">${dots}</div>${edit}</div>`);
+    const colName = (BIN_COLOURS.find(([c])=>c === String(o?.color || '').toLowerCase()) || [])[2];
+    const edit = `<div class="bin-kind-edit"><label class="bin-kind-field"><small>${escapeHTML(T('W kalendarzu: {n}',{n:orig}))}${b.type && fold(b.type) !== fold(orig) ? ` · ${escapeHTML(cap(b.type))}` : ''}</small><input class="ed-input bin-kind-name" data-key="${k}" value="${escapeHTML(o?.name || '')}" placeholder="${escapeHTML(b.name)}" maxlength="40" aria-label="${escapeHTML(`${T('Nazwa')}: ${orig}`)}"></label>
+      <button class="mini" style="--bin:${b.col}" data-act="pick" data-pick="ui" data-id="bincol:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Kolor')}: ${n}`)}"><span class="bin-swatch"></span>${escapeHTML(colName ? cap(T(colName)) : T('Kolor'))}</button>
+      <button class="mini" data-act="pick" data-pick="ui" data-id="binicon:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Ikona')}: ${n}`)}">${binGlyph(b)}${escapeHTML(T('Ikona'))}</button>
+      ${o ? `<button class="mini" data-act="bin-kind-reset" data-val="${k}" aria-label="${escapeHTML(T('Przywróć: {n}',{n:b.name}))}">× ${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}</div>`;
+    return line('Rodzaje odpadów',T('Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.'),`<div class="bin-kinds"><div class="bin-kind-pick">${chips}</div>${edit}</div>`);
   }
   binDots(bins) { return `<span class="bin-dots">${bins.map(b=>`<span class="bin-dot" style="--bin:${b.col}">${binGlyph(b)}</span>`).join('')}</span>`; }
 

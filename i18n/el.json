@@ -1334,7 +1334,6 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Αναμενόμενη ηλιακή παραγωγή για σήμερα και αύριο, στην καρτέλα Ενέργεια. Άλλους αισθητήρες ορίζετε σε YAML: energy_page.forecast.",
     "Pokaż prognozę PV": "Εμφάνιση πρόβλεψης φωτοβολταϊκών",
     "Rodzaje odpadów": "Είδη απορριμμάτων",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Επιλέξτε είδος και μετά όνομα, χρώμα ή εικονίδιο. Κενό πεδίο: όνομα από το ημερολόγιο.",
     "Kolor": "Χρώμα",
     "Nazwa": "Όνομα",
     "Przywróć: {n}": "Επαναφορά: {n}",
@@ -1358,6 +1357,8 @@
     "Gdzie pokazać kosze": "Πού εμφανίζονται οι κάδοι",
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Χωρίς δική τους καρτέλα το μενού είναι πιο σύντομο. Η κάρτα στην Αρχική μένει.",
     "W zakładce Kalendarz": "Στην καρτέλα Ημερολόγιο",
-    "Osobna zakładka": "Δική τους καρτέλα"
+    "Osobna zakładka": "Δική τους καρτέλα",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Κάθε είδος από το ημερολόγιο απορριμμάτων εμφανίζεται εδώ. Πατήστε ένα είδος και αλλάξτε όνομα, χρώμα ή εικονίδιο.",
+    "W kalendarzu: {n}": "Στο ημερολόγιο: {n}"
   }
 }

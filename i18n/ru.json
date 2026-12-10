@@ -1326,7 +1326,7 @@
     "Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.": "A sensor or helper from HA, for example \"Mail in the box\", or a template sensor with a list of notices. The notice shows while it is on or has content.",
     "od {n} min": "for {n} min",
     "Informacja": "Info",
-    "Ostrzeżenie": "Warning",
+    "Ostrzeżenie": "Предупреждение",
     "Ważne": "Important",
     "Wybrane": "Chosen",
     "Ważność: {n}": "Importance: {n}",
@@ -1334,7 +1334,6 @@
     "Usuń komunikat: {n}": "Dismiss notification: {n}",
     "Nie udało się usunąć komunikatu.": "Could not dismiss the notification.",
     "Rodzaje odpadów": "Виды отходов",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Выберите вид, затем название, цвет или значок. Пустое поле: название из календаря.",
     "Kolor": "Цвет",
     "Nazwa": "Название",
     "Przywróć: {n}": "Сбросить: {n}",
@@ -1358,6 +1357,8 @@
     "Gdzie pokazać kosze": "Где показывать баки",
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Без отдельной вкладки меню короче. Карточка на главной остаётся.",
     "W zakładce Kalendarz": "Во вкладке Календарь",
-    "Osobna zakładka": "Отдельная вкладка"
+    "Osobna zakładka": "Отдельная вкладка",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Здесь появляется каждый вид из календаря вывоза. Нажмите на вид и измените название, цвет или значок.",
+    "W kalendarzu: {n}": "В календаре: {n}"
   }
 }

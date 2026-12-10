@@ -1362,7 +1362,6 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Očekávaná výroba z panelů na dnes a zítra, na kartě Energie. Jiné senzory nastavíte v YAML: energy_page.forecast.",
     "Pokaż prognozę PV": "Zobrazit předpověď FVE",
     "Rodzaje odpadów": "Druhy odpadu",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Vyberte druh, pak název, barvu nebo ikonu. Prázdné pole: název z kalendáře.",
     "Kolor": "Barva",
     "Nazwa": "Název",
     "Przywróć: {n}": "Obnovit: {n}",
@@ -1386,6 +1385,8 @@
     "Gdzie pokazać kosze": "Kde zobrazit popelnice",
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Bez vlastní karty je menu kratší. Dlaždice na Domů zůstane.",
     "W zakładce Kalendarz": "Na kartě Kalendář",
-    "Osobna zakładka": "Vlastní karta"
+    "Osobna zakładka": "Vlastní karta",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Každý druh z kalendáře odpadu se zobrazí zde. Klepněte na druh a změňte název, barvu nebo ikonu.",
+    "W kalendarzu: {n}": "V kalendáři: {n}"
   }
 }

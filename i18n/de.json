@@ -1360,7 +1360,6 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Erwarteter Solarertrag für heute und morgen, im Energie-Reiter. Andere Sensoren legst du in YAML fest: energy_page.forecast.",
     "Pokaż prognozę PV": "PV-Prognose anzeigen",
     "Rodzaje odpadów": "Müllarten",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Art antippen, dann Name, Farbe oder Symbol ändern. Leeres Feld: Name aus dem Kalender.",
     "Kolor": "Farbe",
     "Nazwa": "Name",
     "Przywróć: {n}": "Zurücksetzen: {n}",
@@ -1384,6 +1383,8 @@
     "Gdzie pokazać kosze": "Wo Mülltonnen anzeigen",
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Ohne eigenen Reiter bleibt das Menü kürzer. Die Kachel auf Zuhause bleibt.",
     "W zakładce Kalendarz": "Im Reiter Kalender",
-    "Osobna zakładka": "Eigener Reiter"
+    "Osobna zakładka": "Eigener Reiter",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Jede Art aus deinem Müllkalender erscheint hier. Art antippen, dann Name, Farbe oder Symbol ändern.",
+    "W kalendarzu: {n}": "Im Kalender: {n}"
   }
 }

@@ -1360,7 +1360,6 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Verwachte zonne-opbrengst voor vandaag en morgen, op het tabblad Energie. Andere sensoren stel je in YAML in: energy_page.forecast.",
     "Pokaż prognozę PV": "Zonneprognose tonen",
     "Rodzaje odpadów": "Afvalsoorten",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Kies een soort, dan naam, kleur of icoon. Leeg veld: naam uit de kalender.",
     "Kolor": "Kleur",
     "Nazwa": "Naam",
     "Przywróć: {n}": "Herstellen: {n}",
@@ -1384,6 +1383,8 @@
     "Gdzie pokazać kosze": "Waar containers tonen",
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Zonder eigen tabblad blijft het menu korter. De kaart op Thuis blijft.",
     "W zakładce Kalendarz": "In het tabblad Agenda",
-    "Osobna zakładka": "Eigen tabblad"
+    "Osobna zakładka": "Eigen tabblad",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Elke soort uit je afvalkalender staat hier. Tik op een soort en wijzig naam, kleur of icoon.",
+    "W kalendarzu: {n}": "In de kalender: {n}"
   }
 }

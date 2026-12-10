@@ -1361,7 +1361,6 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Producția solară estimată pentru azi și mâine, în fila Energie. Alți senzori se setează în YAML: energy_page.forecast.",
     "Pokaż prognozę PV": "Arată prognoza solară",
     "Rodzaje odpadów": "Tipuri de deșeuri",
-    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Alegeți un tip, apoi numele, culoarea sau pictograma. Câmp gol: numele din calendar.",
     "Kolor": "Culoare",
     "Nazwa": "Nume",
     "Przywróć: {n}": "Resetează: {n}",
@@ -1385,7 +1384,9 @@
     "Gdzie pokazać kosze": "Unde se afișează pubelele",
     "Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.": "Fără filă proprie meniul e mai scurt. Cardul de pe Acasă rămâne.",
     "W zakładce Kalendarz": "În fila Calendar",
-    "Osobna zakładka": "Filă proprie"
+    "Osobna zakładka": "Filă proprie",
+    "Każdy rodzaj z kalendarza koszy pojawia się tutaj. Stuknij rodzaj, potem zmień nazwę, kolor albo ikonę.": "Fiecare tip din calendarul de deșeuri apare aici. Atingeți un tip, apoi schimbați numele, culoarea sau pictograma.",
+    "W kalendarzu: {n}": "În calendar: {n}"
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",
