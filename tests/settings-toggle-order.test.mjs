@@ -48,3 +48,9 @@ test('Settings buttons share one size and keep a gap between rows', async () => 
   assert.match(src, /#settings \.tile :is\(\.mini,\.preset,\.modes,\.device-actions,input,select\)\+:is\(\.modes,\.device-actions\)\{margin-top:10px\}/);
   assert.match(src, /@media \(pointer:coarse\)\{#settings \.tile :is\(\.preset,\.mini\)\{min-height:40px\}\}/);
 });
+
+test('Settings lists keep a gap to the next button or heading', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const src = await readFile(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  assert.match(src, /#settings \.tile \.card-list\+\*\{margin-top:1[0-9]px\}/);
+});

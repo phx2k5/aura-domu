@@ -98,6 +98,17 @@ function findOverlaps() {
     for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const rg = document.createRange(); rg.selectNodeContents(n); const over = [...rg.getClientRects()].find(c => c.width > 1 && c.right > edge + 1); if (over) { out.push(`text ${name(e)} runs past its tile (${Math.round(over.right - edge)} px)`); break; } }
     if (e.matches('.note-line') && e.scrollWidth > e.clientWidth + 1) out.push(`text ${name(e)} wider than its box`);
   }
+  // Settings: buttons inside their tile, and stacked buttons / list rows keep a small gap (shadows must not touch)
+  const set = root.querySelector('#settings');
+  if (set && visible(set)) {
+    const boxes = [...set.querySelectorAll('button, .f1-row')].filter(e => visible(e) && !e.parentElement.closest('button') && e.getBoundingClientRect().width > 2);
+    for (const e of boxes) { const t = e.closest('.tile'); if (t && e.matches('button') && e.getBoundingClientRect().right > t.getBoundingClientRect().right + 1) out.push(`button ${name(e)} runs past its tile`); }
+    for (let i = 0; i < boxes.length; i++) for (let j = 0; j < boxes.length; j++) {
+      const A = boxes[i], B = boxes[j]; if (i === j || A.contains(B) || B.contains(A) || A.closest('.tile') !== B.closest('.tile')) continue;
+      const a = A.getBoundingClientRect(), b = B.getBoundingClientRect(), gap = b.top - a.bottom;
+      if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 8 && gap >= -1 && gap < 4) out.push(`gap ${Math.round(gap)} px: ${name(A)} above ${name(B)}`);
+    }
+  }
   return out;
 }
 

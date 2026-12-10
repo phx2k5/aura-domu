@@ -567,6 +567,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 #settings .tile .preset svg{width:14px;height:14px}
 #settings .tile :is(.mini,.preset,.modes,.device-actions,input,select)+:is(.modes,.device-actions){margin-top:10px}
 #settings .tile :is(input,select)+:is(.mini,.preset){margin-top:10px}
+#settings .tile .card-list+*{margin-top:12px}
+#settings .tile .card-list .f1-row{min-width:0}
 @media (pointer:coarse){#settings .tile :is(.preset,.mini){min-height:40px}}
 .energy-hint{max-width:60ch;margin:0 0 12px;font-size:12.5px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
