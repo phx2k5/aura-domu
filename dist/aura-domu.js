@@ -569,7 +569,10 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 #settings .tile :is(input,select)+:is(.mini,.preset){margin-top:10px}
 #settings .tile .card-list+*{margin-top:12px}
 #settings .tile .card-list .f1-row{min-width:0}
-@media (pointer:coarse){#settings .tile :is(.preset,.mini){min-height:40px}}
+#settings .tile .pick{width:auto;max-width:100%;min-height:34px;padding:0 11px 0 13px;border-radius:13px;font-size:12px;font-weight:500;gap:8px}
+#settings .tile .pick svg{width:14px;height:14px}
+#settings .tile .mini:not(:has(svg,span,small)){display:inline-block;max-width:100%;line-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+@media (pointer:coarse){#settings .tile :is(.preset,.mini,.pick){min-height:40px}#settings .tile .mini:not(:has(svg,span,small)){line-height:38px}}
 .energy-hint{max-width:60ch;margin:0 0 12px;font-size:12.5px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .cards.blind-cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}

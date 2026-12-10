@@ -46,7 +46,7 @@ test('Settings buttons share one size and keep a gap between rows', async () => 
   const mini = src.match(/\n\.mini\{([^}]*)\}/)?.[1] || '', preset = src.match(/#settings \.tile \.preset\{([^}]*)\}/)?.[1] || '';
   for (const k of ['min-height', 'padding', 'border-radius', 'font-size']) assert.equal(preset.match(new RegExp(`${k}:([^;]+)`))?.[1], mini.match(new RegExp(`${k}:([^;]+)`))?.[1], k);
   assert.match(src, /#settings \.tile :is\(\.mini,\.preset,\.modes,\.device-actions,input,select\)\+:is\(\.modes,\.device-actions\)\{margin-top:10px\}/);
-  assert.match(src, /@media \(pointer:coarse\)\{#settings \.tile :is\(\.preset,\.mini\)\{min-height:40px\}\}/);
+  assert.match(src, /@media \(pointer:coarse\)\{#settings \.tile :is\(\.preset,\.mini,\.pick\)\{min-height:40px\}/);
 });
 
 test('Settings lists keep a gap to the next button or heading', async () => {
@@ -73,4 +73,14 @@ test('the ⇅ hint shows only when a sensor row has the ⇅ button', () => {
   const html = settingsHTML(c);
   assert.match(html, /data-act="energy-flip"/);
   assert.match(html, hint);
+});
+
+test('Settings dropdown and long buttons keep the shared button height', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const src = await readFile(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  const pick = src.match(/#settings \.tile \.pick\{([^}]*)\}/)?.[1] || '';
+  assert.match(pick, /min-height:34px/);
+  assert.match(pick, /font-size:12px/);
+  assert.match(src, /#settings \.tile \.mini:not\(:has\(svg,span,small\)\)\{[^}]*white-space:nowrap[^}]*text-overflow:ellipsis/);
+  assert.match(src, /\.pick span\{[^}]*white-space:nowrap/);
 });
