@@ -91,6 +91,13 @@ function findOverlaps() {
     for (const a of A.parts) for (const c of B.parts) { const w = Math.min(a.r, c.r) - Math.max(a.l, c.l), h = Math.min(a.b, c.b) - Math.max(a.t, c.t); if (w > 3 && h > 3) best = Math.max(best, w * h); }
     if (best) out.push(`${A.kind} ${name(A.e)} ↔ ${B.kind} ${name(B.e)}`);
   }
+  // text that runs past the edge of its tile (cut off instead of wrapping), and hints that scroll sideways
+  for (const e of root.querySelectorAll('.tile p, .tile small, .tile span, .tile b')) {
+    const tile = e.closest('.tile'); if (!tile || !visible(e) || getComputedStyle(e).textOverflow === 'ellipsis') continue; // shortened on purpose with …
+    const edge = tile.getBoundingClientRect().right;
+    for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const rg = document.createRange(); rg.selectNodeContents(n); const over = [...rg.getClientRects()].find(c => c.width > 1 && c.right > edge + 1); if (over) { out.push(`text ${name(e)} runs past its tile (${Math.round(over.right - edge)} px)`); break; } }
+    if (e.matches('.note-line') && e.scrollWidth > e.clientWidth + 1) out.push(`text ${name(e)} wider than its box`);
+  }
   return out;
 }
 
