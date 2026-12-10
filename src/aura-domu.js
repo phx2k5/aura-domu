@@ -907,7 +907,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 
 /* ---------- zakładka Kosze ---------- */
 .bins-next{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;min-height:220px}
-.bins-next .card-body{justify-content:center}#calendar-bins .bins-next + .bin-rows{margin-top:14px}
+.bins-next .card-body{justify-content:center}#calendar-bins .bins-next + .bin-rows{margin-top:14px}#calendar-bins{display:block;margin-top:8px}
 .bin-art{display:flex;align-items:flex-end;gap:10px;padding:6px 6px 0 10px}
 .bin-art svg{width:86px;height:auto;overflow:visible;color:var(--ink)}
 .bins-next .bin-art svg{animation:bob 3.2s ease-in-out infinite}
@@ -2822,7 +2822,7 @@ class AuraDomu extends HTMLElement {
       <section id="heating" class="inner" hidden data-hero-size="${this.pageHeroSize('heating')}">${this.pageHeroHeading('heating','Ogrzewanie')}${pageScene('heating')}<div id="heating-body"></div></section>
       <section id="media" class="inner" hidden data-hero-size="${this.pageHeroSize('media')}">${this.pageHeroHeading('media','Multimedia')}${pageScene('media')}<div id="media-body"></div></section>
       <section id="weather" class="inner" hidden data-hero-size="${this.pageHeroSize('weather')}">${this.pageHeroHeading('weather','Pogoda')}<p class="intro" id="weather-intro"></p><div id="weather-body"></div></section>
-      <section id="calendar" class="inner" hidden data-hero-size="${this.pageHeroSize('calendar')}">${this.pageHeroHeading('calendar','Kalendarz')}${pageScene('calendar')}<div id="calendar-bins"></div><div id="calendar-body"></div></section>
+      <section id="calendar" class="inner" hidden data-hero-size="${this.pageHeroSize('calendar')}">${this.pageHeroHeading('calendar','Kalendarz')}${pageScene('calendar')}<div id="calendar-body"></div><div id="calendar-bins"></div></section>
       <section id="energy" class="inner" hidden data-hero-size="${this.pageHeroSize('energy')}">${this.pageHeroHeading('energy','Energia')}<div class="weather-hero illustrated-hero energy-hero sizeable-hero" data-scene="energy"><div class="wx-copy" id="energy-hero-copy"></div>${illustrateTab('energy')}</div><div id="energy-flow" class="flow-wrap" hidden></div><div id="energy-body"></div><div id="energy-cost-settings"></div><div id="energy-cost-results" aria-live="polite"></div></section>
       <section id="security" class="inner" hidden><h1 class="page-title">${T('Ochrona')}</h1><div id="security-body"></div><div id="security-cams"></div><div id="security-rest"></div></section>
       <section id="persons" class="inner" hidden data-hero-size="${this.pageHeroSize('persons')}">${this.pageHeroHeading('persons','Osoby')}${pageScene('persons')}<div id="persons-body"></div></section>
@@ -7854,7 +7854,7 @@ class AuraDomu extends HTMLElement {
     return {next,per,upcoming};
   }
 
-  // Bins inside the Calendar tab: what goes out next and the next date per bin, above the events
+  // Bins inside the Calendar tab: what goes out next and the next date per bin, below the events
   renderCalendarBins() {
     if (!this.binsInCalendar()) { this.setHTML('#calendar-bins',''); return; }
     const list = this.binCollections(), src = this.binSource();
