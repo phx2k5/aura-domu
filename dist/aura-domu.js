@@ -7873,8 +7873,9 @@ class AuraDomu extends HTMLElement {
     const S = this._hass?.states || {}, R = this._hass?.entities || {};
     const chosen = strList(this.uiPrefs().calendars).map(entity=>({entity}));
     const own = chosen.length ? chosen : listOf(Array.isArray(C) ? C : C?.entities);
-    if (own.length) return own.filter(x=>S[x.entity]);
+    // bin calendars never show twice: their dates are in the Bins tab or the Bins section, also when picked here by hand
     const bins = new Set(this.binSource()?.calendars || []);
+    if (own.length) return own.filter(x=>S[x.entity] && !bins.has(x.entity));
     // tryb automatyczny pomija kalendarze niedostępne (np. przywrócone po restarcie integracji) — HA odpowiada dla nich błędem
     return Object.keys(S).filter(id=>id.startsWith('calendar.') && !bins.has(id) && available({state:S[id]?.state}) && R[id]?.platform !== 'waste_collection_schedule' && !/waste_collection_schedule/.test(id) && !R[id]?.hidden && !R[id]?.hidden_by && !R[id]?.disabled_by).sort().map(entity=>({entity}));
   }

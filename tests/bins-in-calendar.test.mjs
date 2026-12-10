@@ -56,3 +56,15 @@ test('own tab by YAML or Settings; Settings win', () => {
   c.setPrefs(q=>{ q.ui.bins_tab = true; });
   assert.equal(c.binsInCalendar(), false);
 });
+
+test('bin calendars never appear twice in the Calendar tab or on Home, also when picked by hand', () => {
+  for (const ownTab of [false, true]) {
+    const {c} = setup({config:{bins:{calendar:['calendar.abfall'], own_tab:ownTab}}});
+    c.setPrefs(q=>{ q.ui.calendars = ['calendar.abfall','calendar.family']; });
+    assert.deepEqual(JSON.parse(JSON.stringify(c.calIds().map(x=>x.entity))), ['calendar.family'], `own tab: ${ownTab}`);
+    assert.equal(c.binsInCalendar(), !ownTab);
+  }
+  // several bin calendars, YAML calendar list
+  const {c} = setup({config:{calendar:{entities:['calendar.abfall','calendar.family']}}});
+  assert.deepEqual(JSON.parse(JSON.stringify(c.calIds().map(x=>x.entity))), ['calendar.family']);
+});
