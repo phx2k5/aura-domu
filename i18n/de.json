@@ -1249,6 +1249,27 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Die Sensoren ohne Messwert sind ausgeblendet. Unter „Anpassen“ blendest du sie ein.",
     "Domowy komfort": "Wohnkomfort",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionstasten auf der Kachel (höchstens 4)",
-    "Domyślne": "Standard"
+    "Domyślne": "Standard",
+    "Rodzaje odpadów": "Müllarten",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Name, Farbe und Symbol für jede Art aus dem Kalender. Leeres Feld: Name aus dem Kalender.",
+    "Kolor": "Farbe",
+    "Nazwa": "Name",
+    "Przywróć: {n}": "Zurücksetzen: {n}",
+    "oliwkowy": "oliv",
+    "turkusowy": "türkis",
+    "pomarańczowy": "orange",
+    "Kosz": "Tonne",
+    "Worek": "Sack",
+    "Liść": "Blatt",
+    "Kartka": "Papier",
+    "Butelka": "Flasche",
+    "Choinka": "Weihnachtsbaum",
+    "Meble": "Möbel",
+    "Elektronika": "Elektronik",
+    "Ostrzeżenie": "Warnung",
+    "choinki": "Weihnachtsbäume",
+    "odpady wielkogabarytowe": "Sperrmüll",
+    "elektroodpady": "Elektroschrott",
+    "odpady niebezpieczne": "Schadstoffe"
   }
 }

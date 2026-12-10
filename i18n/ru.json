@@ -1223,6 +1223,27 @@
     "Pranie": "Стирка",
     "Domowy komfort": "Домашний комфорт",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Кнопки положения на плитке (не больше 4)",
-    "Domyślne": "По умолчанию"
+    "Domyślne": "По умолчанию",
+    "Rodzaje odpadów": "Виды отходов",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Название, цвет и значок для каждого вида из календаря. Пустое поле: название из календаря.",
+    "Kolor": "Цвет",
+    "Nazwa": "Название",
+    "Przywróć: {n}": "Сбросить: {n}",
+    "oliwkowy": "оливковый",
+    "turkusowy": "бирюзовый",
+    "pomarańczowy": "оранжевый",
+    "Kosz": "Бак",
+    "Worek": "Мешок",
+    "Liść": "Лист",
+    "Kartka": "Бумага",
+    "Butelka": "Бутылка",
+    "Choinka": "Ёлка",
+    "Meble": "Мебель",
+    "Elektronika": "Электроника",
+    "Ostrzeżenie": "Предупреждение",
+    "choinki": "ёлки",
+    "odpady wielkogabarytowe": "крупногабаритные отходы",
+    "elektroodpady": "электроника",
+    "odpady niebezpieczne": "опасные отходы"
   }
 }

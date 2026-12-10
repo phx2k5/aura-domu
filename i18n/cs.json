@@ -1251,6 +1251,27 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Senzory bez hodnoty jsou skryté. Zobrazíte je v „Přizpůsobit”.",
     "Domowy komfort": "Domácí pohodlí",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Tlačítka polohy na dlaždici (nejvýše 4)",
-    "Domyślne": "Výchozí"
+    "Domyślne": "Výchozí",
+    "Rodzaje odpadów": "Druhy odpadu",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Název, barva a ikona pro každý druh z kalendáře. Prázdné pole: název z kalendáře.",
+    "Kolor": "Barva",
+    "Nazwa": "Název",
+    "Przywróć: {n}": "Obnovit: {n}",
+    "oliwkowy": "olivová",
+    "turkusowy": "tyrkysová",
+    "pomarańczowy": "oranžová",
+    "Kosz": "Popelnice",
+    "Worek": "Pytel",
+    "Liść": "List",
+    "Kartka": "Papír",
+    "Butelka": "Láhev",
+    "Choinka": "Vánoční stromek",
+    "Meble": "Nábytek",
+    "Elektronika": "Elektronika",
+    "Ostrzeżenie": "Varování",
+    "choinki": "vánoční stromky",
+    "odpady wielkogabarytowe": "objemný odpad",
+    "elektroodpady": "elektroodpad",
+    "odpady niebezpieczne": "nebezpečný odpad"
   }
 }

@@ -1249,6 +1249,27 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "De sensoren zonder meting zijn verborgen. Toon ze via „Aanpassen”.",
     "Domowy komfort": "Wooncomfort",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positieknoppen op de tegel (maximaal 4)",
-    "Domyślne": "Standaard"
+    "Domyślne": "Standaard",
+    "Rodzaje odpadów": "Afvalsoorten",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Naam, kleur en icoon voor elke soort uit de kalender. Leeg veld: naam uit de kalender.",
+    "Kolor": "Kleur",
+    "Nazwa": "Naam",
+    "Przywróć: {n}": "Herstellen: {n}",
+    "oliwkowy": "olijfgroen",
+    "turkusowy": "turquoise",
+    "pomarańczowy": "oranje",
+    "Kosz": "Container",
+    "Worek": "Zak",
+    "Liść": "Blad",
+    "Kartka": "Papier",
+    "Butelka": "Fles",
+    "Choinka": "Kerstboom",
+    "Meble": "Meubels",
+    "Elektronika": "Elektronica",
+    "Ostrzeżenie": "Waarschuwing",
+    "choinki": "kerstbomen",
+    "odpady wielkogabarytowe": "grofvuil",
+    "elektroodpady": "elektronica",
+    "odpady niebezpieczne": "klein chemisch afval"
   }
 }

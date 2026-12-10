@@ -1223,6 +1223,27 @@
     "Kąpiel": "Banho",
     "Pranie": "Lavandaria",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Botões de posição no cartão (no máximo 4)",
-    "Domyślne": "Predefinição"
+    "Domyślne": "Predefinição",
+    "Rodzaje odpadów": "Tipos de resíduos",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Nome, cor e ícone para cada tipo do calendário. Campo vazio: nome do calendário.",
+    "Kolor": "Cor",
+    "Nazwa": "Nome",
+    "Przywróć: {n}": "Repor: {n}",
+    "oliwkowy": "azeitona",
+    "turkusowy": "turquesa",
+    "pomarańczowy": "laranja",
+    "Kosz": "Contentor",
+    "Worek": "Saco",
+    "Liść": "Folha",
+    "Kartka": "Papel",
+    "Butelka": "Garrafa",
+    "Choinka": "Árvore de Natal",
+    "Meble": "Móveis",
+    "Elektronika": "Eletrónica",
+    "Ostrzeżenie": "Aviso",
+    "choinki": "árvores de Natal",
+    "odpady wielkogabarytowe": "monstros",
+    "elektroodpady": "resíduos elétricos",
+    "odpady niebezpieczne": "resíduos perigosos"
   }
 }

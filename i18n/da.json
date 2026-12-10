@@ -1223,6 +1223,27 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Sensorerne uden måling er skjult. Vis dem under „Tilpas”.",
     "Domowy komfort": "Hjemmekomfort",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Positionsknapper på flisen (højst 4)",
-    "Domyślne": "Standard"
+    "Domyślne": "Standard",
+    "Rodzaje odpadów": "Affaldstyper",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Navn, farve og ikon for hver type fra kalenderen. Tomt felt: navn fra kalenderen.",
+    "Kolor": "Farve",
+    "Nazwa": "Navn",
+    "Przywróć: {n}": "Nulstil: {n}",
+    "oliwkowy": "oliven",
+    "turkusowy": "turkis",
+    "pomarańczowy": "orange",
+    "Kosz": "Spand",
+    "Worek": "Sæk",
+    "Liść": "Blad",
+    "Kartka": "Papir",
+    "Butelka": "Flaske",
+    "Choinka": "Juletræ",
+    "Meble": "Møbler",
+    "Elektronika": "Elektronik",
+    "Ostrzeżenie": "Advarsel",
+    "choinki": "juletræer",
+    "odpady wielkogabarytowe": "storskrald",
+    "elektroodpady": "elektronikaffald",
+    "odpady niebezpieczne": "farligt affald"
   }
 }

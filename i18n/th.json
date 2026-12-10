@@ -1251,6 +1251,27 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "เซ็นเซอร์ที่ไม่มีค่าถูกซ่อนอยู่ แสดงได้ใน “ปรับแต่ง”",
     "Domowy komfort": "ความสบายในบ้าน",
     "Przyciski pozycji na kafelku (najwyżej 4)": "ปุ่มตำแหน่งบนการ์ด (ไม่เกิน 4)",
-    "Domyślne": "ค่าเริ่มต้น"
+    "Domyślne": "ค่าเริ่มต้น",
+    "Rodzaje odpadów": "ประเภทขยะ",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "ชื่อ สี และไอคอนของแต่ละประเภทจากปฏิทิน ช่องว่าง: ใช้ชื่อจากปฏิทิน",
+    "Kolor": "สี",
+    "Nazwa": "ชื่อ",
+    "Przywróć: {n}": "รีเซ็ต: {n}",
+    "oliwkowy": "เขียวมะกอก",
+    "turkusowy": "ฟ้าอมเขียว",
+    "pomarańczowy": "ส้ม",
+    "Kosz": "ถังขยะ",
+    "Worek": "ถุง",
+    "Liść": "ใบไม้",
+    "Kartka": "กระดาษ",
+    "Butelka": "ขวด",
+    "Choinka": "ต้นคริสต์มาส",
+    "Meble": "เฟอร์นิเจอร์",
+    "Elektronika": "อิเล็กทรอนิกส์",
+    "Ostrzeżenie": "คำเตือน",
+    "choinki": "ต้นคริสต์มาส",
+    "odpady wielkogabarytowe": "ขยะชิ้นใหญ่",
+    "elektroodpady": "ขยะอิเล็กทรอนิกส์",
+    "odpady niebezpieczne": "ขยะอันตราย"
   }
 }

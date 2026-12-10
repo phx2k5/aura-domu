@@ -1252,6 +1252,27 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "I sensori senza lettura sono nascosti. Mostrali in “Personalizza”.",
     "Domowy komfort": "Comfort di casa",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Pulsanti di posizione sul riquadro (massimo 4)",
-    "Domyślne": "Predefiniti"
+    "Domyślne": "Predefiniti",
+    "Rodzaje odpadów": "Tipi di rifiuti",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Nome, colore e icona per ogni tipo del calendario. Campo vuoto: nome dal calendario.",
+    "Kolor": "Colore",
+    "Nazwa": "Nome",
+    "Przywróć: {n}": "Ripristina: {n}",
+    "oliwkowy": "oliva",
+    "turkusowy": "turchese",
+    "pomarańczowy": "arancione",
+    "Kosz": "Bidone",
+    "Worek": "Sacco",
+    "Liść": "Foglia",
+    "Kartka": "Carta",
+    "Butelka": "Bottiglia",
+    "Choinka": "Albero di Natale",
+    "Meble": "Mobili",
+    "Elektronika": "Elettronica",
+    "Ostrzeżenie": "Avviso",
+    "choinki": "alberi di Natale",
+    "odpady wielkogabarytowe": "ingombranti",
+    "elektroodpady": "RAEE",
+    "odpady niebezpieczne": "rifiuti pericolosi"
   }
 }

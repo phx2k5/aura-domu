@@ -1223,6 +1223,27 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Les capteurs sans mesure sont masqués. Affichez-les dans « Personnaliser ».",
     "Domowy komfort": "Confort de la maison",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Boutons de position sur la tuile (4 au maximum)",
-    "Domyślne": "Par défaut"
+    "Domyślne": "Par défaut",
+    "Rodzaje odpadów": "Types de déchets",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Nom, couleur et icône pour chaque type du calendrier. Champ vide : nom du calendrier.",
+    "Kolor": "Couleur",
+    "Nazwa": "Nom",
+    "Przywróć: {n}": "Réinitialiser : {n}",
+    "oliwkowy": "olive",
+    "turkusowy": "turquoise",
+    "pomarańczowy": "orange",
+    "Kosz": "Bac",
+    "Worek": "Sac",
+    "Liść": "Feuille",
+    "Kartka": "Papier",
+    "Butelka": "Bouteille",
+    "Choinka": "Sapin de Noël",
+    "Meble": "Meubles",
+    "Elektronika": "Électronique",
+    "Ostrzeżenie": "Attention",
+    "choinki": "sapins de Noël",
+    "odpady wielkogabarytowe": "encombrants",
+    "elektroodpady": "déchets électroniques",
+    "odpady niebezpieczne": "déchets dangereux"
   }
 }

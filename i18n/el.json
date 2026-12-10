@@ -1223,6 +1223,27 @@
     "Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.": "Οι αισθητήρες χωρίς μέτρηση είναι κρυμμένοι. Εμφανίστε τους στο «Προσαρμογή».",
     "Domowy komfort": "Οικιακή άνεση",
     "Przyciski pozycji na kafelku (najwyżej 4)": "Κουμπιά θέσης στο πλακίδιο (έως 4)",
-    "Domyślne": "Προεπιλογή"
+    "Domyślne": "Προεπιλογή",
+    "Rodzaje odpadów": "Είδη απορριμμάτων",
+    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Όνομα, χρώμα και εικονίδιο για κάθε είδος από το ημερολόγιο. Κενό πεδίο: όνομα από το ημερολόγιο.",
+    "Kolor": "Χρώμα",
+    "Nazwa": "Όνομα",
+    "Przywróć: {n}": "Επαναφορά: {n}",
+    "oliwkowy": "λαδί",
+    "turkusowy": "τιρκουάζ",
+    "pomarańczowy": "πορτοκαλί",
+    "Kosz": "Κάδος",
+    "Worek": "Σακούλα",
+    "Liść": "Φύλλο",
+    "Kartka": "Χαρτί",
+    "Butelka": "Μπουκάλι",
+    "Choinka": "Χριστουγεννιάτικο δέντρο",
+    "Meble": "Έπιπλα",
+    "Elektronika": "Ηλεκτρονικά",
+    "Ostrzeżenie": "Προειδοποίηση",
+    "choinki": "χριστουγεννιάτικα δέντρα",
+    "odpady wielkogabarytowe": "ογκώδη απορρίμματα",
+    "elektroodpady": "ηλεκτρονικά απόβλητα",
+    "odpady niebezpieczne": "επικίνδυνα απόβλητα"
   }
 }
