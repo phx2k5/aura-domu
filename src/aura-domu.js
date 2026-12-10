@@ -560,7 +560,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .entity[data-off=true] .entity-state{color:var(--muted);font-style:italic}
 .entity[data-off=true] .entity-icon{color:var(--symbol);opacity:.7}
 .note-line{color:var(--muted);font-size:11px;margin-top:8px;max-width:40ch}
-#settings .wide-tile .note-line{max-width:75ch}
+#settings .wide-tile .note-line{max-width:none}
 .energy-hint{max-width:60ch;margin:0 0 12px;font-size:12.5px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .cards.blind-cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
