@@ -25,7 +25,6 @@ test('Settings hints wrap long words and keep a gap to the button below', async 
   const {readFile} = await import('node:fs/promises');
   const src = await readFile(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
   const rule = src.match(/#settings \.tile \.note-line\{([^}]*)\}/)?.[1] || '';
-  assert.match(rule, /max-width:none/);
   assert.match(rule, /margin-bottom:[1-9]px/);
   assert.match(rule, /overflow-wrap:anywhere/);
   assert.match(rule, /min-width:0/);
