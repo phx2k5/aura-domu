@@ -1342,7 +1342,7 @@
     "Usuń komunikat: {n}": "Dismiss notification: {n}",
     "Nie udało się usunąć komunikatu.": "Could not dismiss the notification.",
     "Rodzaje odpadów": "Waste types",
-    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Name, colour and icon for each type in the calendar. Empty field: name from the calendar.",
+    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Pick a type, then its name, colour or icon. Empty field: name from the calendar.",
     "Kolor": "Colour",
     "Nazwa": "Name",
     "Przywróć: {n}": "Reset: {n}",

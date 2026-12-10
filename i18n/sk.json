@@ -1363,7 +1363,7 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Očakávaná výroba z panelov na dnes a zajtra, na karte Energia. Iné senzory nastavíte v YAML: energy_page.forecast.",
     "Pokaż prognozę PV": "Zobraziť predpoveď FVE",
     "Rodzaje odpadów": "Druhy odpadu",
-    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Názov, farba a ikona pre každý druh z kalendára. Prázdne pole: názov z kalendára.",
+    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Vyberte druh, potom názov, farbu alebo ikonu. Prázdne pole: názov z kalendára.",
     "Kolor": "Farba",
     "Nazwa": "Názov",
     "Przywróć: {n}": "Obnoviť: {n}",

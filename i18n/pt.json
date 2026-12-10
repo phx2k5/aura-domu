@@ -1334,7 +1334,7 @@
     "Usuń komunikat: {n}": "Dismiss notification: {n}",
     "Nie udało się usunąć komunikatu.": "Could not dismiss the notification.",
     "Rodzaje odpadów": "Tipos de resíduos",
-    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Nome, cor e ícone para cada tipo do calendário. Campo vazio: nome do calendário.",
+    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Escolha um tipo e depois o nome, a cor ou o ícone. Campo vazio: nome do calendário.",
     "Kolor": "Cor",
     "Nazwa": "Nome",
     "Przywróć: {n}": "Repor: {n}",

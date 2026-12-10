@@ -1361,7 +1361,7 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Producția solară estimată pentru azi și mâine, în fila Energie. Alți senzori se setează în YAML: energy_page.forecast.",
     "Pokaż prognozę PV": "Arată prognoza solară",
     "Rodzaje odpadów": "Tipuri de deșeuri",
-    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Nume, culoare și pictogramă pentru fiecare tip din calendar. Câmp gol: numele din calendar.",
+    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Alegeți un tip, apoi numele, culoarea sau pictograma. Câmp gol: numele din calendar.",
     "Kolor": "Culoare",
     "Nazwa": "Nume",
     "Przywróć: {n}": "Resetează: {n}",

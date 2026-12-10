@@ -1360,7 +1360,7 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Verwachte zonne-opbrengst voor vandaag en morgen, op het tabblad Energie. Andere sensoren stel je in YAML in: energy_page.forecast.",
     "Pokaż prognozę PV": "Zonneprognose tonen",
     "Rodzaje odpadów": "Afvalsoorten",
-    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Naam, kleur en icoon voor elke soort uit de kalender. Leeg veld: naam uit de kalender.",
+    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Kies een soort, dan naam, kleur of icoon. Leeg veld: naam uit de kalender.",
     "Kolor": "Kleur",
     "Nazwa": "Naam",
     "Przywróć: {n}": "Herstellen: {n}",

@@ -1334,7 +1334,7 @@
     "Usuń komunikat: {n}": "Dismiss notification: {n}",
     "Nie udało się usunąć komunikatu.": "Could not dismiss the notification.",
     "Rodzaje odpadów": "Виды отходов",
-    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Название, цвет и значок для каждого вида из календаря. Пустое поле: название из календаря.",
+    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Выберите вид, затем название, цвет или значок. Пустое поле: название из календаря.",
     "Kolor": "Цвет",
     "Nazwa": "Название",
     "Przywróć: {n}": "Сбросить: {n}",

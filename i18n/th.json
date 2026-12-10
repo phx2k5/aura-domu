@@ -1362,7 +1362,7 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "ผลผลิตโซลาร์ที่คาดไว้สำหรับวันนี้และพรุ่งนี้ ในแท็บพลังงาน เซ็นเซอร์อื่นตั้งค่าใน YAML: energy_page.forecast",
     "Pokaż prognozę PV": "แสดงพยากรณ์โซลาร์",
     "Rodzaje odpadów": "ประเภทขยะ",
-    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "ชื่อ สี และไอคอนของแต่ละประเภทจากปฏิทิน ช่องว่าง: ใช้ชื่อจากปฏิทิน",
+    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "เลือกประเภท แล้วตั้งชื่อ สี หรือไอคอน ช่องว่าง: ใช้ชื่อจากปฏิทิน",
     "Kolor": "สี",
     "Nazwa": "ชื่อ",
     "Przywróć: {n}": "รีเซ็ต: {n}",

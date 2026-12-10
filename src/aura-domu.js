@@ -917,8 +917,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .bin-body{fill:var(--bin);fill-opacity:.85;stroke:currentColor}
 .bin-dot{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;background:var(--bin);box-shadow:inset 0 -3px 6px #0004,0 0 0 2px color-mix(in srgb,var(--bin) 35%,transparent)}
 .bin-dot svg{width:17px;height:17px;color:#fff}.bin-dot ha-icon{--mdc-icon-size:17px;color:#fff;display:flex}
-.bin-kinds .f1-row{flex-wrap:wrap}.bin-kinds .f1-row > div{flex:1 1 140px}.bin-kinds .ed-input{width:100%;min-width:0}
-.bin-kinds .bin-dot{width:34px;height:34px;border:0;cursor:pointer}.bin-kinds .bin-dot svg{color:#fff}
+.bin-kinds{display:grid;gap:10px}.bin-kinds .f1-row > div{flex:1 1 auto}.bin-kinds .ed-input{width:100%;min-width:0}.bin-kinds .round svg{color:var(--ink)}
+.bin-kind-pick{flex-wrap:wrap;gap:8px}.bin-kind-pick .bin-dot{width:34px;height:34px;border:0;padding:0;cursor:pointer;box-shadow:inset 0 -3px 6px #0004,0 0 0 1px var(--edge)}.bin-kind-pick .bin-dot[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
 .bin-swatch{display:block;width:18px;height:18px;border-radius:50%;background:var(--bin);box-shadow:inset 0 -2px 4px #0004}
 .bin-dots{display:inline-flex;gap:4px}
 .overview .bin-dots{flex-wrap:wrap;max-width:100%;gap:6px}
@@ -1545,7 +1545,7 @@ const EN = {
   'Pasek nad „Teraz” pokazuje tylko to, co wymaga uwagi, i znika, gdy nic nie ma. Zapis: Twoje konto HA.':'The bar above "Now" shows only what needs attention and disappears when there is nothing. Saved: your HA account.',
   'Własne komunikaty':'Own notices','Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.':'A sensor or helper from HA, for example "Mail in the box", or a template sensor with a list of notices. The notice shows while it is on or has content.',
   'od {n} min':'for {n} min','Informacja':'Info','Ostrzeżenie':'Warning','Ważne':'Important','Wybrane':'Chosen','Ważność: {n}':'Importance: {n}','od {n} godz.':'for {n} h','Usuń komunikat: {n}':'Dismiss notification: {n}','Nie udało się usunąć komunikatu.':'Could not dismiss the notification.',
-  'Rodzaje odpadów':'Waste types','Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.':'Name, colour and icon for each type in the calendar. Empty field: name from the calendar.','Kolor':'Colour','Nazwa':'Name','Przywróć: {n}':'Reset: {n}','oliwkowy':'olive','turkusowy':'teal','pomarańczowy':'orange','Kosz':'Bin','Worek':'Bag','Liść':'Leaf','Kartka':'Paper','Butelka':'Bottle','Choinka':'Christmas tree','Meble':'Furniture','Elektronika':'Electronics','Ostrzeżenie':'Warning','choinki':'Christmas trees','odpady wielkogabarytowe':'bulky waste','elektroodpady':'electronics','odpady niebezpieczne':'hazardous waste',
+  'Rodzaje odpadów':'Waste types','Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.':'Pick a type, then its name, colour or icon. Empty field: name from the calendar.','Kolor':'Colour','Nazwa':'Name','Przywróć: {n}':'Reset: {n}','oliwkowy':'olive','turkusowy':'teal','pomarańczowy':'orange','Kosz':'Bin','Worek':'Bag','Liść':'Leaf','Kartka':'Paper','Butelka':'Bottle','Choinka':'Christmas tree','Meble':'Furniture','Elektronika':'Electronics','Ostrzeżenie':'Warning','choinki':'Christmas trees','odpady wielkogabarytowe':'bulky waste','elektroodpady':'electronics','odpady niebezpieczne':'hazardous waste',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -7781,18 +7781,19 @@ class AuraDomu extends HTMLElement {
       if (Object.keys(m).length) q.ui.bin_kinds = m; else delete q.ui.bin_kinds;
     });
   }
+  // compact: one row of coloured dots (one per waste type), the editor below shows only the chosen type
   binKindsPref(line) {
     const list = this.tabAvailable('bins') ? this.binKindsList() : [];
     if (!list.length) return '';
     const own = isObj(this.uiPrefs().bin_kinds) ? this.uiPrefs().bin_kinds : {};
-    const rows = list.map(b=>{
-      const o = isObj(own[b.key]) ? own[b.key] : null, orig = this.binBase(b.src || b.name).name, n = escapeHTML(b.name), k = escapeHTML(b.key);
-      return `<div class="f1-row"><button class="bin-dot" style="--bin:${b.col}" data-act="pick" data-pick="ui" data-id="binicon:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Ikona')}: ${b.name}`)}">${binGlyph(b)}</button>
-        <div><input class="ed-input bin-kind-name" data-key="${k}" value="${escapeHTML(o?.name || '')}" placeholder="${escapeHTML(b.name)}" maxlength="40" aria-label="${escapeHTML(`${T('Nazwa')}: ${orig}`)}"><small>${escapeHTML([b.name !== orig ? orig : '',b.type && fold(b.type) !== fold(orig) ? cap(b.type) : ''].filter(Boolean).join(' · ') || '\u00a0')}</small></div>
-        <button class="round" style="--bin:${b.col}" data-act="pick" data-pick="ui" data-id="bincol:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Kolor')}: ${n}`)}"><span class="bin-swatch"></span></button>
-        ${o ? `<button class="round" data-act="bin-kind-reset" data-val="${k}" aria-label="${escapeHTML(T('Przywróć: {n}',{n:b.name}))}">×</button>` : ''}</div>`;
-    }).join('');
-    return line('Rodzaje odpadów',T('Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.'),`<div class="card-list bin-kinds">${rows}</div>`);
+    const b = list.find(x=>x.key === this.binKindSel) || list[0];
+    const dots = list.map(x=>`<button class="bin-dot" style="--bin:${x.col}" data-act="bin-kind-sel" data-val="${escapeHTML(x.key)}" aria-pressed="${x === b}" aria-label="${escapeHTML(x.name)}" title="${escapeHTML(x.name)}">${binGlyph(x)}</button>`).join('');
+    const o = isObj(own[b.key]) ? own[b.key] : null, orig = this.binBase(b.src || b.name).name, n = escapeHTML(b.name), k = escapeHTML(b.key);
+    const edit = `<div class="f1-row"><div><input class="ed-input bin-kind-name" data-key="${k}" value="${escapeHTML(o?.name || '')}" placeholder="${escapeHTML(b.name)}" maxlength="40" aria-label="${escapeHTML(`${T('Nazwa')}: ${orig}`)}"><small>${escapeHTML([b.name !== orig ? orig : '',b.type && fold(b.type) !== fold(orig) ? cap(b.type) : ''].filter(Boolean).join(' · ') || '\u00a0')}</small></div>
+      <button class="round" style="--bin:${b.col}" data-act="pick" data-pick="ui" data-id="bincol:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Kolor')}: ${n}`)}"><span class="bin-swatch"></span></button>
+      <button class="round" data-act="pick" data-pick="ui" data-id="binicon:${k}" aria-haspopup="dialog" aria-label="${escapeHTML(`${T('Ikona')}: ${n}`)}">${binGlyph(b)}</button>
+      ${o ? `<button class="round" data-act="bin-kind-reset" data-val="${k}" aria-label="${escapeHTML(T('Przywróć: {n}',{n:b.name}))}">×</button>` : ''}</div>`;
+    return line('Rodzaje odpadów',T('Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.'),`<div class="bin-kinds"><div class="bin-dots bin-kind-pick">${dots}</div>${edit}</div>`);
   }
   binDots(bins) { return `<span class="bin-dots">${bins.map(b=>`<span class="bin-dot" style="--bin:${b.col}">${binGlyph(b)}</span>`).join('')}</span>`; }
 
@@ -9524,6 +9525,7 @@ class AuraDomu extends HTMLElement {
       this.queue();
     }
     if (['card-up','card-down','card-toggle'].includes(act)) this.editCards(act,button.dataset.val);
+    if (act === 'bin-kind-sel') { this.binKindSel = button.dataset.val; this.queue(); requestAnimationFrame(()=>requestAnimationFrame(()=>this.$('.bin-kind-pick [aria-pressed=true]')?.focus({preventScroll:true}))); return; }
     if (act === 'bin-kind-reset') { this.setPrefs(q=>{ const m = {...(isObj(q.ui.bin_kinds) ? q.ui.bin_kinds : {})}; delete m[button.dataset.val]; if (Object.keys(m).length) q.ui.bin_kinds = m; else delete q.ui.bin_kinds; }); return; }
     if (act === 'cal-hide-save') { const v = String(this.$('.cal-hide')?.value || '').trim().slice(0,200); this.setPrefs(q=>{ if (v) q.ui.cal_hide = v; else delete q.ui.cal_hide; }); this.toast(T('Zapisano')); }
     if (act === 'notice-off' && button.dataset.val) this.dismissNotice(button.dataset.val);

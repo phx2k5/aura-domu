@@ -1334,7 +1334,7 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Production solaire attendue aujourd’hui et demain, dans l’onglet Énergie. D’autres capteurs se règlent en YAML : energy_page.forecast.",
     "Pokaż prognozę PV": "Afficher la prévision solaire",
     "Rodzaje odpadów": "Types de déchets",
-    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Nom, couleur et icône pour chaque type du calendrier. Champ vide : nom du calendrier.",
+    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Choisissez un type, puis son nom, sa couleur ou son icône. Champ vide : nom du calendrier.",
     "Kolor": "Couleur",
     "Nazwa": "Nom",
     "Przywróć: {n}": "Réinitialiser : {n}",

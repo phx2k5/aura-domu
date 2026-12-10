@@ -1334,7 +1334,7 @@
     "Oczekiwana produkcja z paneli na dziś i jutro, na zakładce Energia. Inne czujniki wskażesz w YAML: energy_page.forecast.": "Forventet solproduktion i dag og i morgen, på fanen Energi. Andre sensorer angives i YAML: energy_page.forecast.",
     "Pokaż prognozę PV": "Vis solprognose",
     "Rodzaje odpadów": "Affaldstyper",
-    "Nazwa, kolor i ikona dla każdego rodzaju z kalendarza. Puste pole: nazwa z kalendarza.": "Navn, farve og ikon for hver type fra kalenderen. Tomt felt: navn fra kalenderen.",
+    "Wybierz rodzaj, potem nazwę, kolor albo ikonę. Puste pole: nazwa z kalendarza.": "Vælg en type, derefter navn, farve eller ikon. Tomt felt: navn fra kalenderen.",
     "Kolor": "Farve",
     "Nazwa": "Navn",
     "Przywróć: {n}": "Nulstil: {n}",
