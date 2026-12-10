@@ -1371,6 +1371,8 @@
     "Dzisiejszy odbiór": "Collecte du jour",
     "Cały dzień": "Toute la journée",
     "do {t}": "jusqu’à {t}",
-    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Après cette heure, Aura affiche la prochaine collecte au lieu de celle du jour."
+    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Après cette heure, Aura affiche la prochaine collecte au lieu de celle du jour.",
+    "„{n}” wygląda na lampę. Pokazać jako światło?": "« {n} » ressemble à une lampe. L’afficher comme lumière ?",
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Affiché comme lumière. Modifiable dans « Personnaliser »."
   }
 }

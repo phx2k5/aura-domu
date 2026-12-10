@@ -1399,6 +1399,8 @@
     "Koniec programu: do zamknięcia": "โปรแกรมเสร็จ: จนกว่าจะปิด",
     "Bez tego komunikat znika po 12 godz.": "มิฉะนั้นข้อความแจ้งจะหายไปหลัง 12 ชม.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "สำหรับผู้ดูแลระบบเท่านั้น แตะเพื่อเปิด การตั้งค่า → อัปเดต",
-    "Aktualizacje": "อัปเดต"
+    "Aktualizacje": "อัปเดต",
+    "„{n}” wygląda na lampę. Pokazać jako światło?": "“{n}” ดูเหมือนโคมไฟ แสดงเป็นไฟไหม?",
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "แสดงเป็นไฟแล้ว เปลี่ยนได้ใน “ปรับแต่ง”"
   }
 }

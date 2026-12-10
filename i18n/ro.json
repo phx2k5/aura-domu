@@ -1398,7 +1398,9 @@
     "Koniec programu: do zamknięcia": "Program terminat: până la închidere",
     "Bez tego komunikat znika po 12 godz.": "Altfel notificarea dispare după 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Doar pentru administratori. Atingerea deschide Setări → Actualizări.",
-    "Aktualizacje": "Actualizări"
+    "Aktualizacje": "Actualizări",
+    "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}” pare o lampă. Afișezi ca lumină?",
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Afișat ca lumină. Poți schimba asta în „Personalizează”."
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

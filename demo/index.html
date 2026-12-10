@@ -31,6 +31,8 @@ const bin = (id, on, dc, name) => put(id, on ? 'on' : 'off', {device_class: dc, 
 put('light.salon_sufit', 'on', {friendly_name: L('Sufit', 'Ceiling'), brightness: 150, supported_color_modes: ['brightness']});
 put('switch.salon_lampa', 'on', {friendly_name: L('Lampa podłogowa', 'Floor lamp')});
 put('switch.salon_tv_swiatlo', 'off', {friendly_name: L('Światło TV', 'TV light')});
+put('switch.salon_gniazdko_lampa', 'on', {friendly_name: L('Lampa do czytania', 'Reading lamp'), device_class: 'outlet'});
+put('switch.salon_gniazdko_tv', 'on', {friendly_name: L('Gniazdko TV', 'TV socket'), device_class: 'outlet'});
 put('switch.kuchnia_glowne', 'on', {friendly_name: L('Światło główne', 'Main light')});
 put('light.kuchnia_led', 'on', {friendly_name: L('LED blat', 'Worktop LED'), brightness: 90, supported_color_modes: ['brightness']});
 put('switch.kuchnia_okap', 'off', {friendly_name: L('Okap', 'Cooker hood')});
@@ -220,6 +222,7 @@ const config = {
   rooms: [
     {id: 'salon', floor: L('Parter', 'Ground floor'), name: L('Salon', 'Living room'), subtitle: L('Ciepłe światło. Dobry odpoczynek.', 'Warm light. Good rest.'), temperature: 'sensor.salon_temperatura', humidity: 'sensor.salon_wilgotnosc',
       lights: [{entity: 'light.salon_sufit', name: L('Sufit', 'Ceiling')}, {entity: 'switch.salon_lampa', name: L('Lampa podłogowa', 'Floor lamp')}, {entity: 'switch.salon_tv_swiatlo', name: L('Światło TV', 'TV light')}],
+      sockets: [{entity: 'switch.salon_gniazdko_lampa', name: L('Lampa do czytania', 'Reading lamp')}, {entity: 'switch.salon_gniazdko_tv', name: L('Gniazdko TV', 'TV socket')}],
       climate: [{entity: 'climate.salon', name: L('Termostat', 'Thermostat')}], media: [{entity: 'media_player.salon_tv', name: L('Telewizor', 'TV')}], covers: [{entity: 'cover.salon_roleta', name: L('Roleta', 'Blind')}, {entity: 'cover.salon_taras', name: L('Roleta tarasowa', 'Patio blind')}], cameras: [{entity: 'camera.salon', name: L('Kamera', 'Camera')}],
       sensors: [{entity: 'sensor.salon_pm25', name: L('Pyły PM2.5', 'PM2.5'), type: 'pm'}, {entity: 'binary_sensor.salon_okno', name: L('Okno', 'Window'), type: 'window'}],
       devices: [{type: 'purifier', name: L('Oczyszczacz', 'Air purifier'), entity: 'fan.oczyszczacz', pm25: 'sensor.salon_pm25', filter: 'sensor.oczyszczacz_filtr'}, {type: 'vacuum', name: L('Robot sprzątający', 'Robot vacuum'), entity: 'vacuum.robot'}]},

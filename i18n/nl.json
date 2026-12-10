@@ -1397,6 +1397,8 @@
     "Dzisiejszy odbiór": "Ophaling van vandaag",
     "Cały dzień": "Hele dag",
     "do {t}": "tot {t}",
-    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Na dit tijdstip toont Aura de volgende ophaling in plaats van die van vandaag."
+    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Na dit tijdstip toont Aura de volgende ophaling in plaats van die van vandaag.",
+    "„{n}” wygląda na lampę. Pokazać jako światło?": "‘{n}’ lijkt op een lamp. Als licht tonen?",
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Wordt nu als licht getoond. Wijzigen kan via ‘Aanpassen’."
   }
 }

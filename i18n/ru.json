@@ -1371,6 +1371,8 @@
     "Koniec programu: do zamknięcia": "Программа завершена: до закрытия",
     "Bez tego komunikat znika po 12 godz.": "Иначе уведомление исчезнет через 12 ч.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Только для администраторов. Нажатие открывает Настройки → Обновления.",
-    "Aktualizacje": "Обновления"
+    "Aktualizacje": "Обновления",
+    "„{n}” wygląda na lampę. Pokazać jako światło?": "«{n}» похоже на лампу. Показывать как свет?",
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Показывается как свет. Изменить можно в «Настроить»."
   }
 }

@@ -374,6 +374,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .result-count{color:var(--muted);font-size:12px;margin:0 0 12px}
 .entity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}.tile.cam{padding:0;aspect-ratio:16/9;min-height:0;justify-content:flex-end;cursor:pointer;font:inherit}.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.cam-off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--muted);font-size:13px}.cam-off svg{width:26px;height:26px;opacity:.6}.cam-label{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:8px;padding:28px 16px 13px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,#000a)}.cam-label svg{width:16px;height:16px;flex:none}.cam-label small{margin-left:auto;font-weight:500;font-size:12px;color:#fff;opacity:.9}.cam[data-alert=true] .cam-label small{color:#ffb39b;opacity:1}.cam:not(:has(img)) .cam-label,.cam:not(:has(img)) .cam-label small{color:var(--ink);background:none}
 .entity{min-height:72px;border-radius:18px;display:flex;align-items:center;min-width:0;overflow:hidden;transition:background .3s,box-shadow .3s}
+.lamp-ask{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:var(--low);box-shadow:inset 2px 2px 5px var(--inset),inset -2px -2px 5px var(--glint)}.lamp-ask>svg{width:20px;height:20px;color:var(--accent);flex:none}.lamp-ask p{margin:0;flex:1 1 200px;min-width:0;font-size:13px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}.lamp-ask-btns{display:flex;gap:8px;margin-left:auto}
 .entity[data-on=true]{background:linear-gradient(90deg,var(--wash),transparent 60%),var(--convex)}
 .entity-main{display:flex;align-items:center;gap:11px;text-align:left;padding:9px 11px;flex:1;min-width:0;min-height:70px}
 .entity-main:focus-visible,.toggle:focus-visible{outline-offset:-3px}
@@ -1398,7 +1399,7 @@ const EN = {
   'Ukryj w Aura domu':'Hide in Aura domu','Pokaż w Aura domu':'Show in Aura domu','Nazwa w Aura domu':'Name in Aura domu','Kategoria':'Category','Pokój':'Room',
   'Roleta / zasłona':'Blind / curtain','Markiza':'Awning','Okno':'Window','Brama':'Gate','Drzwi':'Door','Przepustnica':'Damper','Inne':'Other','Samochód':'Car',
   'To nie jest samochód':'Not a car','To jest samochód':'This is a car','Strumień kamery':'Camera stream','Przywróć automat':'Reset to automatic','Szczegóły w Home Assistant':'Details in Home Assistant',
-  'Rozpoznane: {k}':'Detected: {k}','Przywrócono ustawienia automatyczne.':'Automatic settings restored.',
+  'Rozpoznane: {k}':'Detected: {k}','„{n}” wygląda na lampę. Pokazać jako światło?':'“{n}” looks like a lamp. Show it as a light?','Pokazane jako światło. Zmienisz to w „Dostosuj”.':'Shown as a light. You can change this under “Customise”.','Przywrócono ustawienia automatyczne.':'Automatic settings restored.',
   'Urządzenia w Aura':'Devices in Aura','Wyszukaj urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. W pokoju to samo zrobisz przyciskiem „Dostosuj”.':'Search for a device to hide it or change its name, category or room. In a room, use the Customise button.',
   'Szukaj urządzenia…':'Search devices…','Szukaj w ustawieniach…':'Search settings…','Nie ma takiego ustawienia.':'No matching setting.','Szukaj wśród urządzeń':'Search devices instead','Zmienione':'Changed','Ukryte':'Hidden','Do sprawdzenia':'To check',
   'ukryte':'hidden','nazwa':'name','kategoria':'category','samochód':'car',
@@ -1704,7 +1705,7 @@ const isObj = v => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 const ENTITY_REF = /^[a-z0-9_]+\.[a-z0-9_]+(#[a-z0-9_]+)?$/;
 const prim = v => typeof v === 'boolean' || typeof v === 'number' && Number.isFinite(v) || typeof v === 'string' && v.length <= 200;
 const PREF_FIELD = {
-  hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),nosec:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>typeof v === 'string' && DEVICE_ICONS.some(([g])=>g === v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
+  hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>typeof v === 'string' && DEVICE_ICONS.some(([g])=>g === v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
   kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
   temperature:v=>typeof v === 'string' && ENTITY_REF.test(v),humidity:v=>typeof v === 'string' && ENTITY_REF.test(v),
   pos:v=>Number.isInteger(v) && v >= 0 && v < 1000,
@@ -1717,7 +1718,7 @@ const cleanFields = (o,keys) => {
 };
 const refList = v => (Array.isArray(v) ? v : [v]).every(x=>typeof x === 'string' && ENTITY_REF.test(x)) && (!Array.isArray(v) || v.length <= 10);
 const PREF_CLEAN = {
-  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute']) : undefined,
+  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','invert'].includes(id) ? (refList(v) ? v : undefined)
@@ -1909,6 +1910,32 @@ const notLight = row => {
   const t = fold(`${row.name} ${row.id.split('.').slice(1).join('.')}`).replace(/(?:boiler|server|pump|washing|music)[\s_.-]+(?:room|studio)/g,' ').replace(/motion[\s_.-]+sensor[\s_.-]+(?=light|lamp)/g,' ');
   if (/^(?:[0-9a-f]{8,}[\s_.-]+)?panel[\s_.-]?light$/.test(fold(row.name))) return true;
   return NOT_LIGHT.test(t) || FUNCTION_SWITCH.test(t);
+};
+// Stara lampa na inteligentnym gniazdku: słowo „lampa / światło” w nazwie (języki Aury) to tylko PROPOZYCJA w pokoju
+// („Wygląda na lampę. Pokazać jako światło?”), nigdy automatyczna zmiana. Krótkie słowa tylko jako całe wyrazy,
+// „LED” tylko z „strip / pasek / Streifen…” (sam „LED” to zwykle dioda gniazdka). Odpowiedź zapamiętana w ustawieniach encji.
+const LAMP_WORD = new RegExp([
+  // angielski, polski (lamp: też lampa, lampka, Lampe, lampada, lámpara, lampadario)
+  'light|lamp|bulb|chandelier|lantern|sconce|swiatl|swiatel|oswietl|zarowk|kinkiet|zyrandol',
+  // niemiecki, niderlandzki, duński, norweski, szwedzki
+  'licht|leucht|strahler|gluhbirne|gluehbirne|verlicht|luchter|lys|ljus',
+  // francuski, włoski, hiszpański, portugalski, rumuński
+  'lumiere|lumin|eclairage|lustr|applique|aplique|ampoule|guirlande|veilleuse|illumin|ilumin|faretto|plafonier|abat[\\s_.-]?jour|bombilla|candeeiro|veioz',
+  // czeski, słowacki, grecki, rosyjski, tajski
+  'svetl|svetel|osvetl|zarovk|ziarovk|φως|φωτ|λαμπ|πολυελαι|свет|ламп|люстр|торшер|ночник|โคมไฟ|หลอดไฟ|ไฟเพดาน|ไฟประดับ',
+  // krótkie słowa tylko jako całe wyrazy (nie „Spotify”, „lucerna”, „because”)
+  '(?:^|[^a-z])(?:spots?|spotlights?|luc[ei]|luz|luces|luzes|focos?|bec|becuri)(?![a-z])',
+  '(?:^|[^a-z])led[\\s_.-]*(?:strips?|stripes?|streifen|band|bande|leiste|kette|lichter|tape|tasma|pasek|lenta)|(?:^|[^a-z])(?:light[\\s_.-]*)?strips?(?![a-z])',
+].join('|'));
+// a to nie jest lampa: wentylator, grzejnik, czajnik, ekspres… (NOT_LIGHT bez słów „gniazdko / plug”) i funkcje urządzenia
+const LAMP_NOT = /heiz|alumin|warmestrahl|infrarot|infrared|kontroll|anzeige|status|indicator|wskaznik|(?:^|[^a-z])(?:lock|child|protect|overload|restore)(?![a-z])|power[\s_.-]?on|analy|lyst|lyse(?:r|n)?(?![a-z])/;
+const SOCKET_WORDS = /plug|socket|outlet|gniazd(?:ko|ka)?|wtyczk[a-z]*|steckdose|stopcontact|prise|priza|zasuvk[a-z]*|presa|uttag/g;
+const looksLikeLamp = (row,device) => {
+  if (row.domain !== 'switch' || row.hosted) return false;
+  const t = fold(`${row.name} ${oid(row)} ${device?.name_by_user || ''}`);
+  if (!LAMP_WORD.test(t) || LAMP_NOT.test(t)) return false;
+  const rest = t.replace(SOCKET_WORDS,' ');
+  return !NOT_LIGHT.test(rest) && !FUNCTION_SWITCH.test(rest);
 };
 // lista samych identyfikatorów encji (bez zamiany na obiekty)
 const strList = v => (Array.isArray(v) ? v : v ? [v] : []).filter(x=>typeof x === 'string');
@@ -3846,6 +3873,9 @@ class AuraDomu extends HTMLElement {
       // przełącznik z listy świateł z kategorią „Gniazdko” (wybór w Aurze) idzie do sekcji Gniazdka tego pokoju
       const toSocket = listOf(c.lights).filter(i=>i.entity.startsWith('switch.') && isObj(E[i.entity]) && E[i.entity].kind === 'socket');
       if (toSocket.length) { c.lights = listOf(c.lights).filter(i=>!toSocket.includes(i)); c.sockets = [...listOf(c.sockets),...toSocket.map(({type,...i})=>i)]; }
+      // i odwrotnie: gniazdko z kategorią „Światło” (lampa na gniazdku) idzie do sekcji Światła
+      const toLight = listOf(c.sockets).filter(i=>isObj(E[i.entity]) && E[i.entity].kind === 'light');
+      if (toLight.length) { c.sockets = listOf(c.sockets).filter(i=>!toLight.includes(i)); c.lights = [...listOf(c.lights),...toLight]; }
       if (Array.isArray(c.devices)) c.devices = c.devices.filter(d=>!(isObj(E[d.entity || d.status]) && E[d.entity || d.status].hidden));
       const rp = isObj(P.rooms[String(r.id)]) ? P.rooms[String(r.id)] : {};
       for (const k of ['temperature','humidity']) if (typeof rp[k] === 'string' && live(rp[k])) c[k] = rp[k];
@@ -5284,6 +5314,25 @@ class AuraDomu extends HTMLElement {
     const p = this.socketPower(item), w = p && available(p) ? this.watts(p.id) : null;
     return this.entityTile(row,{...item,glyph:'plug',state:[this.stateText(row),w != null && fmtW(w)].filter(Boolean).join(' · ')});
   }
+  // światło w pokoju; lampa na gniazdku (kategoria „Światło” wybrana w Aurze) dalej pokazuje pobór mocy gniazdka
+  lampTile(item) {
+    const row = this.row(item.entity);
+    if (row?.domain !== 'switch' || this.prefs().entities[row.id]?.kind !== 'light') return this.entityTile(row,{...item,glyph:'light'});
+    const p = this.socketPower(item), w = p && available(p) ? this.watts(p.id) : null;
+    return this.entityTile(row,{...item,glyph:'light',...(w != null ? {state:[this.stateText(row),fmtW(w)].join(' · ')} : {})});
+  }
+  // propozycja nad gniazdkami: „Wygląda na lampę. Pokazać jako światło?” – Tak / Nie, odpowiedź zapamiętana dla encji
+  lampAskIds(items) {
+    const E = this.prefs().entities, dev = id => this._hass?.devices?.[this._hass?.entities?.[id]?.device_id];
+    return items.map(i=>this.row(i.entity)).filter(row=>row && !(isObj(E[row.id]) && (E[row.id].kind || E[row.id].nolamp || E[row.id].hidden)) && !this.readOnly(row.id) && looksLikeLamp(row,dev(row.id))).map(row=>row.id);
+  }
+  lampAsk(items) {
+    if (this.editMode) return '';
+    return this.lampAskIds(items).slice(0,3).map(id=>{
+      const row = this.row(id), e = escapeHTML(id);
+      return `<div class="lamp-ask" role="status">${icon('light')}<p>${escapeHTML(T('„{n}” wygląda na lampę. Pokazać jako światło?',{n:this.labelFor(row)}))}</p><span class="lamp-ask-btns"><button class="mini" data-act="lamp-yes" data-id="${e}">${T('Tak')}</button><button class="mini" data-act="lamp-no" data-id="${e}">${T('Nie')}</button></span></div>`;
+    }).join('');
+  }
   // podgląd odświeżany co 30 s (token z entity_picture HA zmienia się sam); stuknięcie = okno HA z obrazem na żywo
   cameraTile(item,note = '',alert = false,live = false) {
     const row = this.row(item.entity);
@@ -5644,9 +5693,9 @@ class AuraDomu extends HTMLElement {
       const lightItems = listOf(cfg.lights);
       const allBtn = lights.length ? `<button class="mini" data-act="room" data-id="${escapeHTML(room.id)}" aria-pressed="${on > 0}" ${this.pending.has(`room:${room.id}`) ? 'disabled' : ''}>${icon('power')}${T(on ? 'Zgaś wszystkie' : 'Zapal wszystkie')}</button>` : '';
       // wentylatory (także przełączniki z kategorią „Wentylator”) mają własną sekcję, nie „Światła”
-      body += this.block('Światła','light',this.grid(lightItems.filter(i=>i.type !== 'fan'),item=>this.entityTile(this.row(item.entity),{...item,glyph:'light'})),allBtn);
+      body += this.block('Światła','light',this.grid(lightItems.filter(i=>i.type !== 'fan'),item=>this.lampTile(item)),allBtn);
       body += this.block('Wentylatory','fan',this.grid(lightItems.filter(i=>i.type === 'fan'),item=>this.entityTile(this.row(item.entity),{...item,glyph:'fan'})));
-      body += this.block('Gniazdka','plug',this.grid(listOf(cfg.sockets),item=>this.socketTile(item)));
+      body += this.block('Gniazdka','plug',this.lampAsk(listOf(cfg.sockets)) + this.grid(listOf(cfg.sockets),item=>this.socketTile(item)));
       body += this.block(this.climateTitle(listOf(cfg.climate)),'thermo',this.climateCards(listOf(cfg.climate)));
       body += this.block('Multimedia','film',this.grid(listOf(cfg.media),item=>this.mediaTile(item)));
       body += this.block('Czujniki','sensor',this.grid(listOf(cfg.sensors),item=>this.entityTile(this.row(item.entity),item)));
@@ -5656,7 +5705,7 @@ class AuraDomu extends HTMLElement {
       const E = this.prefs().entities, shown = new Set(Object.values(cfg).flatMap(v=>Array.isArray(v) ? v.map(i=>i?.entity) : []));
       const others = this.getModel().rows.filter(r=>r.kind === 'other' && toggleDomains.has(r.domain) && !shown.has(r.id) && !(isObj(E[r.id]) && E[r.id].hidden)
         && String(isObj(E[r.id]) && E[r.id].room ? E[r.id].room : r.room) === String(room.id));
-      body += this.block('Inne','power',this.grid(others.map(r=>({entity:r.id})),item=>this.entityTile(this.row(item.entity),{...item,glyph:'power'})));
+      body += this.block('Inne','power',this.lampAsk(others.map(r=>({entity:r.id}))) + this.grid(others.map(r=>({entity:r.id})),item=>this.entityTile(this.row(item.entity),{...item,glyph:'power'})));
       const devices = (cfg.devices || []).map(device=>this.deviceCard(device)).join('');
       body += this.block('Urządzenia','device',devices ? `<div class="cards">${devices}</div>` : '');
       if (!body) body = `<p class="empty">${T('Ten pokój nie ma jeszcze przypisanych urządzeń w konfiguracji karty.')}</p>`;
@@ -9606,6 +9655,8 @@ class AuraDomu extends HTMLElement {
     if (act === 'ha-backup') this.openHaPage('/config/backup');
     if (act === 'prefs-undo') this.undoImport();
     if (act === 'edit-mode') { this.editMode = !this.editMode; this.queue(); }
+    if (act === 'lamp-yes') { this.editEntity(button.dataset.id,o=>{ o.kind = 'light'; delete o.nolamp; }); this.toast(T('Pokazane jako światło. Zmienisz to w „Dostosuj”.')); }
+    if (act === 'lamp-no') this.editEntity(button.dataset.id,o=>{ o.nolamp = true; });
     if (act === 'edit') this.openEditor({type:'entity',id:button.dataset.id});
     if (act === 'edit-room-sensor') this.openEditor({type:'room',room:this.ui.area,kind:button.dataset.kind});
     if (act === 'dev-filter') { this.devFilter = button.dataset.mode; this.queue(); }

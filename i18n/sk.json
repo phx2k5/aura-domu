@@ -1400,6 +1400,8 @@
     "Dzisiejszy odbiór": "Dnešný odvoz",
     "Cały dzień": "Celý deň",
     "do {t}": "do {t}",
-    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Po tejto hodine Aura ukáže ďalší odvoz namiesto dnešného."
+    "Po tej godzinie Aura pokazuje następny odbiór zamiast dzisiejszego.": "Po tejto hodine Aura ukáže ďalší odvoz namiesto dnešného.",
+    "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}“ vyzerá ako lampa. Zobraziť ako svetlo?",
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Zobrazené ako svetlo. Zmeníte to v „Prispôsobiť“."
   }
 }

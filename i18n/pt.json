@@ -1371,6 +1371,8 @@
     "Koniec programu: do zamknięcia": "Programa terminado: até fechar",
     "Bez tego komunikat znika po 12 godz.": "Caso contrário, o aviso desaparece após 12 h.",
     "Tylko dla administratorów. Stuknięcie otwiera Ustawienia → Aktualizacje.": "Só para administradores. Tocar abre Definições → Atualizações.",
-    "Aktualizacje": "Atualizações"
+    "Aktualizacje": "Atualizações",
+    "„{n}” wygląda na lampę. Pokazać jako światło?": "“{n}” parece um candeeiro. Mostrar como luz?",
+    "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Mostrado como luz. Pode alterar em “Personalizar”."
   }
 }
