@@ -63,3 +63,14 @@ test('Settings row titles share one font size and weight', async () => {
   assert.equal(en['font-size'], f1['font-size']);
   assert.equal(en['font-weight'], f1['font-weight']);
 });
+
+test('the ⇅ hint shows only when a sensor row has the ⇅ button', () => {
+  const hint = /Gdy czujnik liczy odwrotnie/;
+  const none = settingsHTML(cardWith(hass(), {}));
+  assert.doesNotMatch(none, hint);
+  const c = cardWith(makeHass({entities:[{id:'sensor.grid', name:'Grid', state:'500', attrs:{device_class:'power', unit_of_measurement:'W'}}]}), {});
+  c.setPrefs(q => { q.energy.grid_power = ['sensor.grid']; });
+  const html = settingsHTML(c);
+  assert.match(html, /data-act="energy-flip"/);
+  assert.match(html, hint);
+});
