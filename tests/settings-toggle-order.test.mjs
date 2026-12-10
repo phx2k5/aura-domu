@@ -54,3 +54,12 @@ test('Settings lists keep a gap to the next button or heading', async () => {
   const src = await readFile(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
   assert.match(src, /#settings \.tile \.card-list\+\*\{margin-top:1[0-9]px\}/);
 });
+
+test('Settings row titles share one font size and weight', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const src = await readFile(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  const get = sel => { const m = src.match(new RegExp(`\\n${sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\{([^}]*)\\}`)); return m ? Object.fromEntries(m[1].split(';').map(x => x.split(':'))) : {}; };
+  const f1 = get('.f1-row b'), en = get('.energy-key b');
+  assert.equal(en['font-size'], f1['font-size']);
+  assert.equal(en['font-weight'], f1['font-weight']);
+});
