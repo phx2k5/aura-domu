@@ -1404,6 +1404,27 @@
     "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}“ vyzerá ako lampa. Zobraziť ako svetlo?",
     "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Zobrazené ako svetlo. Zmeníte to v „Prispôsobiť“.",
     "Kafelki w zakładce Ogrzewanie": "Dlaždice na karte Kúrenie",
-    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Vypnite dlaždice, ktoré nepotrebujete. Uložené vo vašom účte HA."
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Vypnite dlaždice, ktoré nepotrebujete. Uložené vo vašom účte HA.",
+    "Pompa ciepła": "Tepelné čerpadlo",
+    "Stan pracy": "Prevádzkový stav",
+    "Modulacja": "Modulácia",
+    "Temperatura zasilania": "Teplota výstupu",
+    "Temperatura powrotu": "Teplota spiatočky",
+    "Zadana temperatura zasilania": "Požadovaná teplota výstupu",
+    "Ciepła woda": "Teplá voda",
+    "Ciepło dziś": "Teplo dnes",
+    "Wydajność (COP)": "Účinnosť (COP)",
+    "Odszranianie": "Odmrazovanie",
+    "Grzałka elektryczna": "Elektrická vykurovacia tyč",
+    "Usterka": "Porucha",
+    "aktywne": "aktívne",
+    "nie": "nie",
+    "COP dziś (wyliczony)": "COP dnes (vypočítané)",
+    "według pompy ciepła": "podľa tepelného čerpadla",
+    "Nie pokazuj": "Nezobrazovať",
+    "Wybierz czujniki pompy ciepła w Ustawieniach.": "Vyberte senzory tepelného čerpadla v Nastaveniach.",
+    "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Len ak kúrite tepelným čerpadlom. Karta Vykurovanie potom dostane dlaždicu s jeho údajmi.",
+    "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Vyberte, ktorý senzor čo ukazuje. Riadky bez senzora sa na karte Vykurovanie nezobrazia.",
+    "Praca pompy ciepła dziś": "Prevádzka tepelného čerpadla dnes"
   }
 }

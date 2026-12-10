@@ -1375,6 +1375,27 @@
     "„{n}” wygląda na lampę. Pokazać jako światło?": "« {n} » ressemble à une lampe. L’afficher comme lumière ?",
     "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Affiché comme lumière. Modifiable dans « Personnaliser ».",
     "Kafelki w zakładce Ogrzewanie": "Tuiles de l’onglet Chauffage",
-    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Désactivez les tuiles dont vous n’avez pas besoin. Enregistré dans votre compte HA."
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Désactivez les tuiles dont vous n’avez pas besoin. Enregistré dans votre compte HA.",
+    "Pompa ciepła": "Pompe à chaleur",
+    "Stan pracy": "État de fonctionnement",
+    "Modulacja": "Modulation",
+    "Temperatura zasilania": "Température de départ",
+    "Temperatura powrotu": "Température de retour",
+    "Zadana temperatura zasilania": "Consigne de départ",
+    "Ciepła woda": "Eau chaude",
+    "Ciepło dziś": "Chaleur aujourd’hui",
+    "Wydajność (COP)": "Rendement (COP)",
+    "Odszranianie": "Dégivrage",
+    "Grzałka elektryczna": "Résistance d’appoint",
+    "Usterka": "Défaut",
+    "aktywne": "actif",
+    "nie": "non",
+    "COP dziś (wyliczony)": "COP aujourd’hui (calculé)",
+    "według pompy ciepła": "selon la pompe à chaleur",
+    "Nie pokazuj": "Ne pas afficher",
+    "Wybierz czujniki pompy ciepła w Ustawieniach.": "Choisissez les capteurs de la pompe à chaleur dans Paramètres.",
+    "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Seulement si vous chauffez avec une pompe à chaleur. L’onglet Chauffage reçoit alors une tuile avec ses données.",
+    "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Choisissez quel capteur affiche quoi. Les lignes sans capteur n’apparaissent pas dans l’onglet Chauffage.",
+    "Praca pompy ciepła dziś": "Fonctionnement de la pompe à chaleur aujourd’hui"
   }
 }

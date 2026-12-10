@@ -4,6 +4,7 @@
 //   npm i --no-save playwright-core        (once; uses the installed Chrome or Chromium)
 //   node scripts/check-overlap.mjs                         all languages, all tabs, all sizes
 //   node scripts/check-overlap.mjs --lang de,fr --quick    some languages, 4 sizes
+//   node scripts/check-overlap.mjs --extra heat_pump       extra demo flags in the address (here: demo heat pump)
 //   node scripts/check-overlap.mjs --chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"
 //
 // Exit code 1 when something overlaps; the list is printed and screenshots are written to docs/overlap (not committed).
@@ -129,7 +130,7 @@ for (const lang of langs) for (const theme of themes) for (const [w, h] of sizes
   const ctx = await browser.newContext({viewport: {width: w, height: h}});
   const page = await ctx.newPage();
   for (const tab of tabs) {
-    const q = lang === 'long' ? `lang=de&src=/long.js` : `lang=${lang}`;
+    const q = (lang === 'long' ? `lang=de&src=/long.js` : `lang=${lang}`) + (arg('extra') ? `&${arg('extra')}` : '');
     await page.goto(`${base}?${q}&theme=${theme}${tab ? `#${tab}` : ''}`);
     await page.waitForFunction(() => window.auraDemo?.el?.shadowRoot?.querySelector('.tile'), null, {timeout: 15000}).catch(() => {});
     await page.waitForTimeout(900);

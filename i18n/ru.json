@@ -1375,6 +1375,27 @@
     "„{n}” wygląda na lampę. Pokazać jako światło?": "«{n}» похоже на лампу. Показывать как свет?",
     "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Показывается как свет. Изменить можно в «Настроить».",
     "Kafelki w zakładce Ogrzewanie": "Плитки на вкладке «Отопление»",
-    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Отключите плитки, которые вам не нужны. Сохраняется в вашей учётной записи HA."
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Отключите плитки, которые вам не нужны. Сохраняется в вашей учётной записи HA.",
+    "Pompa ciepła": "Тепловой насос",
+    "Stan pracy": "Режим работы",
+    "Modulacja": "Модуляция",
+    "Temperatura zasilania": "Температура подачи",
+    "Temperatura powrotu": "Температура обратки",
+    "Zadana temperatura zasilania": "Заданная температура подачи",
+    "Ciepła woda": "Горячая вода",
+    "Ciepło dziś": "Тепло сегодня",
+    "Wydajność (COP)": "Эффективность (COP)",
+    "Odszranianie": "Оттайка",
+    "Grzałka elektryczna": "Электрический ТЭН",
+    "Usterka": "Неисправность",
+    "aktywne": "активно",
+    "nie": "нет",
+    "COP dziś (wyliczony)": "COP сегодня (расчётный)",
+    "według pompy ciepła": "по тепловому насосу",
+    "Nie pokazuj": "Не показывать",
+    "Wybierz czujniki pompy ciepła w Ustawieniach.": "Выберите датчики теплового насоса в Настройках.",
+    "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Только если вы отапливаете тепловым насосом. Тогда на вкладке Отопление появится плитка с его данными.",
+    "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Выберите, какой датчик что показывает. Строки без датчика не появляются на вкладке Отопление.",
+    "Praca pompy ciepła dziś": "Работа теплового насоса сегодня"
   }
 }

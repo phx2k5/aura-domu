@@ -1401,6 +1401,27 @@
     "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}“ sieht nach einer Lampe aus. Als Licht anzeigen?",
     "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Wird jetzt als Licht angezeigt. Ändern kannst du das unter „Anpassen“.",
     "Kafelki w zakładce Ogrzewanie": "Kacheln im Reiter Heizung",
-    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Schalte Kacheln aus, die du nicht brauchst. Gespeichert in deinem HA-Konto."
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Schalte Kacheln aus, die du nicht brauchst. Gespeichert in deinem HA-Konto.",
+    "Pompa ciepła": "Wärmepumpe",
+    "Stan pracy": "Betriebszustand",
+    "Modulacja": "Modulation",
+    "Temperatura zasilania": "Vorlauftemperatur",
+    "Temperatura powrotu": "Rücklauftemperatur",
+    "Zadana temperatura zasilania": "Vorlauf-Solltemperatur",
+    "Ciepła woda": "Warmwasser",
+    "Ciepło dziś": "Wärme heute",
+    "Wydajność (COP)": "Effizienz (COP)",
+    "Odszranianie": "Abtauen",
+    "Grzałka elektryczna": "Heizstab",
+    "Usterka": "Störung",
+    "aktywne": "aktiv",
+    "nie": "nein",
+    "COP dziś (wyliczony)": "COP heute (berechnet)",
+    "według pompy ciepła": "laut Wärmepumpe",
+    "Nie pokazuj": "Nicht anzeigen",
+    "Wybierz czujniki pompy ciepła w Ustawieniach.": "Wähle die Sensoren der Wärmepumpe in den Einstellungen.",
+    "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Nur wenn du mit einer Wärmepumpe heizt. Der Reiter Heizung bekommt dann eine Kachel mit ihren Daten.",
+    "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Wähle, welcher Sensor was zeigt. Zeilen ohne Sensor erscheinen nicht im Reiter Heizung.",
+    "Praca pompy ciepła dziś": "Laufzeit Wärmepumpe heute"
   }
 }

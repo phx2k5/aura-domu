@@ -1375,6 +1375,27 @@
     "„{n}” wygląda na lampę. Pokazać jako światło?": "“{n}” parece um candeeiro. Mostrar como luz?",
     "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Mostrado como luz. Pode alterar em “Personalizar”.",
     "Kafelki w zakładce Ogrzewanie": "Blocos no separador Aquecimento",
-    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Desative os blocos de que não precisa. Guardado na sua conta HA."
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Desative os blocos de que não precisa. Guardado na sua conta HA.",
+    "Pompa ciepła": "Bomba de calor",
+    "Stan pracy": "Estado de funcionamento",
+    "Modulacja": "Modulação",
+    "Temperatura zasilania": "Temperatura de ida",
+    "Temperatura powrotu": "Temperatura de retorno",
+    "Zadana temperatura zasilania": "Temperatura de ida pretendida",
+    "Ciepła woda": "Água quente",
+    "Ciepło dziś": "Calor hoje",
+    "Wydajność (COP)": "Eficiência (COP)",
+    "Odszranianie": "Descongelação",
+    "Grzałka elektryczna": "Resistência elétrica de apoio",
+    "Usterka": "Avaria",
+    "aktywne": "ativo",
+    "nie": "não",
+    "COP dziś (wyliczony)": "COP hoje (calculado)",
+    "według pompy ciepła": "segundo a bomba de calor",
+    "Nie pokazuj": "Não mostrar",
+    "Wybierz czujniki pompy ciepła w Ustawieniach.": "Escolha os sensores da bomba de calor nas Definições.",
+    "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Só se aquecer com uma bomba de calor. O separador Aquecimento recebe então um mosaico com os seus dados.",
+    "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Escolha que sensor mostra o quê. Linhas sem sensor não aparecem no separador Aquecimento.",
+    "Praca pompy ciepła dziś": "Funcionamento da bomba de calor hoje"
   }
 }

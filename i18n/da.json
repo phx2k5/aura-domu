@@ -1375,6 +1375,27 @@
     "„{n}” wygląda na lampę. Pokazać jako światło?": "„{n}“ ligner en lampe. Vis som lys?",
     "Pokazane jako światło. Zmienisz to w „Dostosuj”.": "Vises nu som lys. Du kan ændre det under „Tilpas“.",
     "Kafelki w zakładce Ogrzewanie": "Felter på fanen Opvarmning",
-    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Slå de felter fra, du ikke har brug for. Gemmes på din HA-konto."
+    "Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.": "Slå de felter fra, du ikke har brug for. Gemmes på din HA-konto.",
+    "Pompa ciepła": "Varmepumpe",
+    "Stan pracy": "Driftstilstand",
+    "Modulacja": "Modulering",
+    "Temperatura zasilania": "Fremløbstemperatur",
+    "Temperatura powrotu": "Returtemperatur",
+    "Zadana temperatura zasilania": "Ønsket fremløbstemperatur",
+    "Ciepła woda": "Varmt vand",
+    "Ciepło dziś": "Varme i dag",
+    "Wydajność (COP)": "Effektivitet (COP)",
+    "Odszranianie": "Afrimning",
+    "Grzałka elektryczna": "Elektrisk backup-varmer",
+    "Usterka": "Fejl",
+    "aktywne": "aktiv",
+    "nie": "nej",
+    "COP dziś (wyliczony)": "COP i dag (beregnet)",
+    "według pompy ciepła": "ifølge varmepumpen",
+    "Nie pokazuj": "Vis ikke",
+    "Wybierz czujniki pompy ciepła w Ustawieniach.": "Vælg varmepumpens sensorer i Indstillinger.",
+    "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Kun hvis du opvarmer med en varmepumpe. Fanen Varme får så et felt med dens data.",
+    "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Vælg hvilken sensor der viser hvad. Rækker uden sensor vises ikke på fanen Varme.",
+    "Praca pompy ciepła dziś": "Varmepumpens driftstid i dag"
   }
 }
