@@ -1,0 +1,32 @@
+// Settings: on/off pairs show the positive choice first, hints keep a gap to the buttons below
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {cardWith} from './harness.mjs';
+import {makeHass} from './fixtures.mjs';
+
+const settingsHTML = c => { const html = {}; c.setHTML = (id, v) => { html[id] = v; }; c.queue = () => {}; c.renderSettings([], []); return Object.values(html).join('\n'); };
+const hass = () => makeHass({entities:[{id:'person.ania', name:'Ania', state:'home'}, {id:'weather.home', name:'Dom', state:'cloudy', attrs:{temperature:7}}]});
+const order = (html, act) => [...html.matchAll(new RegExp(`data-act="${act}"[^>]*data-(?:mode|val|key)="([^"]+)"`, 'g'))].map(m => m[1]);
+
+test('on/off pairs in Settings start with the positive choice', () => {
+  const html = settingsHTML(cardWith(hass(), {}));
+  for (const act of ['room-menu', 'kiosk-mode']) {
+    const o = order(html, act);
+    if (o.length) assert.deepEqual(o, ['on', 'off'], act);
+  }
+  // ui-flag pairs: positive label before negative one
+  const pairs = [['Widoczny', 'Ukryty'], ['Włączone', 'Wyłączone'], ['Widoczne', 'Ukryte']];
+  const flags = [...html.matchAll(/<div class="modes">((?:<button class="preset" data-act="ui-flag"[^]*?<\/button>)+)<\/div>/g)].map(m => [...m[1].matchAll(/>([^<>]+)<\/button>/g)].map(x => x[1].trim()));
+  assert.ok(flags.length >= 1, 'ui-flag pairs rendered');
+  for (const f of flags) for (const [pos, neg] of pairs) if (f.includes(pos) && f.includes(neg)) assert.ok(f.indexOf(pos) < f.indexOf(neg), f.join(' / '));
+});
+
+test('Settings hints wrap long words and keep a gap to the button below', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const src = await readFile(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
+  const rule = src.match(/#settings \.tile \.note-line\{([^}]*)\}/)?.[1] || '';
+  assert.match(rule, /max-width:none/);
+  assert.match(rule, /margin-bottom:[1-9]px/);
+  assert.match(rule, /overflow-wrap:anywhere/);
+  assert.match(rule, /min-width:0/);
+});
