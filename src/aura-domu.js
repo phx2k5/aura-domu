@@ -922,7 +922,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .bin-chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:3px 13px 3px 4px;border-radius:999px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);font-size:12.5px;font-weight:500;color:var(--ink);cursor:pointer;max-width:100%}.bin-chip > span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bin-chip .bin-dot{width:28px;height:28px;box-shadow:inset 0 -2px 5px #0004,0 0 0 1px var(--edge)}.bin-chip .bin-dot svg{width:15px;height:15px}.bin-chip[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
 .bin-kind-edit{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}.bin-kind-field{display:grid;gap:4px;flex:1 1 200px;min-width:0;max-width:340px}.bin-kind-field small{color:var(--muted);font-size:11.5px}.bin-kinds .ed-input{width:100%;min-width:0}
-.bin-kind-edit .mini{min-height:40px}.bin-kind-edit .mini svg{width:16px;height:16px}.bin-kind-edit .mini .bin-swatch{width:16px;height:16px}
+@media(max-width:600px){.bin-kind-field{flex-basis:100%;max-width:none}}.bin-kind-edit .mini{min-height:40px}.bin-kind-edit .mini svg{width:16px;height:16px}.bin-kind-edit .mini .bin-swatch{width:16px;height:16px}
 .bin-swatch{display:block;width:18px;height:18px;border-radius:50%;background:var(--bin);box-shadow:inset 0 -2px 4px #0004}
 .bin-dots{display:inline-flex;gap:4px}
 .overview .bin-dots{flex-wrap:wrap;max-width:100%;gap:6px}
