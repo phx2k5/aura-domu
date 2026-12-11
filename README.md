@@ -179,6 +179,8 @@ views:
 
 If Aura gets a device wrong, open **Customise** in its room, or find it in **Settings → Devices in Aura**. You can change its name, category and room, or hide it. This does not change anything in Home Assistant. The changes are saved to your HA user account and apply on all your devices.
 
+**Own tabs.** **Settings → Menu tabs → Add tab** creates an empty tab with your own name and icon (up to 5, none by default). Open it, tap the gear and add tiles for any entity with **Add tile**. Aura sorts them by type and uses its usual tiles: lights with dimmer, switches, blinds and gates with their buttons, thermostats, media, scenes and scripts with one-tap start, sensors and cameras. Arrows change the order, **Remove** takes a tile away. Name, icon and tiles are saved in your HA account. The button next to the tab in Settings renames it, changes the icon or deletes it.
+
 **A wall switch that controls a light:** choose the **Light** category. If Aura does not know where to show it, it asks you to choose a room. Unfinished devices are listed under **To check**. Choosing only a room does not turn an ordinary switch into a light.
 
 **What the light buttons control:** "Turn all off" and the room light button control only lights. The room button uses only that room's lights.
