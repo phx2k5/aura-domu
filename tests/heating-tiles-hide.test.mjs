@@ -65,7 +65,7 @@ test('flat without boiler: no runtime switch, modes and plan can be hidden', () 
   assert.match(b, /Przegląd/);
 });
 
-test('YAML hide_tiles works, the Settings choice wins over it', () => {
+test('YAML hide_tiles works, Settings can show a YAML-hidden tile again', () => {
   const c = card({hide_tiles:['plan', 'runtime', 'nonsense']});
   assert.deepEqual([...c.heatHidden()].sort(), ['plan', 'runtime']);
   let b = body(c);
@@ -73,7 +73,8 @@ test('YAML hide_tiles works, the Settings choice wins over it', () => {
   tap(c, 'plan');
   assert.deepEqual([...c.heatHidden()], ['runtime']);
   tap(c, 'runtime');
-  assert.deepEqual([...c.prefs().ui.heat_hide], []);
+  assert.equal(c.prefs().ui.heat_hide, undefined);
+  assert.deepEqual([...c.prefs().ui.heat_show].sort(), ['plan', 'runtime']);
   b = body(c);
   assert.match(b, /Plan ogrzewania/);
   assert.match(b, /Praca kotła dziś/);
@@ -88,4 +89,20 @@ test('bad saved values are dropped', () => {
   const c = card();
   c.setPrefs(p => { p.ui.heat_hide = ['plan', 'x']; });
   assert.equal(c.prefs().ui.heat_hide, undefined);
+});
+
+test('YAML hide_tiles is not blocked by an older Settings choice; both add up', () => {
+  // tester: hide_tiles: [modes] in YAML did nothing while an (empty) list from Settings was saved in the account
+  const c = card({hide_tiles:['modes']});
+  c.setPrefs(p => { p.ui.heat_hide = []; });
+  assert.deepEqual([...c.heatHidden()], ['modes']);
+  assert.doesNotMatch(body(c), /Tryb ogrzewania/);
+  tap(c, 'plan');
+  assert.deepEqual([...c.heatHidden()].sort(), ['modes', 'plan']);
+  tap(c, 'modes');
+  assert.deepEqual([...c.prefs().ui.heat_show], ['modes']);
+  assert.deepEqual([...c.heatHidden()], ['plan']);
+  tap(c, 'modes');
+  assert.equal(c.prefs().ui.heat_show, undefined);
+  assert.deepEqual([...c.heatHidden()].sort(), ['modes', 'plan']);
 });

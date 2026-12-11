@@ -146,6 +146,21 @@ for (const [id, v] of [['okno_kuchnia', 87], ['okno_salon', 64], ['czujnik_czadu
 sens('sensor.dom_moc', 1240, 'W', 'power', L('Pobór mocy', 'Power draw'));
 sens('sensor.prad_dzis', 9.8, 'kWh', 'energy', L('Prąd dziś', 'Electricity today'));
 sens('sensor.gaz_dzis', 18.4, 'kWh', 'energy', L('Gaz dziś', 'Gas today'));
+// ?heat_pump: pompa ciepła (#78) z przykładowymi danymi na zakładce Ogrzewanie
+if (q.has('heat_pump')) {
+  put('sensor.pc_stan', 'heating', {device_class: 'enum', friendly_name: L('Pompa ciepła Stan', 'Heat pump Status')});
+  sens('sensor.pc_moc', 1450, 'W', 'power', L('Pompa ciepła Moc', 'Heat pump Power'));
+  sens('sensor.pc_modulacja', 46, '%', undefined, L('Pompa ciepła Modulacja', 'Heat pump Modulation'));
+  sens('sensor.pc_zasilanie', 34.5, '°C', 'temperature', L('Pompa ciepła Zasilanie', 'Heat pump Flow temperature'));
+  sens('sensor.pc_powrot', 29.8, '°C', 'temperature', L('Pompa ciepła Powrót', 'Heat pump Return temperature'));
+  sens('sensor.pc_zasilanie_zadane', 35, '°C', 'temperature', L('Pompa ciepła Zasilanie zadane', 'Heat pump Flow setpoint'));
+  put('water_heater.pc_cwu', 'eco', {friendly_name: L('Ciepła woda', 'Hot water'), current_temperature: 48, temperature: 50, operation_mode: 'eco'});
+  sens('sensor.pc_prad_dzis', 7.8, 'kWh', 'energy', L('Pompa ciepła Prąd dziś', 'Heat pump Electricity today'));
+  sens('sensor.pc_cieplo_dzis', 31.2, 'kWh', 'energy', L('Pompa ciepła Ciepło dziś', 'Heat pump Heat today'));
+  bin('binary_sensor.pc_odszranianie', false, undefined, L('Pompa ciepła Odszranianie', 'Heat pump Defrost'));
+  bin('binary_sensor.pc_grzalka', false, undefined, L('Pompa ciepła Grzałka', 'Heat pump Backup heater'));
+  bin('binary_sensor.pc_usterka', false, 'problem', L('Pompa ciepła Usterka', 'Heat pump Fault'));
+}
 sens('sensor.gaz_m3', 1.7, 'm³', 'gas', L('Gaz dziś m³', 'Gas today m³'));
 sens('sensor.woda_wczoraj', 210, 'L', 'water', L('Woda wczoraj', 'Water yesterday'));
 sens('sensor.pralka_energia', 0.8, 'kWh', 'energy', L('Pralka dziś', 'Washer today'));
@@ -246,9 +261,9 @@ const config = {
   ],
   climate: [{entity: 'climate.salon', name: L('Termostat · salon', 'Thermostat · living room')}, {entity: 'climate.sypialnia_klima', name: L('Klimatyzacja · sypialnia', 'Air conditioner · bedroom')}],
   // ?heating=rooms: mieszkanie bez kotła (same głowice), do zrzutu ekranu zakładki Ogrzewanie w mieszkaniu
-  heating_page: {...(q.get('heating') === 'rooms' ? {system: 'rooms'} : {}), ...(q.get('heat_hide') ? {hide_tiles: q.get('heat_hide').split(',')} : {}), source: 'climate.salon', source_name: L('Termostat', 'Thermostat'), boiler_name: L('Kocioł', 'Boiler'), comfort: {main: 22, rooms: 21.5}, eco: {rooms: 18}, boost: 1,
-    rooms: [{name: L('Salon', 'Living room'), climate: 'climate.salon', sub: L('Termostat', 'Thermostat'), humidity: 'sensor.salon_wilgotnosc'}, {name: L('Kuchnia', 'Kitchen'), climate: 'climate.kuchnia_glowica', humidity: 'sensor.kuchnia_wilgotnosc'}, {name: L('Pokój dziecka', "Kids' room"), climate: 'climate.dziecko_glowica', humidity: 'sensor.dziecko_wilgotnosc'}]},
-  energy_page: {power: 'sensor.dom_moc', ev: [{name: L('Auto', 'Car'), soc: 'sensor.auto_bateria', power: 'sensor.auto_ladowanie_moc', range: 'sensor.auto_zasieg', charging: 'binary_sensor.auto_laduje'}], el_today: 'sensor.prad_dzis', gas_today_kwh: 'sensor.gaz_dzis', gas_today_m3: 'sensor.gaz_m3', water_yday: 'sensor.woda_wczoraj',
+  heating_page: {...(q.get('heating') === 'rooms' ? {system: 'rooms'} : {}), ...(q.get('heat_hide') ? {hide_tiles: q.get('heat_hide').split(',')} : {}), source: 'climate.salon', source_name: L('Termostat', 'Thermostat'), ...(q.get('heat_pump') === 'auto' ? {heat_pump: {}} : q.has('heat_pump') ? {heat_pump: {status: 'sensor.pc_stan', power: 'sensor.pc_moc', modulation: 'sensor.pc_modulacja', flow_temp: 'sensor.pc_zasilanie', return_temp: 'sensor.pc_powrot', flow_target: 'sensor.pc_zasilanie_zadane', hot_water: 'water_heater.pc_cwu', energy_today: 'sensor.pc_prad_dzis', heat_today: 'sensor.pc_cieplo_dzis', defrost: 'binary_sensor.pc_odszranianie', aux_heater: 'binary_sensor.pc_grzalka', fault: 'binary_sensor.pc_usterka'}} : {boiler_name: L('Kocioł', 'Boiler')}), comfort: {main: 22, rooms: 21.5}, eco: {rooms: 18}, boost: 1,
+    rooms: q.has('no_rooms') ? [] : [{name: L('Salon', 'Living room'), climate: 'climate.salon', sub: L('Termostat', 'Thermostat'), humidity: 'sensor.salon_wilgotnosc'}, {name: L('Kuchnia', 'Kitchen'), climate: 'climate.kuchnia_glowica', humidity: 'sensor.kuchnia_wilgotnosc'}, {name: L('Pokój dziecka', "Kids' room"), climate: 'climate.dziecko_glowica', humidity: 'sensor.dziecko_wilgotnosc'}]},
+  energy_page: {power: 'sensor.dom_moc', ev: [{name: L('Auto', 'Car'), soc: 'sensor.auto_bateria', power: 'sensor.auto_ladowanie_moc', range: 'sensor.auto_zasieg', charging: 'binary_sensor.auto_laduje'}], el_today: 'sensor.prad_dzis', ...(q.has('heat_pump') ? {} : {gas_today_kwh: 'sensor.gaz_dzis', gas_today_m3: 'sensor.gaz_m3'}), water_yday: 'sensor.woda_wczoraj',
     devices: [{name: L('Pralka', 'Washer'), today: 'sensor.pralka_energia', power: 'sensor.pralka_moc'}, {name: L('Lodówka', 'Fridge'), today: 'sensor.lodowka_energia'}]},
   security_page: {guard: 'select.ochrona', guard_options: {Home: {name: L('W domu', 'Home'), desc: L('czujniki wejścia czuwają', 'entry sensors armed')}, Away: {name: L('Poza domem', 'Away'), desc: L('pełna ochrona', 'full protection')}, Disarmed: {name: L('Wyłączona', 'Off'), desc: L('ochrona wyłączona', 'protection off')}},
     windows: [{entity: 'binary_sensor.salon_okno', name: L('Okno · salon', 'Window · living room')}, {entity: 'binary_sensor.kuchnia_okno', name: L('Okno · kuchnia', 'Window · kitchen')}, {entity: 'binary_sensor.dziecko_okno', name: L('Okno · pokój dziecka', "Window · kids' room")}],
