@@ -5150,7 +5150,7 @@ class AuraDomu extends HTMLElement {
     const homeCardOn = key => homeTc.hide.includes(key) ? false : homeTc.show.includes(key) ? true : Boolean(baseCards.find(c=>c.key === key)?.on);
     const calNext = this.tabVisible('calendar') && !homeCardOn('calendar') ? (this.calEventsSorted() || []).find(e=>!e.allDay && this.dayDiff(e.k) === 0) : null;
     const people = this.peopleRows();
-    if (people.length) chips.push(['person',T('W domu {n}/{m}',{n:people.filter(r=>r.state === 'home').length,m:people.length})]);
+    if (people.length) chips.push(['person',T('W domu {n}/{m}',{n:people.filter(r=>this.atHome(r)).length,m:people.length})]);
     const cs = this.coverSummary();
     if (cs && !homeCardOn('covers')) chips.push(['blinds',cs.text]);
     if (calNext) chips.push(['calendar',`${calNext.t <= Date.now() ? T('Teraz') : this.time(calNext.t)} · ${calNext.summary || ''}`]);
@@ -6006,7 +6006,7 @@ class AuraDomu extends HTMLElement {
     return ids.filter(id=>!pets.has(id)).map(id=>this.row(id)).filter(r=>r && !r.hidden);
   }
   personTile(row) {
-    const pic = safePic(row.attrs.entity_picture), home = row.state === 'home', name = this.labelFor(row);
+    const pic = safePic(row.attrs.entity_picture), home = this.atHome(row), name = this.labelFor(row);
     const ava = pic ? `<img src="${escapeHTML(pic)}" alt="" loading="lazy" onerror="this.remove()">` : escapeHTML(String(name).trim().charAt(0).toUpperCase());
     const where = !available(row) ? T('Brak odczytu') : stateLabels[row.state] ? stl(row.state) : this.displayText(row.state);
     return `<article class="entity" data-on="${home}" data-away="${!home}"><button class="entity-main" data-act="details" data-id="${escapeHTML(row.id)}"><span class="entity-icon person-ava">${ava}</span><span class="entity-text"><span class="entity-name">${escapeHTML(name)}</span><span class="entity-state">${escapeHTML(where)}</span></span></button></article>`;
@@ -6092,6 +6092,21 @@ class AuraDomu extends HTMLElement {
     if (parts.length === 1) return {street:'',city:parts[0],id:r.id};
     return {street:parts[0] || '',city:parts.slice(1).join(', '),id:r.id};
   }
+  // w domu: stan „home” albo mniejsza strefa w całości wewnątrz strefy Dom (np. „Dom – blisko”). HA wybiera wtedy
+  // najmniejszą strefę jako stan, więc patrzymy też na atrybut `in_zones` (nowsze HA), a bez niego na położenie stref.
+  atHome(row) {
+    if (!row || !available(row) || row.state === 'not_home') return false;
+    if (row.state === 'home') return true;
+    const zones = row.attrs?.in_zones;
+    if (Array.isArray(zones)) return zones.includes('zone.home');
+    const S = this._hass?.states || {}, home = S['zone.home']?.attributes;
+    const zone = Object.values(S).find(z=>z.entity_id?.startsWith('zone.') && (z.entity_id === `zone.${row.state}` || z.attributes?.friendly_name === row.state))?.attributes;
+    if (!home || !zone || zone === home) return false;
+    const n = x => Number(x), [la1,lo1,r1,la2,lo2,r2] = [home.latitude,home.longitude,home.radius,zone.latitude,zone.longitude,zone.radius].map(n);
+    if (![la1,lo1,r1,la2,lo2,r2].every(Number.isFinite)) return false;
+    const rad = Math.PI / 180, a = Math.sin((la2 - la1) * rad / 2) ** 2 + Math.cos(la1 * rad) * Math.cos(la2 * rad) * Math.sin((lo2 - lo1) * rad / 2) ** 2;
+    return 2 * 6371000 * Math.asin(Math.min(1,Math.sqrt(a))) + r2 <= r1;
+  }
   personWhere(row) {
     if (!available(row)) return T('Brak odczytu');
     if (row.state === 'home') return T('W domu');
@@ -6119,7 +6134,7 @@ class AuraDomu extends HTMLElement {
     return `<button class="person-line" data-act="details" data-id="${escapeHTML(r.id)}" title="${escapeHTML(r.id)}">${this.healthGlyph(h,r)}<span class="pl-txt"><small>${escapeHTML(name)}</small><span class="pl-val">${escapeHTML(val)}</span></span></button>`;
   }
   personCard(p) {
-    const {row} = p, home = row.state === 'home', pic = safePic(row.attrs.entity_picture);
+    const {row} = p, home = this.atHome(row), pic = safePic(row.attrs.entity_picture);
     const ava = pic ? `<img src="${escapeHTML(pic)}" alt="" loading="lazy" onerror="this.remove()">` : escapeHTML(String(p.name).trim().charAt(0).toUpperCase());
     // od kiedy w tej strefie: tylko z `persons_since: true`, przy nazwie strefy (np. „Poza domem od 08:25”)
     const since = this.config?.persons_since === true ? this.personSince(row) : '';
@@ -6147,12 +6162,12 @@ class AuraDomu extends HTMLElement {
     return `<article class="tile person-card${home ? ' active' : ''}" data-away="${!home}"><span class="label">${icon('person')}${escapeHTML([this.personWhere(row),since].filter(Boolean).join(' '))}</span><div class="card-body">${head}${lines.length ? `<div class="person-lines">${lines.join('')}</div>` : ''}${health}</div></article>`;
   }
   renderPersons() {
-    const list = this.personCards(), athome = list.filter(p=>p.row.state === 'home').length;
+    const list = this.personCards(), athome = list.filter(p=>this.atHome(p.row)).length;
     // `persons_header`: auto (domyślnie) — liczba osób w domu i imiona (osobno w domu i poza domem, przy wielu skrócone);
     // summary — sama liczba; none — bez obrazka na górze. Miejsce każdej osoby jest na jej karcie.
     const mode = ['auto','summary','none'].includes(this.config?.persons_header) ? this.config.persons_header : 'auto';
     const names = group => group.length > 3 ? `${group.slice(0,2).map(p=>p.name).join(', ')} +${group.length - 2}` : group.map(p=>p.name).join(', ');
-    const home = list.filter(p=>p.row.state === 'home'), away = list.filter(p=>p.row.state !== 'home');
+    const home = list.filter(p=>this.atHome(p.row)), away = list.filter(p=>!this.atHome(p.row));
     this.renderPageScene('persons','Osoby',T('W domu {n}/{m}',{n:athome,m:list.length}),'',mode === 'auto' ? [['home',home.length ? T('W domu: {n}',{n:names(home)}) : ''],['pin',away.length ? T('Poza domem: {n}',{n:names(away)}) : '','away']] : [],athome > 0);
     const editing = this.tabEdit === 'persons';
     const g = this.tabGridItems('persons',list.map(p=>({key:`per:${p.row.id}`,label:p.name,html:this.personCard(p)})),'cards person-cards',{includeAdd:true,editing});
@@ -6200,7 +6215,7 @@ class AuraDomu extends HTMLElement {
   }
   petHome(p) {
     const {row} = p;
-    return row.domain === 'binary_sensor' ? row.state === 'on' : row.state === 'home';
+    return row.domain === 'binary_sensor' ? row.state === 'on' : this.atHome(row);
   }
   petWhere(p) {
     const {row} = p;
@@ -7338,7 +7353,7 @@ class AuraDomu extends HTMLElement {
       : st.charging ? [T('Ładowanie'),st.power != null && st.power !== undefined && fmtW(st.power)].filter(Boolean).join(' · ')
       : complete ? T('Naładowane') : plugged ? T('Podłączone')
       : [T('Zaparkowane'),zone,sleepy && T('uśpione')].filter(Boolean).join(' · ');
-    return {st,driving,reverse,speed,plugged:plugged || Boolean(st.charging),charging:Boolean(st.charging),status,mode:driving ? 'driving' : st.charging ? 'charging' : plugged ? 'plugged' : 'parked',home:!loc || loc.state === 'home'};
+    return {st,driving,reverse,speed,plugged:plugged || Boolean(st.charging),charging:Boolean(st.charging),status,mode:driving ? 'driving' : st.charging ? 'charging' : plugged ? 'plugged' : 'parked',home:!loc || this.atHome(loc)};
   }
   evRows(ev,info) {
     const v = id => this.evVal(id), n = id => this.evNum(id), rows = [];
@@ -7669,7 +7684,7 @@ class AuraDomu extends HTMLElement {
         <p class="note-line">${T('Obraz na żywo zużywa więcej danych. Działa tylko, gdy ta zakładka jest otwarta.')}</p>
         <div class="device-actions"><button class="mini" data-act="tab-add" data-val="security" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${hasSecAdd ? `<button class="mini" data-act="tab-reset" data-val="security">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}</div></div></article>` : '');
     const parts = {};
-    const people = this.peopleRows(), athome = people.filter(r=>r.state === 'home').length;
+    const people = this.peopleRows(), athome = people.filter(r=>this.atHome(r)).length;
     let body = tools;
     if (heroSize === 'hidden') body += `<div class="status-banner" data-bad="${bad}" data-warn="${warn}">${icon('shield')}<div><b>${escapeHTML(title)}</b><span>${escapeHTML(sub)}</span></div></div>`;
     else {
@@ -7708,7 +7723,7 @@ class AuraDomu extends HTMLElement {
     }
     const sensorGrid = list => this.grid(list,({item,row,type})=>this.entityTile(row,{...item,type}));
     const typed = (list,type) => list.map(x=>({...x,type}));
-    parts.people = this.block('Domownicy','person',people.length ? `<div class="entity-grid">${people.map(r=>this.personTile(r)).join('')}</div>` : '',people.length ? `<span class="floor-sum">${escapeHTML(T('W domu {n}/{m}',{n:people.filter(r=>r.state === 'home').length,m:people.length}))}</span>` : '');
+    parts.people = this.block('Domownicy','person',people.length ? `<div class="entity-grid">${people.map(r=>this.personTile(r)).join('')}</div>` : '',people.length ? `<span class="floor-sum">${escapeHTML(T('W domu {n}/{m}',{n:people.filter(r=>this.atHome(r)).length,m:people.length}))}</span>` : '');
     parts.locks = this.block('Zamki i bramy','lock',this.grid(listOf(cfg.locks),item=>this.lockTile(item)));
     // #32: nagłówek wg device_class: same drzwi, same okna albo oba
     const isDoor = x => ['door','garage_door'].includes(x.row?.attrs?.device_class);
