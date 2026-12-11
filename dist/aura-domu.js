@@ -1866,11 +1866,28 @@ const KIND_LABEL = {shade:'Roleta / zasłona',awning:'Markiza',window:'Okno',gat
 // moc w W (W, kW, MW), energia w kWh (Wh, kWh, MWh); null, gdy jednostka nie pasuje albo brak wartości
 const POWER_UNIT = {w:1,kw:1e3,mw:1e6}, ENERGY_UNIT = {wh:1e-3,kwh:1,mwh:1e3};
 const fmtW = w => w == null ? '—' : Math.abs(w) >= 1000 ? format(w / 1000,'kW') : format(Math.round(w),'W');
+// jednostka temperatury z atrybutów: '°C', '°F', 'K' albo null (to nie temperatura). Bez znaku stopnia tylko przy
+// device_class temperature (samo „K” bywa też barwą światła w kelwinach)
+const tempUnitOf = attrs => {
+  const u = String(attrs?.unit_of_measurement ?? '').trim(), temp = attrs?.device_class === 'temperature';
+  if (/^[°º]\s*C$/i.test(u) || temp && /^(C|celsius)$/i.test(u)) return '°C';
+  if (/^[°º]\s*F$/i.test(u) || temp && /^(F|fahrenheit)$/i.test(u)) return '°F';
+  if (temp && /^(K|kelvin)$/i.test(u)) return 'K';
+  return null;
+};
+// temperatura z jednej jednostki (°C, °F, K) w drugą; ta sama albo nieznana jednostka = wartość bez zmian. Niektóre integracje
+// podają °F mimo metrycznego HA (i odwrotnie), a karta formatuje odczyt jednostką z HA
+const convertTemp = (v,from,to) => {
+  const f = tempUnitOf({unit_of_measurement:from,device_class:'temperature'}), t = tempUnitOf({unit_of_measurement:to,device_class:'temperature'});
+  if (typeof v !== 'number' || !Number.isFinite(v) || !f || !t || f === t) return v;
+  const c = f === '°F' ? (v - 32) * 5 / 9 : f === 'K' ? v - 273.15 : v;
+  return Math.round((t === '°F' ? c * 9 / 5 + 32 : t === 'K' ? c + 273.15 : c) * 1e6) / 1e6;
+};
 // wartość czujnika w zakresie pokoju (temperatura −30…45 °C, wilgotność 0…100 %); brak liczby = bez oceny (stabilnie)
 const roomRange = (state,attrs) => {
   const raw = Number(state);
   if (state === '' || state == null || !Number.isFinite(raw)) return 'none';
-  const v = attrs?.device_class === 'temperature' && /F/.test(String(attrs?.unit_of_measurement || '')) ? (raw - 32) * 5 / 9 : raw;
+  const v = attrs?.device_class === 'temperature' ? convertTemp(raw,tempUnitOf(attrs),'°C') : raw;
   return (attrs?.device_class === 'temperature' ? v > -30 && v < 45 : v >= 0 && v <= 100) ? 'ok' : 'out';
 };
 // adres obrazka z HA (entity_picture): tylko ścieżka względna HA albo http(s); inne schematy (javascript:, data:…) — bez obrazka
@@ -3486,7 +3503,11 @@ class AuraDomu extends HTMLElement {
     }
     // własny czujnik na zewnątrz (stacja pogodowa, pompa ciepła) zamiast temperatury z prognozy
     const outdoor = byId.get(this.uiPrefs().outdoor_temp);
-    if (outdoor && available(outdoor) && Number.isFinite(Number(outdoor.state))) for (const r of rows) if (r.domain === 'weather') r.attrs = {...r.attrs,temperature:Number(outdoor.state),temperature_unit:outdoor.attrs.unit_of_measurement || r.attrs.temperature_unit};
+    // (w jednostce pogody, żeby zgadzał się z prognozą obok; czujnik bez jednostki temperatury jak dotąd)
+    if (outdoor && available(outdoor) && Number.isFinite(Number(outdoor.state))) for (const r of rows) if (r.domain === 'weather') {
+      const from = tempUnitOf(outdoor.attrs), to = r.attrs.temperature_unit || this.tempUnit();
+      r.attrs = {...r.attrs,temperature:from ? convertTemp(Number(outdoor.state),from,to) : Number(outdoor.state),temperature_unit:from ? to : outdoor.attrs.unit_of_measurement || r.attrs.temperature_unit};
+    }
     // bez własnej konfiguracji karta sama dobiera pokoje, ochronę i ogrzewanie z obszarów HA
     this.auto = this.buildAuto(areas,registry,byId);
     const own = Array.isArray(this.config?.rooms);
@@ -4225,6 +4246,8 @@ class AuraDomu extends HTMLElement {
       if (room?.[ed.kind]) push(this.row(String(room[ed.kind]).split('#')[0]));
       const others = this.getModel().rows.filter(r=>r.domain === 'sensor' && r.attrs.device_class === ed.kind && !r.vehicle);
       others.filter(r=>r.roomName === room?.name).forEach(push);
+      // termostat pokoju jako źródło temperatury (jego current_temperature), gdy czujnik nie pasuje
+      if (ed.kind === 'temperature') this.getModel().rows.filter(r=>r.domain === 'climate' && !r.vehicle && r.roomName === room?.name && r.attrs.current_temperature != null).forEach(push);
       others.forEach(r=>{ if (list.length < 30) push(r); });
       const title = T(ed.kind === 'temperature' ? 'Czujnik temperatury' : 'Czujnik wilgotności');
       const glyph = ed.kind === 'temperature' ? 'thermo' : 'water';
@@ -4750,7 +4773,7 @@ class AuraDomu extends HTMLElement {
     const e = this._hass?.entities?.[row.id];
     if (e?.entity_category || SYSTEM_PLATFORMS.test(e?.platform || '')) return false;
     if (NOT_ROOM.test(fold(`${row.name} ${row.id.split('.')[1]}`))) return false;
-    const value = Number(row.state);
+    const value = convertTemp(Number(row.state),tempUnitOf(row.attrs),'°C');
     return Number.isFinite(value) && value > -30 && value < 45;
   }
 
@@ -4765,7 +4788,8 @@ class AuraDomu extends HTMLElement {
     return list.find(r=>!(r.attrs.hvac_modes || []).some(m=>['cool','dry','fan_only'].includes(m))) || list[0];
   }
 
-  // wartość z encji: "sensor.x", "climate.y" (current_temperature) albo "climate.y#atrybut"
+  // wartość z encji: "sensor.x", "climate.y" (current_temperature) albo "climate.y#atrybut". Stan czujnika temperatury
+  // w innej jednostce niż HA (np. °F przy metrycznym HA) przeliczony na jednostkę HA, bo tak go potem formatujemy
   reading(ref, attr = 'current_temperature') {
     if (!ref) return null;
     const [id,key] = String(ref).split('#');
@@ -4773,7 +4797,8 @@ class AuraDomu extends HTMLElement {
     if (!available(row)) return null;
     const value = key ? row.attrs[key] : row.domain === 'climate' ? row.attrs[attr] : row.state;
     if (value == null || typeof value === 'boolean' || String(value).trim() === '') return null;
-    return Number.isFinite(Number(value)) ? Number(value) : null;
+    if (!Number.isFinite(Number(value))) return null;
+    return key || row.domain === 'climate' ? Number(value) : convertTemp(Number(value),tempUnitOf(row.attrs),this.tempUnit());
   }
 
   roomTemp(room) {
@@ -4786,7 +4811,7 @@ class AuraDomu extends HTMLElement {
     const climate = room.rows.find(row=>row.domain === 'climate' && available(row) && row.attrs.current_temperature != null);
     if (climate) return Number(climate.attrs.current_temperature);
     const temp = room.rows.find(row=>this.isRoomTemp(row));
-    return temp ? Number(temp.state) : null;
+    return temp ? this.reading(temp.id) : null;
   }
 
   // tryb temperatury domu z Ustawień (konto HA, `rooms['@climate']`): termostat (domyślnie, jak dotąd), jedno
@@ -4968,6 +4993,8 @@ class AuraDomu extends HTMLElement {
   }
 
   tempUnit() { return this._hass?.config?.unit_system?.temperature || '°C'; }
+  // temperatura z pogody w jednostce HA (pogoda ma własne temperature_unit)
+  weatherTemp(w) { const v = w?.attrs.temperature; return v == null || v === '' || !Number.isFinite(Number(v)) ? null : convertTemp(Number(v),w.attrs.temperature_unit,this.tempUnit()); }
 
   /* ---------- moc: historia + wykres ---------- */
   trackPower(row) {
@@ -9034,7 +9061,7 @@ class AuraDomu extends HTMLElement {
     this.$('#weather-intro').textContent = `${label}, ${format(a.temperature,unit)}${a.wind_speed != null ? ` · ${T('wiatr')} ${format(a.wind_speed,a.wind_speed_unit || 'km/h')}${dir ? ` ${T('z kierunku {d}',{d:dir})}` : ''}` : ''}`;
     const hero = `<div class="weather-hero sizeable-hero" data-night="${night}"><div class="wx-copy"><span class="date">${escapeHTML(date)}</span><span class="wx-temp">${deg(a.temperature)}</span><span class="wx-cond">${escapeHTML(label)}</span>${fromHour ? `<small class="note-line">${escapeHTML(`${T('wg prognozy na tę godzinę')}${Number(hourNow.precipitation) > 0 ? ` · ${format(hourNow.precipitation,'mm')}` : ''}`)}</small>` : ''}
       <div class="chips">${today ? chip('thermo',`${deg(today.temperature)} / ${deg(today.templow)}`) : ''}${a.humidity != null ? chip('water',`${format(a.humidity)}%`) : ''}${a.wind_speed != null ? chip('wind',`${format(a.wind_speed,a.wind_speed_unit || 'km/h')}`) : ''}</div></div>
-      ${weatherScene(cond,night,Number(a.temperature))}</div>`;
+      ${weatherScene(cond,night,convertTemp(Number(a.temperature),unit,'°C'))}</div>`;
     const row = (k,v) => `<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`;
     const tile = (g,title,value,rows,extra = '') => `<article class="tile"><span class="label">${icon(g)}${escapeHTML(T(title))}</span>${extra}<div class="card-body"><span class="big-value">${escapeHTML(value)}</span>${rows ? `<div class="device-rows">${rows}</div>` : ''}</div></article>`;
     const sun = this.row('sun.sun'), editing = this.tabEdit === 'weather';
@@ -9531,7 +9558,7 @@ class AuraDomu extends HTMLElement {
     void this.heatHistory();
     const unit = this.tempUnit();
     const weather = this.getModel().rows.find(row=>row.domain === 'weather' && available(row) && (!this.config?.weather_entity || row.id === this.config.weather_entity));
-    const out = p.outdoor ? this.reading(p.outdoor) : weather ? Number(weather.attrs.temperature) : null;
+    const out = p.outdoor ? this.reading(p.outdoor) : weather ? this.weatherTemp(weather) : null;
     const mode = !src ? '—' : T(src.state === 'off' ? 'Wyłączone' : sa.preset_mode === 'eco' ? 'Eco' : 'Ogrzewanie');
     const chip = (g,t) => `<span class="state-chip">${icon(g)}${escapeHTML(t)}</span>`;
 
@@ -9799,7 +9826,7 @@ class AuraDomu extends HTMLElement {
   renderHeatingRooms() {
     const p = this.heatCfg(), unit = this.tempUnit(), rooms = this.heatRooms(), states = rooms.map(r=>this.heatRoomState(r));
     const weather = this.getModel().rows.find(row=>row.domain === 'weather' && available(row) && (!this.config?.weather_entity || row.id === this.config.weather_entity));
-    const out = p.outdoor ? this.reading(p.outdoor) : weather ? Number(weather.attrs.temperature) : null;
+    const out = p.outdoor ? this.reading(p.outdoor) : weather ? this.weatherTemp(weather) : null;
     const num = v => v != null && v !== '' && Number.isFinite(Number(v)) ? Number(v) : null;
     const live = states.filter(x=>available(x.row) && x.row.state !== 'off');
     const cur = live.map(x=>({x,t:num(x.row.attrs.current_temperature),r:rooms[states.indexOf(x)]})).filter(o=>o.t != null);
