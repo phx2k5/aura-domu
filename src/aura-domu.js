@@ -6362,6 +6362,8 @@ class AuraDomu extends HTMLElement {
   // tytuł sekcji pokoju według urządzeń: same termostaty „Ogrzewanie”, sama klimatyzacja „Klimatyzacja”, oba rodzaje razem
   climateTitle(items) {
     const rows = listOf(items).map(item=>this.row(item.entity)).filter(Boolean), ac = rows.filter(row=>this.isAC(row)).length;
+    // sama klimatyzacja, a wszystkie włączone jednostki grzeją: tytuł „Ogrzewanie” (pompa ciepła powietrze-powietrze zimą)
+    if (rows.length && ac === rows.length) { const on = rows.filter(row=>available(row) && row.state !== 'off'); if (on.length && on.every(row=>row.state === 'heat')) return 'Ogrzewanie'; }
     return !rows.length ? 'Klimat' : !ac ? 'Ogrzewanie' : ac === rows.length ? 'Klimatyzacja' : 'Ogrzewanie i klimatyzacja';
   }
   isAC(row) { return row?.domain === 'climate' && (row.attrs.hvac_modes || []).some(m=>['cool','dry','fan_only'].includes(m)); }
@@ -10058,8 +10060,10 @@ class AuraDomu extends HTMLElement {
       <div id="dev-list" class="dev-list"></div></div></article>`;
     // tekst wpisany w pola importu i wyszukiwania przeżywa odświeżenie ekranu
     const typed = this.$('.prefs-in')?.value, before = this.signatures['#settings-body'];
-    const jump = (key,label,glyph) => `<button class="mini" data-act="settings-jump" data-val="${key}">${icon(glyph)}${escapeHTML(T(label))}</button>`;
-    const section = (key,label,glyph,body) => `<section data-settings-section="${key}" aria-labelledby="set-sec-${key}" tabindex="-1"><h2 class="settings-sec-head" id="set-sec-${key}">${icon(glyph)}${escapeHTML(T(label))}</h2>${body}</section>`;
+    // sekcje Energia i Ogrzewanie noszą nazwę, którą użytkownik nadał zakładce (np. „HVAC”); bez własnej nazwy bez zmian
+    const secName = (key,label) => { const own = ['energy','heating'].includes(key) ? this.uiPrefs().tab_names?.[key] : ''; return typeof own === 'string' && own.trim() ? own.trim() : T(label); };
+    const jump = (key,label,glyph) => `<button class="mini" data-act="settings-jump" data-val="${key}">${icon(glyph)}${escapeHTML(secName(key,label))}</button>`;
+    const section = (key,label,glyph,body) => `<section data-settings-section="${key}" aria-labelledby="set-sec-${key}" tabindex="-1"><h2 class="settings-sec-head" id="set-sec-${key}">${icon(glyph)}${escapeHTML(secName(key,label))}</h2>${body}</section>`;
     const appearance = `<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${tabs}`;
     const homeSec = `${homeTile}${noticeTile}${homeData}${roomTile}${this.homeTypeTile()}${this.setupTile()}`;
     const heatingSec = `${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
