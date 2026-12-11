@@ -1093,6 +1093,7 @@
     "Włącz w aplikacji HA: {s}": "Zet aan in de HA-app: {s}",
     "Brak osób w Home Assistant.": "Geen personen in Home Assistant.",
     "Słabe baterie": "Lege batterijen",
+    "Niska": "Laag",
     "Poniżej {n}%": "Onder {n}%",
     "Wycisz": "Dempen",
     "Wyciszona": "Gedempt",

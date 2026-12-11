@@ -1095,6 +1095,7 @@
     "Włącz w aplikacji HA: {s}": "Zapněte v aplikaci HA: {s}",
     "Brak osób w Home Assistant.": "V Home Assistantu nejsou žádné osoby.",
     "Słabe baterie": "Slabé baterie",
+    "Niska": "Slabá",
     "Poniżej {n}%": "Pod {n} %",
     "Wycisz": "Ztlumit",
     "Wyciszona": "Ztlumeno",

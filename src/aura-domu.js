@@ -1282,7 +1282,7 @@ const EN = {
   'Usuń':'Remove','Dodaj drużynę':'Add team','Chwilę…':'One moment…','Najpierw zainstaluj Team Tracker w Marketplace (dawniej HACS) i uruchom ponownie Home Assistant.':'Install Team Tracker from Marketplace (formerly HACS) first and restart Home Assistant.','Ta drużyna jest już dodana.':'This team is already added.','Nie udało się: {r}':'Could not do it: {r}',
   'Znajdź drużynę':'Find a team','Wybierz drużynę':'Choose a team','Drużyna':'Team','Własna liga':'Custom league','Zawodnik':'Athlete','Nazwa drużyny, np. Legia':'Team name, for example Arsenal','Skrót drużyny (np. LEG)':'Team abbreviation (for example ARS)','Nazwa (opcjonalnie)':'Name (optional)',
   'Nie znaleziono drużyny. Spróbuj innej nazwy.':'No team found. Try another name.','Nie udało się pobrać listy drużyn.':'Could not get the list of teams.','Dalej':'Next','Dodano: {n}':'Added: {n}','Drużyny dodaje administrator Home Assistant (Team Tracker).':'Teams are added by a Home Assistant administrator (Team Tracker).','Śledzone drużyny':'Followed teams','Stuknij ponownie, aby usunąć':'Tap again to remove','Usunięto':'Removed',
-  'Słabe baterie':'Low batteries','Poniżej {n}%':'Below {n}%','Wycisz':'Mute','Wyciszona':'Muted','Ekran główny':'Home screen','Pokazuj chip słabych baterii':'Show the low battery chip',
+  'Słabe baterie':'Low batteries','Niska':'Low','Poniżej {n}%':'Below {n}%','Wycisz':'Mute','Wyciszona':'Muted','Ekran główny':'Home screen','Pokazuj chip słabych baterii':'Show the low battery chip',
   'Wyciszona bateria nie liczy się do chipa na ekranie głównym. Nadal widać ją w zakładce Ochrona.':'A muted battery is not counted in the chip on the home screen. It still shows on the Security tab.',
   'Widoczny':'Visible','Adres na zakładce Osoby':'Address on the People tab','Ulica i miasto z aplikacji HA na telefonie. Domyślnie ukryte, bo pulpit mogą widzieć goście.':'Street and town from the HA app on the phone. Hidden by default, because guests may see the dashboard.',
   'Osoby':'People','Zwierzęta':'Pets','Bateria lokalizatora':'Tracker battery','Naładuj albo wymień baterię':'Charge it or change the battery','Pokaż na mapie':'Show on map','Wybierz zwierzęta':'Choose pets','Widoczne':'Visible','Lokalizator GPS albo klapka dla kota, pokazane na zakładce Osoby jak domownik. Bez wyboru: lokalizatory zwierząt znalezione w HA.':'GPS tracker or cat flap, shown on the People tab like a household member. Without a choice: pet trackers found in HA.','osoba':'person','osób':'people','Bateria telefonu':'Phone battery','Ładuje się':'Charging','od {t}':'since {t}','Brak czujnika lokalizacji':'No location sensor','W domu: {n}':'At home: {n}','Poza domem: {n}':'Away: {n}','Włącz w aplikacji HA: {s}':'Enable in the HA app: {s}','Brak osób w Home Assistant.':'No people in Home Assistant.',
@@ -4230,11 +4230,11 @@ class AuraDomu extends HTMLElement {
     }
     if (ed.type === 'batteries') {
       const rows = this.getModel().rows, thr = this.batteryLow(), mode = this.batteryChipMode();
-      const all = this.allBatteries(rows), weak = all.filter(r=>Number(r.state) < thr);
+      const all = this.allBatteries(rows), weak = all.filter(r=>this.batteryWeak(r,thr));
       const showAll = Boolean(this.batDlgAll || mode === 'all' && !weak.length), shown = showAll ? all : weak;
       const line = r => {
-        const pct = Math.round(Number(r.state)), isLow = pct < thr, muted = isLow && this.batteryMuted(r.id);
-        return `<div class="bat-line" data-warn="${isLow}" data-muted="${muted}">${icon('battery')}<span><b>${escapeHTML(this.labelFor(r))}</b><small>${escapeHTML(`${pct}% · ${this.displayText(r.roomName || this.haAreaName(r.id))}`)}</small></span>${isLow ? `<button class="mini" data-act="ed-batmute" data-val="${escapeHTML(r.id)}" aria-pressed="${muted}">${icon('eye')}${T(muted ? 'Wyciszona' : 'Wycisz')}</button>` : ''}</div>`;
+        const isLow = this.isBinBattery(r) ? r.state === 'on' : Math.round(Number(r.state)) < thr, muted = isLow && this.batteryMuted(r.id);
+        return `<div class="bat-line" data-warn="${isLow}" data-muted="${muted}">${icon('battery')}<span><b>${escapeHTML(this.labelFor(r))}</b><small>${escapeHTML(`${this.batteryText(r)} · ${this.displayText(r.roomName || this.haAreaName(r.id))}`)}</small></span>${isLow ? `<button class="mini" data-act="ed-batmute" data-val="${escapeHTML(r.id)}" aria-pressed="${muted}">${icon('eye')}${T(muted ? 'Wyciszona' : 'Wycisz')}</button>` : ''}</div>`;
       };
       const toggleAll = all.length > weak.length ? `<div class="modes"><button class="mini" data-act="ed-batall" aria-pressed="${showAll}">${icon('battery')}${escapeHTML(showAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:all.length}))}</button></div>` : '';
       this.setHTML('.aura-dialog',`<h2>${T(showAll ? 'Baterie' : 'Słabe baterie')}</h2><p class="ed-sub">${escapeHTML(showAll ? T('Wszystkie ({n}) · próg {p}%',{n:all.length,p:thr}) : T('Poniżej {n}%',{n:thr}))}</p>
@@ -4656,6 +4656,12 @@ class AuraDomu extends HTMLElement {
       const e = registry[row.id];
       if (row.domain === 'sensor' && row.attrs.device_class === 'battery' && e?.device_id && secDevices.has(e.device_id) && !e.hidden && !e.disabled_by) sec.batteries.push({entity:row.id,name:row.name});
     }
+    // bateria bez procentów (on = słaba) tylko, gdy urządzenie nie ma już baterii w %
+    const batDevs = new Set(sec.batteries.map(b=>registry[b.entity]?.device_id));
+    for (const row of byId.values()) {
+      const e = registry[row.id];
+      if (this.isBinBattery(row) && e?.device_id && secDevices.has(e.device_id) && !batDevs.has(e.device_id) && !e.hidden && !e.disabled_by) sec.batteries.push({entity:row.id,name:row.name});
+    }
     const alarm = [...byId.values()].find(row=>row.domain === 'alarm_control_panel' && usable(row));
     const anySec = sec.windows.length || sec.leaks.length || sec.co.length || sec.motion.length || cams.length || locks.length || alarm;
     const security = anySec ? Object.fromEntries(Object.entries({...sec,cameras:cams,locks,alarm:alarm?.id}).filter(([,v])=>Array.isArray(v) ? v.length : v)) : null;
@@ -4949,16 +4955,26 @@ class AuraDomu extends HTMLElement {
   batteryMuted(id) { const o = this.prefs().entities[id]; return isObj(o) && o.batmute === true; }
   batteryChipMode() { const v = this.uiPrefs().battery_chip; return v === 'off' ? 'off' : v === 'all' ? 'all' : 'auto'; }
   batteryChipOn() { return this.batteryChipMode() !== 'off'; }
+  // bateria bez procentów (binary_sensor z device_class battery, np. tado): on = słaba, off = w porządku
+  isBinBattery(r) { return r?.domain === 'binary_sensor' && r.attrs?.device_class === 'battery'; }
+  batteryWeak(r,thr = this.batteryLow()) { return available(r) && (this.isBinBattery(r) ? r.state === 'on' : Number.isFinite(Number(r.state)) && Number(r.state) < thr); }
+  // kolejność: słabe bez procentów na początku, potem procenty rosnąco, w porządku bez procentów na końcu
+  batteryRank(r) { if (this.isBinBattery(r)) return r.state === 'on' ? -1 : 101; const v = Number(r?.state); return Number.isFinite(v) ? v : 999; }
+  batteryText(r) { return this.isBinBattery(r) ? T(r.state === 'on' ? 'Niska' : 'OK') : `${Math.round(Number(r.state))}%`; }
   allBatteries(rows) {
     const reg = this._hass?.entities || {}, phones = new Set(this.personCards().map(p=>p.battery).filter(Boolean));
     const energySoc = new Set((this.energySources()?.battery || []).map(b=>b.soc).filter(Boolean));
-    return rows.filter(r=>r.domain === 'sensor' && r.attrs.device_class === 'battery' && /%/.test(r.attrs.unit_of_measurement || '') && !r.vehicle && !r.hidden && reg[r.id]?.platform !== 'mobile_app' && !reg[r.id]?.hidden && !reg[r.id]?.hidden_by && !phones.has(r.id) && !energySoc.has(r.id) && available(r) && Number.isFinite(Number(r.state)))
-      .sort((a,b)=>Number(a.state) - Number(b.state));
+    const ok = r=>!r.vehicle && !r.hidden && reg[r.id]?.platform !== 'mobile_app' && !reg[r.id]?.hidden && !reg[r.id]?.hidden_by && !phones.has(r.id) && !energySoc.has(r.id) && available(r);
+    const pct = rows.filter(r=>r.domain === 'sensor' && r.attrs.device_class === 'battery' && /%/.test(r.attrs.unit_of_measurement || '') && ok(r) && Number.isFinite(Number(r.state)));
+    // urządzenie z baterią w % już jest na liście, więc jego dodatkowy czujnik „słaba bateria” (np. Zigbee2MQTT) pomijamy
+    const withPct = new Set(pct.map(r=>reg[r.id]?.device_id).filter(Boolean));
+    const bin = rows.filter(r=>this.isBinBattery(r) && ['on','off'].includes(r.state) && ok(r) && !withPct.has(reg[r.id]?.device_id));
+    return [...pct,...bin].sort((a,b)=>this.batteryRank(a) - this.batteryRank(b));
   }
   lowBatteries(rows) {
     const cfg = this.securityConfig(), low = this.batteryLow();
-    if (!cfg?.batteries) return this.allBatteries(rows).filter(r=>Number(r.state) < low);
-    return listOf(cfg.batteries).map(i=>this.row(i.entity)).filter(r=>r && available(r) && Number.isFinite(Number(r.state)) && Number(r.state) < low).sort((a,b)=>Number(a.state) - Number(b.state));
+    if (!cfg?.batteries) return this.allBatteries(rows).filter(r=>this.batteryWeak(r,low));
+    return listOf(cfg.batteries).map(i=>this.row(i.entity)).filter(r=>r && this.batteryWeak(r,low)).sort((a,b)=>this.batteryRank(a) - this.batteryRank(b));
   }
   // dym, czad, gaz i zalanie w całym domu (bez encji ukrytych w HA albo w Aurze), także spoza sekcji Ochrona
   lifeAlarms(rows) {
@@ -4981,10 +4997,11 @@ class AuraDomu extends HTMLElement {
       if (criticalClasses.has(row.attrs.device_class)) return T('Wykryto');
       if (['motion','occupancy','presence'].includes(row.attrs.device_class)) return T('Wykryto obecność');
       if (row.attrs.device_class === 'problem') return 'Problem';
+      if (row.attrs.device_class === 'battery') return T('Niska');
     }
     if (row.domain === 'binary_sensor' && row.state === 'off') {
       if (securityClasses.has(row.attrs.device_class) || row.attrs.device_class === 'presence') return T(openingClasses.has(row.attrs.device_class) ? 'Zamknięte' : 'Brak wykrycia');
-      if (row.attrs.device_class === 'problem') return 'OK';
+      if (row.attrs.device_class === 'problem' || row.attrs.device_class === 'battery') return 'OK';
     }
     if (row.domain === 'climate' && row.attrs.current_temperature != null) return `${format(row.attrs.current_temperature,this.tempUnit())} · ${stl(row.attrs.hvac_action || row.state)}`;
     // #44: all 15 HA weather conditions (snowy-rainy, hail, lightning…), the same names as on the Weather tab
@@ -5144,7 +5161,7 @@ class AuraDomu extends HTMLElement {
     const deaf = [...new Set([...security.filter(row=>!available(row)),...listOf(this.securityConfig()?.locks).map(i=>this.row(i.entity)).filter(r=>r && !available(r))])];
     const few = list => `${list.slice(0,3).map(r=>this.labelFor(r)).join(', ')}${list.length > 3 ? ` ${T('i {n} więcej',{n:list.length - 3})}` : ''}`;
     if (weak.length) chips.push(['bolt',plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'),'battery-list']);
-    else if (allBat.length) chips.push(['battery',`${T('Baterie')} · ${Math.round(Number(allBat[0].state))}%`,'battery-list']);
+    else if (allBat.length) chips.push(['battery',`${T('Baterie')} · ${this.batteryText(allBat[0])}`,'battery-list']);
     if (deaf.length) chips.push(['sensor',T('{n} bez odczytu',{n:deaf.length})]);
     const brief = [lights.some(available) && `${T('Światła')} · ${lightsOn.length} ${T('wł.')}`,mainHeats ? T('Ogrzewanie pracuje') : roomsCall && T('Pokoje proszą o ciepło'),urgent.length && T('Wykryto alarm'),
       weak.length && `${cap(plN(weak.length,'słaba bateria','słabe baterie','słabych baterii'))}: ${few(weak)}`,deaf.length && `${T('Brak odczytu')}: ${few(deaf)}`].filter(Boolean).join(' / ');
@@ -5477,13 +5494,14 @@ class AuraDomu extends HTMLElement {
     }
     if (this.noticeOn('battery')) {
       const thr = this.batteryLow();
-      const weakBat = this.allBatteries(rows).filter(r=>Number(r.state) < thr && !this.batteryMuted(r.id));
+      const weakBat = this.allBatteries(rows).filter(r=>this.batteryWeak(r,thr) && !this.batteryMuted(r.id));
       if (weakBat.length) {
         const first = Math.min(...weakBat.map(r=>this.changedAt(r.id) || now));
-        const key = `bat:${thr}:${hashText(weakBat.map(r=>`${r.id}=${Math.round(Number(r.state))}`).join('|'))}`;
+        const key = `bat:${thr}:${hashText(weakBat.map(r=>`${r.id}=${this.batteryText(r)}`).join('|'))}`;
         if (!seen.has(key)) {
-          const minPct = Math.round(Number(weakBat[0].state));
-          out.push({key,glyph:'battery',title:`${cap(plN(weakBat.length,'słaba bateria','słabe baterie','słabych baterii'))} · ${minPct}%`,text:few(weakBat),at:first,kind:'battery',sev:minPct <= 10 ? 'alert' : 'warn',act:'battery-list',dismiss:true});
+          // najsłabsza w %, a gdy są tylko baterie bez procentów: „słaba” (ostrzeżenie, nie alarm)
+          const pctBat = weakBat.find(r=>!this.isBinBattery(r)), minPct = pctBat ? Math.round(Number(pctBat.state)) : null;
+          out.push({key,glyph:'battery',title:`${cap(plN(weakBat.length,'słaba bateria','słabe baterie','słabych baterii'))} · ${minPct != null ? `${minPct}%` : T('Niska')}`,text:few(weakBat),at:first,kind:'battery',sev:minPct != null && minPct <= 10 ? 'alert' : 'warn',act:'battery-list',dismiss:true});
         }
       }
     }
@@ -7616,7 +7634,7 @@ class AuraDomu extends HTMLElement {
     const incomplete = status => status === 'unknown' || status === 'unavailable';
     const windowGaps = windows.filter(({row})=>incomplete(openingReading(row)));
     const lockGaps = locks.filter(({row})=>incomplete(entranceReading(row)));
-    const lowBattery = batteries.filter(({row})=>available(row) && Number(row.state) < this.batteryLow());
+    const lowBattery = batteries.filter(({row})=>row && this.batteryWeak(row));
     const panel = this.row(cfg.alarm), triggered = panel?.state === 'triggered';
     const sensors = [...motion,...leaks,...co];
     const alarmReading = cfg.alarm ? [{item:{entity:cfg.alarm},row:panel}] : [];
@@ -7709,10 +7727,10 @@ class AuraDomu extends HTMLElement {
     }).join('');
     parts.cameras = this.block('Kamery','shield',cams ? `<div class="${(cfg.cameras || []).some(c=>this.row(c.entity)) ? 'cams' : 'entity-grid'}">${cams}</div>` : '');
     // baterie: pokazują się w Ochronie tylko, gdy jakaś bateria czujnika jest słaba albo bez odczytu
-    const sorted = batteries.sort((a,b)=>Number(a.row?.state ?? 999) - Number(b.row?.state ?? 999));
-    const needs = sorted.filter(({row})=>!available(row) || Number(row?.state) < this.batteryLow()), shown = this.batAll ? sorted : needs;
+    const sorted = batteries.sort((a,b)=>(a.row ? this.batteryRank(a.row) : 999) - (b.row ? this.batteryRank(b.row) : 999));
+    const needs = sorted.filter(({row})=>!available(row) || this.batteryWeak(row)), shown = this.batAll ? sorted : needs;
     const batHead = `<button class="quiet" data-act="battery-list" aria-haspopup="dialog">${escapeHTML(T('Ekran główny'))}</button>` + (sorted.length > needs.length ? `<button class="quiet" data-act="bat-all" aria-pressed="${Boolean(this.batAll)}">${escapeHTML(this.batAll ? T('Pokaż tylko słabe') : T('Pokaż wszystkie ({n})',{n:sorted.length}))}</button>` : '');
-    parts.batteries = needs.length ? this.block('Baterie czujników','bolt',this.grid(shown,({item,row})=>this.entityTile(row,{...item,type:'battery',warn:!available(row) || Number(row?.state) < this.batteryLow()})),batHead) : '';
+    parts.batteries = needs.length ? this.block('Baterie czujników','bolt',this.grid(shown,({item,row})=>this.entityTile(row,{...item,type:'battery',warn:!available(row) || this.batteryWeak(row)})),batHead) : '';
     if (!this.securityConfig()) body += `<p class="empty">${T('Dodaj sekcję „security_page” w konfiguracji karty.')}</p>`;
     // kamery w osobnym miejscu: zmiana czujnika obok nie przerywa obrazu na żywo
     const visible = order.filter(x=>x.on).map(x=>x.key), at = visible.indexOf('cameras');

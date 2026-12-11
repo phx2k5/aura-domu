@@ -1067,6 +1067,7 @@
     "Włącz w aplikacji HA: {s}": "Ενεργοποιήστε στην εφαρμογή HA: {s}",
     "Brak osób w Home Assistant.": "Δεν υπάρχουν άτομα στο Home Assistant.",
     "Słabe baterie": "Χαμηλές μπαταρίες",
+    "Niska": "Χαμηλή",
     "Poniżej {n}%": "Κάτω από {n}%",
     "Wycisz": "Σίγαση",
     "Wyciszona": "Σε σίγαση",
