@@ -13,6 +13,15 @@
     "ΒΔ"
   ],
   "strings": {
+    "Kafelki: {n}": "Πλακίδια: {n}",
+    "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Δώστε διαδρομή εικόνας από τον φάκελο www, π.χ. /local/icon.png",
+    "Więcej ikon z Home Assistant": "Περισσότερα εικονίδια από το Home Assistant",
+    "Szukaj po angielsku, np. pool, dog, garage": "Αναζήτηση στα αγγλικά, π.χ. pool, dog, garage",
+    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Μπορείτε επίσης να γράψετε οποιοδήποτε εικονίδιο MDI με το όνομά του, π.χ. mdi:flower-tulip.",
+    "Wszystkie ikony": "Όλα τα εικονίδια",
+    "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Δική σας εικόνα ως εικονίδιο (αρχείο από τον φάκελο www του Home Assistant)",
+    "Użyj": "Χρήση",
+    "Własny obrazek na górze": "Δική σας εικόνα επάνω",
     "Własna zakładka": "Δική σας καρτέλα",
     "Własne zakładki": "Δικές σας καρτέλες",
     "Dodaj zakładkę": "Προσθήκη καρτέλας",

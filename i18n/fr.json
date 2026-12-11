@@ -13,6 +13,15 @@
     "NO"
   ],
   "strings": {
+    "Kafelki: {n}": "Tuiles : {n}",
+    "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Indiquez le chemin d’une image du dossier www, par ex. /local/icone.png",
+    "Więcej ikon z Home Assistant": "Plus d’icônes de Home Assistant",
+    "Szukaj po angielsku, np. pool, dog, garage": "Rechercher en anglais, par ex. pool, dog, garage",
+    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Vous pouvez aussi saisir n’importe quelle icône MDI par son nom, par ex. mdi:flower-tulip.",
+    "Wszystkie ikony": "Toutes les icônes",
+    "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Image personnelle comme icône (fichier du dossier www de Home Assistant)",
+    "Użyj": "Utiliser",
+    "Własny obrazek na górze": "Image personnelle en haut",
     "Własna zakładka": "Onglet personnalisé",
     "Własne zakładki": "Onglets personnalisés",
     "Dodaj zakładkę": "Ajouter un onglet",

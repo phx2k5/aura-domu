@@ -40,6 +40,15 @@
     "Abu Dhabi": "Abu Dhabi"
   },
   "strings": {
+    "Kafelki: {n}": "Plăci: {n}",
+    "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Introdu calea unei imagini din folderul www, de ex. /local/icon.png",
+    "Więcej ikon z Home Assistant": "Mai multe pictograme din Home Assistant",
+    "Szukaj po angielsku, np. pool, dog, garage": "Caută în engleză, de ex. pool, dog, garage",
+    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Poți scrie și orice pictogramă MDI după nume, de ex. mdi:flower-tulip.",
+    "Wszystkie ikony": "Toate pictogramele",
+    "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Imagine proprie ca pictogramă (fișier din folderul www din Home Assistant)",
+    "Użyj": "Folosește",
+    "Własny obrazek na górze": "Imagine proprie sus",
     "Własna zakładka": "Filă proprie",
     "Własne zakładki": "File proprii",
     "Dodaj zakładkę": "Adaugă filă",

@@ -39,6 +39,15 @@
     "Abu Dhabi": "Abu Dhabi"
   },
   "strings": {
+    "Kafelki: {n}": "Tegels: {n}",
+    "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Geef een afbeeldingspad uit de www-map, bijv. /local/icoon.png",
+    "Więcej ikon z Home Assistant": "Meer pictogrammen uit Home Assistant",
+    "Szukaj po angielsku, np. pool, dog, garage": "Zoek in het Engels, bijv. pool, dog, garage",
+    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Je kunt ook elk MDI-pictogram op naam intypen, bijv. mdi:flower-tulip.",
+    "Wszystkie ikony": "Alle pictogrammen",
+    "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Eigen afbeelding als pictogram (bestand uit de www-map in Home Assistant)",
+    "Użyj": "Gebruiken",
+    "Własny obrazek na górze": "Eigen afbeelding bovenaan",
     "Własna zakładka": "Eigen tabblad",
     "Własne zakładki": "Eigen tabbladen",
     "Dodaj zakładkę": "Tabblad toevoegen",

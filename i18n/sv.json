@@ -13,6 +13,15 @@
     "NV"
   ],
   "strings": {
+    "Kafelki: {n}": "Brickor: {n}",
+    "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Ange en bildsökväg från www-mappen, t.ex. /local/ikon.png",
+    "Więcej ikon z Home Assistant": "Fler ikoner från Home Assistant",
+    "Szukaj po angielsku, np. pool, dog, garage": "Sök på engelska, t.ex. pool, dog, garage",
+    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Du kan också skriva valfri MDI-ikon med namn, t.ex. mdi:flower-tulip.",
+    "Wszystkie ikony": "Alla ikoner",
+    "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Egen bild som ikon (fil från www-mappen i Home Assistant)",
+    "Użyj": "Använd",
+    "Własny obrazek na górze": "Egen bild överst",
     "Własna zakładka": "Egen flik",
     "Własne zakładki": "Egna flikar",
     "Dodaj zakładkę": "Lägg till flik",

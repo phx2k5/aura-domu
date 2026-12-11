@@ -13,6 +13,15 @@
     "СЗ"
   ],
   "strings": {
+    "Kafelki: {n}": "Плитки: {n}",
+    "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Укажите путь к картинке из папки www, напр. /local/icon.png",
+    "Więcej ikon z Home Assistant": "Больше значков из Home Assistant",
+    "Szukaj po angielsku, np. pool, dog, garage": "Ищите по-английски, напр. pool, dog, garage",
+    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Любой значок MDI можно ввести и по имени, напр. mdi:flower-tulip.",
+    "Wszystkie ikony": "Все значки",
+    "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Своя картинка как значок (файл из папки www в Home Assistant)",
+    "Użyj": "Применить",
+    "Własny obrazek na górze": "Своя картинка сверху",
     "Własna zakładka": "Своя вкладка",
     "Własne zakładki": "Свои вкладки",
     "Dodaj zakładkę": "Добавить вкладку",

@@ -28,10 +28,7 @@ function body(c, key) {
   c.renderOwnTab(key);
   return html[`#${key}-body`];
 }
-const addTab = (c, key, tab, tiles = []) => c.setPrefs(q => {
-  q.ui.own_tabs = {...(q.ui.own_tabs || {}), [key]:tab};
-  if (tiles.length) q.ui.tab_tiles = {...(q.ui.tab_tiles || {}), [key]:{add:tiles}};
-});
+const addTab = (c, key, tab, tiles = []) => c.setPrefs(q => { q.own[key] = {...tab, ...(tiles.length ? {tiles:{add:tiles}} : {})}; });
 
 test('default: no own tab, tab order and Settings list stay as before', () => {
   const c = card();
@@ -41,12 +38,13 @@ test('default: no own tab, tab order and Settings list stay as before', () => {
   assert.deepEqual(plain(c.ownTabs()), {});
 });
 
-test('prefs are cleaned: unknown slot dropped, unknown icon becomes spark, too long name dropped', () => {
+test('prefs are cleaned: bad slot and values dropped, unsafe pictures refused, unknown icon kept but drawn as default', () => {
   const c = card();
-  c.setPrefs(q => { q.ui.own_tabs = {own1:{name:'Garden', icon:'tree'}, own2:{name:'x'.repeat(30), icon:'nope'}, own9:{name:'Bad'}, own3:'text'}; });
-  assert.deepEqual(plain(c.ownTabs()), {own1:{name:'Garden', icon:'tree'}, own2:{icon:'spark'}});
+  c.setPrefs(q => { q.own = {own1:{name:'Garden', icon:'tree'}, own2:{name:'x'.repeat(30), icon:'nope', hero:'https://evil.example/x.png'}, ownx:{name:'Bad'}, own3:'text', own4:{icon:'mdi:pool', hero:'/local/garden.jpg'}, own5:{icon:'/local/../secret.png'}}; });
+  assert.deepEqual(plain(c.ownTabs()), {own1:{name:'Garden', icon:'tree'}, own2:{icon:'nope'}, own4:{icon:'mdi:pool', hero:'/local/garden.jpg'}, own5:{icon:'spark'}});
   assert.equal(c.tabLabel('own1'), 'Garden');
   assert.equal(c.tabLabel('own2'), 'Własna zakładka');
+  assert.equal(loadCard().run(`ownIcon('nope') === icon('spark')`), true);
 });
 
 test('creating a tab in the dialog: saved in the HA account, shown in the menu and in the tab order, opens in Customise mode', () => {
@@ -61,7 +59,7 @@ test('creating a tab in the dialog: saved in the HA account, shown in the menu a
   assert.equal(c.editing.key, 'own1');
   c.editorAction('ed-owntab-icon', 'tree');
   c.editorAction('ed-owntab-save');
-  assert.deepEqual(plain(c.ownTabs()), {own1:{name:'Garden', icon:'tree'}});
+  assert.deepEqual(plain(c.ownTabs()), {own1:{name:'Garden', icon:'tree', hero:'rooms'}});
   assert.equal(c.tabVisible('own1'), true);
   assert.equal(c.tabOrder().at(-1), 'own1');
   assert.equal(c.tabEdit, 'own1');
@@ -137,7 +135,6 @@ test('deleting needs a second tap and removes name, icon and tiles', () => {
   assert.ok(c.ownTabs().own1, 'first tap only arms');
   c.editorAction('ed-owntab-del');
   assert.deepEqual(plain(c.ownTabs()), {own2:{name:'Kids', icon:'person'}});
-  assert.equal(c.uiPrefs().tab_tiles?.own1, undefined);
   assert.deepEqual(went, ['settings']);
 });
 
@@ -154,4 +151,106 @@ test('Settings: own tabs are listed with their icon, edit button, and the Add ta
   assert.match(s, /data-act="own-tab-edit" data-val="own1"/);
   for (const k of ['own2', 'own3', 'own4', 'own5']) addTab(c, k, {icon:'spark'});
   assert.match(html(), /data-act="own-tab-new"[^>]*disabled/);
+});
+
+test('more icons: any mdi icon by name or an own picture from /local, drawn by Home Assistant', () => {
+  const c = card();
+  c.navigate = () => {};
+  const inputs = {'.own-icon-img':{value:'/local/icons/garden.png'}, '.own-hero-img':{value:'/local/garden.jpg'}};
+  let dialog = '';
+  c.setHTML = (sel, v) => { if (sel === '.aura-dialog') dialog = v; };
+  c.$ = sel => sel === '.aura-dialog' ? {close() {}} : inputs[sel] || null;
+  c.openEditor = what => { c.editing = what; c.renderEditor(); };
+  c.click({target:{closest:() => ({dataset:{act:'own-tab-new'}, setAttribute() {}})}});
+  assert.match(dialog, /data-val="mdi:pool"[^>]*><ha-icon icon="mdi:pool">/, 'HA icons offered');
+  assert.match(dialog, /own-icon-search/);
+  c.editorAction('ed-owntab-icon', 'mdi:flower-tulip');
+  assert.equal(c.editing.icon, 'mdi:flower-tulip');
+  c.editorAction('ed-owntab-icon', 'mdi:<script>');
+  assert.equal(c.editing.icon, 'mdi:flower-tulip', 'bad names ignored');
+  c.editorAction('ed-owntab-img');
+  assert.equal(c.editing.icon, '/local/icons/garden.png');
+  c.editorAction('ed-owntab-heroimg');
+  c.editorAction('ed-owntab-save');
+  assert.deepEqual(plain(c.ownTabs().own1), {icon:'/local/icons/garden.png', hero:'/local/garden.jpg'});
+  inputs['.own-icon-img'].value = 'https://tracker.example/x.png';
+  c.editing = {type:'owntab', key:'own1', icon:'spark'};
+  c.editorAction('ed-owntab-img');
+  assert.equal(c.editing.icon, 'spark', 'only pictures from the HA www folder');
+});
+
+test('picture on top: Aura picture by default for new tabs, none or own picture', () => {
+  const c = card();
+  const hero = key => { const out = {}; c.setHTML = (sel, v) => { out[sel] = v; }; c.$ = () => null; c.renderOwnTab(key); return out[`#${key}-hero`]; };
+  addTab(c, 'own1', {icon:'spark', hero:'rooms'}, ['switch.pump']);
+  assert.match(hero('own1'), /data-scene="rooms"/);
+  addTab(c, 'own1', {icon:'spark', hero:'none'});
+  assert.equal(hero('own1'), '');
+  addTab(c, 'own1', {icon:'spark', hero:'/local/garden.jpg'});
+  assert.match(hero('own1'), /<img class="wx-scene illustration scene-img own-hero-pic" src="\/local\/garden.jpg"/);
+});
+
+/* ---------- own tabs must never get lost: new Aura version, other device, cleared cache, older card ---------- */
+function syncedPair() {
+  let remote = null;
+  const mk = () => {
+    const {AuraDomu} = loadCard(), c = new AuraDomu();
+    const h = hass();
+    h.callWS = async m => m.type === 'frontend/get_user_data' ? {value:remote ? JSON.parse(JSON.stringify(remote)) : null} : m.type === 'frontend/set_user_data' ? (remote = JSON.parse(JSON.stringify(m.value)), {}) : {};
+    c.config = {}; c._hass = h; c.applyLang();
+    c.queue = () => {}; c.render = () => {}; c.toast = () => {};
+    return c;
+  };
+  return {mk, get remote() { return remote; }, set remote(v) { remote = v; }};
+}
+
+test('saved in the HA account: a new device (or a cleared browser cache) gets name, icon, picture and tiles back', async () => {
+  const pair = syncedPair(), a = pair.mk();
+  addTab(a, 'own1', {name:'Garden', icon:'mdi:pool', hero:'covers'}, ['switch.pump', 'light.garden']);
+  await a.savePrefs();
+  assert.equal(typeof pair.remote.own, 'object', 'own tabs are a section of their own in the HA user data');
+  assert.equal(pair.remote.ui?.own_tabs, undefined);
+  const b = pair.mk();
+  b.gotPrefs('user', pair.remote);
+  assert.deepEqual(plain(b.ownTabs()), {own1:{name:'Garden', icon:'mdi:pool', hero:'covers', tiles:{add:['switch.pump', 'light.garden']}}});
+  assert.equal(b.tabVisible('own1'), true);
+});
+
+test('a newer Aura version: unknown fields and more tabs are kept, editing one tab does not touch the rest', async () => {
+  const pair = syncedPair(), a = pair.mk();
+  pair.remote = {v:7, own:{own1:{name:'Garden', icon:'tree', hero:'rooms', layout:'wide', tiles:{add:['switch.pump']}}, own12:{name:'Future', icon:'star'}}, future_section:{x:1}};
+  a.gotPrefs('user', pair.remote);
+  a.editTabTile('own1', 'add', 'light.garden');
+  await a.savePrefs();
+  assert.equal(pair.remote.v, 7);
+  assert.deepEqual(pair.remote.future_section, {x:1});
+  assert.equal(pair.remote.own.own1.layout, 'wide');
+  assert.deepEqual(pair.remote.own.own1.tiles.add, ['switch.pump', 'light.garden']);
+  assert.deepEqual(pair.remote.own.own12, {name:'Future', icon:'star'});
+});
+
+test('an older Aura (without own tabs) keeps unknown top-level sections, so it cannot wipe own tabs', () => {
+  const {run} = loadCard();
+  // the cleaning every Aura version runs on load and save: known sections are cleaned, any other section is copied as it is
+  const kept = JSON.parse(run(`JSON.stringify(normPrefs({v:1, ui:{theme:'dark'}, own:{own1:{name:'Garden', icon:'tree'}}}))`));
+  assert.deepEqual(kept.own, {own1:{name:'Garden', icon:'tree'}});
+  assert.match(run('String(normPrefs)'), /const out = isObj\(value\) \? \{\.\.\.value\} : \{\}/, 'unknown sections are spread into the result');
+});
+
+test('own tabs from the bundle45 test build (ui.own_tabs) are moved over, and deleting one does not bring it back', async () => {
+  const pair = syncedPair(), a = pair.mk();
+  pair.remote = {v:1, ui:{own_tabs:{own1:{name:'Garden', icon:'tree'}, own2:{name:'Kids', icon:'person'}}, tab_tiles:{own1:{add:['switch.pump']}, home:{hide:['energy']}}}};
+  a.gotPrefs('user', pair.remote);
+  assert.deepEqual(plain(a.ownTabs()), {own1:{name:'Garden', icon:'tree', tiles:{add:['switch.pump']}}, own2:{name:'Kids', icon:'person'}});
+  a.navigate = () => {}; a.setHTML = () => {};
+  a.$ = sel => sel === '.aura-dialog' ? {close() {}} : null;
+  a.editing = {type:'owntab', key:'own2', icon:'person'};
+  a.editorAction('ed-owntab-del'); a.editorAction('ed-owntab-del');
+  await a.savePrefs();
+  assert.equal(pair.remote.ui.own_tabs, undefined);
+  assert.deepEqual(pair.remote.ui.tab_tiles, {home:{hide:['energy']}});
+  assert.deepEqual(Object.keys(pair.remote.own), ['own1']);
+  const b = pair.mk();
+  b.gotPrefs('user', pair.remote);
+  assert.deepEqual(Object.keys(plain(b.ownTabs())), ['own1']);
 });

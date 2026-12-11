@@ -21,6 +21,15 @@
     "NW"
   ],
   "strings": {
+    "Kafelki: {n}": "Tiles: {n}",
+    "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Enter a picture path from the www folder, for example /local/icon.png",
+    "Więcej ikon z Home Assistant": "More icons from Home Assistant",
+    "Szukaj po angielsku, np. pool, dog, garage": "Search in English, for example pool, dog, garage",
+    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "You can also type any MDI icon by name, for example mdi:flower-tulip.",
+    "Wszystkie ikony": "All icons",
+    "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Own picture as icon (file from the www folder in Home Assistant)",
+    "Użyj": "Use",
+    "Własny obrazek na górze": "Own picture on top",
     "Własna zakładka": "Custom tab",
     "Własne zakładki": "Custom tabs",
     "Dodaj zakładkę": "Add tab",

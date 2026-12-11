@@ -39,6 +39,15 @@
     "Abu Dhabi": "Abu Dhabi"
   },
   "strings": {
+    "Kafelki: {n}": "Kacheln: {n}",
+    "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Gib einen Bildpfad aus dem www-Ordner an, z. B. /local/symbol.png",
+    "Więcej ikon z Home Assistant": "Mehr Symbole aus Home Assistant",
+    "Szukaj po angielsku, np. pool, dog, garage": "Auf Englisch suchen, z. B. pool, dog, garage",
+    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Jedes MDI-Symbol kannst du auch per Name eintippen, z. B. mdi:flower-tulip.",
+    "Wszystkie ikony": "Alle Symbole",
+    "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Eigenes Bild als Symbol (Datei aus dem www-Ordner in Home Assistant)",
+    "Użyj": "Übernehmen",
+    "Własny obrazek na górze": "Eigenes Bild oben",
     "Własna zakładka": "Eigener Reiter",
     "Własne zakładki": "Eigene Reiter",
     "Dodaj zakładkę": "Reiter hinzufügen",

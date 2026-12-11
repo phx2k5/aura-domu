@@ -41,6 +41,15 @@
     "Czechia": "Česko"
   },
   "strings": {
+    "Kafelki: {n}": "Dlaždice: {n}",
+    "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Zadejte cestu k obrázku ze složky www, např. /local/ikona.png",
+    "Więcej ikon z Home Assistant": "Další ikony z Home Assistantu",
+    "Szukaj po angielsku, np. pool, dog, garage": "Hledejte anglicky, např. pool, dog, garage",
+    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Libovolnou ikonu MDI můžete zadat i názvem, např. mdi:flower-tulip.",
+    "Wszystkie ikony": "Všechny ikony",
+    "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Vlastní obrázek jako ikona (soubor ze složky www v Home Assistantu)",
+    "Użyj": "Použít",
+    "Własny obrazek na górze": "Vlastní obrázek nahoře",
     "Własna zakładka": "Vlastní karta",
     "Własne zakładki": "Vlastní karty",
     "Dodaj zakładkę": "Přidat kartu",

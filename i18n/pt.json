@@ -13,6 +13,15 @@
     "NO"
   ],
   "strings": {
+    "Kafelki: {n}": "Mosaicos: {n}",
+    "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Indique o caminho de uma imagem da pasta www, ex.: /local/icone.png",
+    "Więcej ikon z Home Assistant": "Mais ícones do Home Assistant",
+    "Szukaj po angielsku, np. pool, dog, garage": "Pesquise em inglês, ex.: pool, dog, garage",
+    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Também pode escrever qualquer ícone MDI pelo nome, ex.: mdi:flower-tulip.",
+    "Wszystkie ikony": "Todos os ícones",
+    "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Imagem própria como ícone (ficheiro da pasta www no Home Assistant)",
+    "Użyj": "Usar",
+    "Własny obrazek na górze": "Imagem própria no topo",
     "Własna zakładka": "Separador próprio",
     "Własne zakładki": "Separadores próprios",
     "Dodaj zakładkę": "Adicionar separador",

@@ -41,6 +41,15 @@
     "Czechia": "เช็กเกีย"
   },
   "strings": {
+    "Kafelki: {n}": "ไทล์: {n}",
+    "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "ระบุพาธรูปจากโฟลเดอร์ www เช่น /local/icon.png",
+    "Więcej ikon z Home Assistant": "ไอคอนเพิ่มเติมจาก Home Assistant",
+    "Szukaj po angielsku, np. pool, dog, garage": "ค้นหาเป็นภาษาอังกฤษ เช่น pool, dog, garage",
+    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "พิมพ์ชื่อไอคอน MDI ใดก็ได้ เช่น mdi:flower-tulip",
+    "Wszystkie ikony": "ไอคอนทั้งหมด",
+    "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "รูปของคุณเป็นไอคอน (ไฟล์จากโฟลเดอร์ www ใน Home Assistant)",
+    "Użyj": "ใช้",
+    "Własny obrazek na górze": "รูปของคุณด้านบน",
     "Własna zakładka": "แท็บของคุณ",
     "Własne zakładki": "แท็บของคุณเอง",
     "Dodaj zakładkę": "เพิ่มแท็บ",

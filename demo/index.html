@@ -15,6 +15,7 @@ const q = new URLSearchParams(location.search);
 const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : null;
 if ((forcedTheme || localStorage.getItem('aura-domu:theme')) === 'dark') document.body.classList.add('dark');
 await import(q.get('src') || '../dist/aura-domu.js?v=0.19.26');
+await import('./mdi-demo.js');
 
 const now = Date.now(), H = 3600e3, D = 864e5;
 const iso = t => new Date(t).toISOString();
@@ -292,8 +293,8 @@ let hass;
 const update = changes => { const states = {...hass.states}; for (const [id, patch] of Object.entries(changes)) states[id] = {...states[id], ...patch, attributes: {...states[id].attributes, ...(patch.attributes || {})}, last_changed: iso(Date.now())}; hass = {...hass, states}; el.hass = hass; };
 const ids = v => (Array.isArray(v) ? v : [v]).filter(Boolean);
 // own tab (#79, demo: ?own_tab): a tab created in Settings and filled with Customise
-const ownTabPrefs = () => ({v: 1, ui: {own_tabs: {own1: {name: el.lang === 'en' ? 'Garden and patio' : 'Ogród i taras', icon: 'tree'}},
-  tab_tiles: {own1: {add: ['light.kuchnia_led', 'switch.kuchnia_okap', 'cover.salon_taras', 'cover.brama', 'climate.sypialnia_klima', 'scene.wieczor', 'script.podlewanie', 'sensor.stacja_aqi', 'sensor.ogrod_wilgotnosc']}}}});
+const ownTabPrefs = () => ({v: 1, own: {own1: {name: el.lang === 'en' ? 'Garden and patio' : 'Ogród i taras', icon: 'mdi:flower', hero: 'covers',
+  tiles: {add: ['light.kuchnia_led', 'switch.kuchnia_okap', 'cover.salon_taras', 'cover.brama', 'climate.sypialnia_klima', 'scene.wieczor', 'script.podlewanie', 'sensor.stacja_aqi', 'sensor.ogrod_wilgotnosc']}}}});
 hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', is_admin: true}, connected: true,
   config: {time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone, unit_system: {temperature: '°C'}, version: 'demo'},
   callWS: async msg => {

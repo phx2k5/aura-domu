@@ -42,6 +42,15 @@
     "USA": "Stati Uniti"
   },
   "strings": {
+    "Kafelki: {n}": "Riquadri: {n}",
+    "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Indica il percorso di un’immagine nella cartella www, ad es. /local/icona.png",
+    "Więcej ikon z Home Assistant": "Altre icone da Home Assistant",
+    "Szukaj po angielsku, np. pool, dog, garage": "Cerca in inglese, ad es. pool, dog, garage",
+    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Puoi anche scrivere qualsiasi icona MDI per nome, ad es. mdi:flower-tulip.",
+    "Wszystkie ikony": "Tutte le icone",
+    "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Immagine propria come icona (file dalla cartella www di Home Assistant)",
+    "Użyj": "Usa",
+    "Własny obrazek na górze": "Immagine propria in alto",
     "Własna zakładka": "Scheda personale",
     "Własne zakładki": "Schede personali",
     "Dodaj zakładkę": "Aggiungi scheda",
