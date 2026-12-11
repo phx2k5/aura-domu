@@ -2566,7 +2566,7 @@ class AuraDomu extends HTMLElement {
     };
     window.addEventListener('resize',this.onResize);
     this.darkQuery.addEventListener?.('change',this.onScheme);
-    this.onPointerEnd ||= () => { this.dragging = false; };
+    this.onPointerEnd ||= ev => { this.dragging = false; this.pressEnd(ev); };
     for (const type of ['pointerup','pointercancel']) window.addEventListener(type,this.onPointerEnd);
     this.onRingMove ||= ev => this.ringMove(ev);
     this.onRingEnd ||= ev => this.ringEnd(ev);
@@ -2983,7 +2983,10 @@ class AuraDomu extends HTMLElement {
       if (ev.target.matches('.dim')) void this.dim(ev.target.dataset.id,Number(ev.target.value));
       if (ev.target.matches('.cover-pos')) this.coverPos(ev.target.dataset.id,Number(ev.target.value));
     });
-    this.root.addEventListener('pointerdown',ev => { if (ev.target.matches?.('.dim, .cover-pos')) this.dragging = true; });
+    this.root.addEventListener('pointerdown',ev => {
+      if (ev.target.matches?.('.dim, .cover-pos')) this.dragging = true;
+      this.pressStart(ev);
+    });
     this.root.addEventListener('pointermove',ev => this.lightTile(ev),{passive:true});
     this.root.addEventListener('pointerout',ev => {
       if (this.litTile && (!ev.relatedTarget || !this.litTile.contains(ev.relatedTarget))) this.resetTileLight();
@@ -3053,6 +3056,9 @@ class AuraDomu extends HTMLElement {
     const focus = this.shadowRoot.activeElement;
     // nie przerywaj przeciągania suwaka jasności
     if (focus?.matches?.('.dim, .cover-pos') && container.contains(focus) && this.dragging) return;
+    // a pressed button is not replaced (e.g. a cover reporting its position many times a second while it moves);
+    // the new content is drawn right after release. Safety limit: a press held longer than 10 s no longer blocks
+    if (this.holdsPress(container)) { this.heldBack = true; return; }
     const inside = focus && container.contains(focus), key = inside && focus.dataset.id;
     const act = inside && !key && focus.dataset.act, val = act && focus.dataset.val;
     if (this.litTile && container.contains(this.litTile)) this.resetTileLight();
@@ -3060,6 +3066,25 @@ class AuraDomu extends HTMLElement {
     container.innerHTML = value;
     if (key) [...container.querySelectorAll('[data-id]')].find(el => el.dataset.id === key && el.dataset.act === focus.dataset.act && el.dataset.step === focus.dataset.step && el.dataset.ring === focus.dataset.ring)?.focus({preventScroll:true});
     else if (act) [...container.querySelectorAll('[data-act]')].find(el => el.dataset.act === act && el.dataset.val === val && el.dataset.mode === focus.dataset.mode && el.dataset.tab === focus.dataset.tab)?.focus({preventScroll:true});
+  }
+
+  // the button under a finger or mouse button must stay the same element until release, otherwise pointerdown and
+  // pointerup land on two different buttons and the browser fires no click (#84: a moving cover reports its position
+  // many times a second, every report redrew the tile and Stop or the other direction got lost)
+  pressStart(ev) {
+    if (ev.isPrimary === false) return;
+    const btn = ev.target?.closest?.('button, [data-act], [data-go]');
+    this.pressed = btn ? {el:btn,pointer:ev.pointerId,at:Date.now()} : null;
+  }
+  pressEnd(ev) {
+    if (!this.pressed || ev?.pointerId !== this.pressed.pointer) return;
+    this.pressed = null;
+    // the click comes right after pointerup: draw what was held back once it has landed on the same button
+    if (this.heldBack) { this.heldBack = false; setTimeout(()=>this.queue(),0); }
+  }
+  holdsPress(container) {
+    const p = this.pressed;
+    return Boolean(p && p.el.isConnected && container.contains(p.el) && Date.now() - p.at < 10000);
   }
 
   tick() {
