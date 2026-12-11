@@ -4,6 +4,7 @@
 //   npm i --no-save playwright-core        (once; uses the installed Chrome or Chromium)
 //   node scripts/check-overlap.mjs                         all languages, all tabs, all sizes
 //   node scripts/check-overlap.mjs --lang de,fr --quick    some languages, 4 sizes
+//   node scripts/check-overlap.mjs --extra heat_pump       extra demo flags in the address (here: demo heat pump)
 //   node scripts/check-overlap.mjs --chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"
 //
 // Exit code 1 when something overlaps; the list is printed and screenshots are written to docs/overlap (not committed).
@@ -91,6 +92,24 @@ function findOverlaps() {
     for (const a of A.parts) for (const c of B.parts) { const w = Math.min(a.r, c.r) - Math.max(a.l, c.l), h = Math.min(a.b, c.b) - Math.max(a.t, c.t); if (w > 3 && h > 3) best = Math.max(best, w * h); }
     if (best) out.push(`${A.kind} ${name(A.e)} ↔ ${B.kind} ${name(B.e)}`);
   }
+  // text that runs past the edge of its tile (cut off instead of wrapping), and hints that scroll sideways
+  for (const e of root.querySelectorAll('.tile p, .tile small, .tile span, .tile b')) {
+    const tile = e.closest('.tile'); if (!tile || !visible(e) || getComputedStyle(e).textOverflow === 'ellipsis') continue; // shortened on purpose with …
+    const edge = tile.getBoundingClientRect().right;
+    for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const rg = document.createRange(); rg.selectNodeContents(n); const over = [...rg.getClientRects()].find(c => c.width > 1 && c.right > edge + 1); if (over) { out.push(`text ${name(e)} runs past its tile (${Math.round(over.right - edge)} px)`); break; } }
+    if (e.matches('.note-line') && e.scrollWidth > e.clientWidth + 1) out.push(`text ${name(e)} wider than its box`);
+  }
+  // Settings: buttons inside their tile, and stacked buttons / list rows keep a small gap (shadows must not touch)
+  const set = root.querySelector('#settings');
+  if (set && visible(set)) {
+    const boxes = [...set.querySelectorAll('button, .f1-row')].filter(e => visible(e) && !e.parentElement.closest('button') && e.getBoundingClientRect().width > 2);
+    for (const e of boxes) { const t = e.closest('.tile'); if (t && e.matches('button') && e.getBoundingClientRect().right > t.getBoundingClientRect().right + 1) out.push(`button ${name(e)} runs past its tile`); }
+    for (let i = 0; i < boxes.length; i++) for (let j = 0; j < boxes.length; j++) {
+      const A = boxes[i], B = boxes[j]; if (i === j || A.contains(B) || B.contains(A) || A.closest('.tile') !== B.closest('.tile')) continue;
+      const a = A.getBoundingClientRect(), b = B.getBoundingClientRect(), gap = b.top - a.bottom;
+      if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 8 && gap >= -1 && gap < 4) out.push(`gap ${Math.round(gap)} px: ${name(A)} above ${name(B)}`);
+    }
+  }
   return out;
 }
 
@@ -111,7 +130,7 @@ for (const lang of langs) for (const theme of themes) for (const [w, h] of sizes
   const ctx = await browser.newContext({viewport: {width: w, height: h}});
   const page = await ctx.newPage();
   for (const tab of tabs) {
-    const q = lang === 'long' ? `lang=de&src=/long.js` : `lang=${lang}`;
+    const q = (lang === 'long' ? `lang=de&src=/long.js` : `lang=${lang}`) + (arg('extra') ? `&${arg('extra')}` : '');
     await page.goto(`${base}?${q}&theme=${theme}${tab ? `#${tab}` : ''}`);
     await page.waitForFunction(() => window.auraDemo?.el?.shadowRoot?.querySelector('.tile'), null, {timeout: 15000}).catch(() => {});
     await page.waitForTimeout(900);
