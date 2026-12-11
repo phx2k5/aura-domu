@@ -160,7 +160,7 @@ test('sam gaz i urządzenia z panelu pokazują zakładkę, dzisiejsze zużycie i
   const {c, body, raw, asked} = await energy();
   assert.equal(c.tabAvailable('energy'), true);
   assert.match(body, /Gas today 14\.9 m³/);
-  assert.match(body, /Washer energy today 1\.5 kWh · 1\.2 kW.*Server today 0\.9 kWh.*Kettle .*today 0\.4 kWh/);
+  assert.match(body, /Washer today 1\.5 kWh · 1\.2 kW.*Server today 0\.9 kWh.*Kettle .*today 0\.4 kWh/);
   // licznik łączny (500 kWh) nigdy nie jest pokazany jako „dziś”
   assert.doesNotMatch(body, /500/);
   assert.doesNotMatch(raw, /Kettle <b>/);
@@ -174,7 +174,7 @@ test('brak odczytu to „—”: urządzenie na końcu, a gaz bez zaniżonej sum
   const prefs = {...PREFS, energy_sources:[{type:'gas', stat_energy_from:'sensor.gas'}, {type:'gas', stat_energy_from:'sensor.gas2'}]};
   const {body} = await energy({prefs, change:{'sensor.washer_energy':null}});
   assert.match(body, /Gas today —/);
-  assert.match(body, /Server.*Kettle.*Washer energy today — · 1\.2 kW/);
+  assert.match(body, /Server.*Kettle.*Washer today — · 1\.2 kW/);
 });
 
 test('gaz w kWh i w stopach sześciennych; bez metadanych jednostka z encji; nieznana jednostka = „—”', async () => {

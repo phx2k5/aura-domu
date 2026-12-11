@@ -1949,6 +1949,9 @@ function drawing(key,room=false) {
   return `<svg class="tile-art" viewBox="0 0 148 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${room ? '<path class="architect" d="M8 78h132m-6-57h6m-3-3v6M13 27h7m-3.5-3.5v7"/>' : ''}${accent || ''}<path pathLength="1" class="drawing" d="${design?.[0] || art[key] || art.rooms}"/></svg>`;
 }
 // nazwy encji, które same nic nie mówią (pomiar albo rodzaj czujnika, bez urządzenia)
+// zakładka Energia: końcowe „Energia / Energy / Energie…” w nazwie licznika urządzenia (np. „Pralka Energia”) nic nie mówi; reszta nazwy zostaje
+const ENERGY_SUFFIX = /[\s_·:\-–—]+(energy|energia|energie|energi|énergie|ενέργεια|энергия|พลังงาน)\s*$/iu;
+const energyLabel = text => { const t = String(text ?? '').replace(ENERGY_SUFFIX,'').trim(); return t || String(text ?? ''); };
 const GENERIC_NAME = /^(energy|energia|power|moc|consumption|zuzycie|motion|ruch|occupancy|obecnosc|presence|temperature|temperatura|humidity|wilgotnosc|battery|bateria|illuminance|voltage|napiecie|current|natezenie|signal|sygnal|contact|kontakt|door|drzwi|window|okno|switch|przelacznik|light|swiatlo|status|state|stan|sensor|czujnik)( d+)?$/;
 const fold = value => String(value ?? '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
 const available = row => row && !['unknown','unavailable'].includes(row.state);
@@ -4989,6 +4992,8 @@ class AuraDomu extends HTMLElement {
     // tekst z datą i godziną bez klasy „timestamp” (np. 2026-10-15T14:36:42.891+00:00) jako czytelna data
     if (available(row) && /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(String(row.state)) && Number.isFinite(Date.parse(row.state))) return this.when(Date.parse(row.state));
     if (row.attrs.unit_of_measurement && available(row) && Number.isFinite(Number(row.state))) return /gbp|£|eur|€/i.test(row.attrs.unit_of_measurement) ? money(row) : format(row.state,row.attrs.unit_of_measurement);
+    // liczba bez jednostki (np. COP 4.45): przecinek dziesiętny jak przy wartościach z jednostką, cyfry bez zmian
+    if (available(row) && /^-?\d+\.\d+$/.test(String(row.state).trim())) return String(row.state).trim().replace('.',decSep());
     return stateLabels[row.state] ? stl(row.state) : this.displayText(row.state) || T('Brak stanu');
   }
 
@@ -5197,7 +5202,7 @@ class AuraDomu extends HTMLElement {
       shopping:this.todoHomeCard(),
       calendar:this.tabVisible('calendar') ? this.calendarHomeCard() : '',
     };
-    const items = baseCards.map(({key})=>cards[key] ? {key,label:T(HOME_CARDS[key][1]),html:cards[key],on:homeCardOn(key),canShow:true} : null).filter(Boolean);
+    const items = baseCards.map(({key})=>cards[key] ? {key,label:this.cardLabel(key),html:cards[key],on:homeCardOn(key),canShow:true} : null).filter(Boolean);
     const {visible,hidden} = this.resolveTabGroup('home',items,{includeAdd:true});
     this.homeHidden = hidden;
     this.overviewCount = visible.length;
@@ -5215,6 +5220,8 @@ class AuraDomu extends HTMLElement {
   }
 
   // nazwa z konfiguracji, potem indywidualna nazwa encji i nazwa zastępcza
+  // nazwa urządzenia na zakładce Energia: bez końcowego „Energia”; własna nazwa z Ustawień zostaje bez zmian
+  energyName(row) { const t = this.labelFor(row); return row?.alias ? t : energyLabel(t); }
   labelFor(row) {
     if (!row) return '';
     if (!this.nameMap) {
@@ -5229,7 +5236,7 @@ class AuraDomu extends HTMLElement {
   }
 
   card(group,active,body,artwork,clickable) {
-    const {glyph} = groups[group], label = group === 'football' ? escapeHTML(this.tabLabel('football')) : T(groups[group].label);
+    const {glyph} = groups[group], label = escapeHTML(this.cardLabel(group));
     return `<article class="tile card${active ? ' active' : ''}"${clickable ? ` data-card="${group}"` : ''}><span class="label">${icon(glyph)}${label}</span><button class="arrow" data-group="${group}" aria-label="${T('Pokaż')}: ${label}">${icon('arrow')}</button><div class="card-body">${body}</div>${artwork}</article>`;
   }
 
@@ -6785,10 +6792,10 @@ class AuraDomu extends HTMLElement {
     const knownCosts = new Map();
     for (const d of this.energyPrefs?.device_consumption || []) if (costStat(d.stat_consumption)) {
       const id = costStat(d.stat_cost) || costStat(this.energyCostSensors?.[d.stat_consumption]);
-      if (id) knownCosts.set(d.stat_consumption,{id,name:d.name || d.stat_consumption});
+      if (id) knownCosts.set(d.stat_consumption,{id,name:d.name || (this.row(d.stat_consumption) ? this.energyName(this.row(d.stat_consumption)) : d.stat_consumption)});
     }
     for (const [meter,cost] of Object.entries(cfg.devices)) if (costStat(meter) && costStat(cost)) {
-      knownCosts.set(meter,{id:costStat(cost),name:this.row(meter) ? this.labelFor(this.row(meter)) : meter});
+      knownCosts.set(meter,{id:costStat(cost),name:this.row(meter) ? this.energyName(this.row(meter)) : meter});
     }
     const used = new Set(sources.map(x=>x.id).filter(Boolean));
     if (e.el_cost) used.add(e.el_cost);
@@ -6972,7 +6979,7 @@ class AuraDomu extends HTMLElement {
     list.sort((a,b)=>(b.today ?? -Infinity) === (a.today ?? -Infinity) ? 0 : (b.today ?? -Infinity) - (a.today ?? -Infinity));
     return list.slice(0,40).map(d=>{
       const state = [`${T('dziś')} ${d.today == null ? '—' : format(d.today,'kWh')}`,d.now !== undefined && fmtW(d.now)].filter(Boolean).join(' · ');
-      if (d.row) return this.entityTile(d.row,{name:d.name || undefined,glyph:'bolt',toggle:false,state});
+      if (d.row) return this.entityTile(d.row,{name:d.name || this.energyName(d.row),glyph:'bolt',toggle:false,state});
       return `<article class="entity"><div class="entity-main"><span class="entity-icon">${icon('bolt')}</span><span class="entity-text"><span class="entity-name">${escapeHTML(d.name || d.stat)}</span><span class="entity-state">${escapeHTML(state)}</span></span></div></article>`;
     }).join('');
   }
@@ -7529,7 +7536,7 @@ class AuraDomu extends HTMLElement {
       const today = this.row(d.today), power = this.row(d.power);
       if (!today && !power) return '';
       const row = today || power;
-      return this.entityTile(row,{name:d.name,glyph:'bolt',toggle:false,state:[today && `${T('dziś')} ${this.stateText(today)}`,power && this.stateText(power)].filter(Boolean).join(' · ')});
+      return this.entityTile(row,{name:d.name || this.energyName(row),glyph:'bolt',toggle:false,state:[today && `${T('dziś')} ${this.stateText(today)}`,power && this.stateText(power)].filter(Boolean).join(' · ')});
     }).join('') + this.energyDeviceTiles(today);
     this.renderEnergyCosts(e);
     const now = this.energyNow();
@@ -9931,13 +9938,13 @@ class AuraDomu extends HTMLElement {
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Własne zakładki'))}</p><p class="note-line">${escapeHTML(T('Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div></div></article>`;
     const homeList = this.homeCards(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
     const homeRows = homeList.map(({key,on},i)=>{
-      const [glyph,label] = HOME_CARDS[key], name = escapeHTML(T(label));
+      const [glyph] = HOME_CARDS[key], label = this.cardLabel(key), name = escapeHTML(label);
       const empty = (key === 'lights' && !this.getModel().rows.some(row=>this.isLight(row))) || (key === 'covers' && noCovers) || (key === 'bins' && noBins) || (key === 'shopping' && !this.todoLists().length) || (key === 'calendar' && !this.calIds().length);
-      const note = empty ? T('Brak danych, karta się nie pokaże') : ['bins','calendar'].includes(key) && this.hiddenTabs().includes(key) ? T('Pokaż zakładkę {n}',{n:T(HOME_CARDS[key][1])}) : '';
-      const btn = (act,text,sign,off) => `<button class="round" data-act="${act}" data-val="${key}" aria-label="${escapeHTML(T(text,{n:T(label)}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
+      const note = empty ? T('Brak danych, karta się nie pokaże') : ['bins','calendar'].includes(key) && this.hiddenTabs().includes(key) ? T('Pokaż zakładkę {n}',{n:this.tabLabel(key)}) : '';
+      const btn = (act,text,sign,off) => `<button class="round" data-act="${act}" data-val="${key}" aria-label="${escapeHTML(T(text,{n:label}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
       return `<div class="f1-row${on ? '' : ' done'}">${icon(glyph)}<div><b>${name}</b>${note ? `<small>${escapeHTML(note)}</small>` : ''}</div>
         ${btn('card-up','Przesuń wyżej: {n}','▲',i === 0)}${btn('card-down','Przesuń niżej: {n}','▼',i === homeList.length - 1)}
-        <button class="toggle" data-act="card-toggle" data-val="${key}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj kartę: {n}' : 'Pokaż kartę: {n}',{n:T(label)}))}">${icon('power')}</button></div>`;
+        <button class="toggle" data-act="card-toggle" data-val="${key}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj kartę: {n}' : 'Pokaż kartę: {n}',{n:label}))}">${icon('power')}</button></div>`;
     }).join('');
     const homeTile = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Karty na Domu')}</span><div class="card-body"><p class="note-line">${T('Wybierz karty w części „Teraz” i ich kolejność. Wybór zapamiętuje to urządzenie.')}</p><div class="card-list">${homeRows}</div></div></article>`;
     // Dom i domownicy: wybory z menu zamiast YAML (konto HA, wszystkie urządzenia)
@@ -10767,7 +10774,14 @@ class AuraDomu extends HTMLElement {
     await this.call(`${id}:${cmd}`,'lock',cmd,{entity_id:id},'Zamek nie przyjął polecenia.');
   }
 
-  openGroup(group) { if (group === 'shopping') { this.openTodo(); return; } this.navigate({lights:'rooms',climate:!this.tabVisible('climate') && this.tabVisible('heating') ? 'heating' : 'climate',energy:'energy',security:'security',covers:'covers',bins:'bins',football:'football',calendar:'calendar'}[group] || 'home'); }
+  openGroup(group) { if (group === 'shopping') { this.openTodo(); return; } this.navigate(this.cardTab(group) || 'home'); }
+  // zakładka, którą otwiera karta na ekranie Dom
+  cardTab(group) { return {lights:'rooms',climate:!this.tabVisible('climate') && this.tabVisible('heating') ? 'heating' : 'climate',energy:'energy',security:'security',covers:'covers',bins:'bins',football:'football',calendar:'calendar'}[group] || null; }
+  // nazwa karty na ekranie Dom = nazwa zakładki, którą karta otwiera (także własna nazwa z Ustawień); Światła i Zakupy mają swoją
+  cardLabel(group) {
+    const tab = group === 'lights' ? null : this.cardTab(group);
+    return tab ? this.tabLabel(tab) : T(groups[group]?.label || HOME_CARDS[group]?.[1] || group);
+  }
 
   details(id) {
     if (this.config?.demo) {
