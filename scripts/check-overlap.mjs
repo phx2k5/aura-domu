@@ -23,7 +23,7 @@ try { ({chromium} = await import('playwright-core')); } catch { try { ({chromium
 const chrome = arg('chrome') || ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'].find(p => fs.existsSync(p));
 const langs = (arg('lang') || ['pl', 'en', ...Object.keys(languages()), 'long'].join(',')).split(',');
-const tabs = (arg('tabs') ?? ',pokoje,pokoje/salon,pokoje/kuchnia,pokoje/sypialnia,klimat,ogrzewanie,rolety,multimedia,pogoda,kalendarz,energia,ochrona,osoby,kosze,f1,pilka,ustawienia').split(',');
+const tabs = (arg('tabs') ?? ',pokoje,pokoje/salon,pokoje/kuchnia,pokoje/sypialnia,klimat,ogrzewanie,rolety,multimedia,pogoda,kalendarz,energia,ochrona,osoby,kosze,f1,pilka,wlasna-1,ustawienia').split(',');
 const sizes = (arg('sizes') || (flag('quick') ? '360x780,768x1024,1280x720,1920x1080' : '360x780,390x844,600x960,768x1024,1024x768,1280x720,1280x800,1366x768,1440x900,1920x1080'))
   .split(',').map(s => s.split('x').map(Number));
 const themes = (arg('themes') || 'dark').split(',');
@@ -112,7 +112,7 @@ for (const lang of langs) for (const theme of themes) for (const [w, h] of sizes
   const page = await ctx.newPage();
   for (const tab of tabs) {
     const q = lang === 'long' ? `lang=de&src=/long.js` : `lang=${lang}`;
-    await page.goto(`${base}?${q}&theme=${theme}${tab ? `#${tab}` : ''}`);
+    await page.goto(`${base}?${q}&theme=${theme}${tab.startsWith('wlasna') ? '&own_tab' : ''}${tab ? `#${tab}` : ''}`);
     await page.waitForFunction(() => window.auraDemo?.el?.shadowRoot?.querySelector('.tile'), null, {timeout: 15000}).catch(() => {});
     await page.waitForTimeout(900);
     if (names) { await page.evaluate(longNames); await page.waitForTimeout(700); }
