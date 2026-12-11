@@ -44,7 +44,26 @@ test('komunikaty: długo otwarte okno, koniec zmywania, bez krótko otwartych ok
   assert.match(list[1].text, /Küche/);
   const html = c.noticesHTML(list);
   assert.match(html, /data-kind="open"[\s\S]*data-go="security"/);
+  assert.match(html, /data-kind="open"[\s\S]*data-act="notice-off" data-val="open:[^"]+"/);
   assert.match(html, /data-act="notice-off" data-val="done:sensor\.geschirrspuler_betriebszustand@\d+"/);
+});
+
+test('komunikaty: domyślny próg otwarcia to 5 min i × ukrywa otwarte okno do kolejnej zmiany', () => {
+  const c = card();
+  assert.equal(c.noticeMinutes(), 5);
+  c._hass.states['binary_sensor.badfenster'] = {...c._hass.states['binary_sensor.badfenster'], last_changed:ago(6)};
+  c.invalidate();
+  const list = c.noticeList(rows(c));
+  const open = list.find(n=>n.kind === 'open');
+  assert.match(open.title, /Badfenster/);
+  assert.ok(typeof open.dismiss === 'string' && open.dismiss.startsWith('open:'));
+  assert.match(c.noticesHTML(list), new RegExp(`data-act="notice-off" data-val="${open.dismiss}"`));
+  c.dismissNotice(open.dismiss);
+  assert.equal(c.noticeList(rows(c)).some(n=>n.kind === 'open'), false);
+  // nowe otwarcie (zmiana czasu otwarcia) przywraca komunikat
+  c._hass.states['binary_sensor.badfenster'] = {...c._hass.states['binary_sensor.badfenster'], last_changed:ago(5)};
+  c.invalidate();
+  assert.equal(c.noticeList(rows(c)).some(n=>n.kind === 'open'), true);
 });
 
 test('komunikaty: próg otwarcia z YAML, wyłączanie źródeł w Ustawieniach i w YAML', () => {

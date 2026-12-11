@@ -182,6 +182,21 @@
       "settings-toggle-order.test.mjs",
       "settings-file.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.25 PRs #62 #75 #86, tab customisation, blind artwork, whole-home batteries, mobile Sport and notice fixes": [
+      "pv-forecast.test.mjs",
+      "sport-teams.test.mjs",
+      "press-keeps-button-84.test.mjs",
+      "tab-customise.test.mjs",
+      "battery-chip.test.mjs",
+      "notices.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.26 PRs #53 #58, Security people & sensor batteries cleanup": [
+      "pets.test.mjs",
+      "pollen.test.mjs",
+      "tester-notes.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

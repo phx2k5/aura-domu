@@ -104,11 +104,12 @@ test('HTML w tłumaczeniu jest odrzucany w każdym polu, a cudzysłów nie zamkn
 });
 
 test('znaczniki z angielskiego oryginału są dozwolone tylko w niezmienionej postaci', () => {
-  assert.ok(TAGGED);
-  const en = englishStrings()[TAGGED];
-  assert.deepEqual(errorsOf({strings:{[TAGGED]:en}}), []);
-  assert.equal(errorsOf({strings:{[TAGGED]:en.replace(/<([a-z]+)/,'<$1 onclick=x')}}).length, 1);
-  assert.equal(errorsOf({strings:{[TAGGED]:en.replace(/<[^>]*>/g,'')}}).length, 1);
+  const key = TAGGED || 'Użyj <code>x</code>';
+  const enMap = TAGGED ? englishStrings() : {[key]:'Use <code>x</code>'};
+  const en = enMap[key];
+  assert.deepEqual(cleanLanguage('xx', base({strings:{[key]:en}}), enMap).errors, []);
+  assert.equal(cleanLanguage('xx', base({strings:{[key]:en.replace(/<([a-z]+)/,'<$1 onclick=x')}}), enMap).errors.length, 1);
+  assert.equal(cleanLanguage('xx', base({strings:{[key]:en.replace(/<[^>]*>/g,'')}}), enMap).errors.length, 1);
 });
 
 test('błędne typy, locale, {zmienne} i zastrzeżone klucze są błędem', () => {

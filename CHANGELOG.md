@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.19.26
+
+- PL: **Zwierzęta w zakładce Osoby:** nowa sekcja pod domownikami dla lokalizatorów GPS (Tractive, Weenect) oraz klapek (Sure Petcare) z baterią, ostrzeżeniem poniżej 20% i linkiem do mapy. W Ustawieniach → Dom i domownicy → Zwierzęta wybierzesz encje lub ukryjesz sekcję.
+- EN: **Pets on the People tab:** new section under people for GPS trackers (Tractive, Weenect) and pet flaps (Sure Petcare) with tracker battery, a warning from 20%, and a map link. In Settings → Home and household → Pets you can pick entities or hide the section.
+- PL: **Pyłki w zakładce Pogoda:** nowy blok prognozy pyłków pod jakością powietrza z obsługą integracji Home Assistant (m.in. DWD, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at, IQVIA) oraz opcjonalnym Open-Meteo dla Europy (wyłączone domyślnie w Ustawienia → Dom i domownicy → Pyłki z internetu).
+- EN: **Pollen on the Weather tab:** new pollen forecast block under air quality supporting Home Assistant integrations (DWD, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at, IQVIA) and opt-in Open-Meteo for Europe (off by default in Settings → Home and household → Pollen from the internet).
+- PL: **Porządek w Ochronie:** sekcja Domownicy na dole Ochrony jest domyślnie ukryta, gdy widoczna jest zakładka Osoby (kliknięcie chipa u góry przenosi na Osoby; sekcję nadal można włączyć pod trybikiem w Ochronie), a Baterie czujników pokazują się w Ochronie tylko wtedy, gdy bateria czujnika jest słaba albo bez odczytu.
+- EN: **Cleaner Security tab:** the duplicate People section at the bottom of Security is hidden by default when the People tab is visible (tapping the top chip jumps to People; still toggleable under the Security cog), and Sensor batteries only show in Security when an alarm sensor battery is low or unavailable.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.25
+
+- PL: **Energia — prognoza PV:** nowy kafelek prognozy produkcji z instalacji słonecznej (Forecast.Solar, Solcast, Open-Meteo Solar Forecast).
+- EN: **Energy — solar forecast:** new tile showing expected solar production (Forecast.Solar, Solcast, Open-Meteo Solar Forecast).
+- PL: **Sport:** więcej dyscyplin i drużyn oraz szczegóły meczów i wydarzeń na żywo dla każdej dyscypliny.
+- EN: **Sport:** more sports and teams, plus live match and event details for each sport.
+- PL: **Dostosowywanie zakładek:** na każdej zakładce pod ikoną koła zębatego nad ilustracją można zmieniać rozmiar ilustracji, ukrywać kafelki, dodawać encje z wyszukiwarką i przestawiać kolejność strzałkami bez przeskakiwania strony.
+- EN: **Tab customisation:** under the gear icon above each tab's illustration you can resize the illustration, hide tiles, add entities with search, and reorder tiles with arrows without the page jumping.
+- PL: **Rolety i wygląd:** przyciski na kafelkach rolet reagują pewnie także w trakcie ruchu, odświeżona ilustracja zakładki Rolety i neumorficzne kafelki rolet, a w Domowym komforcie dodane piktogramy pokoi.
+- EN: **Blinds and look:** buttons on blind tiles keep responding reliably while the blind is moving, refreshed Blinds tab artwork and neumorphic blind tiles, and room pictograms added in Home comfort.
+- PL: **Komunikaty i baterie:** ostrzeżenia o otwartych oknach i drzwiach po 5 minutach z wygodnym przyciskiem `×` na telefonie; wykrywanie baterii z całego domu, wybór trybu chipa na Domu, próg `10–25%` bez YAML oraz opcjonalny komunikat „Słabe baterie” na pasku Domu.
+- EN: **Notices and batteries:** open window/door notices after 5 minutes with a `×` dismiss button that works cleanly on phones; whole-home battery list, 3 Home chip modes, `10–25%` low-battery threshold without YAML, and an optional Low batteries notice on Home.
+- PL: **Poprawki:** usunięty błąd na krańcowych położeniach rolety, usunięty surowy klucz `hidden_tabs` z opisu w Ustawieniach oraz poprawiony układ kart Sportu na telefonie.
+- EN: **Fixes:** fixed an error when a blind reaches its end position, removed raw `hidden_tabs` text from Settings, and fixed Sport card text clipping and icon overlap on phones.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
 ## 0.19.24
 
 - PL: **Ustawienia podzielone na sekcje:** zakładka Ustawienia ma teraz sześć przejrzystych sekcji — **Wygląd**, **Dom**, **Energia**, **Ogrzewanie**, **Urządzenia** i **Zaawansowane** (z Pulpitem i Home Assistant na dole). Przyciski skrótów na górze prowadzą prosto do sekcji, a wyszukiwarka ukrywa puste sekcje i znajduje sekcję także po jej nagłówku. Żadne ustawienia ani ich zapis się nie zmieniły.

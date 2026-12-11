@@ -25,7 +25,7 @@ A soft neumorphic look, light and dark theme, drawn scenes instead of photos, an
 ## Features
 
 ### Home
-Clock, greeting and a **home mood orb**: its colour follows room temperatures, its pulse follows power draw, red means an alarm. Below: scenes, *Now* tiles — lights with "turn all off", thermostat, energy with a chart, security — and rooms. Events such as the doorbell, a leak, CO or finished laundry appear on the orb, and reminders show up when the bins go out tomorrow or an F1 weekend is on. A **Notices** bar above *Now* shows only what needs attention: Home Assistant notifications (× dismisses them in HA), windows and doors left open for more than 10 minutes, a finished appliance, and your own sensors or helpers (for example "mail in the box"). It disappears when there is nothing to show; each source can be switched off in **Settings → Notices on Home**.
+Clock, greeting and a **home mood orb**: its colour follows room temperatures, its pulse follows power draw, red means an alarm. Below: scenes, *Now* tiles — lights with "turn all off", thermostat, energy with a chart, security — and rooms. Events such as the doorbell, a leak, CO or finished laundry appear on the orb, and reminders show up when the bins go out tomorrow or an F1 weekend is on. A **Notices** bar above *Now* shows only what needs attention: Home Assistant notifications (× dismisses them in HA), windows and doors left open for more than 5 minutes, a finished appliance, and your own sensors or helpers (for example "mail in the box"). It disappears when there is nothing to show; each source can be switched off in **Settings → Notices on Home**.
 
 | Light | Dark | Phone |
 |---|---|---|
@@ -81,10 +81,12 @@ Data from **[Team Tracker](https://github.com/vasqued2/ha-teamtracker)**, a free
 
 How to start: install Team Tracker and add your team in **Settings → Sport → Add team** in Aura (HA administrator; Aura runs the Team Tracker setup for you), or in Team Tracker itself (a league like Ekstraklasa, Premier League, La Liga, Bundesliga, Serie A, Ligue 1 or Liga Portugal and the team), and the **Football** tab appears by itself. Without Team Tracker you won't see it. In **Settings → Sport** you choose F1, football, both or none, your favourite team, **spoiler-free mode** and badges. An optional match tile can show in "Now" on Home.
 
+**Other sports.** Team Tracker also covers American football (NFL), basketball (NBA), ice hockey (NHL), baseball (MLB), volleyball, tennis, golf, MMA and more. Every sport shows the game, the live score, form and record; live details follow the sport (NFL: down and possession, MLB: outs, balls and strikes, bases). With several teams the tab shows them all at the top, live games first, and the Home tile follows the next game. In **Settings → Sport** each sport can be switched off on a device. Sensors with the same fields as Team Tracker (for example the NFL integration) are found by themselves; other integrations can be mapped in `sport`.
+
 ![Football](docs/screenshots/football.webp)
 
 ### People
-The header shows *At home 2/6* with an *At home: …* chip (only when someone is home) and a dimmed *Away: …* chip; long lists are shortened (*Anna, Ben +4*). One card per person: name, profile picture, zone badge, the **phone battery** (with a charging hint, red when low) and right below it **where the person is**: the HA zone name (Home, Work, School…) with the address underneath, or outside zones the postcode and town with the street underneath. Tapping it opens the person with the map. All data comes from the Home Assistant Companion app. Optional **health readings** per person, such as heart rate, SpO₂ or steps, appear only when you list them. Everything is detected automatically: Aura follows the `device_trackers` of each `person.*`, finds the phone in the device registry and uses its `battery_level`, `battery_state` and `geocoded_location` sensors (without the registry it tries `sensor.<tracker>_battery_level` etc., and falls back to the tracker's `battery_level` attribute). The tab only appears when Home Assistant has people. Hide it with `hidden_tabs: [persons]` or `persons: false`.
+The header shows *At home 2/6* with an *At home: …* chip (only when someone is home) and a dimmed *Away: …* chip; long lists are shortened (*Anna, Ben +4*). One card per person: name, profile picture, zone badge, the **phone battery** (with a charging hint, red when low) and right below it **where the person is**: the HA zone name (Home, Work, School…) with the address underneath, or outside zones the postcode and town with the street underneath. Tapping it opens the person with the map. All data comes from the Home Assistant Companion app. Optional **health readings** per person, such as heart rate, SpO₂ or steps, appear only when you list them. Everything is detected automatically: Aura follows the `device_trackers` of each `person.*`, finds the phone in the device registry and uses its `battery_level`, `battery_state` and `geocoded_location` sensors (without the registry it tries `sensor.<tracker>_battery_level` etc., and falls back to the tracker's `battery_level` attribute). The tab only appears when Home Assistant has people or pets. Hide it with `hidden_tabs: [persons]` or `persons: false`.
 
 **The address is off by default**, because guests can see a wall tablet. Turn it on in Settings → Home and household → *Address on the People tab*, or with `persons_address: true`. A person listed in YAML with its own `location` always shows it.
 
@@ -107,6 +109,17 @@ persons:                       # optional, the default is every person.* (or the
         name: Steps
         unit: steps               # optional, overrides the sensor's unit
   - person.ben                  # short form: everything detected
+```
+
+**Pets** appear below the people, in their own *Pets* section, when Home Assistant has a pet tracker: a GPS collar tracker (Tractive, Weenect) or a pet flap (Sure Petcare). Each pet card shows where the pet is and since when (*Away since 14:20*, *Outside since 14:20* with a flap), the tracker battery (red with a reminder to charge or change it from 20 %) and *Show on map*, which opens the tracker with the map. Without a pet tracker nothing changes. Any other tracker, a `person.*` created for the pet, or a presence sensor can be chosen in Settings → Home and household → *Pets*; there you can also hide the section. A person chosen as a pet does not count as a household member.
+
+```yaml
+pets:                          # optional; default: pet trackers found in HA. pets: false turns it off
+  - entity: device_tracker.minka_tracker
+    name: Minka                # optional, default: name from HA without "Tracker"
+    picture: /local/minka.jpg  # optional
+    battery: false             # optional: a battery sensor, or false to hide the row
+  - binary_sensor.felix        # short form, e.g. a pet flap
 ```
 
 ![People](docs/screenshots/persons.webp)
@@ -133,7 +146,7 @@ Marketplace and HACS add the dashboard resource for you and tell you about new v
 
 ### Manual
 1. Download `aura-domu.js` from the [latest release](../../releases/latest) to `/config/www/aura-domu.js`.
-2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.19.24`, type **JavaScript module**.
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.19.26`, type **JavaScript module**.
 3. Change `?v=` after every update — browsers cache `/local` files for up to 31 days.
 
 ### Add the dashboard
@@ -233,11 +246,14 @@ rooms:
 | `climate` | Extra thermostats on the Climate tab: `[{entity, name}]`. |
 | `heating_page`, `energy_page`, `security_page` | Heating, Energy, Security tabs — see [`examples/tabs.yaml`](examples/tabs.yaml). |
 | `football` | Football tab (Team Tracker, from Marketplace, formerly HACS). `{team: sensor.x, standings: sensor.y, fixtures: sensor.z}`: favourite team, and entities with a league table (`standings` list) and fixtures (`fixtures` list). Without it, Aura finds them by itself. Choose the sport, team, spoilers and badges in **Settings → Sport**. |
+| `sport` | Other sports and integrations. `teams`: extra team sensors. `sources`: a sensor from another integration, with `entity`, `sport` (e.g. `hockey`), `attributes` (Aura field: sensor attribute, e.g. `team_name: home`, `opponent_name: guest`, `team_score: home_goals`, `opponent_score: guest_goals`, `date: start`) and `states` (`PRE`/`IN`/`POST`: the sensor's states, e.g. `IN: running`). `profiles`: add or change a sport without new code, e.g. `handball: {name: Handball, live: [{attribute: suspensions, label: Suspensions, format: pair}]}` (`format`: `text`, `pair` = team_X – opponent_X, `side`, `bases`, `pct`). |
 | `energy_page.devices` | Your own device list for the Energy tab. Without it, the card shows the devices from the Home Assistant Energy dashboard. Use `[]` to hide them. Gas from the Energy dashboard is used unless you set `gas_today_kwh` or `gas_today_m3`. |
 | `energy_page.costs` | Optional `energy_page.costs` object with `price`, `currency`, `grid`, `home`, `cost` and `devices`. Use `costs: false` to disable this section. Grid and home are energy statistic IDs. The cost and device mappings point to cumulative currency statistics, not live prices or power. |
 | `energy_page.invert` | Power sensors that count the other way (for example a battery that shows plus while charging). The same as the ⇅ button in **Settings → Energy sensors**, where you can also pick power sensors with no YAML. |
+| `energy_page.forecast` | Solar forecast tile on the Energy tab: today, rest of today, tomorrow and the day after, next to what the panels made so far (from the HA Energy dashboard). Found by itself for **Forecast.Solar**, **Solcast** and **Open-Meteo Solar Forecast** (several Forecast.Solar planes are added up). Your own sensors: `{today, remaining, tomorrow, day_3, power_now, next_hour}` (kWh or W). `forecast: false` hides the tile; each user can also turn it off in **Settings → Solar forecast**. |
 | `energy_page.ev` | Cars: `[{name, soc, power, range, charging}]`. Teslas and other cars in HA are found by themselves. Add any of `subtitle, charge_limit, time_to_full, energy_added, plugged_in, state, shift_state, speed, location, locked, sentry, openings {label: entity}, inside_temp, outside_temp, climate_on, tyres {fl, fr, rl, rr}, tyre_unit (bar, psi, kpa), tyre_warnings, odometer, software, update, charger_status, image` and the Energy tab shows a full car card with a picture, charging and driving animations. `card: false` keeps only the small tile; `ev: false` hides cars. |
 | `heating_page.boiler_on_power` | With a power sensor as `boiler:` (for example a Shelly 1PM), the boiler counts as heating only above this many watts. Default: 30. `pump_name` gives the `pump:` row your own name. With a `pump:` set, active circuits follow the pump, so an on/off burner does not make them blink. The "Gas today" tile shows only when there is gas (`gas_kwh`, `energy_page.gas_today_kwh` or gas in the HA Energy dashboard). `comfort` / `eco` (default 22/21 and 18/18 °C) are set on all thermostats, so match them to your presets. |
+| `heating_page.heat_pump` | Optional, off by default. Turns on a heat pump tile on the Heating tab (Settings → Heat pump does the same without YAML). Each key is one row, shown only when set: `status`, `power`, `modulation`, `flow_temp`, `return_temp`, `flow_target`, `hot_water` (`water_heater` or a temperature sensor), `energy_today`, `heat_today`, `cop`, `defrost`, `aux_heater`, `fault`. Without `cop`, Aura shows today's COP from `heat_today` / `energy_today`. Without `boiler:`, the heat pump `power` decides heating / standby (above 50 W, or `boiler_on_power`). |
 | `heating_page.system` | `boiler` (default for your own `heating_page`): boiler card, circuits and boiler run time. `rooms`: room thermostats only, for a flat or district heating without a boiler in HA. `auto`: decide like the automatic setup. Set here, it wins over Settings → Home type. |
 | `heating_page.hide_tiles` | Tiles to leave out of the Heating tab: any of `modes` (Heating mode), `runtime` (Boiler runtime today), `plan` (Heating plan). Default: all shown. **Settings → Tiles on the Heating tab** does the same per HA account and wins over this. |
 | `bins` | `{calendar, sensor, types, kinds, schedule, today_until}` — Waste Collection Schedule is detected automatically. `kinds`: own name, colour and icon per waste type (also under **Settings → Waste types**), see [`examples/bins-kinds.yaml`](examples/bins-kinds.yaml). `today_until: "12:00"`: from that time on, today's collection is done and the next one is shown (default: all day; also under **Settings → Today's collection**). `calendar` can be one calendar or a list (e.g. one calendar per bin colour); also under **Settings → Bin calendars**. **No integration?** Use `schedule`: a list of bins with `color`, `type`, `start` (first collection) and `every` (days) or `weeks`, or one-off `dates` — see [`examples/bins.yaml`](examples/bins.yaml). |
@@ -254,11 +270,15 @@ rooms:
 | `confirm_toggles` | Ask before switching (tap again within 5 s): `true` for all lights and switches, or a list of entities, e.g. `[light.hall, switch.heater]`. You can also turn it on for one device in the card: **Customise** → tap the device → **Confirm before switching**. Off by default. |
 | `media_pins` | Media players pinned to Home by default, for example `[media_player.kitchen_radio]` (up to 3). A choice made on the Media tab wins on that device. |
 | `tab_order` | Default order of the tabs, for example `[energy, rooms, climate]`. Tabs you don't list follow in the usual order. Home is always first and Settings last. A choice made in **Settings → Menu tabs** wins on that device. |
-| `notices` | Notices bar on Home. `false` turns it off; `{ha: false, open: false, done: false}` turns off single sources; `open_minutes: 10` sets when an open window or door shows; `updates: true` adds available Home Assistant updates (administrators only, off by default); `done_keep: true` keeps a finished appliance until you dismiss it (otherwise 12 h, also when the sensor shows "finished" only for a few minutes); `entities: [binary_sensor.mailbox, {entity: input_boolean.guests, text: "Guests are here"}]` adds your own; `notices: [sensor.my_notices]` is the short form for own sources only (see [Own notices](#own-notices)). Choices in Settings win. |
+| `notices` | Notices bar on Home. `false` turns it off; `{ha: false, open: false, done: false}` turns off single sources; `open_minutes: 5` sets when an open window or door shows; `updates: true` adds available Home Assistant updates (administrators only, off by default); `done_keep: true` keeps a finished appliance until you dismiss it (otherwise 12 h, also when the sensor shows "finished" only for a few minutes); `entities: [binary_sensor.mailbox, {entity: input_boolean.guests, text: "Guests are here"}]` adds your own; `notices: [sensor.my_notices]` is the short form for own sources only (see [Own notices](#own-notices)). Choices in Settings win. |
 | `event_entities` | Custom orb events: `{sensor.x: {to: "done", title: "…", text: "…"}}`. |
 | `nav` | Menu layout: `top` (default), `side` (icon rail on the left, from 760 px wide) or `bottom` (tab bar for phones with *More*). Each device can override it in **Settings → Menu**. |
 | `nav_bottom` | The four tabs of the bottom bar, e.g. `[home, rooms, heating, energy]`; the rest are under *More*. |
 | `air_quality` | `{entities: [...]}` — outdoor air-quality sensors for the Weather tab; default: detected from GIOŚ, Airly, Nettigo Air Monitor, Sensor.Community, WAQI, AirVisual, OpenWeatherMap…; `false` turns it off. |
+| `kiosk` | `true` = full screen: no Home Assistant header or sidebar while the Aura dashboard is open (off by default). Can be overridden per device in **Settings → Full screen**. `?disable_km` in the address shows the menu. |
+| `screensaver` | Seconds without touch before the screensaver starts (10–86400, off by default). Per device: **Settings → Screensaver**. |
+| `screensaver_style` | `clock` (clock, date and weather, default) or `black` (black screen). |
+| `pollen` | `{entities: [...]}` — pollen for the Weather tab; default: detected from pollen integrations in Home Assistant (DWD Pollenflug, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at…). Without them, Settings → Home and household → Pollen from the internet (or `{web: true}`) fetches pollen from Open-Meteo for the home location (Europe only, sends the rounded location to Open-Meteo, off by default); `false` turns it off. |
 | `idle_animations` | Seconds without touch after which looping animations stop (default `120`; `0` = always animate; `false` = no looping animations). A tap, a doorbell or an alarm wakes them up. Can be overridden per device in **Settings → Animations**. |
 | `persons` | The **People** tab: a list of `{entity, name, battery, battery_state, location, health}` (see [People](#people)); every field except `entity` is optional and detected from the Companion app; `false` turns the tab off. Default: the `people` list or every `person.*`. |
 | `persons_header` | Top of the People tab: `auto` (default: *At home 2/6* with *At home: …* and a dimmed *Away: …* chip, shortened like *Anna, Ben +4*), `summary` (only the count) or `none` (no picture on top). The gear beside the title still wins on each screen. |
@@ -323,7 +343,7 @@ Open the gear beside a tab title to choose **Large**, **Small** or **Hidden**. T
 
 **Your settings survive updates.** Aura settings (saved to your HA account or this screen) and your dashboard YAML stay. An update replaces only `aura-domu.js`, so don't edit that file by hand: put changes in YAML or Settings instead.
 
-With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.19.24`. Keep the existing dashboard YAML and browser settings.
+With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.19.26`. Keep the existing dashboard YAML and browser settings.
 
 ### Room (`rooms[]`)
 | Option | Description |
@@ -341,7 +361,11 @@ With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboa
 | `devices` | `{type, name, status, …}` — `type`: `washer`, `dryer`, `dishwasher`, `coffee`, `oven`, `vacuum`, `printer`, `purifier`, `pet_feeder`, `litter_box` (`vacuum` takes the `vacuum.*` entity and shows Clean / Pause / Dock as the robot supports them); any other entity fields (`remaining`, `progress`, `filter`…) are shown as rows; `switches`, `problems` and buttons (`pause`, `resume`, `stop`, `feed`, `clean`, `power`, `light`). |
 
 ## Full-screen dashboard
-No HA header or sidebar, as in the screenshots: install [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) and add at the top of the dashboard YAML:
+No HA header or sidebar, as in the screenshots. The simplest way: **Settings → Full screen → On** on the tablet (remembered on that device) or `kiosk: true` in the card configuration (for every screen). No add-on needed. The header and sidebar are hidden only on the Aura dashboard; they stay visible in dashboard edit mode and with `?disable_km` in the address. **Show HA menu** in Settings brings the menu back.
+
+For a wall tablet there is also a **screensaver** (Settings → Screensaver or `screensaver: 300`): after the chosen time without touch it shows a large clock with date and weather, or a black screen. A tap closes it without switching anything underneath; the doorbell and alarms close it too. The text moves slightly every minute to avoid screen burn-in.
+
+You can still use the [kiosk-mode](https://github.com/NemesisRE/kiosk-mode) add-on instead — then add at the top of the dashboard YAML:
 ```yaml
 kiosk_mode:
   kiosk: true

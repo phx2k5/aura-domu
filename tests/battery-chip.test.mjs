@@ -64,3 +64,44 @@ test('Ochrona: przycisk „Ekran główny” przy bateriach otwiera to samo okno
   c.renderSecurity();
   assert.match(Object.values(html).join(''), /data-act="battery-list"[^>]*>Ekran główny/);
 });
+
+test('baterie: tryb „Zawsze” pokazuje chip bez słabych, „Pokaż wszystkie” sortuje od najniższej, próg działa bez YAML i komunikat na Domu', () => {
+  const c = cardWith(makeHass({entities:[
+    pct('sensor.trv_battery', 28),
+    pct('sensor.ok_battery', 85),
+    pct('sensor.low_sensor', 14),
+    pct('sensor.magazyn_soc', 5),
+  ]}), {energy_page:{battery_soc:'sensor.magazyn_soc'}});
+  const html = {};
+  c.setHTML = (sel, v) => { html[sel] = v; };
+  c.queue = () => {};
+  const $ = c.$.bind(c); c.$ = sel => sel === '.aura-dialog' ? {} : $(sel);
+
+  // magazyn energii domu nie wpada do baterii urządzeń
+  assert.deepEqual(plain(c.allBatteries(c.getModel().rows).map(r=>r.id)), ['sensor.low_sensor','sensor.trv_battery','sensor.ok_battery']);
+
+  // domyślnie komunikat baterii wyłączony; po włączeniu i regulacji progu (np. 15%) ostrzega na pasku Komunikaty
+  assert.equal(c.noticeOn('battery'), false);
+  c.setPrefs(q=>{ q.ui.notice_battery = true; q.ui.battery_low = 15; });
+  assert.equal(c.batteryLow(), 15);
+  let notes = c.noticeList(c.getModel().rows);
+  assert.equal(notes.filter(n=>n.kind === 'battery').length, 1);
+  assert.match(c.noticesHTML(notes), /data-kind="battery"[\s\S]*data-act="battery-list"[\s\S]*data-act="notice-off"/);
+  c.dismissNotice(notes.find(n=>n.kind === 'battery').key);
+  assert.equal(c.noticeList(c.getModel().rows).some(n=>n.kind === 'battery'), false);
+
+  // tryb stałego chipa „Zawsze (wszystkie)” pokazuje najniższy % nawet bez słabych baterii (po podniesieniu progu na 10%)
+  c.editing = {type:'batteries'};
+  c.editorAction('ed-batlow', '10');
+  c.editorAction('ed-batchip', 'all');
+  assert.equal(c.batteryLow(), 10);
+  c.overview(c.getModel().rows, c.getModel().rooms);
+  assert.deepEqual(plain(c.snapshot.chips.find(([g]) => g === 'battery')), ['battery', 'Baterie · 14%', 'battery-list']);
+
+  // „Pokaż wszystkie” w oknie baterii wyświetla pełną posortowaną listę
+  c.renderEditor();
+  const lowIdx = html['.aura-dialog'].indexOf('sensor.low_sensor');
+  const trvIdx = html['.aura-dialog'].indexOf('sensor.trv_battery');
+  const okIdx = html['.aura-dialog'].indexOf('sensor.ok_battery');
+  assert.ok(lowIdx > 0 && trvIdx > lowIdx && okIdx > trvIdx);
+});

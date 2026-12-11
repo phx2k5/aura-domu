@@ -69,12 +69,21 @@ function security(extra = {}) {
   return {c, html, storage};
 }
 
-test('Ochrona: kamery przed domownikami, sekcje można przesuwać i ukrywać na tym urządzeniu', () => {
+test('Ochrona: kamery przed domownikami, domownicy domyślnie ukryci przy widocznej zakładce Osoby, sekcje można przesuwać i włączać', () => {
   const {c, html} = security();
   c.renderSecurity();
   assert.match(html['#security-cams'], /Kamery/);
-  assert.match(html['#security-rest'], /Domownicy/);
+  // gdy zakładka Osoby jest widoczna, sekcja Domownicy na dole Ochrony jest domyślnie ukryta
+  assert.doesNotMatch(html['#security-rest'], /Domownicy/);
   assert.doesNotMatch(html['#security-body'], /Domownicy/);
+  // kliknięcie chipa W domu przenosi do zakładki Osoby
+  let navigated = '';
+  c.navigate = p => { navigated = p; };
+  c.secJump('people');
+  assert.equal(navigated, 'persons');
+  // ręczne włączenie przywraca sekcję Domownicy w Ochronie (i zapamiętuje wybór)
+  c.editSec('sec-toggle', 'people'); c.renderSecurity();
+  assert.match(html['#security-rest'], /Domownicy/);
   c.editSec('sec-toggle', 'people'); c.renderSecurity();
   assert.doesNotMatch(html['#security-rest'], /Domownicy/);
   c.editSec('sec-down', 'cameras'); c.editSec('sec-down', 'cameras'); c.renderSecurity();
@@ -83,9 +92,14 @@ test('Ochrona: kamery przed domownikami, sekcje można przesuwać i ukrywać na 
   assert.equal(html['#security-cams'], '', 'ukryte kamery: pusto, bez obrazu');
   c.secEdit = true; c.renderSecurity();
   assert.match(html['#security-body'], /data-act="sec-toggle" data-val="people" aria-pressed="false"/);
+  // gdy zakładka Osoby jest ukryta (persons: false), sekcja Domownicy w Ochronie jest domyślnie widoczna
+  const d = security();
+  d.c.config.persons = false;
+  d.c.renderSecurity();
+  assert.match(d.html['#security-rest'], /Domownicy/);
 });
 
-test('Ochrona: baterie domyślnie tylko słabe, „Pokaż wszystkie” rozwija listę', () => {
+test('Ochrona: baterie tylko gdy słabe lub bez odczytu, „Pokaż wszystkie” rozwija listę, bez pustego pudełka gdy naładowane', () => {
   const {c, html} = security();
   c.renderSecurity();
   const all = Object.values(html).join('');
@@ -94,6 +108,10 @@ test('Ochrona: baterie domyślnie tylko słabe, „Pokaż wszystkie” rozwija l
   assert.match(all, /Pokaż wszystkie \(3\)/);
   c.batAll = true; c.renderSecurity();
   assert.match(Object.values(html).join(''), /data-id="sensor\.b3"/);
+  // gdy wszystkie baterie czujników są pełne, sekcja Baterie czujników nie pojawia się w Ochronie
+  const full = security({batteries:['sensor.b2','sensor.b3']});
+  full.c.renderSecurity();
+  assert.doesNotMatch(Object.values(full.html).join(''), /Baterie czujników|Wszystkie baterie są naładowane/);
 });
 
 test('kamery na żywo: strumień z HA tylko po włączeniu, ze stałym adresem', () => {
