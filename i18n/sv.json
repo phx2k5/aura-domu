@@ -1396,7 +1396,9 @@
     "Wybierz czujniki pompy ciepła w Ustawieniach.": "Välj värmepumpens sensorer i Inställningar.",
     "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Bara om du värmer med en värmepump. Fliken Värme får då en ruta med dess data.",
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Välj vilken sensor som visar vad. Rader utan sensor visas inte på fliken Värme.",
-    "Praca pompy ciepła dziś": "Värmepumpens drifttid i dag"
+    "Praca pompy ciepła dziś": "Värmepumpens drifttid i dag",
+    "Wygląd": "Utseende",
+    "Zaawansowane": "Avancerat"
   },
   "countries": {
     "Australia": "Australien",

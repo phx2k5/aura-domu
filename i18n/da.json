@@ -1396,6 +1396,8 @@
     "Wybierz czujniki pompy ciepła w Ustawieniach.": "Vælg varmepumpens sensorer i Indstillinger.",
     "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Kun hvis du opvarmer med en varmepumpe. Fanen Varme får så et felt med dens data.",
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Vælg hvilken sensor der viser hvad. Rækker uden sensor vises ikke på fanen Varme.",
-    "Praca pompy ciepła dziś": "Varmepumpens driftstid i dag"
+    "Praca pompy ciepła dziś": "Varmepumpens driftstid i dag",
+    "Wygląd": "Udseende",
+    "Zaawansowane": "Avanceret"
   }
 }

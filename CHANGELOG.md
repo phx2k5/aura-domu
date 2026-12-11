@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.19.24
+
+- PL: **Ustawienia podzielone na sekcje:** zakładka Ustawienia ma teraz sześć przejrzystych sekcji — **Wygląd**, **Dom**, **Energia**, **Ogrzewanie**, **Urządzenia** i **Zaawansowane** (z Pulpitem i Home Assistant na dole). Przyciski skrótów na górze prowadzą prosto do sekcji, a wyszukiwarka ukrywa puste sekcje i znajduje sekcję także po jej nagłówku. Żadne ustawienia ani ich zapis się nie zmieniły.
+- EN: **Settings organised into sections:** the Settings tab now groups its tiles under six clear headings — **Appearance**, **Home**, **Energy**, **Heating**, **Devices** and **Advanced** (with Dashboard and Home Assistant at the bottom). The shortcut buttons at the top jump straight to each section, and search hides empty sections and also matches section headings. No settings or saved preferences changed.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.23
+
+- PL: **Pasek komunikatów na Domu:** nad „Teraz” pokazuje się pasek tylko z tym, co wymaga uwagi, i znika, gdy nic nie ma. Zbiera komunikaty Home Assistanta (`×` usuwa je także w HA), długo otwarte okna, drzwi i bramy (drzwi i bramy na czerwono jako ważne, okna na pomarańczowo jako ostrzeżenie), zakończone programy AGD, dostępne aktualizacje HA (tylko dla administratorów, domyślnie wyłączone) oraz własne czujniki, pomocniki i listy z szablonów.
+- EN: **Notices bar on Home:** a bar above *Now* shows only what needs attention and disappears when empty. It collects Home Assistant notifications (`×` also dismisses them in HA), windows, doors and gates left open (doors and gates in red as important, windows in orange as warning), finished appliances, available HA updates (administrators only, off by default), and your own sensors, helpers or template lists.
+- PL: **Ustawienia komunikatów:** w Ustawienia → Komunikaty na Domu włączysz lub wyłączysz poszczególne źródła, wybierzesz własne encje (z wyszukiwarką przy długiej liście) i ustawisz ich ważność (Informacja, Ostrzeżenie, Ważne), albo skonfigurujesz je w YAML pod `notices`.
+- EN: **Notice settings:** in Settings → Notices on Home you can turn individual sources on or off, pick your own entities (with search for long lists) and set their importance (Info, Warning, Important), or configure them in YAML under `notices`.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.22
+
+- PL: **Kosze w zakładce Kalendarz:** gdy jest zakładka Kalendarz, kosze pokazują się w niej pod wydarzeniami, a osobna zakładka Kosze znika z menu. Karta Kosze na Domu zostaje. Osobną zakładkę przywrócisz w Ustawienia → Dom i domownicy → Gdzie pokazać kosze.
+- EN: **Bins in the Calendar tab:** when there is a Calendar tab, bins show there below the events and the separate Bins tab leaves the menu. The Bins card on Home stays. Bring the own tab back in Settings → Home and household → Where to show bins.
+- PL: **Rodzaje odpadów:** własna nazwa, kolor i ikona dla każdego rodzaju odpadów (Ustawienia → Rodzaje odpadów) i więcej rozpoznawanych rodzajów.
+- EN: **Waste types:** own name, colour and icon per waste type (Settings → Waste types) and more known types.
+- PL: **Układ:** przyciski i teksty nie zasłaniają innych elementów, także na małych ekranach.
+- EN: **Layout:** buttons and texts no longer cover other content, also on small screens.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
+## 0.19.21
+
+- PL: **Kosze:** po dzisiejszym odbiorze można od razu pokazywać następny. Ustawienia → Dom i domownicy → Dzisiejszy odbiór: cały dzień (jak dotąd), do 9:00, do 12:00 albo do 15:00.
+- EN: **Bins:** after today's collection the next one can be shown right away. Settings → Home and household → Today's collection: all day (as before), until 9:00, 12:00 or 15:00.
+- PL: **Ogrzewanie:** kafelki Tryb ogrzewania, Praca kotła dziś i Plan ogrzewania można osobno ukryć (Ustawienia → Kafelki w zakładce Ogrzewanie).
+- EN: **Heating:** the Heating mode, Boiler runtime today and Heating plan tiles can be hidden one by one (Settings → Tiles on the Heating tab).
+- PL: **Pokoje:** gdy gniazdko ma w nazwie słowo „lampa” lub podobne, Aura zapyta, czy pokazywać je jako światło.
+- EN: **Rooms:** when a smart plug has a lamp word in its name, Aura asks whether to show it as a light.
+- PL: **Rolety:** suwak pozycji w osobnym rzędzie na całą szerokość kafelka.
+- EN: **Blinds:** the position slider has its own full-width row on the tile.
+- PL: **Ustawienia:** pogrubione nagłówki, jeden rozmiar przycisków, a w parach wł./wył. najpierw wybór „na tak”.
+- EN: **Settings:** bold headings, one button size, and the positive choice first in on/off pairs.
+- PL: Dziękuję wszystkim za sugestie i zgłoszenia!
+- EN: Thank you all for your suggestions and reports!
+
 ## 0.19.20
 
 - PL: **Nowy język: portugalski** (Português).

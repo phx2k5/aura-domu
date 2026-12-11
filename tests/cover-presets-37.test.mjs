@@ -42,3 +42,16 @@ test('a position button moves only that blind', async () => {
   assert.ok(call, 'set_cover_position was called');
   assert.deepEqual(call[3], {entity_id:'cover.left', position:25});
 });
+
+test('only blinds get the position buttons setting, not gates or doors', () => {
+  const c = cardWith(makeHass({language:'en', entities:[
+    {id:'cover.left', name:'Left', state:'open', attrs:{current_position:50, supported_features:15, device_class:'shade'}},
+    {id:'cover.drive_gate', name:'Drive gate', state:'closed', attrs:{current_position:0, supported_features:15, device_class:'gate'}}]}), {});
+  const html = {};
+  c.setHTML = (k,v) => { html[k] = v; };
+  const $ = c.$.bind(c); c.$ = sel => sel === '.aura-dialog' ? {} : $(sel);
+  c.editing = {type:'entity', id:'cover.left'}; c.renderEditor();
+  assert.match(html['.aura-dialog'], /data-act="ed-preset"/);
+  c.editing = {type:'entity', id:'cover.drive_gate'}; c.renderEditor();
+  assert.doesNotMatch(html['.aura-dialog'], /data-act="ed-preset"/);
+});
