@@ -42,11 +42,14 @@
     "Czechia": "Česko"
   },
   "strings": {
+    "Wybierz ikonę": "Vybrať ikonu",
+    "Na pewno? Stuknij ponownie, aby usunąć": "Naozaj? Ťuknite znova na zmazanie",
+    "Własny obrazek": "Vlastný obrázok",
+    "Szukaj ikony po angielsku, np. car": "Hľadajte ikony po anglicky, napr. car",
+    "Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Žiadne výsledky. Ľubovoľnú ikonu MDI môžete zadať aj názvom, napr. mdi:flower-tulip.",
     "Kafelki: {n}": "Dlaždice: {n}",
     "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Zadajte cestu k obrázku z priečinka www, napr. /local/ikona.png",
     "Więcej ikon z Home Assistant": "Ďalšie ikony z Home Assistanta",
-    "Szukaj po angielsku, np. pool, dog, garage": "Hľadajte po anglicky, napr. pool, dog, garage",
-    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Ľubovoľnú ikonu MDI môžete zadať aj názvom, napr. mdi:flower-tulip.",
     "Wszystkie ikony": "Všetky ikony",
     "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Vlastný obrázok ako ikona (súbor z priečinka www v Home Assistantovi)",
     "Użyj": "Použiť",

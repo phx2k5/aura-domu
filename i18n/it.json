@@ -42,11 +42,14 @@
     "USA": "Stati Uniti"
   },
   "strings": {
+    "Wybierz ikonę": "Scegli icona",
+    "Na pewno? Stuknij ponownie, aby usunąć": "Sicuro? Tocca di nuovo per eliminare",
+    "Własny obrazek": "Immagine propria",
+    "Szukaj ikony po angielsku, np. car": "Cerca icone in inglese, ad es. car",
+    "Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Nessun risultato. Puoi anche scrivere qualsiasi icona MDI per nome, ad es. mdi:flower-tulip.",
     "Kafelki: {n}": "Riquadri: {n}",
     "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Indica il percorso di un’immagine nella cartella www, ad es. /local/icona.png",
     "Więcej ikon z Home Assistant": "Altre icone da Home Assistant",
-    "Szukaj po angielsku, np. pool, dog, garage": "Cerca in inglese, ad es. pool, dog, garage",
-    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Puoi anche scrivere qualsiasi icona MDI per nome, ad es. mdi:flower-tulip.",
     "Wszystkie ikony": "Tutte le icone",
     "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Immagine propria come icona (file dalla cartella www di Home Assistant)",
     "Użyj": "Usa",

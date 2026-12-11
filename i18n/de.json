@@ -39,11 +39,14 @@
     "Abu Dhabi": "Abu Dhabi"
   },
   "strings": {
+    "Wybierz ikonę": "Symbol auswählen",
+    "Na pewno? Stuknij ponownie, aby usunąć": "Sicher? Zum Löschen nochmal tippen",
+    "Własny obrazek": "Eigenes Bild",
+    "Szukaj ikony po angielsku, np. car": "Symbole auf Englisch suchen, z. B. car",
+    "Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Keine Treffer. Jedes MDI-Symbol kannst du auch per Name eintippen, z. B. mdi:flower-tulip.",
     "Kafelki: {n}": "Kacheln: {n}",
     "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Gib einen Bildpfad aus dem www-Ordner an, z. B. /local/symbol.png",
     "Więcej ikon z Home Assistant": "Mehr Symbole aus Home Assistant",
-    "Szukaj po angielsku, np. pool, dog, garage": "Auf Englisch suchen, z. B. pool, dog, garage",
-    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Jedes MDI-Symbol kannst du auch per Name eintippen, z. B. mdi:flower-tulip.",
     "Wszystkie ikony": "Alle Symbole",
     "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Eigenes Bild als Symbol (Datei aus dem www-Ordner in Home Assistant)",
     "Użyj": "Übernehmen",

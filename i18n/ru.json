@@ -13,11 +13,14 @@
     "СЗ"
   ],
   "strings": {
+    "Wybierz ikonę": "Выбрать значок",
+    "Na pewno? Stuknij ponownie, aby usunąć": "Точно? Нажмите ещё раз, чтобы удалить",
+    "Własny obrazek": "Своя картинка",
+    "Szukaj ikony po angielsku, np. car": "Ищите значки по-английски, напр. car",
+    "Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Ничего не найдено. Любой значок MDI можно ввести и по имени, напр. mdi:flower-tulip.",
     "Kafelki: {n}": "Плитки: {n}",
     "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Укажите путь к картинке из папки www, напр. /local/icon.png",
     "Więcej ikon z Home Assistant": "Больше значков из Home Assistant",
-    "Szukaj po angielsku, np. pool, dog, garage": "Ищите по-английски, напр. pool, dog, garage",
-    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Любой значок MDI можно ввести и по имени, напр. mdi:flower-tulip.",
     "Wszystkie ikony": "Все значки",
     "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Своя картинка как значок (файл из папки www в Home Assistant)",
     "Użyj": "Применить",

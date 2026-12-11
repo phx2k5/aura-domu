@@ -13,11 +13,14 @@
     "ΒΔ"
   ],
   "strings": {
+    "Wybierz ikonę": "Επιλογή εικονιδίου",
+    "Na pewno? Stuknij ponownie, aby usunąć": "Σίγουρα; Πατήστε ξανά για διαγραφή",
+    "Własny obrazek": "Δική σας εικόνα",
+    "Szukaj ikony po angielsku, np. car": "Αναζήτηση εικονιδίων στα αγγλικά, π.χ. car",
+    "Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Κανένα αποτέλεσμα. Μπορείτε επίσης να γράψετε οποιοδήποτε εικονίδιο MDI με το όνομά του, π.χ. mdi:flower-tulip.",
     "Kafelki: {n}": "Πλακίδια: {n}",
     "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Δώστε διαδρομή εικόνας από τον φάκελο www, π.χ. /local/icon.png",
     "Więcej ikon z Home Assistant": "Περισσότερα εικονίδια από το Home Assistant",
-    "Szukaj po angielsku, np. pool, dog, garage": "Αναζήτηση στα αγγλικά, π.χ. pool, dog, garage",
-    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Μπορείτε επίσης να γράψετε οποιοδήποτε εικονίδιο MDI με το όνομά του, π.χ. mdi:flower-tulip.",
     "Wszystkie ikony": "Όλα τα εικονίδια",
     "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Δική σας εικόνα ως εικονίδιο (αρχείο από τον φάκελο www του Home Assistant)",
     "Użyj": "Χρήση",

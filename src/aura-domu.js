@@ -1123,7 +1123,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .mini.cog svg{width:17px;height:17px}
 /* Rozmiar ilustracji jest ustawieniem widoku na tym urządzeniu. */
 .page-hero-head{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.nav-ico ha-icon{--mdc-icon-size:21px;display:block}.nav-ico .own-img,.f1-row>.own-img{width:21px;height:21px;object-fit:contain;border-radius:4px}.f1-row>ha-icon{--mdc-icon-size:18px;color:var(--muted);flex:none}.own-icon ha-icon{--mdc-icon-size:20px;display:flex}.own-icon .own-img,.own-icon-now .own-img{width:20px;height:20px;object-fit:contain}.own-icon-now{display:inline-flex;vertical-align:middle;margin-left:6px;color:var(--accent)}.own-icon-now svg{width:18px;height:18px}.own-icon-now ha-icon{--mdc-icon-size:18px}.own-mdi{max-height:190px;overflow:auto;padding:4px}.own-heroes{flex-wrap:wrap}.aura-dialog .note-line a{color:var(--accent)}.own-hero-pic{object-fit:cover}
+.nav-ico ha-icon{--mdc-icon-size:21px;display:block}.nav-ico .own-img,.f1-row>.own-img{width:21px;height:21px;object-fit:contain;border-radius:4px}.f1-row>ha-icon{--mdc-icon-size:18px;color:var(--muted);flex:none}.own-icon ha-icon{--mdc-icon-size:20px;display:flex}.own-icon .own-img,.own-icon-now .own-img{width:20px;height:20px;object-fit:contain}.own-icon-now{display:inline-flex;vertical-align:middle;margin-left:6px;color:var(--accent)}.own-icon-now svg{width:18px;height:18px}.own-icon-now ha-icon{--mdc-icon-size:18px}.own-mdi{padding:4px 2px}.own-icon-row{display:flex;align-items:center;gap:10px;margin:4px 0 10px}.own-icon-row .own-icon-now{margin:0;width:36px;height:36px;border-radius:12px;justify-content:center;align-items:center;background:var(--convex);border:1px solid var(--edge)}.own-icon-row .own-icon-now svg{width:20px;height:20px}.own-icon-row .own-icon-now ha-icon{--mdc-icon-size:20px}.own-icon-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.own-path{display:flex;gap:8px;align-items:center;margin:6px 0 14px}.own-path .ed-input{flex:1;min-width:0;margin:0}.own-path .mini{flex:none}.own-heroes{margin-bottom:8px}.own-heroes{flex-wrap:wrap}.aura-dialog .note-line a{color:var(--accent)}.own-hero-pic{object-fit:cover}
 .own-icons{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.own-icons .round[aria-pressed=true]{background:var(--concave);border-color:transparent;color:var(--accent);box-shadow:var(--sunken-sm),inset 0 0 0 1px color-mix(in srgb,var(--hot) 32%,transparent)}.own-empty{display:grid;gap:10px;justify-items:start}.own-tab-pref{margin-top:14px}
 .page-hero-head .page-title{min-width:0}
 .page-hero-tools{position:relative;flex:none}
@@ -1257,7 +1257,9 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
-  'Kafelki: {n}':'Tiles: {n}','Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png':'Enter a picture path from the www folder, for example /local/icon.png','Więcej ikon z Home Assistant':'More icons from Home Assistant','Szukaj po angielsku, np. pool, dog, garage':'Search in English, for example pool, dog, garage','Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.':'You can also type any MDI icon by name, for example mdi:flower-tulip.','Wszystkie ikony':'All icons','Własny obrazek jako ikona (plik z folderu www w Home Assistant)':'Own picture as icon (file from the www folder in Home Assistant)','Użyj':'Use','Własny obrazek na górze':'Own picture on top',
+  'Wybierz ikonę':'Choose icon','Na pewno? Stuknij ponownie, aby usunąć':'Sure? Tap again to delete',
+  'Własny obrazek':'Own picture','Szukaj ikony po angielsku, np. car':'Search icons in English, for example car','Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.':'No results. You can also type any MDI icon by name, for example mdi:flower-tulip.',
+  'Kafelki: {n}':'Tiles: {n}','Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png':'Enter a picture path from the www folder, for example /local/icon.png','Więcej ikon z Home Assistant':'More icons from Home Assistant','Wszystkie ikony':'All icons','Własny obrazek jako ikona (plik z folderu www w Home Assistant)':'Own picture as icon (file from the www folder in Home Assistant)','Użyj':'Use','Własny obrazek na górze':'Own picture on top',
   'Własna zakładka':'Custom tab','Własne zakładki':'Custom tabs','Dodaj zakładkę':'Add tab','Nowa zakładka':'New tab','Usuń zakładkę':'Delete tab','Utwórz':'Create',
   'Nazwa i ikona w menu':'Name and icon in the menu','Np. Ogród':'For example Garden','Edytuj: {n}':'Edit: {n}','Nazwa, ikona, usuń':'Name, icon, delete',
   'Zapis: Twoje konto HA, wszystkie urządzenia.':'Saved in your HA account, on all devices.','Przełączniki':'Switches','Sceny i skrypty':'Scenes and scripts',
@@ -4022,7 +4024,8 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'owntab') {
       const keep = () => { ed.name = String(this.$('.own-tab-name')?.value ?? ed.name ?? '').trim().slice(0,24); ed.q = String(this.$('.own-icon-search')?.value ?? ed.q ?? ''); ed.armDel = false; };
       const field = sel => String(this.$(sel)?.value || '').trim();
-      if (act === 'ed-owntab-icon' && ownIconOk(val)) { keep(); ed.icon = val; this.renderEditor(); }
+      if (act === 'ed-owntab-pick') { keep(); ed.pick = !ed.pick; this.renderEditor(); }
+      if (act === 'ed-owntab-icon' && ownIconOk(val)) { keep(); ed.icon = val; ed.pick = false; this.renderEditor(); }
       if (act === 'ed-owntab-img') { const v = field('.own-icon-img'); if (ownIconOk(v) && OWN_ICON_IMG.test(v)) { keep(); ed.icon = v; this.renderEditor(); } else this.toast(T('Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png')); }
       if (act === 'ed-owntab-hero' && ownHeroOk(val)) { keep(); ed.hero = val; this.renderEditor(); }
       if (act === 'ed-owntab-heroimg') { const v = field('.own-hero-img'); if (ownHeroOk(v) && v !== 'none' && !OWN_HEROES.includes(v)) { keep(); ed.hero = v; this.renderEditor(); } else this.toast(T('Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png')); }
@@ -4108,23 +4111,25 @@ class AuraDomu extends HTMLElement {
       const saved = this.ownTabs()[ed.key], isNew = !saved, cur = ed.icon || 'spark', hero = ed.hero || 'rooms', q = ed.q || '';
       const pressed = v => `aria-pressed="${v === cur}"`;
       const auraIcons = DEVICE_ICONS.map(([g,l])=>`<button class="round own-icon" data-act="ed-owntab-icon" data-val="${g}" ${pressed(g)} aria-label="${escapeHTML(T(l))}" title="${escapeHTML(T(l))}">${icon(g)}</button>`).join('');
-      const extra = OWN_ICON_MDI.test(cur) && !OWN_MDI.includes(cur.slice(4)) ? [cur.slice(4)] : [];
-      const mdi = [...extra,...OWN_MDI].map(n=>`<button class="round own-icon" data-act="ed-owntab-icon" data-val="mdi:${n}" data-name="${n}" ${pressed(`mdi:${n}`)} aria-label="${n}" title="${n}">${ownIcon(`mdi:${n}`)}</button>`).join('');
+      // HA icons appear only as search results, so the dialog stays short
+      const mdi = OWN_MDI.map(n=>`<button class="round own-icon" data-act="ed-owntab-icon" data-val="mdi:${n}" data-name="${n}" ${pressed(`mdi:${n}`)} aria-label="${n}" title="${n}" hidden>${ownIcon(`mdi:${n}`)}</button>`).join('');
       const heroes = [['none','Brak'],...OWN_HEROES.map(k=>[k,k === 'settings' ? 'Ustawienia' : k === 'football' ? 'Sport' : tabNames[k]])]
         .map(([k,l])=>`<button class="preset" data-act="ed-owntab-hero" data-val="${k}" aria-pressed="${k === hero}">${escapeHTML(T(l))}</button>`).join('');
       const ownImg = OWN_ICON_IMG.test(cur) ? cur : '', ownHero = ownHeroOk(hero) && hero !== 'none' && !OWN_HEROES.includes(hero) ? hero : '';
+      const iconName = OWN_ICON_MDI.test(cur) ? cur : ownImg ? T('Własny obrazek') : T((DEVICE_ICONS.find(([g])=>g === cur) || [,'Ikona'])[1]);
       this.setHTML('.aura-dialog',`<h2>${escapeHTML(T(isNew ? 'Nowa zakładka' : 'Własna zakładka'))}</h2><p class="ed-sub">${escapeHTML(T('Nazwa i ikona w menu'))}</p>
         <form class="tab-name-form"><input class="ed-input own-tab-name" maxlength="24" value="${escapeHTML(ed.name ?? saved?.name ?? '')}" placeholder="${escapeHTML(T('Np. Ogród'))}" autocomplete="off" aria-label="${escapeHTML(T('Nazwa zakładki'))}"></form>
-        <p class="note-line">${escapeHTML(T('Ikona'))} <span class="own-icon-now">${ownIcon(cur)}</span></p><div class="own-icons" role="group" aria-label="${escapeHTML(T('Ikona'))}">${auraIcons}</div>
-        <p class="note-line">${escapeHTML(T('Więcej ikon z Home Assistant'))}</p>
-        <input class="ed-input own-icon-search" type="search" value="${escapeHTML(q)}" placeholder="${escapeHTML(T('Szukaj po angielsku, np. pool, dog, garage'))}" autocomplete="off" spellcheck="false" aria-label="${escapeHTML(T('Więcej ikon z Home Assistant'))}">
+        <p class="note-line">${escapeHTML(T('Ikona'))}</p>
+        <div class="own-icon-row"><span class="own-icon-now">${ownIcon(cur)}</span><span class="own-icon-name">${escapeHTML(iconName)}</span><button class="mini" data-act="ed-owntab-pick" aria-expanded="${Boolean(ed.pick)}">${escapeHTML(T(ed.pick ? 'Zwiń' : 'Wybierz ikonę'))}</button></div>
+        ${ed.pick ? `<div class="own-icons" role="group" aria-label="${escapeHTML(T('Ikona'))}">${auraIcons}</div>` : ''}
+        <input class="ed-input own-icon-search" type="search" value="${escapeHTML(q)}" placeholder="${escapeHTML(T('Szukaj ikony po angielsku, np. car'))}" autocomplete="off" spellcheck="false" aria-label="${escapeHTML(T('Więcej ikon z Home Assistant'))}">
         <div class="own-icons own-mdi" role="group" aria-label="${escapeHTML(T('Więcej ikon z Home Assistant'))}"><button class="round own-icon own-mdi-typed" data-act="ed-owntab-icon" data-val="" hidden></button>${mdi}</div>
-        <p class="note-line">${escapeHTML(T('Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.'))} <a href="https://pictogrammers.com/library/mdi/" target="_blank" rel="noopener noreferrer">${escapeHTML(T('Wszystkie ikony'))}</a></p>
+        <p class="note-line own-mdi-none" hidden>${escapeHTML(T('Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.'))} <a href="https://pictogrammers.com/library/mdi/" target="_blank" rel="noopener noreferrer">${escapeHTML(T('Wszystkie ikony'))}</a></p>
         <p class="note-line">${escapeHTML(T('Własny obrazek jako ikona (plik z folderu www w Home Assistant)'))}</p>
-        <div class="ui-words"><input class="ed-input own-icon-img" value="${escapeHTML(ownImg)}" placeholder="/local/ikona.png" autocomplete="off" spellcheck="false" aria-label="${escapeHTML(T('Własny obrazek jako ikona (plik z folderu www w Home Assistant)'))}"><button class="mini" data-act="ed-owntab-img">${escapeHTML(T('Użyj'))}</button></div>
+        <div class="own-path"><input class="ed-input own-icon-img" value="${escapeHTML(ownImg)}" placeholder="/local/ikona.png" autocomplete="off" spellcheck="false" aria-label="${escapeHTML(T('Własny obrazek jako ikona (plik z folderu www w Home Assistant)'))}"><button class="mini" data-act="ed-owntab-img">${escapeHTML(T('Użyj'))}</button></div>
         <p class="note-line">${escapeHTML(T('Obrazek na górze'))}</p><div class="modes own-heroes">${heroes}</div>
-        <div class="ui-words"><input class="ed-input own-hero-img" value="${escapeHTML(ownHero)}" placeholder="/local/obrazek.png" autocomplete="off" spellcheck="false" aria-label="${escapeHTML(T('Własny obrazek na górze'))}"><button class="mini" data-act="ed-owntab-heroimg" aria-pressed="${Boolean(ownHero)}">${escapeHTML(T('Użyj'))}</button></div>
-        <p class="note-line">${escapeHTML(T('Zapis: Twoje konto HA, wszystkie urządzenia.'))}</p>${foot(`${isNew ? '' : `<button class="mini${ed.armDel ? ' arm' : ''}" data-act="ed-owntab-del">${escapeHTML(T(ed.armDel ? 'Stuknij ponownie' : 'Usuń zakładkę'))}</button>`}<button class="mini" data-act="ed-owntab-save">${escapeHTML(T(isNew ? 'Utwórz' : 'Zapisz'))}</button>`)}`);
+        <div class="own-path"><input class="ed-input own-hero-img" value="${escapeHTML(ownHero)}" placeholder="/local/obrazek.png" autocomplete="off" spellcheck="false" aria-label="${escapeHTML(T('Własny obrazek na górze'))}"><button class="mini" data-act="ed-owntab-heroimg" aria-pressed="${Boolean(ownHero)}">${escapeHTML(T('Użyj'))}</button></div>
+        <p class="note-line">${escapeHTML(T('Zapis: Twoje konto HA, wszystkie urządzenia.'))}</p>${foot(`${isNew ? '' : `<button class="mini${ed.armDel ? ' arm' : ''}" data-act="ed-owntab-del">${escapeHTML(T(ed.armDel ? 'Na pewno? Stuknij ponownie, aby usunąć' : 'Usuń zakładkę'))}</button>`}<button class="mini" data-act="ed-owntab-save">${escapeHTML(T(isNew ? 'Utwórz' : 'Zapisz'))}</button>`)}`);
       this.filterOwnIcons();
       return;
     }
@@ -4623,8 +4628,12 @@ class AuraDomu extends HTMLElement {
     const box = this.$('.own-icon-search'), grid = this.$('.own-mdi');
     if (!box || !grid) return;
     const q = String(box.value || '').trim().toLowerCase().replace(/^mdi:/,''), typed = grid.querySelector('.own-mdi-typed');
-    grid.querySelectorAll('[data-name]').forEach(b=>{ b.hidden = Boolean(q) && !b.dataset.name.includes(q); });
+    let shown = 0;
+    grid.querySelectorAll('[data-name]').forEach(b=>{ b.hidden = !q || !b.dataset.name.includes(q) || ++shown > 24; });
     const ok = q && OWN_ICON_MDI.test(`mdi:${q}`) && !OWN_MDI.includes(q);
+    grid.hidden = !shown && !ok;
+    const none = this.$('.own-mdi-none');
+    if (none) none.hidden = !q || Boolean(shown);
     if (typed) { typed.hidden = !ok; if (ok && typed.dataset.val !== `mdi:${q}`) { typed.dataset.val = `mdi:${q}`; typed.title = `mdi:${q}`; typed.setAttribute('aria-label',`mdi:${q}`); typed.innerHTML = ownIcon(`mdi:${q}`); } }
   }
   ownTabs() { const o = this.prefs().own; return isObj(o) ? Object.fromEntries(OWN_TABS.filter(k=>isObj(o[k])).map(k=>[k,o[k]])) : {}; }

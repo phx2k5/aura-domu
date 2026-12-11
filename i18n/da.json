@@ -13,11 +13,14 @@
     "NV"
   ],
   "strings": {
+    "Wybierz ikonę": "Vælg ikon",
+    "Na pewno? Stuknij ponownie, aby usunąć": "Sikker? Tryk igen for at slette",
+    "Własny obrazek": "Eget billede",
+    "Szukaj ikony po angielsku, np. car": "Søg ikoner på engelsk, f.eks. car",
+    "Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Ingen resultater. Du kan også skrive et hvilket som helst MDI-ikon med navn, f.eks. mdi:flower-tulip.",
     "Kafelki: {n}": "Fliser: {n}",
     "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Angiv en billedsti fra www-mappen, f.eks. /local/ikon.png",
     "Więcej ikon z Home Assistant": "Flere ikoner fra Home Assistant",
-    "Szukaj po angielsku, np. pool, dog, garage": "Søg på engelsk, f.eks. pool, dog, garage",
-    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Du kan også skrive et hvilket som helst MDI-ikon med navn, f.eks. mdi:flower-tulip.",
     "Wszystkie ikony": "Alle ikoner",
     "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Eget billede som ikon (fil fra www-mappen i Home Assistant)",
     "Użyj": "Brug",

@@ -39,11 +39,14 @@
     "Abu Dhabi": "Abu Dhabi"
   },
   "strings": {
+    "Wybierz ikonę": "Pictogram kiezen",
+    "Na pewno? Stuknij ponownie, aby usunąć": "Zeker? Tik nogmaals om te verwijderen",
+    "Własny obrazek": "Eigen afbeelding",
+    "Szukaj ikony po angielsku, np. car": "Zoek pictogrammen in het Engels, bijv. car",
+    "Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Geen resultaten. Je kunt ook elk MDI-pictogram op naam intypen, bijv. mdi:flower-tulip.",
     "Kafelki: {n}": "Tegels: {n}",
     "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Geef een afbeeldingspad uit de www-map, bijv. /local/icoon.png",
     "Więcej ikon z Home Assistant": "Meer pictogrammen uit Home Assistant",
-    "Szukaj po angielsku, np. pool, dog, garage": "Zoek in het Engels, bijv. pool, dog, garage",
-    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Je kunt ook elk MDI-pictogram op naam intypen, bijv. mdi:flower-tulip.",
     "Wszystkie ikony": "Alle pictogrammen",
     "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Eigen afbeelding als pictogram (bestand uit de www-map in Home Assistant)",
     "Użyj": "Gebruiken",

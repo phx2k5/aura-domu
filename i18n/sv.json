@@ -13,11 +13,14 @@
     "NV"
   ],
   "strings": {
+    "Wybierz ikonę": "Välj ikon",
+    "Na pewno? Stuknij ponownie, aby usunąć": "Säker? Tryck igen för att ta bort",
+    "Własny obrazek": "Egen bild",
+    "Szukaj ikony po angielsku, np. car": "Sök ikoner på engelska, t.ex. car",
+    "Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Inga träffar. Du kan också skriva valfri MDI-ikon med namn, t.ex. mdi:flower-tulip.",
     "Kafelki: {n}": "Brickor: {n}",
     "Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png": "Ange en bildsökväg från www-mappen, t.ex. /local/ikon.png",
     "Więcej ikon z Home Assistant": "Fler ikoner från Home Assistant",
-    "Szukaj po angielsku, np. pool, dog, garage": "Sök på engelska, t.ex. pool, dog, garage",
-    "Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.": "Du kan också skriva valfri MDI-ikon med namn, t.ex. mdi:flower-tulip.",
     "Wszystkie ikony": "Alla ikoner",
     "Własny obrazek jako ikona (plik z folderu www w Home Assistant)": "Egen bild som ikon (fil från www-mappen i Home Assistant)",
     "Użyj": "Använd",

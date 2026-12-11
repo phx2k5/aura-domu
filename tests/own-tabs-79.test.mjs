@@ -164,6 +164,12 @@ test('more icons: any mdi icon by name or an own picture from /local, drawn by H
   c.click({target:{closest:() => ({dataset:{act:'own-tab-new'}, setAttribute() {}})}});
   assert.match(dialog, /data-val="mdi:pool"[^>]*><ha-icon icon="mdi:pool">/, 'HA icons offered');
   assert.match(dialog, /own-icon-search/);
+  assert.doesNotMatch(dialog, /data-act="ed-owntab-icon" data-val="tree"/, 'short dialog: Aura icons only after "Choose icon"');
+  assert.match(dialog, /data-name="pool"[^>]*hidden>/, 'HA icons only shown as search results');
+  c.editorAction('ed-owntab-pick');
+  assert.match(dialog, /data-act="ed-owntab-icon" data-val="tree"/);
+  c.editorAction('ed-owntab-icon', 'tree');
+  assert.doesNotMatch(dialog, /data-val="tree"/, 'choosing an icon closes the list');
   c.editorAction('ed-owntab-icon', 'mdi:flower-tulip');
   assert.equal(c.editing.icon, 'mdi:flower-tulip');
   c.editorAction('ed-owntab-icon', 'mdi:<script>');
