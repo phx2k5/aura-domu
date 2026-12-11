@@ -1455,6 +1455,13 @@
     "Włącz kocioł": "Kessel einschalten",
     "Wyłącz kocioł": "Kessel ausschalten",
     "Przycisk Wł./Wył. na kafelku kotła": "Ein/Aus-Taste auf der Kessel-Kachel",
-    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Schaltet das Kessel-Relais. Zweimal tippen: das erste Tippen macht scharf, das zweite schaltet."
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Schaltet das Kessel-Relais. Zweimal tippen: das erste Tippen macht scharf, das zweite schaltet.",
+    "Sieć – pobór (moc)": "Netz – Bezug (Leistung)",
+    "Sieć – oddawanie (moc)": "Netz – Einspeisung (Leistung)",
+    "Magazyn – rozładowanie (moc)": "Speicher – Entladen (Leistung)",
+    "Magazyn – ładowanie (moc)": "Speicher – Laden (Leistung)",
+    "Osobne czujniki: pobór i oddawanie": "Getrennte Sensoren: Bezug und Einspeisung",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Für Wechselrichter, die Bezug und Einspeisung (oder Laden und Entladen) als zwei positive Sensoren liefern. Aura rechnet die Differenz selbst, ohne Hilfssensoren.",
+    "Uzbrojone {n}/{m}": "Scharf {n}/{m}"
   }
 }

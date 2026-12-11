@@ -1455,6 +1455,13 @@
     "Włącz kocioł": "Ketel aanzetten",
     "Wyłącz kocioł": "Ketel uitzetten",
     "Przycisk Wł./Wył. na kafelku kotła": "Aan/uit-knop op de ketel-tegel",
-    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Schakelt het ketelrelais. Twee keer tikken: de eerste keer maakt klaar, de tweede schakelt."
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Schakelt het ketelrelais. Twee keer tikken: de eerste keer maakt klaar, de tweede schakelt.",
+    "Sieć – pobór (moc)": "Net – afname (vermogen)",
+    "Sieć – oddawanie (moc)": "Net – teruglevering (vermogen)",
+    "Magazyn – rozładowanie (moc)": "Batterij – ontladen (vermogen)",
+    "Magazyn – ładowanie (moc)": "Batterij – laden (vermogen)",
+    "Osobne czujniki: pobór i oddawanie": "Aparte sensoren: afname en teruglevering",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Voor omvormers die afname en teruglevering (of laden en ontladen) als twee positieve sensoren melden. Aura berekent het verschil zelf, zonder hulpsensoren.",
+    "Uzbrojone {n}/{m}": "Ingeschakeld {n}/{m}"
   }
 }

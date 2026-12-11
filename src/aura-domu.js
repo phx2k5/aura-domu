@@ -1604,7 +1604,8 @@ const EN = {
   'Wszystkie ({n}) · próg {p}%':'All ({n}) · threshold {p}%',
   'Pyłki':'Pollen','Bardzo niski':'Very low','Bardzo wysoki':'Very high','Leszczyna':'Hazel','Olsza':'Alder','Brzoza':'Birch','Jesion':'Ash','Oliwka':'Olive','Trawy':'Grass','Żyto':'Rye','Bylica':'Mugwort','Ambrozja':'Ragweed','Zarodniki grzybów':'Mould spores','Drzewa':'Trees','Chwasty':'Weeds',
   'Najwięcej: {list}':'Most: {list}','jutro: {l}':'tomorrow: {l}','Dziś brak pylenia':'No pollen in the air today','Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.':'No pollen data. Open-Meteo provides it only for Europe and during the pollen season.',
-  'Pyłki z internetu':'Pollen from the internet','Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.':'For the Weather tab, when Home Assistant has no pollen integration (e.g. DWD). Aura then sends the approximate home location from Home Assistant to Open-Meteo. Europe only, during the pollen season.'
+  'Pyłki z internetu':'Pollen from the internet','Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.':'For the Weather tab, when Home Assistant has no pollen integration (e.g. DWD). Aura then sends the approximate home location from Home Assistant to Open-Meteo. Europe only, during the pollen season.',
+  'Sieć – pobór (moc)':'Grid – import power','Sieć – oddawanie (moc)':'Grid – export power','Magazyn – rozładowanie (moc)':'Battery – discharge power','Magazyn – ładowanie (moc)':'Battery – charge power','Osobne czujniki: pobór i oddawanie':'Separate sensors: import and export','Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.':'For inverters that report import and export (or charge and discharge) as two positive sensors. Aura works out the difference itself, no helper sensors needed.','Uzbrojone {n}/{m}':'Armed {n}/{m}',
 };
 // języki spoza kodu (i18n/<kod>.json): przy budowaniu w to miejsce trafiają słowniki {nazwa, locale, and, wind, plural,
 // countries, strings}; w src zostaje pusty obiekt. Tekst bez tłumaczenia w danym języku pokazuje się po angielsku.
@@ -1624,6 +1625,15 @@ const labels = {light:'Światła',switch:'Przełączniki',climate:'Termostaty i 
 const glyphFor = {light:'light',switch:'power',climate:'thermo',sensor:'sensor',binary_sensor:'sensor',weather:'weather',fan:'fan',lock:'door',cover:'door',camera:'shield',alarm_control_panel:'shield',automation:'bolt',event:'bell',input_boolean:'power',humidifier:'water',water_heater:'water',update:'arrow',button:'power',sun:'sun',scene:'spark'};
 const stateLabels = {unavailable:'Niedostępne',unknown:'Nieznany stan',on:'Wł.',off:'Wył.',heat:'Grzanie',cool:'Chłodzenie',heat_cool:'Grzanie i chłodzenie',auto:'Auto',idle:'Bezczynne',heating:'Grzeje',cooling:'Chłodzi',dry:'Osuszanie',fan_only:'Nawiew',open:'Otwarte',closed:'Zamknięte',locked:'Zamknięty',unlocked:'Odblokowany',disarmed:'Rozbrojony',armed_home:'Uzbrojony w domu',armed_away:'Uzbrojony poza domem',armed_night:'Tryb nocny',triggered:'Alarm',playing:'Odtwarzanie',paused:'Wstrzymane',home:'W domu',not_home:'Poza domem',cloudy:'Pochmurno',partlycloudy:'Częściowe zachmurzenie',rainy:'Deszcz',pouring:'Ulewa',sunny:'Słonecznie','clear-night':'Pogodna noc',snowy:'Śnieg',fog:'Mgła',windy:'Wietrznie',docked:'W stacji',cleaning:'Sprząta',returning:'Wraca',active:'Aktywne',finished:'Zakończone',standby:'Czuwanie',online:'Online',offline:'Offline',excellent:'Doskonała',good:'Dobra',moderate:'Umiarkowana',fair:'Umiarkowana',poor:'Słaba',very_poor:'Bardzo słaba',finish:'Zakończony',failed:'Błąd',running:'Pracuje',printing:'Drukuje',prepare:'Przygotowanie',pause:'Pauza',ready:'Gotowe',error:'Błąd',opening:'Otwiera się',closing:'Zamyka się',locking:'Zamykanie',unlocking:'Otwieranie',jammed:'Zacięty',recording:'Nagrywa',streaming:'Na żywo'};
 const alarmShort = {disarmed:'Rozbrojony',armed_home:'W domu',armed_away:'Poza domem',armed_night:'Noc',armed_vacation:'Urlop',armed_custom_bypass:'Uzbrojony',arming:'Uzbrajanie',pending:'Oczekuje',triggered:'Alarm!'};
+// kilka central albo sekcji alarmu (np. Jablotron: dom, garaż, obwód): wspólny stan do dużego napisu.
+// Alarm w którejkolwiek wygrywa, potem odliczanie i uzbrajanie; różne stany = „partial” (część uzbrojona).
+const alarmCombined = panels => {
+  const on = panels.filter(row=>available(row));
+  if (!on.length) return null;
+  const states = new Set(on.map(row=>row.state));
+  for (const state of ['triggered','pending','arming']) if (states.has(state)) return state;
+  return states.size === 1 ? on[0].state : 'partial';
+};
 // jakość powietrza na zewnątrz: integracje stacji i czujników (nie oczyszczacze w domu)
 const AQ_PLATFORMS = /^(gios|airly|nam|sensor_community|luftdaten|waqi|airvisual|airvisual_pro|openweathermap|accuweather|syngeos|looko2|google_air_quality|airnow|purpleair|iqair|smogtok)$/;
 const AQ_KEYS = [['aqi','Indeks'],['pm25','PM2.5'],['pm10','PM10'],['pm1','PM1'],['nitrogen_dioxide','NO₂'],['ozone','O₃'],['sulphur_dioxide','SO₂'],['carbon_monoxide','CO']];
@@ -1816,7 +1826,7 @@ const PREF_CLEAN = {
   entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
-  energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','invert'].includes(id) ? (refList(v) ? v : undefined)
+  energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
     : id === 'ev' ? (v === false ? v : Array.isArray(v) && v.length <= 10 && v.every(x=>isObj(x) && ['soc','power','range','charging'].every(k=>x[k] == null || typeof x[k] === 'string' && ENTITY_REF.test(x[k])) && (x.name == null || typeof x.name === 'string' && x.name.length <= 60)) ? v : undefined)
     : prim(v) ? v : undefined,
   // ustawienia z menu zamiast YAML: domownicy, kalendarze, kosze, czujnik na zewnątrz, pokoje na Domu, szybkie akcje
@@ -2584,9 +2594,17 @@ const STAGE_MAX = 379, STAGE_SHORT = 345, STAGE_MINI = 250, STAGE_MIN = 164, FIT
 // do 10 czujników na listę: tyle przyjmuje zapis ustawień na koncie HA (`refList`)
 // własne czujniki kosztu z HA (np. koszt miesiąca z opustem, prognoza rachunku): pokazywane zamiast wyliczenia Aury
 const COST_SENSORS = {cost_today:'Koszt prądu dziś',cost_month:'Koszt prądu w miesiącu',cost_forecast:'Prognoza rachunku'};
+// osobne dodatnie czujniki (np. Growatt): pobór i oddawanie do sieci, ładowanie i rozładowanie magazynu; parę liczymy jak
+// „od/do” z panelu Energia HA (sieć: pobór − oddawanie, magazyn: rozładowanie − ładowanie), bez pomocniczych czujników netto
+const SPLIT_POWER = {grid_import_power:{label:'Sieć – pobór (moc)',glyph:'pylon',max:10,split:true},grid_export_power:{label:'Sieć – oddawanie (moc)',glyph:'pylon',max:10,split:true},
+  battery_discharge_power:{label:'Magazyn – rozładowanie (moc)',glyph:'bolt',max:10,split:true},battery_charge_power:{label:'Magazyn – ładowanie (moc)',glyph:'bolt',max:10,split:true}};
+const SPLIT_POWER_KEYS = Object.keys(SPLIT_POWER);
 const ENERGY_KEYS = {grid_power:{label:'Sieć – moc',glyph:'pylon',max:10},solar_power:{label:'Panele – moc',glyph:'sun',max:10},battery_power:{label:'Magazyn – moc',glyph:'bolt',max:10},
   battery_soc:{label:'Magazyn – naładowanie',glyph:'bolt',max:10,soc:true},home_power:{label:'Pobór domu',glyph:'home',max:10,multi:true},
   usage_energy:{label:'Zużycie na karcie Energia',glyph:'bolt',max:10,multi:true,kwh:true}};
+// osobne czujniki w Ustawieniach zaraz pod swoim zwykłym czujnikiem (sieć, magazyn)
+const ENERGY_ORDER = ['grid_power','grid_import_power','grid_export_power','solar_power','battery_power','battery_discharge_power','battery_charge_power','battery_soc','home_power','usage_energy'];
+Object.assign(ENERGY_KEYS,SPLIT_POWER);
 // Prognoza PV (#38): czujniki z Forecast.Solar, Open-Meteo Solar Forecast i Solcast, po translation_key albo końcówce
 // entity_id. Kilka wpisów Forecast.Solar / Open-Meteo (np. dwie połacie dachu) sumujemy; Solcast liczy wszystkie
 // instalacje w jednym czujniku. `energy_page.forecast` wskazuje własne czujniki (nadpisuje role), `false` wyłącza kafelek.
@@ -4660,9 +4678,11 @@ class AuraDomu extends HTMLElement {
       const e = registry[row.id];
       if (this.isBinBattery(row) && e?.device_id && secDevices.has(e.device_id) && !batDevs.has(e.device_id) && !e.hidden && !e.disabled_by) sec.batteries.push({entity:row.id,name:row.name});
     }
-    const alarm = [...byId.values()].find(row=>row.domain === 'alarm_control_panel' && usable(row));
+    // wszystkie centrale alarmowe (np. sekcje Jablotron); jedna zostaje zwykłą encją jak dotąd
+    const alarms = [...byId.values()].filter(row=>row.domain === 'alarm_control_panel' && usable(row)).map(row=>row.id);
+    const alarm = alarms.length > 1 ? alarms : alarms[0];
     const anySec = sec.windows.length || sec.leaks.length || sec.co.length || sec.motion.length || cams.length || locks.length || alarm;
-    const security = anySec ? Object.fromEntries(Object.entries({...sec,cameras:cams,locks,alarm:alarm?.id}).filter(([,v])=>Array.isArray(v) ? v.length : v)) : null;
+    const security = anySec ? Object.fromEntries(Object.entries({...sec,cameras:cams,locks,alarm}).filter(([,v])=>Array.isArray(v) ? v.length : v)) : null;
     let heating = null;
     if (heat.length) {
       const floor = h => /podlog|floor|ufh/.test(fold(`${h.row.name} ${h.row.id}`));
@@ -4936,13 +4956,20 @@ class AuraDomu extends HTMLElement {
     return {text:`${rateNumber.format(pence ?? value)} ${pence == null ? unit : 'p/kWh'}`, pence};
   }
 
+  // tekst stanu alarmu; przy kilku centralach o różnych stanach: „Uzbrojone 2/3”
+  alarmLabel(state,panels) {
+    if (state === 'partial') { const on = panels.filter(row=>available(row)); return T('Uzbrojone {n}/{m}',{n:on.filter(row=>String(row.state).startsWith('armed')).length,m:on.length}); }
+    return alarmShort[state] ? T(alarmShort[state]) : this.stateText(panels.find(row=>row.state === state) || panels[0]);
+  }
   securityConfig() {
     return this.memo('security',()=>{
       const c = this.config?.security_page || this.config?.security || this.auto?.security_page;
       if (!c) return null;
       const E = this.prefs().entities, out = {...c};
       for (const key of ['windows','motion','leaks','co','batteries','locks','cameras']) if (c[key]) out[key] = this.applyItems(c[key],key,E);
-      if (out.alarm && isObj(E[out.alarm]) && (E[out.alarm].hidden || E[out.alarm].nosec)) delete out.alarm;
+      // `alarm`: jedna encja albo lista (encje lub {entity, name}); ukryte w Aurze odpadają
+      out.alarms = listOf(c.alarm).filter(item=>!(isObj(E[item.entity]) && (E[item.entity].hidden || E[item.entity].nosec)));
+      if (out.alarms.length) out.alarm = out.alarms[0].entity; else delete out.alarm;
       return out;
     });
   }
@@ -4982,7 +5009,7 @@ class AuraDomu extends HTMLElement {
   securityRows(rows) {
     const cfg = this.securityConfig();
     if (!cfg) return rows.filter(row=>!row.vehicle && !row.hidden && !row.appliance && !this.prefs().entities[row.id]?.nosec && (['alarm_control_panel','lock','camera'].includes(row.domain) || securityClasses.has(row.attrs.device_class)));
-    const ids = new Set([cfg.alarm,...['windows','motion','leaks','co'].flatMap(key=>listOf(cfg[key]).map(item=>item.entity))].filter(Boolean));
+    const ids = new Set([...cfg.alarms.map(item=>item.entity),...['windows','motion','leaks','co'].flatMap(key=>listOf(cfg[key]).map(item=>item.entity))].filter(Boolean));
     return [...ids].map(id=>this.row(id)).filter(Boolean);
   }
 
@@ -5114,7 +5141,7 @@ class AuraDomu extends HTMLElement {
     const flowNote = [flow?.solar != null && flow.src.solar.length && `${T('PV')} ${fmtW(flow.solar)}`,flow?.soc != null && `${T('magazyn')} ${format(flow.soc)}%`,car && `${T('auto')} ${format(car.soc)}%${car.charging ? ` · ${T('ładuje')}` : ''}`].filter(Boolean).join(' · ');
     const security = this.securityRows(rows);
     const urgent = [...new Set([...security.filter(row=>(criticalClasses.has(row.attrs.device_class) && row.state === 'on') || row.state === 'triggered'),...this.lifeAlarms(rows)])];
-    const alarm = security.find(row=>row.domain === 'alarm_control_panel' && available(row));
+    const alarmPanels = security.filter(row=>row.domain === 'alarm_control_panel' && available(row)), alarmState = alarmCombined(alarmPanels);
     const configuredOpenings = listOf(this.securityConfig()?.windows).map(item=>this.row(item.entity));
     const openings = configuredOpenings.length ? configuredOpenings : security.filter(row=>row.domain === 'binary_sensor' && openingClasses.has(row.attrs.device_class));
     const open = openings.filter(row=>openingReading(row) === 'open');
@@ -5203,10 +5230,10 @@ class AuraDomu extends HTMLElement {
     const guardName = guard && available(guard) ? this.displayText(this.securityConfig()?.guard_options?.[guard.state]?.name || guard.state) : '';
     const unlocked = entrances.filter(r=>r.domain === 'lock' ? ['unlocked','open','jammed'].includes(r.state) : ['open','opening'].includes(r.state));
     const lockedAll = entranceRows.length > 0 && entranceRows.every(row=>entranceReading(row) === 'closed');
-    const securityValue = urgent.length ? 'Alarm!' : entrancesMissing ? T('Niepełne dane') : guardName || ((!alarm || alarm.state === 'disarmed') && lockedAll ? T('Zaryglowane') : alarm ? (alarmShort[alarm.state] ? T(alarmShort[alarm.state]) : this.stateText(alarm)) : security.length ? T(missing.length ? 'Niepełne dane' : 'Spokój') : '—');
+    const securityValue = urgent.length ? 'Alarm!' : entrancesMissing ? T('Niepełne dane') : guardName || ((!alarmState || alarmState === 'disarmed') && lockedAll ? T('Zaryglowane') : alarmState ? this.alarmLabel(alarmState,alarmPanels) : security.length ? T(missing.length ? 'Niepełne dane' : 'Spokój') : '—');
     const lockNote = !unlocked.length || urgent.length ? '' : [[unlocked.filter(r=>r.domain === 'lock'),'Odryglowane'],[unlocked.filter(r=>r.domain !== 'lock'),'Otwarte']]
       .filter(([list])=>list.length).map(([list,label])=>`<small class="warn">${T(label)}: ${escapeHTML(names(list))}</small>`).join('');
-    const alarmNote = alarm && lockedAll && alarm.state === 'disarmed' && !urgent.length && !guardName ? `<small>${escapeHTML(`${T('Alarm')}: ${T(alarmShort.disarmed).toLowerCase()}`)}</small>` : '';
+    const alarmNote = alarmState === 'disarmed' && lockedAll && !urgent.length && !guardName ? `<small>${escapeHTML(`${T('Alarm')}: ${T(alarmShort.disarmed).toLowerCase()}`)}</small>` : '';
     const securityBody = `<span class="value">${escapeHTML(securityValue)}</span><small>${escapeHTML(securityNote)}</small>${alarmNote}${lockNote}${missingNote}`;
 
     const shadesOpen = cs ? cs.list.filter(r=>r.state !== 'closed').length : 0;
@@ -6648,6 +6675,11 @@ class AuraDomu extends HTMLElement {
         battery: /(?:^|_)(?:battery_(?:active_)?power|(?:moc|power)_(?:battery|baterii|magazynu))$/,
         home: /(?:^|_)(?:(?:total_)?(?:home|house|load)(?:_total)?_(?:active_)?power|(?:moc|power)_(?:home|house|load|domu))$/,
         soc: /(?:^|_)(?:battery(?:_(?:soc|level|state_of_charge))?|state_of_charge|soc)$/,
+        // osobne dodatnie czujniki (np. Growatt „Import power” / „Export power”, „Battery 1 charging W”)
+        grid_import: /(?:^|_)(?:(?:grid_)?import(?:_from_grid)?(?:_active)?_power|import_from_grid|power_from_grid|pac_to_user(?:_total)?)$/,
+        grid_export: /(?:^|_)(?:(?:grid_)?export(?:_to_grid)?(?:_active)?_power|export_to_grid|power_to_grid|pac_to_grid(?:_total)?)$/,
+        battery_discharge: /(?:^|_)battery(?:_\d)?_discharg(?:e|ing)(?:_active)?(?:_power|_w|_kw)?$/,
+        battery_charge: /(?:^|_)battery(?:_\d)?_charg(?:e|ing)(?:_active)?(?:_power|_w|_kw)?$/,
       };
       const normalize = value => fold(value || '').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
       const registry = this._hass?.entities || {}, groups = new Map();
@@ -6673,7 +6705,9 @@ class AuraDomu extends HTMLElement {
           break;
         }
       }
-      const systems = [...groups.values()].filter(g=>(g.grid || g.solar) && [g.grid,g.solar,g.battery,g.home].filter(Boolean).length >= 2);
+      // para pobór/oddawanie liczy się jak jeden czujnik sieci, para ładowanie/rozładowanie jak jeden czujnik magazynu
+      const gridOf = g => g.grid || (g.grid_import && g.grid_export ? 'split' : null), batOf = g => g.battery || (g.battery_charge && g.battery_discharge ? 'split' : null);
+      const systems = [...groups.values()].filter(g=>(gridOf(g) || g.solar) && [gridOf(g),g.solar,batOf(g),g.home].filter(Boolean).length >= 2);
       return systems.length === 1 ? systems[0] : {};
     });
   }
@@ -6690,6 +6724,10 @@ class AuraDomu extends HTMLElement {
       }
       const own = {...(isObj(this.config?.energy_page) ? this.config.energy_page : {}),...this.prefs().energy};
       const ids = v => (Array.isArray(v) ? v : v ? [v] : []).filter(x=>typeof x === 'string');
+      // osobne czujniki: n-ta para zastępuje czujnik n-tego źródła; sam pobór działa jak zwykły czujnik, samo oddawanie odwrotnie
+      const pair = (a,b) => { const x = ids(a), y = ids(b); return Array.from({length:Math.max(x.length,y.length)},(_,i)=>x[i] && y[i] ? {from:x[i],to:y[i]} : x[i] ? {rate:x[i]} : {rate:y[i],inv:true}); };
+      pair(own.grid_import_power,own.grid_export_power).forEach((p,i)=>{ out.grid[i] = {import:[],export:[],...(out.grid[i] || {}),power:p}; });
+      pair(own.battery_discharge_power,own.battery_charge_power).forEach((p,i)=>{ out.battery[i] = {charge:null,discharge:null,capacity:null,soc:null,...(out.battery[i] || {}),power:p}; });
       // n-ty ręczny czujnik zastępuje czujnik n-tego źródła z panelu; pozostałe źródła i ich statystyki zostają
       ids(own.grid_power).forEach((id,i)=>{ out.grid[i] = {import:[],export:[],...(out.grid[i] || {}),power:{rate:id}}; });
       ids(own.solar_power).forEach((id,i)=>{ out.solar[i] = {stat:null,...(out.solar[i] || {}),power:{rate:id}}; });
@@ -6714,12 +6752,15 @@ class AuraDomu extends HTMLElement {
       // Automatic readings fill only unambiguous slots after HA and explicit assignments.
       const auto = this.detectedEnergySensors();
       if (out.grid.length < 2 && !out.grid[0]?.power && auto.grid) out.grid[0] = {import:[],export:[],...out.grid[0],power:{rate:auto.grid}};
+      else if (out.grid.length < 2 && !out.grid[0]?.power && auto.grid_import && auto.grid_export) out.grid[0] = {import:[],export:[],...out.grid[0],power:{from:auto.grid_import,to:auto.grid_export}};
+      const autoBat = auto.battery ? {rate:auto.battery} : auto.battery_discharge && auto.battery_charge ? {from:auto.battery_discharge,to:auto.battery_charge} : null;
       if (out.solar.length < 2 && !out.solar[0]?.power && auto.solar) out.solar[0] = {stat:null,...out.solar[0],power:{rate:auto.solar}};
-      if (out.battery.length < 2 && (auto.battery || auto.soc)) {
+      if (out.battery.length < 2 && (autoBat || auto.soc)) {
         const b = out.battery[0] || {charge:null,discharge:null,capacity:null};
+        const same = p => p.rate ? p.rate === autoBat?.rate : p.from === autoBat?.from && p.to === autoBat?.to;
         // Keep a manually selected battery paired with its own readings.
-        if ((!b.power || b.power.rate === auto.battery) && (!b.soc || b.soc === auto.soc)) {
-          out.battery[0] = {...b,power:b.power || (auto.battery ? {rate:auto.battery} : null),soc:b.soc || auto.soc || null};
+        if ((!b.power || same(b.power)) && (!b.soc || b.soc === auto.soc)) {
+          out.battery[0] = {...b,power:b.power || autoBat,soc:b.soc || auto.soc || null};
         }
       }
       if (!out.home?.power && auto.home) out.home = {...out.home,power:{rate:auto.home}};
@@ -7655,9 +7696,9 @@ class AuraDomu extends HTMLElement {
     const windowGaps = windows.filter(({row})=>incomplete(openingReading(row)));
     const lockGaps = locks.filter(({row})=>incomplete(entranceReading(row)));
     const lowBattery = batteries.filter(({row})=>row && this.batteryWeak(row));
-    const panel = this.row(cfg.alarm), triggered = panel?.state === 'triggered';
+    const alarmReading = listOf(cfg.alarms).map(item=>({item,row:this.row(item.entity)}));
+    const panels = alarmReading.map(({row})=>row).filter(Boolean), panelState = alarmCombined(panels), triggered = panelState === 'triggered';
     const sensors = [...motion,...leaks,...co];
-    const alarmReading = cfg.alarm ? [{item:{entity:cfg.alarm},row:panel}] : [];
     const guardReading = cfg.guard ? [{item:{entity:cfg.guard},row:this.row(cfg.guard)}] : [];
     const cameraReadings = groupOf('cameras');
     const gaps = [...windowGaps,...lockGaps,...sensors.filter(({row})=>incomplete(openingReading(row))),
@@ -7669,7 +7710,7 @@ class AuraDomu extends HTMLElement {
     const bad = triggered || alerts.length > 0;
     const unlocked = locks.filter(({row})=>entranceReading(row) === 'open');
     const names = list => list.map(({item,row})=>item.name ? this.displayText(item.name) : this.labelFor(row)).join(', ');
-    const title = triggered ? `${T('Alarm!')} ${this.labelFor(panel)}${alerts.length ? ` · ${names(alerts)}` : ''}` : bad ? `${T('Uwaga')}: ${names(alerts)}`
+    const title = triggered ? `${T('Alarm!')} ${names(alarmReading.filter(({row})=>row?.state === 'triggered'))}${alerts.length ? ` · ${names(alerts)}` : ''}` : bad ? `${T('Uwaga')}: ${names(alerts)}`
       : open.length ? `${T('Otwarte')}: ${names(open)}` : unlocked.length ? `${T('Odryglowane')}: ${names(unlocked)}` : offline.length ? T('Niepełne dane') : T(monitored ? 'Wszystko w porządku' : 'Brak skonfigurowanych czujników ochrony');
     const warn = !bad && (open.length > 0 || unlocked.length > 0 || offline.length > 0);
     const sub = [unknownCount && T('Nieznane odczyty: {n}',{n:unknownCount}),unavailableCount && T('Niedostępne odczyty: {n}',{n:unavailableCount}),
@@ -7703,14 +7744,16 @@ class AuraDomu extends HTMLElement {
       const lockedAll = locks.length > 0 && locks.every(({row})=>entranceReading(row) === 'closed');
       const big = bad ? T('Alarm!') : open.length ? T('Otwarte') : unlocked.length ? T('Odryglowane')
         : offline.length ? T('Niepełne dane') : !monitored ? title
-        : guardName || (panel && panel.state !== 'disarmed' ? (alarmShort[panel.state] ? T(alarmShort[panel.state]) : this.stateText(panel)) : lockedAll ? T('Zaryglowane') : panel ? T(alarmShort.disarmed) : T('Spokój'));
+        : guardName || (panelState && panelState !== 'disarmed' ? this.alarmLabel(panelState,panels) : lockedAll ? T('Zaryglowane') : panelState ? T(alarmShort.disarmed) : T('Spokój'));
       const camRows = (cfg.cameras || []), rec = camRows.some(c=>[c.ring,c.person,c.motion].some(id=>this.row(id)?.state === 'on'));
       const scene = SCENE_IMG.security ? sceneImg('security') : securityScene({state:bad ? 'bad' : warn ? 'warn' : 'good',windows:windows.map(({row})=>({open:openingReading(row) === 'open',off:incomplete(openingReading(row))})),door:doorState,garage:gateState,home:athome,cams:camRows.length,rec,compact:heroSize === 'small'});
-      const alarmText = panel && available(panel) ? (alarmShort[panel.state] ? T(alarmShort[panel.state]) : this.stateText(panel)) : '';
+      const alarmText = panelState ? this.alarmLabel(panelState,panels) : '';
+      // kilka central: osobny chip z nazwą i stanem każdej (dostępnej) sekcji
+      const panelChips = alarmReading.length > 1 ? alarmReading.filter(({row})=>available(row)).map(({item,row})=>`<span class="state-chip${row.state === 'triggered' ? ' hot' : ''}">${icon('shield')}${escapeHTML(`${item.name ? this.displayText(item.name) : this.labelFor(row)}: ${this.alarmLabel(row.state,[row])}`)}</span>`).join('') : '';
       const jump = (key,g,text,hot) => `<button class="state-chip${hot ? ' hot' : ''}" data-act="sec-jump" data-val="${key}">${icon(g)}${escapeHTML(text)}</button>`;
       const chips = [windows.length && jump('windows','door',open.length ? `${T('Otwarte')}: ${open.length}/${windows.length}` : T(windowGaps.length ? 'Brak odczytu okien' : 'Okna zamknięte'),open.length > 0 || windowGaps.length > 0),
         locks.length && jump('locks','lock',unlocked.length ? `${T('Odryglowane')}: ${unlocked.length}` : T(lockGaps.length ? 'Niepełne dane' : 'Zaryglowane'),unlocked.length > 0 || lockGaps.length > 0),
-        alarmText && alarmText !== big && `<span class="state-chip${triggered ? ' hot' : ''}">${icon('shield')}${escapeHTML(`${T('Alarm')}: ${alarmText}`)}</span>`,
+        panelChips || alarmText && alarmText !== big && `<span class="state-chip${triggered ? ' hot' : ''}">${icon('shield')}${escapeHTML(`${T('Alarm')}: ${alarmText}`)}</span>`,
         people.length && jump('people','person',T('W domu {n}/{m}',{n:athome,m:people.length})),
         camRows.length && jump('cameras','shield',plN(camRows.length,'kamera','kamery','kamer')),
         offline.length && jump('offline','sensor',T('{n} bez odczytu',{n:offline.length}),true)].filter(Boolean).join('');
@@ -10006,19 +10049,22 @@ class AuraDomu extends HTMLElement {
     const E = this.prefs().energy, src = this.energySources() || {grid:[],solar:[],battery:[],home:null};
     const flipped = new Set([...strList(this.config?.energy_page?.invert),...strList(E.invert)]);
     const detected = new Set(Object.values(this.detectedEnergySensors()).filter(Boolean));
-    const fromHA = {grid_power:src.grid.map(g=>g.power?.rate),solar_power:src.solar.map(x=>x.power?.rate),battery_power:src.battery.map(b=>b.power?.rate),battery_soc:src.battery.map(b=>b.soc),home_power:[src.home?.power?.rate],usage_energy:this.usageEnergy({auto:true})?.ids || []};
-    const energyRows = Object.entries(ENERGY_KEYS).map(([key,def])=>{
+    const fromHA = {grid_power:src.grid.map(g=>g.power?.rate),solar_power:src.solar.map(x=>x.power?.rate),battery_power:src.battery.map(b=>b.power?.rate),battery_soc:src.battery.map(b=>b.soc),home_power:[src.home?.power?.rate],usage_energy:this.usageEnergy({auto:true})?.ids || [],
+      grid_import_power:src.grid.map(g=>g.power?.from),grid_export_power:src.grid.map(g=>g.power?.to),battery_discharge_power:src.battery.map(b=>b.power?.from),battery_charge_power:src.battery.map(b=>b.power?.to)};
+    // osobne czujniki (pobór/oddawanie, ładowanie/rozładowanie) tylko, gdy są w użyciu albo po stuknięciu przycisku
+    const splitUsed = SPLIT_POWER_KEYS.some(k=>strList(E[k]).length || fromHA[k].some(Boolean)), splitOpen = splitUsed || Boolean(this.energySplit);
+    const energyRows = ENERGY_ORDER.map(key=>[key,ENERGY_KEYS[key]]).filter(([,def])=>!def.split || splitOpen).map(([key,def])=>{
       const own = strList(E[key]), list = own.length ? own : fromHA[key].filter(Boolean);
       const items = list.map(id=>{
-        const r = this.row(id), name = escapeHTML(r ? this.labelFor(r) : id), val = !available(r) ? T('Brak odczytu') : def.soc ? `${format(r.state)}%` : def.kwh ? this.meterText(r) : fmtW(this.powerOf({rate:id,inv:flipped.has(id)}));
-        return `<span class="energy-pick"><span>${name}<small>${escapeHTML(val)}${own.length || detected.has(id) ? '' : ` · ${escapeHTML(T(def.kwh ? 'automatycznie' : 'z panelu Energia HA'))}`}</small></span>${def.soc || def.kwh ? '' : `<button class="round" data-act="energy-flip" data-id="${escapeHTML(id)}" aria-pressed="${flipped.has(id)}" aria-label="${escapeHTML(T('Odwróć kierunek: {n}',{n:r ? this.labelFor(r) : id}))}">⇅</button>`}${own.length ? `<button class="round" data-act="energy-del" data-key="${key}" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Usuń: {n}',{n:r ? this.labelFor(r) : id}))}">×</button>` : ''}</span>`;
+        const r = this.row(id), name = escapeHTML(r ? this.labelFor(r) : id), val = !available(r) ? T('Brak odczytu') : def.soc ? `${format(r.state)}%` : def.kwh ? this.meterText(r) : fmtW(this.powerOf({rate:id,inv:!def.split && flipped.has(id)}));
+        return `<span class="energy-pick"><span>${name}<small>${escapeHTML(val)}${own.length || detected.has(id) ? '' : ` · ${escapeHTML(T(def.kwh ? 'automatycznie' : 'z panelu Energia HA'))}`}</small></span>${def.soc || def.kwh || def.split ? '' : `<button class="round" data-act="energy-flip" data-id="${escapeHTML(id)}" aria-pressed="${flipped.has(id)}" aria-label="${escapeHTML(T('Odwróć kierunek: {n}',{n:r ? this.labelFor(r) : id}))}">⇅</button>`}${own.length ? `<button class="round" data-act="energy-del" data-key="${key}" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Usuń: {n}',{n:r ? this.labelFor(r) : id}))}">×</button>` : ''}</span>`;
       }).join('');
       const sum = def.kwh ? this.usageEnergy() : null;
       const note = def.kwh ? `<small>${escapeHTML(sum ? `${T('Razem')}: ${[format(sum.kwh,'kWh'),sum.label].filter(Boolean).join(' · ')}${sum.skipped ? ` · ${T('pominięte (inny okres albo podwójne liczenie): {n}',{n:sum.skipped})}` : ''}` : own.length ? T('Brak odczytu') : T('Bez wyboru Aura szuka liczników miesięcznych (np. z taryfami) i je sumuje.'))}</small>` : '';
       return `<div class="energy-key">${icon(def.glyph)}<div><b>${escapeHTML(T(def.label))}</b>${items || `<small>—</small>`}${note}</div>${def.multi || own.length < def.max ? `<button class="mini" data-act="energy-add" data-key="${key}" aria-haspopup="dialog">${def.multi && own.length ? T('Edytuj') : `+ ${T('Dodaj')}`}</button>` : ''}</div>`;
     }).join('');
     const rateOptions = this.rateOptionsHTML();
-    const energyTile = `<article class="tile wide-tile"><span class="label">${icon('bolt')}${T('Czujniki energii')}</span><div class="card-body"><p class="note-line">${T('Wybierz czujniki mocy, gdy panel Energia w HA ich nie ma. Możesz dodać kilka instalacji PV i magazynów. Zapis: Twoje konto HA.')}</p>${energyRows.includes('data-act="energy-flip"') ? `<p class="note-line">${T('Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.')}</p>` : ''}<div class="card-list">${energyRows}</div><p>${T('Cena prądu')}</p>${rateOptions}<p>${T('Wykres cen prądu')}</p><p class="note-line">${T('Ceny na dziś i jutro z Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber i podobnych integracji. Wykres pojawia się na zakładce Energia.')}</p>${this.pickButton('price','price-pick')}</div></article>`;
+    const energyTile = `<article class="tile wide-tile"><span class="label">${icon('bolt')}${T('Czujniki energii')}</span><div class="card-body"><p class="note-line">${T('Wybierz czujniki mocy, gdy panel Energia w HA ich nie ma. Możesz dodać kilka instalacji PV i magazynów. Zapis: Twoje konto HA.')}</p>${energyRows.includes('data-act="energy-flip"') ? `<p class="note-line">${T('Magazyn: plus to rozładowanie. Sieć: plus to pobór. Gdy czujnik liczy odwrotnie, stuknij ⇅.')}</p>` : ''}<div class="card-list">${energyRows}</div>${splitUsed ? '' : `<div class="device-actions"><button class="mini" data-act="energy-split" aria-pressed="${splitOpen}">${icon('pylon')}${T('Osobne czujniki: pobór i oddawanie')}</button></div>`}${splitOpen ? `<p class="note-line">${T('Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.')}</p>` : ''}<p>${T('Cena prądu')}</p>${rateOptions}<p>${T('Wykres cen prądu')}</p><p class="note-line">${T('Ceny na dziś i jutro z Nord Pool, Octopus Energy, Energi Data Service, ENTSO-e, Amber i podobnych integracji. Wykres pojawia się na zakładce Energia.')}</p>${this.pickButton('price','price-pick')}</div></article>`;
     const flat = (this.allRooms || []).map(c=>({id:String(c.id),name:c.name || c.id,cfg:c})).filter(r=>r.id !== '__unassigned');
     const floorKeys = [...new Set(flat.map(r=>String(r.cfg?.floor ?? '')))];
     const roomList = floorKeys.flatMap(f=>flat.filter(r=>String(r.cfg?.floor ?? '') === f));
@@ -10712,6 +10758,7 @@ class AuraDomu extends HTMLElement {
       this.setPrefs(p=>{ if (button.dataset.val === this.haCurrency()) delete p.energy.rate_currency; else p.energy.rate_currency = button.dataset.val; });
     }
     if (act === 'energy-add') this.openPicker('energy',button.dataset.key);
+    if (act === 'energy-split') { this.energySplit = !this.energySplit; this.queue(); }
     if (act === 'energy-del') { const key = button.dataset.key, eid = button.dataset.id; this.setPrefs(p=>{ const rest = strList(p.energy[key]).filter(x=>x !== eid); if (rest.length) p.energy[key] = rest; else delete p.energy[key]; }); }
     if (act === 'pv-forecast') { this.setPrefs(p=>{ if (p.energy.forecast === false) delete p.energy.forecast; else p.energy.forecast = false; }); }
     if (act === 'energy-flip') { const eid = button.dataset.id; this.setPrefs(p=>{ const now = strList(p.energy.invert), on = now.includes(eid); const next = on ? now.filter(x=>x !== eid) : [...now,eid].slice(-10); if (next.length) p.energy.invert = next; else delete p.energy.invert; }); }

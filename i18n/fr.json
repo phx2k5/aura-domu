@@ -1429,6 +1429,13 @@
     "Włącz kocioł": "Allumer la chaudière",
     "Wyłącz kocioł": "Éteindre la chaudière",
     "Przycisk Wł./Wył. na kafelku kotła": "Bouton marche/arrêt sur la tuile chaudière",
-    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Commute le relais de la chaudière. Deux appuis : le premier arme, le second commute."
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Commute le relais de la chaudière. Deux appuis : le premier arme, le second commute.",
+    "Sieć – pobór (moc)": "Réseau – soutirage (puissance)",
+    "Sieć – oddawanie (moc)": "Réseau – injection (puissance)",
+    "Magazyn – rozładowanie (moc)": "Batterie – décharge (puissance)",
+    "Magazyn – ładowanie (moc)": "Batterie – charge (puissance)",
+    "Osobne czujniki: pobór i oddawanie": "Capteurs séparés : soutirage et injection",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Pour les onduleurs qui donnent le soutirage et l’injection (ou la charge et la décharge) en deux capteurs positifs. Aura calcule la différence elle-même, sans capteur d’aide.",
+    "Uzbrojone {n}/{m}": "Armé {n}/{m}"
   }
 }

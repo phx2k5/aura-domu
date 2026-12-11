@@ -1456,7 +1456,14 @@
     "Włącz kocioł": "Pornește centrala",
     "Wyłącz kocioł": "Oprește centrala",
     "Przycisk Wł./Wył. na kafelku kotła": "Buton pornit/oprit pe dala centralei",
-    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Comută releul centralei. Două atingeri: prima pregătește, a doua comută."
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Comută releul centralei. Două atingeri: prima pregătește, a doua comută.",
+    "Sieć – pobór (moc)": "Rețea – consum (putere)",
+    "Sieć – oddawanie (moc)": "Rețea – injecție (putere)",
+    "Magazyn – rozładowanie (moc)": "Baterie – descărcare (putere)",
+    "Magazyn – ładowanie (moc)": "Baterie – încărcare (putere)",
+    "Osobne czujniki: pobór i oddawanie": "Senzori separați: consum și injecție",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Pentru invertoarele care raportează consumul și injecția (sau încărcarea și descărcarea) ca doi senzori pozitivi. Aura calculează singură diferența, fără senzori ajutători.",
+    "Uzbrojone {n}/{m}": "Armat {n}/{m}"
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

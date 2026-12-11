@@ -1458,6 +1458,13 @@
     "Włącz kocioł": "Accendi caldaia",
     "Wyłącz kocioł": "Spegni caldaia",
     "Przycisk Wł./Wył. na kafelku kotła": "Pulsante on/off sul riquadro caldaia",
-    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Commuta il relè della caldaia. Due tocchi: il primo arma, il secondo commuta."
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Commuta il relè della caldaia. Due tocchi: il primo arma, il secondo commuta.",
+    "Sieć – pobór (moc)": "Rete – prelievo (potenza)",
+    "Sieć – oddawanie (moc)": "Rete – immissione (potenza)",
+    "Magazyn – rozładowanie (moc)": "Batteria – scarica (potenza)",
+    "Magazyn – ładowanie (moc)": "Batteria – carica (potenza)",
+    "Osobne czujniki: pobór i oddawanie": "Sensori separati: prelievo e immissione",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Per gli inverter che forniscono prelievo e immissione (o carica e scarica) come due sensori positivi. Aura calcola da sola la differenza, senza sensori di aiuto.",
+    "Uzbrojone {n}/{m}": "Inserito {n}/{m}"
   }
 }

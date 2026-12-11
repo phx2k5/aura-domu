@@ -21,6 +21,11 @@ heating_page:
     - {name: Łazienka, climate: climate.lazienka_glowica, valve: number.lazienka_glowica_valve_position}
 
 energy_page:
+  # Falownik z osobnymi dodatnimi czujnikami (np. Growatt): Aura sama liczy różnicę.
+  # grid_import_power: sensor.growatt_import_power
+  # grid_export_power: sensor.growatt_export_power
+  # battery_charge_power: sensor.growatt_battery_charge_power
+  # battery_discharge_power: sensor.growatt_battery_discharge_power
   # Opcjonalnie. Stałą stawkę można zapisać z poziomu zakładki Energia.
   # costs:
   #   price: 0.25                        # wyłącznie stała stawka za kWh
@@ -61,7 +66,7 @@ security_page:
     Home: {name: W domu, desc: czujniki wejścia czuwają}
     Away: {name: Poza domem, desc: pełna ochrona}
     Disarmed: {name: Wyłączona, desc: ochrona wyłączona}
-  # alarm: alarm_control_panel.dom
+  # alarm: alarm_control_panel.dom   # albo kilka sekcji: [alarm_control_panel.dom, {entity: alarm_control_panel.garaz, name: Garaż}]
   windows: [{entity: binary_sensor.kuchnia_okno, name: Okno · kuchnia}]
   leaks: [{entity: binary_sensor.kuchnia_zalanie, name: Pod zlewem}]
   co: [{entity: binary_sensor.czujnik_czadu, name: Czujnik czadu}]
