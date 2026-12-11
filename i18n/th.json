@@ -1453,6 +1453,10 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "เลือกว่าเซนเซอร์ใดแสดงอะไร แถวที่ไม่มีเซนเซอร์จะไม่ปรากฏในแท็บการทำความร้อน",
     "Praca pompy ciepła dziś": "เวลาทำงานของปั๊มความร้อนวันนี้",
     "grzeje – pompa ciepła pracuje": "กำลังทำความร้อน – ปั๊มความร้อนทำงาน",
-    "zawór {v}otwarty – czeka na pompę ciepła": "วาล์วเปิด {v} – รอปั๊มความร้อน"
+    "zawór {v}otwarty – czeka na pompę ciepła": "วาล์วเปิด {v} – รอปั๊มความร้อน",
+    "Włącz kocioł": "เปิดหม้อต้ม",
+    "Wyłącz kocioł": "ปิดหม้อต้ม",
+    "Przycisk Wł./Wył. na kafelku kotła": "ปุ่มเปิด/ปิดบนไทล์หม้อต้ม",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "สลับรีเลย์หม้อต้ม แตะสองครั้ง: ครั้งแรกเตรียม ครั้งที่สองสลับ"
   }
 }

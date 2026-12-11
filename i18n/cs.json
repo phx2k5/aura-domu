@@ -1453,6 +1453,10 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Vyberte, který senzor co ukazuje. Řádky bez senzoru se na kartě Vytápění nezobrazí.",
     "Praca pompy ciepła dziś": "Provoz tepelného čerpadla dnes",
     "grzeje – pompa ciepła pracuje": "topení běží – tepelné čerpadlo je v provozu",
-    "zawór {v}otwarty – czeka na pompę ciepła": "ventil {v}otevřený – čeká na tepelné čerpadlo"
+    "zawór {v}otwarty – czeka na pompę ciepła": "ventil {v}otevřený – čeká na tepelné čerpadlo",
+    "Włącz kocioł": "Zapnout kotel",
+    "Wyłącz kocioł": "Vypnout kotel",
+    "Przycisk Wł./Wył. na kafelku kotła": "Tlačítko zap./vyp. na dlaždici kotle",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Spíná relé kotle. Dvě klepnutí: první připraví, druhé přepne."
   }
 }

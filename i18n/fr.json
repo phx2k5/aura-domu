@@ -1425,6 +1425,10 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Choisissez quel capteur affiche quoi. Les lignes sans capteur n’apparaissent pas dans l’onglet Chauffage.",
     "Praca pompy ciepła dziś": "Fonctionnement de la pompe à chaleur aujourd’hui",
     "grzeje – pompa ciepła pracuje": "chauffe – pompe à chaleur en marche",
-    "zawór {v}otwarty – czeka na pompę ciepła": "vanne ouverte {v}– en attente de la pompe à chaleur"
+    "zawór {v}otwarty – czeka na pompę ciepła": "vanne ouverte {v}– en attente de la pompe à chaleur",
+    "Włącz kocioł": "Allumer la chaudière",
+    "Wyłącz kocioł": "Éteindre la chaudière",
+    "Przycisk Wł./Wył. na kafelku kotła": "Bouton marche/arrêt sur la tuile chaudière",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Commute le relais de la chaudière. Deux appuis : le premier arme, le second commute."
   }
 }

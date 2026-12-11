@@ -1425,6 +1425,10 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Επιλέξτε ποιος αισθητήρας δείχνει τι. Γραμμές χωρίς αισθητήρα δεν εμφανίζονται στην καρτέλα Θέρμανση.",
     "Praca pompy ciepła dziś": "Λειτουργία αντλίας θερμότητας σήμερα",
     "grzeje – pompa ciepła pracuje": "θερμαίνει – αντλία θερμότητας σε λειτουργία",
-    "zawór {v}otwarty – czeka na pompę ciepła": "βαλβίδα {v}ανοιχτή – αναμονή αντλίας θερμότητας"
+    "zawór {v}otwarty – czeka na pompę ciepła": "βαλβίδα {v}ανοιχτή – αναμονή αντλίας θερμότητας",
+    "Włącz kocioł": "Ενεργοποίηση λέβητα",
+    "Wyłącz kocioł": "Απενεργοποίηση λέβητα",
+    "Przycisk Wł./Wył. na kafelku kotła": "Κουμπί On/Off στο πλακίδιο λέβητα",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Αλλάζει το ρελέ του λέβητα. Δύο πατήματα: το πρώτο οπλίζει, το δεύτερο αλλάζει."
   }
 }
