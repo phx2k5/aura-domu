@@ -1439,7 +1439,11 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Välj vilken sensor som visar vad. Rader utan sensor visas inte på fliken Värme.",
     "Praca pompy ciepła dziś": "Värmepumpens drifttid i dag",
     "grzeje – pompa ciepła pracuje": "värmer – värmepumpen är igång",
-    "zawór {v}otwarty – czeka na pompę ciepła": "ventil {v}öppen – väntar på värmepumpen"
+    "zawór {v}otwarty – czeka na pompę ciepła": "ventil {v}öppen – väntar på värmepumpen",
+    "Włącz kocioł": "Slå på pannan",
+    "Wyłącz kocioł": "Stäng av pannan",
+    "Przycisk Wł./Wył. na kafelku kotła": "På/av-knapp på pannans ruta",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Växlar pannans relä. Två tryck: det första förbereder, det andra växlar."
   },
   "countries": {
     "Australia": "Australien",

@@ -1468,6 +1468,10 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Scegli quale sensore mostra cosa. Le righe senza sensore non compaiono nella scheda Riscaldamento.",
     "Praca pompy ciepła dziś": "Funzionamento pompa di calore oggi",
     "grzeje – pompa ciepła pracuje": "riscalda – pompa di calore accesa",
-    "zawór {v}otwarty – czeka na pompę ciepła": "valvola {v}aperta – in attesa della pompa di calore"
+    "zawór {v}otwarty – czeka na pompę ciepła": "valvola {v}aperta – in attesa della pompa di calore",
+    "Włącz kocioł": "Accendi caldaia",
+    "Wyłącz kocioł": "Spegni caldaia",
+    "Przycisk Wł./Wył. na kafelku kotła": "Pulsante on/off sul riquadro caldaia",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Commuta il relè della caldaia. Due tocchi: il primo arma, il secondo commuta."
   }
 }

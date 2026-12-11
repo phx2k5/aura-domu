@@ -1413,6 +1413,10 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Выберите, какой датчик что показывает. Строки без датчика не появляются на вкладке Отопление.",
     "Praca pompy ciepła dziś": "Работа теплового насоса сегодня",
     "grzeje – pompa ciepła pracuje": "нагрев — тепловой насос работает",
-    "zawór {v}otwarty – czeka na pompę ciepła": "клапан {v}открыт — ожидание теплового насоса"
+    "zawór {v}otwarty – czeka na pompę ciepła": "клапан {v}открыт — ожидание теплового насоса",
+    "Włącz kocioł": "Включить котёл",
+    "Wyłącz kocioł": "Выключить котёл",
+    "Przycisk Wł./Wył. na kafelku kotła": "Кнопка вкл./выкл. на плитке котла",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Переключает реле котла. Два нажатия: первое готовит, второе переключает."
   }
 }

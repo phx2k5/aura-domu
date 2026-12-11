@@ -1465,6 +1465,10 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Kies welke sensor wat toont. Regels zonder sensor verschijnen niet op het tabblad Verwarming.",
     "Praca pompy ciepła dziś": "Looptijd warmtepomp vandaag",
     "grzeje – pompa ciepła pracuje": "verwarmt – warmtepomp aan",
-    "zawór {v}otwarty – czeka na pompę ciepła": "klep {v}open – wacht op de warmtepomp"
+    "zawór {v}otwarty – czeka na pompę ciepła": "klep {v}open – wacht op de warmtepomp",
+    "Włącz kocioł": "Ketel aanzetten",
+    "Wyłącz kocioł": "Ketel uitzetten",
+    "Przycisk Wł./Wył. na kafelku kotła": "Aan/uit-knop op de ketel-tegel",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Schakelt het ketelrelais. Twee keer tikken: de eerste keer maakt klaar, de tweede schakelt."
   }
 }

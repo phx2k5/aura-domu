@@ -1413,6 +1413,10 @@
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Escolha que sensor mostra o quê. Linhas sem sensor não aparecem no separador Aquecimento.",
     "Praca pompy ciepła dziś": "Funcionamento da bomba de calor hoje",
     "grzeje – pompa ciepła pracuje": "a aquecer – bomba de calor ligada",
-    "zawór {v}otwarty – czeka na pompę ciepła": "válvula {v}aberta – a aguardar a bomba de calor"
+    "zawór {v}otwarty – czeka na pompę ciepła": "válvula {v}aberta – a aguardar a bomba de calor",
+    "Włącz kocioł": "Ligar caldeira",
+    "Wyłącz kocioł": "Desligar caldeira",
+    "Przycisk Wł./Wył. na kafelku kotła": "Botão ligar/desligar no mosaico da caldeira",
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Comuta o relé da caldeira. Dois toques: o primeiro arma, o segundo comuta."
   }
 }
