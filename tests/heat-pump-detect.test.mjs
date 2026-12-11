@@ -160,3 +160,44 @@ test('Polish names: "ciepła" in "pompa ciepła" does not make electricity look 
   assert.equal(e('flow_target'), 'sensor.pc_zasilanie_zadane');
   assert.equal(e('return_temp'), 'sensor.pc_powrot');
 });
+
+// Second tester round (Buderus MX300): the integration exposes several candidates per row.
+// Tie-breakers pick only a clear winner: modulation without the backup heater, COP "today",
+// backup heater by its status sensor, status of the compressor before circuit / hot water states.
+const crowded = [
+  ...german.filter(r => r.id !== 'sensor.mx300_warmepumpe_cop'),
+  s('sensor.mx300_warmepumpe_modulation_zuheizer', 0, '%', null, 'Wärmepumpe Modulation Zuheizer'),
+  ...['heute','gestern','aktueller_monat','aktuelles_jahr','seit_inbetriebnahme','vormonat','vorjahr'].map(p =>
+    s(`sensor.mx300_warmepumpe_gesamt_arbeitszahl_${p}_berechnet`, 3.2, null, null, `Wärmepumpe Gesamt-Arbeitszahl ${p.replace(/_/g, ' ')} (berechnet)`)),
+  s('sensor.mx300_warmepumpe_leistung_zuheizer', 0, 'W', 'power', 'Wärmepumpe Leistung Zuheizer'),
+  {id:'select.mx300_warmepumpe_zuheizer', name:'Wärmepumpe Zuheizer', state:'auto', device:'hp', attrs:{options:['auto','off']}},
+  ...['heute','monat','gesamt'].map(p => s(`sensor.mx300_warmepumpe_stromverbrauch_elektrischer_zuheizer_${p}`, 0, 'kWh', 'energy', `Wärmepumpe Stromverbrauch elektrischer Zuheizer ${p}`)),
+  s('sensor.mx300_heizkreis_1_betriebsstatus', 'Heizen', null, null, 'Heizkreis 1 Betriebsstatus'),
+  s('sensor.mx300_warmwasser_betriebsstatus', 'Aus', null, null, 'Warmwasser Betriebsstatus'),
+];
+
+test('several candidates on one device: tie-breakers find the clear winner', () => {
+  const c = card(crowded), e = r => c.heatPumpEntity(r);
+  assert.equal(e('modulation'), 'sensor.mx300_warmepumpe_aktuelle_modulation');
+  assert.equal(e('cop'), 'sensor.mx300_warmepumpe_gesamt_arbeitszahl_heute_berechnet');
+  assert.equal(e('aux_heater'), 'sensor.mx300_warmepumpe_status_elektrischer_zuheizer');
+  assert.equal(e('status'), 'sensor.mx300_warmepumpe_status_kompressor');
+  assert.equal(e('power'), 'sensor.mx300_warmepumpe_aktuelle_leistung');
+  assert.equal(e('energy_today'), 'sensor.mx300_warmepumpe_strom_heute');
+});
+
+test('tie-breakers in English, and no winner stays empty', () => {
+  const en = [
+    ...english,
+    s('sensor.heat_pump_cop_today', 3.4, null, null, 'Heat pump COP today'),
+    s('sensor.heat_pump_cop_month', 3.1, null, null, 'Heat pump COP month'),
+    s('sensor.heat_pump_backup_heater_modulation', 0, '%', null, 'Heat pump Backup heater modulation'),
+    s('sensor.circuit_1_state', 'heating', null, 'enum', 'Heating circuit 1 State', {device:'hp'}),
+  ];
+  const c = card(en), e = r => c.heatPumpEntity(r);
+  assert.equal(e('cop'), 'sensor.heat_pump_cop_today');
+  assert.equal(e('modulation'), 'sensor.heat_pump_compressor_speed');
+  assert.equal(e('status'), 'sensor.heat_pump_operating_mode');
+  const two = card([...english, s('sensor.heat_pump_cop_a', 3, null, null, 'Heat pump COP a'), s('sensor.heat_pump_cop_b', 3, null, null, 'Heat pump COP b')]);
+  assert.equal(two.heatPumpEntity('cop'), null);
+});

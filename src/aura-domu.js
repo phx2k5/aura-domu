@@ -2107,7 +2107,7 @@ const HP_COP = /(^|[^a-z])(cop|scop|jaz|spf)([^a-z]|$)|leistungszahl|arbeitszahl
 // słowo roli + rzeczy, których rola nie może mieć w nazwie
 const HP_ROLE_WORDS = {
   status:[HP_STATUS,[HP_AUX_HEAT,HP_DEFROST,HP_FAULT,HP_HOT_WATER]],
-  modulation:[HP_MODULATION,[HP_HOT_WATER]],
+  modulation:[HP_MODULATION,[HP_HOT_WATER,HP_AUX_HEAT]],
   flow_temp:[HP_FLOW,[HP_TARGET,HP_RETURN,HP_HOT_WATER]],
   return_temp:[HP_RETURN,[HP_TARGET,HP_HOT_WATER]],
   flow_target:[HP_FLOW,[HP_RETURN,HP_HOT_WATER],HP_TARGET],
@@ -2117,6 +2117,10 @@ const HP_ROLE_WORDS = {
   aux_heater:[HP_AUX_HEAT,[HP_HOT_WATER]],
   fault:[HP_FAULT,[]],
 };
+// gdy pasuje kilka czujników: kolejno zawężamy do tych z tymi słowami (np. COP „dziś” zamiast miesiąca/roku,
+// stan sprężarki zamiast obiegu grzewczego, status grzałki zamiast jej mocy/licznika); wybór tylko przy jednym zwycięzcy
+const HP_COMPRESSOR = /compressor|kompressor|verdichter|sprezark|compresseur|compressore|compresor|kompresor/;
+const HP_PREFER = {status:[HP_COMPRESSOR,HP_NAME],cop:[HP_TODAY],aux_heater:[HP_STATUS]};
 // stan pracy z HA zapisany jak w nagłówku Aury („Grzeje”, „Czuwa”), żeby na zakładce był jeden wyraz
 const HP_HEATING_WORD = /^(heat|heating|heizen|heizbetrieb|heizt|heizung|grzanie|grzeje|ogrzewanie|chauffage|chauffe|verwarmen|verwarming|riscaldamento|calefaccion|vytapeni|topeni|topi|uppvarmning|opvarmning|aquecimento|incalzire)$/;
 const HP_STANDBY_WORD = /^(idle|standby|stand[\s_-]by|bereitschaft|czuwanie|czuwa|en[\s_-]attente|attesa|pohotovost|vila|ruhe)$/;
@@ -9668,6 +9672,7 @@ class AuraDomu extends HTMLElement {
       else if (role === 'heat_today') hits = pool.filter(r=>{ const t = this.heatPumpText(r); return this.heatPumpFits(r,'energy') && HP_TODAY.test(t) && hpHeatWord(t) && !HP_AUX_HEAT.test(t); });
       else hits = pool.filter(r=>this.heatPumpFits(r,kind === 'water' ? 'temp' : kind) && this.heatPumpRoleMatch(r,role));
       if (kind === 'flag' && hits.length > 1) { const b = hits.filter(r=>r.domain === 'binary_sensor'); if (b.length === 1) return b[0].id; }
+      for (const re of HP_PREFER[role] || []) { if (hits.length < 2) break; const p = hits.filter(r=>re.test(this.heatPumpText(r))); if (p.length) hits = p; }
       return hits.length === 1 ? hits[0].id : null;
     });
   }
