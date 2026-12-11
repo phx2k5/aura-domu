@@ -1465,6 +1465,8 @@
     "Wybierz czujniki pompy ciepła w Ustawieniach.": "Vyberte senzory tepelného čerpadla v Nastavení.",
     "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Jen pokud topíte tepelným čerpadlem. Karta Vytápění pak dostane dlaždici s jeho údaji.",
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Vyberte, který senzor co ukazuje. Řádky bez senzoru se na kartě Vytápění nezobrazí.",
-    "Praca pompy ciepła dziś": "Provoz tepelného čerpadla dnes"
+    "Praca pompy ciepła dziś": "Provoz tepelného čerpadla dnes",
+    "grzeje – pompa ciepła pracuje": "topení běží – tepelné čerpadlo je v provozu",
+    "zawór {v}otwarty – czeka na pompę ciepła": "ventil {v}otevřený – čeká na tepelné čerpadlo"
   }
 }

@@ -1466,6 +1466,8 @@
     "Wybierz czujniki pompy ciepła w Ustawieniach.": "Scegli i sensori della pompa di calore nelle Impostazioni.",
     "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Solo se riscaldi con una pompa di calore. La scheda Riscaldamento riceve allora un riquadro con i suoi dati.",
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Scegli quale sensore mostra cosa. Le righe senza sensore non compaiono nella scheda Riscaldamento.",
-    "Praca pompy ciepła dziś": "Funzionamento pompa di calore oggi"
+    "Praca pompy ciepła dziś": "Funzionamento pompa di calore oggi",
+    "grzeje – pompa ciepła pracuje": "riscalda – pompa di calore accesa",
+    "zawór {v}otwarty – czeka na pompę ciepła": "valvola {v}aperta – in attesa della pompa di calore"
   }
 }

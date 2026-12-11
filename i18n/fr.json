@@ -1437,6 +1437,8 @@
     "Wybierz czujniki pompy ciepła w Ustawieniach.": "Choisissez les capteurs de la pompe à chaleur dans Paramètres.",
     "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Seulement si vous chauffez avec une pompe à chaleur. L’onglet Chauffage reçoit alors une tuile avec ses données.",
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Choisissez quel capteur affiche quoi. Les lignes sans capteur n’apparaissent pas dans l’onglet Chauffage.",
-    "Praca pompy ciepła dziś": "Fonctionnement de la pompe à chaleur aujourd’hui"
+    "Praca pompy ciepła dziś": "Fonctionnement de la pompe à chaleur aujourd’hui",
+    "grzeje – pompa ciepła pracuje": "chauffe – pompe à chaleur en marche",
+    "zawór {v}otwarty – czeka na pompę ciepła": "vanne ouverte {v}– en attente de la pompe à chaleur"
   }
 }

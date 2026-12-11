@@ -1463,6 +1463,8 @@
     "Wybierz czujniki pompy ciepła w Ustawieniach.": "Wähle die Sensoren der Wärmepumpe in den Einstellungen.",
     "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Nur wenn du mit einer Wärmepumpe heizt. Der Reiter Heizung bekommt dann eine Kachel mit ihren Daten.",
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Wähle, welcher Sensor was zeigt. Zeilen ohne Sensor erscheinen nicht im Reiter Heizung.",
-    "Praca pompy ciepła dziś": "Laufzeit Wärmepumpe heute"
+    "Praca pompy ciepła dziś": "Laufzeit Wärmepumpe heute",
+    "grzeje – pompa ciepła pracuje": "heizt – Wärmepumpe läuft",
+    "zawór {v}otwarty – czeka na pompę ciepła": "Ventil {v}offen – wartet auf die Wärmepumpe"
   }
 }

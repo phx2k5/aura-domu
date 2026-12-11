@@ -1464,7 +1464,9 @@
     "Wybierz czujniki pompy ciepła w Ustawieniach.": "Alege senzorii pompei de căldură în Setări.",
     "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Doar dacă încălzești cu o pompă de căldură. Fila Încălzire primește atunci o placă cu datele ei.",
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Alege ce senzor arată ce. Rândurile fără senzor nu apar în fila Încălzire.",
-    "Praca pompy ciepła dziś": "Funcționare pompă de căldură azi"
+    "Praca pompy ciepła dziś": "Funcționare pompă de căldură azi",
+    "grzeje – pompa ciepła pracuje": "încălzește – pompa de căldură funcționează",
+    "zawór {v}otwarty – czeka na pompę ciepła": "supapă {v}deschisă – așteaptă pompa de căldură"
   },
   "Wszystkie światła zgaszone": "Toate luminile sunt stinse",
   "Średnia temperatura": "Temperatură medie",

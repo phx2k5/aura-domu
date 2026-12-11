@@ -50,7 +50,14 @@ test('switched on: auto power + electricity today + hot water, other rows only w
   assert.equal(c.heatPumpEntity('power'), 'sensor.heat_pump_compressor_power');
   assert.equal(c.heatPumpEntity('energy_today'), 'sensor.heat_pump_electricity_today');
   assert.equal(c.heatPumpEntity('hot_water'), 'water_heater.dhw');
-  assert.equal(c.heatPumpEntity('heat_today'), null);
+  // one sensor per role in the pool -> proposed too (heat today, status, flow, modulation, fault, backup heater)
+  assert.equal(c.heatPumpEntity('heat_today'), 'sensor.heat_pump_heat_today');
+  assert.equal(c.heatPumpEntity('status'), 'sensor.heat_pump_status');
+  assert.equal(c.heatPumpEntity('flow_temp'), 'sensor.heat_pump_flow');
+  assert.equal(c.heatPumpEntity('modulation'), 'sensor.heat_pump_modulation');
+  assert.equal(c.heatPumpEntity('fault'), 'binary_sensor.heat_pump_fault');
+  assert.equal(c.heatPumpEntity('aux_heater'), 'binary_sensor.heat_pump_aux');
+  for (const r of ['status','heat_today','flow_temp','modulation','fault','aux_heater']) pick(c, r, 'none');
   const {body:b, scene} = body(c);
   assert.match(b, /class="tile wide-tile heatpump active"/);
   assert.match(b, /Moc teraz<\/span><b>1450 W|Moc teraz<\/span><b>1[\s.,]?450 W/);

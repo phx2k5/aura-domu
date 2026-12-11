@@ -1463,6 +1463,8 @@
     "Wybierz czujniki pompy ciepła w Ustawieniach.": "Kies de sensoren van de warmtepomp in Instellingen.",
     "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Alleen als je met een warmtepomp verwarmt. Het tabblad Verwarming krijgt dan een tegel met de gegevens.",
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Kies welke sensor wat toont. Regels zonder sensor verschijnen niet op het tabblad Verwarming.",
-    "Praca pompy ciepła dziś": "Looptijd warmtepomp vandaag"
+    "Praca pompy ciepła dziś": "Looptijd warmtepomp vandaag",
+    "grzeje – pompa ciepła pracuje": "verwarmt – warmtepomp aan",
+    "zawór {v}otwarty – czeka na pompę ciepła": "klep {v}open – wacht op de warmtepomp"
   }
 }

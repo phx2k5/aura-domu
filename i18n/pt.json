@@ -1411,6 +1411,8 @@
     "Wybierz czujniki pompy ciepła w Ustawieniach.": "Escolha os sensores da bomba de calor nas Definições.",
     "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Só se aquecer com uma bomba de calor. O separador Aquecimento recebe então um mosaico com os seus dados.",
     "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Escolha que sensor mostra o quê. Linhas sem sensor não aparecem no separador Aquecimento.",
-    "Praca pompy ciepła dziś": "Funcionamento da bomba de calor hoje"
+    "Praca pompy ciepła dziś": "Funcionamento da bomba de calor hoje",
+    "grzeje – pompa ciepła pracuje": "a aquecer – bomba de calor ligada",
+    "zawór {v}otwarty – czeka na pompę ciepła": "válvula {v}aberta – a aguardar a bomba de calor"
   }
 }
