@@ -1400,6 +1400,27 @@
     "Czarny ekran": "Zwart scherm",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Na deze tijd zonder aanraking verschijnt een klok of een zwart scherm. Tik om terug te gaan. De deurbel en alarmen sluiten het ook.",
     "Pokaż teraz": "Nu tonen",
-    "Stuknij, aby wrócić": "Tik om terug te gaan"
+    "Stuknij, aby wrócić": "Tik om terug te gaan",
+    "Pompa ciepła": "Warmtepomp",
+    "Stan pracy": "Bedrijfstoestand",
+    "Modulacja": "Modulatie",
+    "Temperatura zasilania": "Aanvoertemperatuur",
+    "Temperatura powrotu": "Retourtemperatuur",
+    "Zadana temperatura zasilania": "Gewenste aanvoertemperatuur",
+    "Ciepła woda": "Warm water",
+    "Ciepło dziś": "Warmte vandaag",
+    "Wydajność (COP)": "Rendement (COP)",
+    "Odszranianie": "Ontdooien",
+    "Grzałka elektryczna": "Elektrisch bijverwarmingselement",
+    "Usterka": "Storing",
+    "aktywne": "actief",
+    "nie": "nee",
+    "COP dziś (wyliczony)": "COP vandaag (berekend)",
+    "według pompy ciepła": "volgens de warmtepomp",
+    "Nie pokazuj": "Niet tonen",
+    "Wybierz czujniki pompy ciepła w Ustawieniach.": "Kies de sensoren van de warmtepomp in Instellingen.",
+    "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Alleen als je met een warmtepomp verwarmt. Het tabblad Verwarming krijgt dan een tegel met de gegevens.",
+    "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Kies welke sensor wat toont. Regels zonder sensor verschijnen niet op het tabblad Verwarming.",
+    "Praca pompy ciepła dziś": "Looptijd warmtepomp vandaag"
   }
 }

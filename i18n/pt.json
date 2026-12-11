@@ -1363,6 +1363,27 @@
     "Dziś brak pylenia": "Sem pólen no ar hoje",
     "Brak danych o pyłkach. Open-Meteo podaje je tylko dla Europy i w sezonie pylenia.": "Sem dados de pólen. O Open-Meteo fornece-os apenas para a Europa e durante a época polínica.",
     "Pyłki z internetu": "Pólen da internet",
-    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Para o separador Meteorologia, quando o Home Assistant não tem integração de pólen (ex.: DWD). A Aura envia então a localização aproximada da casa do Home Assistant para o Open-Meteo. Apenas Europa, durante a época polínica."
+    "Dla zakładki Pogoda, gdy w Home Assistant nie ma integracji z pyłkami (np. DWD). Aura wysyła wtedy przybliżoną lokalizację domu z Home Assistant do Open-Meteo. Tylko Europa, w sezonie pylenia.": "Para o separador Meteorologia, quando o Home Assistant não tem integração de pólen (ex.: DWD). A Aura envia então a localização aproximada da casa do Home Assistant para o Open-Meteo. Apenas Europa, durante a época polínica.",
+    "Pompa ciepła": "Bomba de calor",
+    "Stan pracy": "Estado de funcionamento",
+    "Modulacja": "Modulação",
+    "Temperatura zasilania": "Temperatura de ida",
+    "Temperatura powrotu": "Temperatura de retorno",
+    "Zadana temperatura zasilania": "Temperatura de ida pretendida",
+    "Ciepła woda": "Água quente",
+    "Ciepło dziś": "Calor hoje",
+    "Wydajność (COP)": "Eficiência (COP)",
+    "Odszranianie": "Descongelação",
+    "Grzałka elektryczna": "Resistência elétrica de apoio",
+    "Usterka": "Avaria",
+    "aktywne": "ativo",
+    "nie": "não",
+    "COP dziś (wyliczony)": "COP hoje (calculado)",
+    "według pompy ciepła": "segundo a bomba de calor",
+    "Nie pokazuj": "Não mostrar",
+    "Wybierz czujniki pompy ciepła w Ustawieniach.": "Escolha os sensores da bomba de calor nas Definições.",
+    "Tylko gdy grzejesz pompą ciepła. Zakładka Ogrzewanie dostaje wtedy kafelek z jej danymi.": "Só se aquecer com uma bomba de calor. O separador Aquecimento recebe então um mosaico com os seus dados.",
+    "Wybierz, który czujnik co pokazuje. Wiersze bez czujnika nie pojawiają się w zakładce Ogrzewanie.": "Escolha que sensor mostra o quê. Linhas sem sensor não aparecem no separador Aquecimento.",
+    "Praca pompy ciepła dziś": "Funcionamento da bomba de calor hoje"
   }
 }
