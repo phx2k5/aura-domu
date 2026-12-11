@@ -197,6 +197,17 @@
       "pollen.test.mjs",
       "tester-notes.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.27 PRs #95 #96 #97 #102 #104 #105 #107, Home Climate tile": [
+      "binary-batteries.test.mjs",
+      "category-names.test.mjs",
+      "home-reports.test.mjs",
+      "home-security-card.test.mjs",
+      "sensor-temp-units.test.mjs",
+      "small-fixes.test.mjs",
+      "zone-presence.test.mjs",
+      "picker.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.19.27
+
+- PL: **Język hiszpański (`es`):** pełne tłumaczenie interfejsu (łącznie 16 języków), do wyboru w Ustawienia → Język lub automatycznie z profilu Home Assistant.
+- EN: **Spanish translation (`es`):** full interface translation (16 languages in total), selectable in Settings → Language or automatically from your Home Assistant profile.
+- PL: **Odświeżony kafelek Klimatu na Domu:** większa tarcza temperatury oraz nowy piktogram termometru i fal ciepła.
+- EN: **Refreshed Climate tile on Home:** larger temperature dial and updated thermometer and heat-wave artwork.
+- PL: **Binarne czujniki baterii:** `binary_sensor` z klasą `battery` (`on` = niska, `off` = OK) są teraz zliczane na chipie i pasku komunikatów Domu oraz pokazywane w Ochronie.
+- EN: **Binary battery sensors:** `binary_sensor` battery entities (`device_class: battery`, `on` = low, `off` = OK) are now counted in the Home battery chip and notices, and listed in Security.
+- PL: **Strefy wewnątrz Domu i czystsza Ochrona na Domu:** mniejsza strefa położona w granicach strefy Dom liczy się teraz jako „W domu” (`in_zones` z zapasowym sprawdzaniem promienia); kafelek Ochrona na Domu pojawia się tylko przy realnych urządzeniach ochrony i bez duplikatów nazw czujników.
+- EN: **Zones inside Home and cleaner Home Security card:** a smaller zone inside the Home zone now counts as "At home" (`in_zones` with radius fallback); the Security card on Home appears only when real security devices exist, with no duplicate sensor names.
+- PL: **Jednostki temperatur i spójne nazwy:** czujniki temperatury w innej jednostce niż Home Assistant (°F/°C/K) są przeliczane na jednostkę HA; kafelki na Domu i sekcje Ustawień przejmują własne nazwy zakładek; nagłówek Klimatu pokazuje „Ogrzewanie” podczas grzania; liczby bez jednostki (np. COP) używają lokalnego separatora dziesiętnego, a nazwy urządzeń w Energii pomijają końcówkę „Energy”.
+- EN: **Temperature unit conversion and cleaner names:** temperature sensors in another unit than Home Assistant (°F/°C/K) are converted to HA's unit before display; Home cards and Settings sections follow custom tab names; the Climate heading shows "Heating" when all air conditioners are heating; unitless numbers (such as COP) use the locale decimal separator, and Energy tab device names strip trailing "Energy" suffixes.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.26
 
 - PL: **Zwierzęta w zakładce Osoby:** nowa sekcja pod domownikami dla lokalizatorów GPS (Tractive, Weenect) oraz klapek (Sure Petcare) z baterią, ostrzeżeniem poniżej 20% i linkiem do mapy. W Ustawieniach → Dom i domownicy → Zwierzęta wybierzesz encje lub ukryjesz sekcję.

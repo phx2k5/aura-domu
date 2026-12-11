@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.26
+// Aura domu — karta Home Assistanta · v0.19.27
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.26 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.27 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -266,8 +266,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .tag{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--wash);color:var(--accent)}
 .mini{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:13px;font-size:12px;font-weight:500;color:var(--ink)}
 .mini svg{width:14px;height:14px}
-.climate-row{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
-.dial{position:relative;width:118px;height:100px;flex:none}
+.climate-row{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%}
+.dial{position:relative;width:138px;height:116px;margin:-4px 0;flex:none}
 .cost-reset{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--muted) 14%,transparent)}.cost-since{color:var(--accent)!important}
 .cost-stat{display:grid;gap:6px;margin:6px 0}.cost-stat > span{font-size:13px;color:var(--muted)}.cost-stat .preset{padding:6px 10px;font-size:12px;min-height:34px}
 .hvac-modes{margin-top:10px;gap:6px}.hvac-modes .preset{padding:6px 10px;font-size:12px;min-height:34px}.hvac-modes .preset:disabled[aria-pressed=true]{opacity:1}
@@ -275,9 +275,9 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .dial .trk{stroke:color-mix(in srgb,var(--muted) 24%,transparent)}
 .dial .val{transition:stroke-dashoffset .6s cubic-bezier(.3,1.2,.5,1)}
 .dial .knob{fill:var(--high);stroke:var(--hot);stroke-width:2;transform-box:view-box;transform-origin:59px 59px;transition:transform .5s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 2px 3px var(--drop))}
-.dial .mid{position:absolute;inset:31px 0 auto;text-align:center;line-height:1.15}
-.dial .mid b{display:block;font-size:26px;font-weight:420;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-.dial .mid span{font-size:10.5px;color:var(--muted)}
+.dial .mid{position:absolute;inset:36px 0 auto;text-align:center;line-height:1.15}
+.dial .mid b{display:block;font-size:30px;font-weight:420;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.dial .mid span{font-size:11.5px;color:var(--muted)}
 .round{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:18px;line-height:1;color:var(--ink);flex:none}
 .spark{width:100%;height:56px;overflow:visible}
 .price-chart{padding:20px 22px 18px;display:block}.pv-bar{width:100%;height:6px;border-radius:6px;margin:10px 0 2px;background:color-mix(in srgb,var(--muted) 18%,transparent);overflow:hidden}.pv-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--hot) 70%,transparent),var(--hot))}.price-chart>*{width:100%;box-sizing:border-box}
@@ -1070,7 +1070,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .orb{width:64px}.orbit,.orbit-halo{width:150px}.orb-caption{display:none}.orb-contact{top:76%;width:52px;height:10px}.scene{inset:6% -6%}.stage[data-awake=true] .orb{--orb-x:-60%;--orb-y:55%;--orb-size:.4}.stage-copy.is-event .headline{font-size:22px;margin-top:6px}
   .presets{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:10px -13px 0;padding:6px 13px 12px;scrollbar-width:none}.presets::-webkit-scrollbar{display:none}.preset{flex:none}.preset{padding:8px 12px 8px 10px;font-size:12.5px;border-radius:14px}.preset svg{width:15px;height:15px}
   .overview,.rooms{gap:12px}.tile{border-radius:19px;padding:12px 12px 14px}.overview .tile{min-height:178px}.label{font-size:12px}.label svg{width:24px;height:24px;padding:4px}.arrow{top:9px;right:9px;width:24px;height:24px}.arrow svg{width:11px;height:11px}
-  .dial{width:84px;height:72px}.dial .mid{inset:21px 0 auto}.dial .mid b{font-size:19px}.dial .mid span{font-size:9px}.round{width:30px;height:30px;font-size:15px}.climate-row{gap:0}
+  .dial{width:84px;height:72px;margin:0}.dial .mid{inset:21px 0 auto}.dial .mid b{font-size:19px}.dial .mid span{font-size:9px}.round{width:30px;height:30px;font-size:15px}.climate-row{gap:0}
   .section-head h2{font-size:24px}.room{min-height:104px}.bulb{top:6px;right:6px;width:42px;height:42px}.bulb::after{content:'';position:absolute;inset:-1px;border-radius:50%}.stage[data-awake=true] .close-x{display:grid}.room .label{max-width:calc(100% - 46px)}.room .tile-art{width:76px;height:54px}.entity-grid{grid-template-columns:1fr}.room-banner{padding:14px 110px 14px 16px}.room-banner .tile-art{width:125px;height:100px;right:0}
   .notice{gap:8px;padding:9px 10px 9px 12px;max-width:100%;box-sizing:border-box}.notice-ico{width:30px;height:30px;border-radius:10px}.notice-txt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.notice .mini{min-height:30px;padding:0 10px;font-size:12px}}
 /* ---------- Dom na niskich, szerokich ekranach (tablet na ścianie) ---------- */
@@ -1110,10 +1110,10 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .aura:not([data-header=full]) .overview .tile{min-height:170px;padding:13px 15px 14px}
 }
 .aura[data-row5] .overview[data-n='5']{grid-template-columns:repeat(5,minmax(0,1fr))}
-.aura[data-row5] .overview[data-n='5'] .dial{width:94px;height:80px}
-.aura[data-row5] .overview[data-n='5'] .dial .mid{inset:24px 0 auto}
-.aura[data-row5] .overview[data-n='5'] .dial .mid b{font-size:21px}
-.aura[data-row5] .overview[data-n='5'] .round{width:34px;height:34px}
+.aura[data-row5] .overview[data-n='5'] .dial{width:104px;height:88px;margin:-2px 0}
+.aura[data-row5] .overview[data-n='5'] .dial .mid{inset:27px 0 auto}
+.aura[data-row5] .overview[data-n='5'] .dial .mid b{font-size:23px}
+.aura[data-row5] .overview[data-n='5'] .round{width:32px;height:32px}
 .aura[data-row5] .overview[data-n='5'] .value{font-size:clamp(22px,2.3vw,30px)}
 .card-list{display:grid;gap:9px;width:100%}
 .card-list .f1-row.done b{opacity:.6}
@@ -1221,6 +1221,8 @@ const art = {
   blinds:'M34 8h80v64H34z M34 16h80 M38 24h72 M38 31h72 M38 38h72 M38 45h72 M74 72v6 M20 78h108 M26 8h96',
   light:'M18 5h104 M50 5v23 M94 5v31 M38 39q12-17 24 0z M82 47q12-17 24 0z M47 39a3 3 0 0 0 6 0 M91 47a3 3 0 0 0 6 0 M42 46l-5 9 M50 48v11 M58 46l5 9 M86 54l-5 9 M94 56v11 M102 54l5 9 M133 81V38 M124 37h18l-3-10h-12z M126 81h14 M10 81h112',
   shield:'M74 5l34 11v24c0 22-13 34-34 42-21-8-34-20-34-42V16z M74 13l26 8v19c0 17-10 26-26 33-16-7-26-16-26-33V21z M63 42h22v17H63z M67 42v-5a7 7 0 0 1 14 0v5 M74 48v5 M18 81h30m52 0h30',
+  // termometr i fale ciepła (kafelek Klimat na Domu)
+  climate:['M64 80h74 M120 53V27a5.5 5.5 0 0 1 11 0v26a9 9 0 1 1-11 0 M125.5 38v22 M107 49c-3.5-4.5 3.5-8 0-12.5 M95 54c-3.5-4.5 3.5-8 0-12.5 M83 59c-3.5-4.5 3.5-8 0-12.5',125.5,62.5],
   rooms:'M10 82V38h33V11h49v26h48v45 M43 38h49v44 M92 60h48 M10 62h33',
   // torba z zakupami i listą (kafelek Zakupy na Domu)
   shop:'M62 36h40l6 42H56z M72 36v-5a10 10 0 0 1 20 0v5 M68 50h4m6 0h14 M68 58h4m6 0h10 M68 66h4m6 0h12 M48 81h96',
@@ -1954,8 +1956,8 @@ const collator = new Intl.Collator('pl',{numeric:true,sensitivity:'base'});
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 const icon = key => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[key] || glyphs.device}"/></svg>`;
 function drawing(key,room=false) {
-  const design = room && roomArt[key];
-  const accent = room ? design?.[1] && `<path class="room-glow" d="${design[1]}"/>` : '<circle class="active-mark" cx="116" cy="28" r="2.7"/>';
+  const design = room ? roomArt[key] : Array.isArray(art[key]) ? art[key] : null;
+  const accent = room ? design?.[1] && `<path class="room-glow" d="${design[1]}"/>` : `<circle class="active-mark" cx="${design?.[1] ?? 116}" cy="${design?.[2] ?? 28}" r="${design ? 3 : 2.7}"/>`;
   return `<svg class="tile-art" viewBox="0 0 148 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${room ? '<path class="architect" d="M8 78h132m-6-57h6m-3-3v6M13 27h7m-3.5-3.5v7"/>' : ''}${accent || ''}<path pathLength="1" class="drawing" d="${design?.[0] || art[key] || art.rooms}"/></svg>`;
 }
 // nazwy encji, które same nic nie mówią (pomiar albo rodzaj czujnika, bez urządzenia)
@@ -5244,7 +5246,7 @@ class AuraDomu extends HTMLElement {
     const cards = {
       // bez żadnego światła kafelek nic nie mówi („0 świateł”): znika jak Rolety bez rolet
       lights:lights.length ? this.card('lights',lightsOn.length > 0,lightsBody,drawing('light'),true) : '',
-      climate:this.card('climate',heating,houseT.mode === 'thermostat' ? this.climateBody(climateRow) : this.houseTempBody(houseT,true),'',true),
+      climate:this.card('climate',heating,houseT.mode === 'thermostat' ? this.climateBody(climateRow) : this.houseTempBody(houseT,true),drawing('climate'),true),
       energy:this.card('energy',available(energy) || flowHome != null,energyBody,'',true),
       security:security.some(row=>!quiet(row)) || camCount > 0 || entranceRows.length > 0 || urgent.length ? this.card('security',urgent.length > 0 || open.length > 0 || missing.length > 0 || openingsMissing > 0 || entrancesMissing || unlocked.length > 0,securityBody,drawing('shield'),true) : '',
       covers:cs ? this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true) : '',
@@ -10797,6 +10799,8 @@ class AuraDomu extends HTMLElement {
         set('heat_hide',hide); set('heat_show',on);
       });
     }
+    if (act === 'boiler-ctl') { const next = !this.heatBoilerControl(), yaml = this.heatCfg()?.boiler_control === true; this.setPrefs(p=>{ if (next === yaml) delete p.ui.boiler_control; else p.ui.boiler_control = next; }); }
+    if (act === 'boiler-power') this.boilerPower();
     if (act === 'setup-ok') this.setupApply(null);
     if (act === 'setup-edit') { this.setupDraft = {...this.setupFacts()}; this.queue(); }
     if (act === 'setup-later') { this.setupSkip = true; this.setupDraft = null; this.queue(); }
@@ -10804,8 +10808,6 @@ class AuraDomu extends HTMLElement {
     if (act === 'setup-ac' && this.setupDraft) { this.setupDraft.ac = button.dataset.val === '1'; this.queue(); }
     if (act === 'setup-save' && this.setupDraft) this.setupApply(this.setupDraft);
     if (act === 'setup-again') { this.setupSkip = false; this.setupDraft = null; this.setPrefs(q=>{ q.ui.setup_done = false; }); this.navigate('home'); }
-    if (act === 'boiler-ctl') { const next = !this.heatBoilerControl(), yaml = this.heatCfg()?.boiler_control === true; this.setPrefs(p=>{ if (next === yaml) delete p.ui.boiler_control; else p.ui.boiler_control = next; }); }
-    if (act === 'boiler-power') this.boilerPower();
     if (act === 'home-type' && ['auto','house','apartment'].includes(button.dataset.mode)) this.setPrefs(p=>{ if (button.dataset.mode === 'auto') delete p.rooms['@home']; else p.rooms['@home'] = {type:button.dataset.mode}; });
     if (act === 'clim-mode' && ['thermostat','room','all','selected'].includes(button.dataset.mode)) this.setPrefs(p=>{ const o = {...(isObj(p.rooms['@climate']) ? p.rooms['@climate'] : {})}; if (button.dataset.mode === 'thermostat') delete o.mode; else o.mode = button.dataset.mode; if (Object.keys(o).length) p.rooms['@climate'] = o; else delete p.rooms['@climate']; });
     if (act === 'clim-room' && button.dataset.val) this.setPrefs(p=>{ p.rooms['@climate'] = {...(isObj(p.rooms['@climate']) ? p.rooms['@climate'] : {}),mode:'room',room:button.dataset.val.slice(0,64)}; });
@@ -11068,7 +11070,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.26 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.27 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

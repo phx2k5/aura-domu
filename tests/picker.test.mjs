@@ -32,7 +32,7 @@ test('język: przycisk pokazuje wybór, okienko ma wszystkie języki, a wybór s
   assert.match(c.pickButton('lang','lang-pick'), /Jak w Home Assistant/);
   c.openPicker('lang');
   assert.equal(dlg.open, true);
-  assert.equal((dlg.innerHTML.match(/data-act="pick-set"/g) || []).length, 16);
+  assert.equal((dlg.innerHTML.match(/data-act="pick-set"/g) || []).length, 17);
   assert.match(dlg.innerHTML, /data-val="auto" aria-pressed="true"/);
   assert.equal((dlg.innerHTML.match(/aria-pressed="true"/g) || []).length, 1);
   c.choosePicked('ro');
