@@ -1418,6 +1418,13 @@
     "Włącz kocioł": "Ligar caldeira",
     "Wyłącz kocioł": "Desligar caldeira",
     "Przycisk Wł./Wył. na kafelku kotła": "Botão ligar/desligar no mosaico da caldeira",
-    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Comuta o relé da caldeira. Dois toques: o primeiro arma, o segundo comuta."
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Comuta o relé da caldeira. Dois toques: o primeiro arma, o segundo comuta.",
+    "Sieć – pobór (moc)": "Rede – consumo (potência)",
+    "Sieć – oddawanie (moc)": "Rede – injeção (potência)",
+    "Magazyn – rozładowanie (moc)": "Bateria – descarga (potência)",
+    "Magazyn – ładowanie (moc)": "Bateria – carga (potência)",
+    "Osobne czujniki: pobór i oddawanie": "Sensores separados: consumo e injeção",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Para inversores que indicam consumo e injeção (ou carga e descarga) como dois sensores positivos. A Aura calcula a diferença sozinha, sem sensores auxiliares.",
+    "Uzbrojone {n}/{m}": "Armado {n}/{m}"
   }
 }

@@ -1418,6 +1418,13 @@
     "Włącz kocioł": "Включить котёл",
     "Wyłącz kocioł": "Выключить котёл",
     "Przycisk Wł./Wył. na kafelku kotła": "Кнопка вкл./выкл. на плитке котла",
-    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Переключает реле котла. Два нажатия: первое готовит, второе переключает."
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Переключает реле котла. Два нажатия: первое готовит, второе переключает.",
+    "Sieć – pobór (moc)": "Сеть – потребление (мощность)",
+    "Sieć – oddawanie (moc)": "Сеть – отдача (мощность)",
+    "Magazyn – rozładowanie (moc)": "Батарея – разряд (мощность)",
+    "Magazyn – ładowanie (moc)": "Батарея – заряд (мощность)",
+    "Osobne czujniki: pobór i oddawanie": "Отдельные датчики: потребление и отдача",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Для инверторов, которые передают потребление и отдачу (или заряд и разряд) двумя положительными датчиками. Aura сама считает разницу, без вспомогательных датчиков.",
+    "Uzbrojone {n}/{m}": "На охране {n}/{m}"
   }
 }

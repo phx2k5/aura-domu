@@ -1458,6 +1458,13 @@
     "Włącz kocioł": "Zapnúť kotol",
     "Wyłącz kocioł": "Vypnúť kotol",
     "Przycisk Wł./Wył. na kafelku kotła": "Tlačidlo zap./vyp. na dlaždici kotla",
-    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Spína relé kotla. Dve ťuknutia: prvé pripraví, druhé prepne."
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Spína relé kotla. Dve ťuknutia: prvé pripraví, druhé prepne.",
+    "Sieć – pobór (moc)": "Sieť – odber (výkon)",
+    "Sieć – oddawanie (moc)": "Sieť – dodávka (výkon)",
+    "Magazyn – rozładowanie (moc)": "Batéria – vybíjanie (výkon)",
+    "Magazyn – ładowanie (moc)": "Batéria – nabíjanie (výkon)",
+    "Osobne czujniki: pobór i oddawanie": "Oddelené senzory: odber a dodávka",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Pre striedače, ktoré hlásia odber a dodávku (alebo nabíjanie a vybíjanie) ako dva kladné senzory. Aura si rozdiel vypočíta sama, bez pomocných senzorov.",
+    "Uzbrojone {n}/{m}": "Zabezpečené {n}/{m}"
   }
 }

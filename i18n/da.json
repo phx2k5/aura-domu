@@ -1444,6 +1444,13 @@
     "Włącz kocioł": "Tænd kedel",
     "Wyłącz kocioł": "Sluk kedel",
     "Przycisk Wł./Wył. na kafelku kotła": "Tænd/sluk-knap på kedelfeltet",
-    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Skifter kedlens relæ. To tryk: det første gør klar, det andet skifter."
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Skifter kedlens relæ. To tryk: det første gør klar, det andet skifter.",
+    "Sieć – pobór (moc)": "Net – import (effekt)",
+    "Sieć – oddawanie (moc)": "Net – eksport (effekt)",
+    "Magazyn – rozładowanie (moc)": "Batteri – afladning (effekt)",
+    "Magazyn – ładowanie (moc)": "Batteri – opladning (effekt)",
+    "Osobne czujniki: pobór i oddawanie": "Separate sensorer: import og eksport",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Til invertere, der melder import og eksport (eller opladning og afladning) som to positive sensorer. Aura beregner selv forskellen, uden hjælpesensorer.",
+    "Uzbrojone {n}/{m}": "Tilkoblet {n}/{m}"
   }
 }

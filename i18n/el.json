@@ -1444,6 +1444,13 @@
     "Włącz kocioł": "Ενεργοποίηση λέβητα",
     "Wyłącz kocioł": "Απενεργοποίηση λέβητα",
     "Przycisk Wł./Wył. na kafelku kotła": "Κουμπί On/Off στο πλακίδιο λέβητα",
-    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Αλλάζει το ρελέ του λέβητα. Δύο πατήματα: το πρώτο οπλίζει, το δεύτερο αλλάζει."
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "Αλλάζει το ρελέ του λέβητα. Δύο πατήματα: το πρώτο οπλίζει, το δεύτερο αλλάζει.",
+    "Sieć – pobór (moc)": "Δίκτυο – κατανάλωση (ισχύς)",
+    "Sieć – oddawanie (moc)": "Δίκτυο – έγχυση (ισχύς)",
+    "Magazyn – rozładowanie (moc)": "Μπαταρία – εκφόρτιση (ισχύς)",
+    "Magazyn – ładowanie (moc)": "Μπαταρία – φόρτιση (ισχύς)",
+    "Osobne czujniki: pobór i oddawanie": "Χωριστοί αισθητήρες: κατανάλωση και έγχυση",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "Για μετατροπείς που δίνουν κατανάλωση και έγχυση (ή φόρτιση και εκφόρτιση) ως δύο θετικούς αισθητήρες. Η Aura υπολογίζει μόνη της τη διαφορά, χωρίς βοηθητικούς αισθητήρες.",
+    "Uzbrojone {n}/{m}": "Οπλισμένο {n}/{m}"
   }
 }

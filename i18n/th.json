@@ -1472,6 +1472,13 @@
     "Włącz kocioł": "เปิดหม้อต้ม",
     "Wyłącz kocioł": "ปิดหม้อต้ม",
     "Przycisk Wł./Wył. na kafelku kotła": "ปุ่มเปิด/ปิดบนไทล์หม้อต้ม",
-    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "สลับรีเลย์หม้อต้ม แตะสองครั้ง: ครั้งแรกเตรียม ครั้งที่สองสลับ"
+    "Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.": "สลับรีเลย์หม้อต้ม แตะสองครั้ง: ครั้งแรกเตรียม ครั้งที่สองสลับ",
+    "Sieć – pobór (moc)": "กริด – กำลังซื้อเข้า",
+    "Sieć – oddawanie (moc)": "กริด – กำลังขายออก",
+    "Magazyn – rozładowanie (moc)": "แบตเตอรี่ – กำลังคายประจุ",
+    "Magazyn – ładowanie (moc)": "แบตเตอรี่ – กำลังชาร์จ",
+    "Osobne czujniki: pobór i oddawanie": "เซนเซอร์แยก: ซื้อเข้าและขายออก",
+    "Dla falowników, które podają pobór i oddawanie (albo ładowanie i rozładowanie) jako dwa dodatnie czujniki. Aura liczy różnicę sama, bez czujników pomocniczych.": "สำหรับอินเวอร์เตอร์ที่รายงานการซื้อเข้าและขายออก (หรือชาร์จและคายประจุ) เป็นเซนเซอร์ค่าบวกสองตัว Aura คำนวณผลต่างเอง ไม่ต้องใช้เซนเซอร์ช่วย",
+    "Uzbrojone {n}/{m}": "ตั้งการป้องกัน {n}/{m}"
   }
 }
