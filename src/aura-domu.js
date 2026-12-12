@@ -1769,6 +1769,7 @@ const isFanName = row => /(^|[\s_.])fan|wentyl/.test(fold(`${row.name} ${oid(row
 // `own` (own tabs, #79) is a section of its own: older Aura versions keep unknown top-level sections untouched
 // when they load and save the settings, so own tabs survive a downgrade or an old cached card on another screen
 const PREF_SECTIONS = ['entities','rooms','cameras','energy','ui','own'];
+const WRAPPER_CLIMATES = /^(versatile_thermostat|better_thermostat)$/;
 const isObj = v => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 // sprawdzanie zawartości: znane pola muszą mieć właściwy typ (złe są odrzucane), nieznane pola zostają tylko jako proste
 // wartości (zgodność z przyszłymi wersjami), identyfikatory encji w formacie HA, limity długości i liczby pozycji
@@ -3525,6 +3526,30 @@ class AuraDomu extends HTMLElement {
     return name ? `${word}, ${name}` : word;
   }
 
+  // #93: termostat „nakładka” (Versatile Thermostat, Better Thermostat) i sterowane nim głowice to jedno urządzenie;
+  // głowice chowamy, żeby pokój nie miał kilku jednakowych „Termostatów” (pokazanie przywraca „Pokaż” w oknie urządzenia).
+  // Najpierw lista `underlying_entities` z atrybutów (VT, także w sekcjach `vtherm_over_*`), bez niej termostaty
+  // grzewcze z tego samego obszaru (klimatyzatory zostają)
+  wrappedClimates(hass,E) {
+    const registry = hass.entities || {}, devices = hass.devices || {}, out = new Set();
+    const climates = Object.values(hass.states || {}).filter(st=>typeof st?.entity_id === 'string' && st.entity_id.startsWith('climate.'));
+    if (climates.length < 2) return out;
+    const wrapper = id => WRAPPER_CLIMATES.test(registry[id]?.platform || '');
+    const areaOf = id => { const own = isObj(E[id]) ? E[id].room : null, e = registry[id]; return own != null ? String(own) : e?.area_id || devices[e?.device_id]?.area_id || null; };
+    const ac = st => (st.attributes?.hvac_modes || []).some(m=>['cool','dry','fan_only'].includes(m));
+    for (const st of climates) {
+      const a = st.attributes || {};
+      const listed = [a.underlying_entities,...Object.values(a).filter(isObj).map(v=>v.underlying_entities)].flatMap(l=>Array.isArray(l) ? l : [])
+        .filter(x=>typeof x === 'string' && x.startsWith('climate.') && x !== st.entity_id);
+      if (listed.length) { for (const x of listed) out.add(x); continue; }
+      if (!wrapper(st.entity_id)) continue;
+      const area = areaOf(st.entity_id);
+      if (!area) continue;
+      for (const o of climates) if (o !== st && !wrapper(o.entity_id) && !ac(o) && areaOf(o.entity_id) === area) out.add(o.entity_id);
+    }
+    return out;
+  }
+
   /* ---------- model: pokoje z konfiguracji (jak Home Pulse) albo z obszarów HA ---------- */
   getModel() {
     if (this.model) return this.model;
@@ -3543,6 +3568,8 @@ class AuraDomu extends HTMLElement {
       .filter(st=>st.entity_id?.startsWith('light.') && Array.isArray(st.attributes?.entity_id) && !(isObj(E[st.entity_id]) && E[st.entity_id].hidden))
       .flatMap(st=>st.attributes.entity_id).filter(id=>typeof id === 'string' && id.startsWith('light.') && !(isObj(E[id]) && E[id].hidden === false))) : new Set();
     this.groupHidden = groupHide;
+    const wrapped = this.wrappedClimates(hass,E);
+    this.wrappedHidden = wrapped;
     const rows = Object.values(hass.states || {}).map(entity => {
       const id = entity.entity_id;
       const domain = id.split('.')[0];
@@ -3556,7 +3583,7 @@ class AuraDomu extends HTMLElement {
       const name = attrs.friendly_name || entityName || id;
       const row = {id,domain,state:entity.state,attrs,room:room.id,roomName:room.name,name,entityName,search:fold(`${entityName || ''} ${name} ${id} ${room.name} ${labels[domain] || domain}`)};
       if (own?.vehicle === true || own?.vehicle !== false && entry?.device_id && vehicles.has(entry.device_id)) row.vehicle = true;
-      if (own?.hidden || groupHide.has(id)) row.hidden = true;
+      if (own?.hidden || groupHide.has(id) || wrapped.has(id) && own?.hidden !== false) row.hidden = true;
       if (typeof own?.name === 'string' && own.name) row.alias = own.name;
       if (typeof own?.kind === 'string') row.kind = own.kind;
       room.rows.push(row);
@@ -4230,8 +4257,10 @@ class AuraDomu extends HTMLElement {
       return;
     }
     if (act === 'ed-hide') {
-      const now = Boolean(this.prefs().entities[id]?.hidden), home = Boolean(this.ensureStore().system.entities[id]?.hidden);
-      this.editEntity(id,o=>{ if (!now) o.hidden = true; else if (home) o.hidden = false; else delete o.hidden; });
+      const own = this.prefs().entities[id]?.hidden, wrap = Boolean(this.wrappedHidden?.has(id));
+      const now = Boolean(own) || wrap && own !== false, home = Boolean(this.ensureStore().system.entities[id]?.hidden);
+      // głowica pod termostatem-nakładką (#93) jest schowana sama: „Pokaż” zapisuje hidden: false, „Ukryj” wraca do domyślnego
+      this.editEntity(id,o=>{ if (!now) { if (wrap) delete o.hidden; else o.hidden = true; } else if (home || wrap) o.hidden = false; else delete o.hidden; });
     }
     if (act === 'ed-kind') this.editEntity(id,o=>{ if (val) o.kind = val; else delete o.kind; });
     if (act === 'ed-ro') this.editEntity(id,o=>{ if (o.readonly) delete o.readonly; else o.readonly = true; });
@@ -4345,7 +4374,7 @@ class AuraDomu extends HTMLElement {
       ${rooms.length ? `<p class="note-line">${T('Pokój')}</p>${needs === 'room' ? hint('Wybierz pokój. Bez niego to urządzenie nie pojawi się na pulpicie.') : ''}${this.pickButton('room',`ed-room${needs === 'room' ? ' need' : ''}`,row.id)}` : ''}
       ${cover && this.coverKindOf(row) === 'shade' && (Number(row.attrs.supported_features) & 4) > 0 ? `<p class="note-line">${T('Przyciski pozycji na kafelku (najwyżej 4)')}</p><div class="modes">${COVER_PRESET_OPTIONS.map(n=>btn('ed-preset',`${n}%`,String(n),this.coverPresets(row.id).includes(n))).join('')}${Array.isArray(own.presets) ? btn('ed-preset',T('Domyślne'),'reset',false) : ''}</div>` : ''}
       ${group ? `<p class="note-line">${T('Strumień kamery')}</p><div class="modes">${btn('ed-stream',T('Automatycznie'),'',!stream)}${group.options.map(o=>btn('ed-stream',this.row(o)?.name || o,o,stream === o)).join('')}</div>` : ''}
-      ${foot(`${this.canControl(row) && toggleDomains.has(row.domain) && !own.readonly ? `<button class="mini" data-act="ed-confirm" aria-pressed="${own.confirm === true}">${icon('check')}${T('Pytaj przed przełączeniem')}</button>` : ''}${this.canControl(row) ? `<button class="mini" data-act="ed-ro" aria-pressed="${own.readonly === true}">${icon('eye')}${T(own.readonly ? 'Pozwól sterować' : 'Tylko podgląd')}</button>` : ''}${this.securityKind(row) ? `<button class="mini" data-act="ed-nosec" aria-pressed="${own.nosec === true}">${icon('shield')}${T(own.nosec ? 'Licz w ocenie Ochrony' : 'Nie licz w ocenie Ochrony')}</button>` : ''}<button class="mini" data-act="ed-hide">${icon('power')}${T(own.hidden ? 'Pokaż w Aura domu' : 'Ukryj w Aura domu')}</button>${row.vehicle || own.vehicle === false ? `<button class="mini" data-act="ed-vehicle">${icon('spark')}${T(row.vehicle ? 'To nie jest samochód' : 'To jest samochód')}</button>` : ''}${changed ? `<button class="mini" data-act="ed-reset">${icon('arrow')}${T('Przywróć automat')}</button>` : ''}<button class="mini" data-act="ed-ha">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>`)}`);
+      ${foot(`${this.canControl(row) && toggleDomains.has(row.domain) && !own.readonly ? `<button class="mini" data-act="ed-confirm" aria-pressed="${own.confirm === true}">${icon('check')}${T('Pytaj przed przełączeniem')}</button>` : ''}${this.canControl(row) ? `<button class="mini" data-act="ed-ro" aria-pressed="${own.readonly === true}">${icon('eye')}${T(own.readonly ? 'Pozwól sterować' : 'Tylko podgląd')}</button>` : ''}${this.securityKind(row) ? `<button class="mini" data-act="ed-nosec" aria-pressed="${own.nosec === true}">${icon('shield')}${T(own.nosec ? 'Licz w ocenie Ochrony' : 'Nie licz w ocenie Ochrony')}</button>` : ''}<button class="mini" data-act="ed-hide">${icon('power')}${T(own.hidden || own.hidden !== false && this.wrappedHidden?.has(row.id) ? 'Pokaż w Aura domu' : 'Ukryj w Aura domu')}</button>${row.vehicle || own.vehicle === false ? `<button class="mini" data-act="ed-vehicle">${icon('spark')}${T(row.vehicle ? 'To nie jest samochód' : 'To jest samochód')}</button>` : ''}${changed ? `<button class="mini" data-act="ed-reset">${icon('arrow')}${T('Przywróć automat')}</button>` : ''}<button class="mini" data-act="ed-ha">${icon('settings')}${T('Szczegóły w Home Assistant')}</button>`)}`);
   }
   // własne `rooms` z YAML: pokój bez klucza `sockets` dostaje gniazdka wykryte w obszarze HA o tym samym id (albo nazwie).
   // Pomija encje użyte już gdziekolwiek w konfiguracji pokoi (np. gniazdko wpisane jako światło); `sockets: []` wyłącza.
