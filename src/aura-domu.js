@@ -1179,6 +1179,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 `;
 
 const glyphs = {
+  // piłka o kształcie owalu (futbol amerykański i australijski)
+  oval:'M4 20C4 11 11 4 20 4C20 13 13 20 4 20z M8.5 15.5l7-7 M10 12l2 2 M11.8 10.2l2 2 M8.2 13.8l2 2',
   bullets:'M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01',
   search:'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13 M15.4 15.4 20 20',
   plane:'M21 15.5 13.5 11V5.5a1.5 1.5 0 0 0-3 0V11L3 15.5v2l7.5-2.3V19L8.5 20.5V22l3.5-1 3.5 1v-1.5L13.5 19v-3.8l7.5 2.3z',
@@ -1227,6 +1229,8 @@ const glyphs = {
   film:'M4 5h16v14H4z M8 5v14m8-14v14 M4 9h4m8 0h4M4 15h4m8 0h4', out:'M14 4h5v16h-5 M10 8l-4 4 4 4 M6 12h10',
 };
 const art = {
+  // tablica wyników: neutralny rysunek sportu bez piłki nożnej (NFL, NBA, NHL…)
+  scoreboard:'M44 10h60a3 3 0 0 1 3 3v32a3 3 0 0 1-3 3H44a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z M41 19h66 M50 14.5h10 M88 14.5h10 M49 25h18v16H49z M81 25h18v16H81z M74 30v.01 M74 36v.01 M74 10V5 M70 5h8 M58 48v30 M90 48v30 M58 62h32 M18 81h30m52 0h30 M52 81h44',
   bins:'M61 44h29l4 5H57z M68 44v-4h15v4 M61 49l3 24h23l3-24 M70 54v14m9-14v14 M65 76a3 3 0 1 0 6 0a3 3 0 1 0-6 0'
     + ' M101 31h33l4 6H97z M109 31v-5h16v5 M101 37l4 36h25l4-36 M111 43v25m12-25v25 M123 77a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M54 81h85',
   blinds:'M34 8h80v64H34z M34 16h80 M38 24h72 M38 31h72 M38 38h72 M38 45h72 M74 72v6 M20 78h108 M26 8h96',
@@ -1944,14 +1948,14 @@ const TT_ORDER = ['soccer-intl','soccer-us','football','basketball','hockey','ba
 // kilka atrybutów rozdzielonych „/” łączy się kreską (np. balls/strikes → 2 – 1)
 const SPORT_PROFILES = {
   soccer:{name:'Piłka nożna',glyph:'ball',draw:true,full:true,live:[['shots_on_target','Strzały celne','pair'],['total_shots','Strzały','pair']]},
-  football:{name:'Futbol amerykański',glyph:'ball',live:[['down_distance_text','Akcja'],['possession','Przy piłce','side'],['last_play','Ostatnia akcja']]},
-  basketball:{name:'Koszykówka',glyph:'ball',live:[['last_play','Ostatnia akcja']]},
-  hockey:{name:'Hokej',glyph:'ball',live:[['shots_on_target','Strzały celne','pair'],['last_play','Ostatnia akcja']]},
-  baseball:{name:'Baseball',glyph:'ball',live:[['outs','Auty'],['balls/strikes','Balle – strajki'],['on_first/on_second/on_third','Bazy','bases'],['last_play','Ostatnia akcja']]},
-  volleyball:{name:'Siatkówka',glyph:'ball'},
-  'australian-football':{name:'Futbol australijski',glyph:'ball',draw:true,live:[['last_play','Ostatnia akcja']]},
-  cricket:{name:'Krykiet',glyph:'ball',draw:true,live:[['last_play','Ostatnia akcja']]},
-  tennis:{name:'Tenis',glyph:'ball',solo:true},
+  football:{name:'Futbol amerykański',glyph:'oval',live:[['down_distance_text','Akcja'],['possession','Przy piłce','side'],['last_play','Ostatnia akcja']]},
+  basketball:{name:'Koszykówka',glyph:'trophy',live:[['last_play','Ostatnia akcja']]},
+  hockey:{name:'Hokej',glyph:'trophy',live:[['shots_on_target','Strzały celne','pair'],['last_play','Ostatnia akcja']]},
+  baseball:{name:'Baseball',glyph:'trophy',live:[['outs','Auty'],['balls/strikes','Balle – strajki'],['on_first/on_second/on_third','Bazy','bases'],['last_play','Ostatnia akcja']]},
+  volleyball:{name:'Siatkówka',glyph:'trophy'},
+  'australian-football':{name:'Futbol australijski',glyph:'oval',draw:true,live:[['last_play','Ostatnia akcja']]},
+  cricket:{name:'Krykiet',glyph:'trophy',draw:true,live:[['last_play','Ostatnia akcja']]},
+  tennis:{name:'Tenis',glyph:'trophy',solo:true},
   golf:{name:'Golf',glyph:'flag',solo:true},
   mma:{name:'MMA',glyph:'star',solo:true},
   racing:{name:'Wyścigi',glyph:'flag',solo:true},
@@ -5257,7 +5261,7 @@ class AuraDomu extends HTMLElement {
     const f1c = this.f1Chip();
     if (f1c) chips.push(['flag',f1c]);
     const fbc = this.footballChip();
-    if (fbc) chips.push(['ball',fbc]);
+    if (fbc) { const r = this.sportHomeTeam(); chips.push([r && !this.fbSoccer(r) ? this.sportProfile(this.sportKey(r)).glyph : 'ball',fbc]); }
     const baseCards = this.homeCards(), homeTc = this.tabCustom('home');
     const homeCardOn = key => homeTc.hide.includes(key) ? false : homeTc.show.includes(key) ? true : Boolean(baseCards.find(c=>c.key === key)?.on);
     const calNext = this.tabVisible('calendar') && !homeCardOn('calendar') ? (this.calEventsSorted() || []).find(e=>!e.allDay && this.dayDiff(e.k) === 0) : null;
@@ -5378,8 +5382,8 @@ class AuraDomu extends HTMLElement {
     const roomOf = id => this.getModel().roomsCfg.find(room=>['lights','climate','media','sensors','cameras','covers'].some(k=>listOf(room[k]).some(x=>x.entity === id)));
     return [...new Set(rows.map((r,i)=>{ const room = count.get(label[i]) > 1 ? roomOf(r.id) : null; return room?.name ? `${label[i]} · ${this.displayText(room.name)}` : label[i]; }))];
   }
-  card(group,active,body,artwork,clickable) {
-    const {glyph} = groups[group], label = escapeHTML(this.cardLabel(group));
+  card(group,active,body,artwork,clickable,ownGlyph = '') {
+    const glyph = ownGlyph || groups[group].glyph, label = escapeHTML(this.cardLabel(group));
     return `<article class="tile card${active ? ' active' : ''}"${clickable ? ` data-card="${group}"` : ''}><span class="label">${icon(glyph)}${label}</span><button class="arrow" data-group="${group}" aria-label="${T('Pokaż')}: ${label}">${icon('arrow')}</button><div class="card-body">${body}</div>${artwork}</article>`;
   }
 
@@ -8156,7 +8160,7 @@ class AuraDomu extends HTMLElement {
     const own = isObj(this.sportCfg().profiles) && isObj(this.sportCfg().profiles[key]) ? this.sportCfg().profiles[key] : {}, base = SPORT_PROFILES[key] || {};
     const live = Array.isArray(own.live) ? own.live.map(x=>isObj(x) ? [x.attribute,x.label,x.format] : x).filter(x=>Array.isArray(x) && typeof x[0] === 'string') : base.live || [];
     const name = typeof own.name === 'string' && own.name.trim() ? own.name.trim() : base.name || key.replace(/[-_]+/g,' ').replace(/^./,c=>c.toUpperCase());
-    return {glyph:'ball',...base,...own,name,live,draw:own.draw ?? base.draw ?? false,solo:own.solo ?? base.solo ?? false,full:key === 'soccer'};
+    return {glyph:key === 'soccer' ? 'ball' : 'trophy',...base,...own,name,live,draw:own.draw ?? base.draw ?? false,solo:own.solo ?? base.solo ?? false,full:key === 'soccer'};
   }
   // piłka nożna (tabela, terminarz) czy inny sport (mecz, wynik, forma, bilans)
   fbSoccer(row) { return this.sportKey(row) === 'soccer'; }
@@ -8375,7 +8379,9 @@ class AuraDomu extends HTMLElement {
     const m = this.fbMatch(row), live = m.st === 'IN';
     const value = live ? (this.fbSpoil() || m.ts == null ? T('Na żywo') : `${m.ts} – ${m.os}`) : `${m.team.abbr} – ${m.opp.abbr}`;
     const note = live ? `${m.team.abbr} – ${m.opp.abbr}${m.clock ? ` · ${m.clock}` : ''}` : m.st === 'PRE' && m.t ? `${this.f1Day(m.t)} · ${this.time(m.t)}` : m.st === 'POST' ? T('Mecz zakończony') : T('Brak zaplanowanego meczu');
-    return this.card('football',live,`<span class="value">${escapeHTML(value)}</span><small>${escapeHTML(note)}</small>`,drawing('ball'),true);
+    // piłka nożna: bramka i piłka; inne sporty: tablica wyników i symbol sportu zamiast piłki nożnej (#83)
+    const soccer = this.fbSoccer(row);
+    return this.card('football',live,`<span class="value">${escapeHTML(value)}</span><small>${escapeHTML(note)}</small>`,drawing(soccer ? 'ball' : 'scoreboard'),true,soccer ? '' : this.sportProfile(this.sportKey(row)).glyph);
   }
   // dzień meczu słowami: Dzisiaj / Jutro / data
   fbDay(t) { const d = this.dayDiff(this.dayKey(t)); return d === 0 ? T('Dzisiaj') : d === 1 ? T('Jutro') : this.f1Day(t); }
