@@ -1489,6 +1489,13 @@
     "ponad {n} godz.": "oltre {n} h",
     "{n} godz.": "{n} h",
     "Kolumny na Domu": "Colonne in Casa",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Vale per le schede «Ora» e le stanze su schermi larghi. Sul telefono restano sempre 2 colonne."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Vale per le schede «Ora» e le stanze su schermi larghi. Sul telefono restano sempre 2 colonne.",
+    "Głośność": "Volume",
+    "Włącz dźwięk": "Riattiva audio",
+    "Odtwarzanie losowe": "Riproduzione casuale",
+    "Powtarzanie wyłączone": "Ripetizione disattivata",
+    "Powtarzaj wszystko": "Ripeti tutto",
+    "Powtarzaj utwór": "Ripeti brano",
+    "Brak dostępnych elementów sterowania": "Nessun controllo disponibile"
   }
 }

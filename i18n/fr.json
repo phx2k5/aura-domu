@@ -1489,6 +1489,13 @@
     "ponad {n} godz.": "plus de {n} h",
     "{n} godz.": "{n} h",
     "Kolumny na Domu": "Colonnes sur Accueil",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "S’applique aux cartes « Maintenant » et aux pièces sur grand écran. Sur téléphone, il y a toujours 2 colonnes."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "S’applique aux cartes « Maintenant » et aux pièces sur grand écran. Sur téléphone, il y a toujours 2 colonnes.",
+    "Głośność": "Volume",
+    "Włącz dźwięk": "Réactiver le son",
+    "Odtwarzanie losowe": "Lecture aléatoire",
+    "Powtarzanie wyłączone": "Répétition désactivée",
+    "Powtarzaj wszystko": "Tout répéter",
+    "Powtarzaj utwór": "Répéter le morceau",
+    "Brak dostępnych elementów sterowania": "Aucune commande disponible"
   }
 }

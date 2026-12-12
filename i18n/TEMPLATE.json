@@ -21,6 +21,13 @@
     "NW"
   ],
   "strings": {
+    "Głośność": "Volume",
+    "Włącz dźwięk": "Unmute",
+    "Odtwarzanie losowe": "Shuffle",
+    "Powtarzanie wyłączone": "Repeat off",
+    "Powtarzaj wszystko": "Repeat all",
+    "Powtarzaj utwór": "Repeat one",
+    "Brak dostępnych elementów sterowania": "No controls available",
     "Wybierz ikonę": "Choose icon",
     "Na pewno? Stuknij ponownie, aby usunąć": "Sure? Tap again to delete",
     "Własny obrazek": "Own picture",

@@ -1489,6 +1489,13 @@
     "ponad {n} godz.": "over {n} t",
     "{n} godz.": "{n} t",
     "Kolumny na Domu": "Kolonner på Hjem",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gælder kortene “Nu” og rum på brede skærme. Telefoner beholder altid 2 kolonner."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gælder kortene “Nu” og rum på brede skærme. Telefoner beholder altid 2 kolonner.",
+    "Głośność": "Lydstyrke",
+    "Włącz dźwięk": "Slå lyden til",
+    "Odtwarzanie losowe": "Bland",
+    "Powtarzanie wyłączone": "Gentagelse fra",
+    "Powtarzaj wszystko": "Gentag alle",
+    "Powtarzaj utwór": "Gentag nummer",
+    "Brak dostępnych elementów sterowania": "Ingen betjening tilgængelig"
   }
 }

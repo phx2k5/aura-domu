@@ -1490,6 +1490,13 @@
     "ponad {n} godz.": "peste {n} h",
     "{n} godz.": "{n} h",
     "Kolumny na Domu": "Coloane pe Acasă",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Se aplică cardurilor „Acum” și camerelor pe ecrane late. Pe telefon rămân mereu 2 coloane."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Se aplică cardurilor „Acum” și camerelor pe ecrane late. Pe telefon rămân mereu 2 coloane.",
+    "Głośność": "Volum",
+    "Włącz dźwięk": "Activează sunetul",
+    "Odtwarzanie losowe": "Redare aleatorie",
+    "Powtarzanie wyłączone": "Repetare oprită",
+    "Powtarzaj wszystko": "Repetă tot",
+    "Powtarzaj utwór": "Repetă piesa",
+    "Brak dostępnych elementów sterowania": "Nu există comenzi disponibile"
   }
 }

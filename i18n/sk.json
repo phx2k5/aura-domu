@@ -1493,6 +1493,13 @@
     "ponad {n} godz.": "vyše {n} h",
     "{n} godz.": "{n} h",
     "Kolumny na Domu": "Stĺpce na Domove",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Platí pre karty „Teraz“ a miestnosti na širokej obrazovke. Na telefóne zostávajú vždy 2 stĺpce."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Platí pre karty „Teraz“ a miestnosti na širokej obrazovke. Na telefóne zostávajú vždy 2 stĺpce.",
+    "Głośność": "Hlasitosť",
+    "Włącz dźwięk": "Zapnúť zvuk",
+    "Odtwarzanie losowe": "Náhodné prehrávanie",
+    "Powtarzanie wyłączone": "Opakovanie vypnuté",
+    "Powtarzaj wszystko": "Opakovať všetko",
+    "Powtarzaj utwór": "Opakovať skladbu",
+    "Brak dostępnych elementów sterowania": "Ovládanie nie je dostupné"
   }
 }

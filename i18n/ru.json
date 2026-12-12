@@ -1492,6 +1492,13 @@
     "ponad {n} godz.": "более {n} ч",
     "{n} godz.": "{n} ч",
     "Kolumny na Domu": "Колонки на экране Дом",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Действует для карточек «Сейчас» и комнат на широком экране. На телефоне всегда остаётся 2 колонки."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Действует для карточек «Сейчас» и комнат на широком экране. На телефоне всегда остаётся 2 колонки.",
+    "Głośność": "Громкость",
+    "Włącz dźwięk": "Включить звук",
+    "Odtwarzanie losowe": "В случайном порядке",
+    "Powtarzanie wyłączone": "Повтор выключен",
+    "Powtarzaj wszystko": "Повторять всё",
+    "Powtarzaj utwór": "Повторять трек",
+    "Brak dostępnych elementów sterowania": "Управление недоступно"
   }
 }

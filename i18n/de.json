@@ -1489,6 +1489,13 @@
     "ponad {n} godz.": "über {n} Std.",
     "{n} godz.": "{n} Std.",
     "Kolumny na Domu": "Spalten auf Zuhause",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gilt für die Karten „Jetzt“ und Räume auf breiten Bildschirmen. Auf dem Handy bleiben es immer 2 Spalten."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gilt für die Karten „Jetzt“ und Räume auf breiten Bildschirmen. Auf dem Handy bleiben es immer 2 Spalten.",
+    "Głośność": "Lautstärke",
+    "Włącz dźwięk": "Ton einschalten",
+    "Odtwarzanie losowe": "Zufallswiedergabe",
+    "Powtarzanie wyłączone": "Wiederholung aus",
+    "Powtarzaj wszystko": "Alle wiederholen",
+    "Powtarzaj utwór": "Titel wiederholen",
+    "Brak dostępnych elementów sterowania": "Keine Steuerung verfügbar"
   }
 }

@@ -1489,6 +1489,13 @@
     "ponad {n} godz.": "más de {n} h",
     "{n} godz.": "{n} h",
     "Kolumny na Domu": "Columnas en Inicio",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Se aplica a las tarjetas «Ahora» y a las habitaciones en pantallas anchas. En el teléfono siempre hay 2 columnas."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Se aplica a las tarjetas «Ahora» y a las habitaciones en pantallas anchas. En el teléfono siempre hay 2 columnas.",
+    "Głośność": "Volumen",
+    "Włącz dźwięk": "Activar sonido",
+    "Odtwarzanie losowe": "Reproducción aleatoria",
+    "Powtarzanie wyłączone": "Repetición desactivada",
+    "Powtarzaj wszystko": "Repetir todo",
+    "Powtarzaj utwór": "Repetir pista",
+    "Brak dostępnych elementów sterowania": "No hay controles disponibles"
   }
 }

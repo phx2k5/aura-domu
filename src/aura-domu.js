@@ -434,6 +434,58 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .media-chip[data-playing=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm),0 0 0 1px color-mix(in srgb,var(--hot) 45%,transparent)}
 .media-chip[data-playing=true] svg{color:var(--accent)}
 .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.media-card:has(.media-open){cursor:pointer}
+.media-text .media-open{display:flex;align-items:center;gap:6px;text-align:start}
+.media-open svg{width:15px;flex:none;color:var(--accent)}
+.media-player{color:var(--ink);background:var(--base);border:1px solid var(--edge);border-radius:28px;padding:24px;width:min(760px,94vw);max-width:94vw;max-height:94dvh;box-shadow:0 22px 70px #0004;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
+.media-player::backdrop{background:#12192775;backdrop-filter:blur(1.6px)}
+.mp-head,.mp-name,.mp-rail,.mp-keys{display:flex;align-items:center;gap:10px}
+.mp-head{justify-content:space-between;margin-bottom:14px}
+.mp-name{min-width:0;font-size:17px;font-weight:600}
+.mp-name svg{width:21px;flex:none;color:var(--accent)}
+.mp-panel{display:grid;grid-template-columns:42% minmax(0,1fr);gap:28px;align-items:center}
+.mp-art{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:20px;background:var(--concave);box-shadow:var(--raised-sm);color:var(--muted)}
+.mp-art svg{width:34%}
+.mp-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mp-info h2{font-size:27px;margin:6px 0}
+.mp-info small,.mp-rail,.mp-artist{color:var(--muted);font-size:14px}
+.mp-info small{font-size:13px}
+.mp-info small:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--hot);margin-inline-end:7px;vertical-align:middle}
+.mp-rail{margin-top:14px;font-size:13px;font-variant-numeric:tabular-nums}
+.mp-rail input{min-width:0;flex:1;margin:0;width:100%;accent-color:var(--accent);cursor:pointer;height:26px}
+.mp-rail input::-webkit-slider-container{background:transparent}
+@supports selector(input::-webkit-slider-thumb){.mp-rail input{appearance:none;background:transparent}}
+.mp-rail input:disabled{cursor:default}
+.mp-rail input::-webkit-slider-runnable-track{border-radius:8px;height:6px;background:linear-gradient(to right,var(--accent) var(--fill),var(--low) var(--fill));box-shadow:var(--sunken-sm)}
+.mp-rail input::-webkit-slider-thumb{appearance:none;background:var(--accent);width:13px;height:13px;border-radius:50%;margin-top:-3.5px}
+.mp-rail input::-moz-range-track{height:6px;background:var(--low);box-shadow:var(--sunken-sm)}
+.mp-rail input::-moz-range-progress,.mp-rail input::-moz-range-thumb{background:var(--accent)}
+.mp-keys{justify-content:center;flex-wrap:wrap;margin-top:16px}
+.mp-keys:empty{display:none}
+.media-player .round{flex:none;width:38px;height:38px;position:relative}
+.media-player .round svg{width:19px;height:19px}
+.mp-keys .round{width:42px;height:42px}
+.mp-keys .mp-main{width:58px;height:58px;color:var(--accent)}
+.mp-keys .mp-main svg{width:26px;height:26px}
+.mp-keys [data-cmd=shuffle_set]{margin-inline-end:auto}
+.mp-keys [data-cmd=repeat_set]{margin-inline-start:auto}
+.media-player [aria-pressed=true]{color:var(--accent);background:var(--concave);box-shadow:var(--sunken-sm),0 0 0 1px var(--accent)}
+.media-player [data-one]::after{content:'1';position:absolute;right:-3px;bottom:-3px;font-size:11px;line-height:16px;width:16px;border-radius:50%;background:var(--ink);color:var(--base)}
+.media-player[data-compact]{width:min(440px,93vw);padding:18px}
+.media-player[data-compact] .mp-panel{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.media-player[data-compact] .mp-art{width:52px;border-radius:16px}
+.media-player[data-compact] .mp-info{text-align:start}
+.media-player[data-compact] h2{font-size:20px}
+@media(max-width:640px){
+  .media-player{padding:18px;width:min(94vw,420px)}
+  .mp-panel{grid-template-columns:100%;gap:16px}
+  .mp-art{width:min(54vw,26dvh,225px);margin:auto}
+  .mp-info{text-align:center}
+  .mp-info h2{font-size:22px}
+  .mp-keys{gap:6px}
+  .mp-keys .round{width:38px;height:38px}
+  .mp-keys .mp-main{width:50px;height:50px}
+}
 .media-card{display:grid;gap:10px;min-width:0;padding:14px 14px 12px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm)}
 .media-card[data-playing=true]{background:linear-gradient(90deg,var(--wash),transparent 70%),var(--convex)}
 .media-card[data-playing=true] .entity-icon{color:var(--accent)}
@@ -1180,6 +1232,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 const glyphs = {
   // piłka o kształcie owalu (futbol amerykański i australijski)
   oval:'M4 20C4 11 11 4 20 4C20 13 13 20 4 20z M8.5 15.5l7-7 M10 12l2 2 M11.8 10.2l2 2 M8.2 13.8l2 2',
+  sound:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12',silent:'M3 9h4l5-4v14l-5-4H3z M16 10l5 5m0-5-5 5',shuffle:'M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3',repeat:'M3 11V9q0-3 3-3h14m-3-3 3 3-3 3m4 4v2q0 3-3 3H4m3-3-3 3 3 3',
   bullets:'M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01',
   search:'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13 M15.4 15.4 20 20',
   plane:'M21 15.5 13.5 11V5.5a1.5 1.5 0 0 0-3 0V11L3 15.5v2l7.5-2.3V19L8.5 20.5V22l3.5-1 3.5 1v-1.5L13.5 19v-3.8l7.5 2.3z',
@@ -1277,6 +1330,7 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Głośność':'Volume','Włącz dźwięk':'Unmute','Odtwarzanie losowe':'Shuffle','Powtarzanie wyłączone':'Repeat off','Powtarzaj wszystko':'Repeat all','Powtarzaj utwór':'Repeat one','Brak dostępnych elementów sterowania':'No controls available',
   'Wybierz ikonę':'Choose icon','Na pewno? Stuknij ponownie, aby usunąć':'Sure? Tap again to delete',
   'Własny obrazek':'Own picture','Szukaj ikony po angielsku, np. car':'Search icons in English, for example car','Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.':'No results. You can also type any MDI icon by name, for example mdi:flower-tulip.',
   'Kafelki: {n}':'Tiles: {n}','Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png':'Enter a picture path from the www folder, for example /local/icon.png','Więcej ikon z Home Assistant':'More icons from Home Assistant','Wszystkie ikony':'All icons','Własny obrazek jako ikona (plik z folderu www w Home Assistant)':'Own picture as icon (file from the www folder in Home Assistant)','Użyj':'Use','Własny obrazek na górze':'Own picture on top',
@@ -2622,7 +2676,15 @@ const KIOSK_CSS = {
 const MEDIA_KINDS = ['tv','soundbar','speaker','radio','receiver','other'];
 const MEDIA_LABEL = {tv:'Telewizor',soundbar:'Soundbar',speaker:'Głośnik',radio:'Radio',receiver:'Amplituner',other:'Inne'};
 const MEDIA_GLYPH = {tv:'tv',soundbar:'soundbar',speaker:'speaker',radio:'radio',receiver:'receiver',other:'mediaOther'};
-const MF = {pause:1,volume:4,prev:16,next:32,on:128,off:256,vstep:1024,stop:4096,play:16384};
+const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,stop:4096,play:16384,shuffle:32768,repeat:262144};
+const mediaTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2,'0')}`;
+function mediaPosition(row,now = Date.now(),fallback) {
+  const {media_position:p,media_duration:d,media_position_updated_at:at} = row.attrs;
+  if (!Number.isFinite(p) || p < 0 || !Number.isFinite(d) || d <= 0) return null;
+  const stamp = Date.parse(at) || fallback;
+  const elapsed = row.state === 'playing' && Number.isFinite(stamp) ? Math.max(0,now - stamp) / 1000 : 0;
+  return Math.min(d,p + elapsed);
+}
 const MEDIA_PINS = 3;
 // typ z HA bywa błędny (np. telewizor Fire TV jako głośnik), więc najpierw model i nazwa
 const MEDIA_RULES = [
@@ -2826,6 +2888,7 @@ class AuraDomu extends HTMLElement {
 
   disconnectedCallback() {
     this.navLabels?.disconnect();
+    this.closePlayer();
     this.artWatch?.disconnect(); this.artWatch = null; this.artFit = null;
     this.stopPrefs();
     this.topObserver?.disconnect();
@@ -3297,6 +3360,7 @@ class AuraDomu extends HTMLElement {
   }
 
   mount() {
+    this.closePlayer();
     this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><main class="aura">
       <div class="top-sentinel" aria-hidden="true"></div><header class="top"><button class="brand" data-go="home" aria-label="${T('Dom')}"><span class="brand-mark" aria-hidden="true"></span><span id="brand">Aura domu</span></button>
         <button class="nav-arrow left" data-act="nav-scroll" data-dir="-1" aria-label="${T('Przewiń zakładki w lewo')}">‹</button><nav class="nav" aria-label="${T('Widoki dashboardu')}"><button data-go="home" title="${T('Dom')}"><span class="nav-ico">${icon('home')}</span><span class="nav-txt">${T('Dom')}</span></button><button data-go="rooms" title="${T('Pokoje')}"><span class="nav-ico">${icon('rooms')}</span><span class="nav-txt">${T('Pokoje')}</span></button><button data-go="climate" title="${T('Klimat')}"><span class="nav-ico">${icon('thermo')}</span><span class="nav-txt">${T('Klimat')}</span></button><button data-go="heating" hidden title="${T('Ogrzewanie')}"><span class="nav-ico">${icon('fire')}</span><span class="nav-txt">${T('Ogrzewanie')}</span></button><button data-go="covers" hidden title="${T('Rolety')}"><span class="nav-ico">${icon('blinds')}</span><span class="nav-txt">${T('Rolety')}</span></button><button data-go="media" hidden title="${T('Multimedia')}"><span class="nav-ico">${icon('film')}</span><span class="nav-txt">${T('Multimedia')}</span></button><button data-go="weather" hidden title="${T('Pogoda')}"><span class="nav-ico">${icon('weather')}</span><span class="nav-txt">${T('Pogoda')}</span></button><button data-go="calendar" hidden title="${T('Kalendarz')}"><span class="nav-ico">${icon('calendar')}</span><span class="nav-txt">${T('Kalendarz')}</span></button><button data-go="energy" title="${T('Energia')}"><span class="nav-ico">${icon('bolt')}</span><span class="nav-txt">${T('Energia')}</span></button><button data-go="security" title="${T('Ochrona')}"><span class="nav-ico">${icon('shield')}</span><span class="nav-txt">${T('Ochrona')}</span></button><button data-go="persons" hidden title="${T('Osoby')}"><span class="nav-ico">${icon('person')}</span><span class="nav-txt">${T('Osoby')}</span></button><button data-go="bins" hidden title="${T('Kosze')}"><span class="nav-ico">${icon('bin')}</span><span class="nav-txt">${T('Kosze')}</span></button><button data-go="f1" hidden title="F1"><span class="nav-ico">${icon('flag')}</span><span class="nav-txt">F1</span></button><button data-go="football" hidden title="${T('Piłka nożna')}"><span class="nav-ico">${icon('ball')}</span><span class="nav-txt">${T('Piłka')}</span></button>${OWN_TABS.map(k=>`<button data-go="${k}" hidden title="${T('Własna zakładka')}"><span class="nav-ico">${icon('spark')}</span><span class="nav-txt">${T('Własna zakładka')}</span></button>`).join('')}<button data-go="settings" title="${T('Ustawienia')}"><span class="nav-ico">${icon('settings')}</span><span class="nav-txt">${T('Ustawienia')}</span></button><button class="nav-more" data-act="nav-more" title="${T('Więcej')}"><span class="nav-ico">${icon('more')}</span><span class="nav-txt">${T('Więcej')}</span></button></nav><button class="nav-arrow right" data-act="nav-scroll" data-dir="1" aria-label="${T('Przewiń zakładki w prawo')}">›</button>
@@ -3993,10 +4057,152 @@ class AuraDomu extends HTMLElement {
     const pinned = pins.includes(row.id), name = escapeHTML(this.labelFor(row));
     const controls = on ? `${has(MF.prev) ? b('media_previous_track','Poprzedni','prev') : ''}${has(MF.pause) || has(MF.play) ? b('media_play_pause',playing ? 'Wstrzymaj' : 'Graj',playing ? 'pause' : 'play') : ''}${has(MF.next) ? b('media_next_track','Następny','next') : ''}<span class="media-gap"></span>${has(MF.volume) || has(MF.vstep) ? `${b('volume_down','Ciszej','minus')}${vol != null ? `<span class="media-vol">${vol}%</span>` : ''}${b('volume_up','Głośniej','plus')}` : ''}` : '<span class="media-gap"></span>';
     const power = has(on ? MF.off : MF.on) ? b(on ? 'turn_off' : 'turn_on',on ? 'Wyłącz' : 'Włącz','power') : '';
-    return `<article class="media-card" data-playing="${playing}" data-on="${on}"><div class="media-head"><span class="entity-icon">${icon(MEDIA_GLYPH[m.type])}</span><span class="media-text"><span class="entity-name">${name}</span><span class="entity-state">${escapeHTML(this.stateText(row))}</span>
+    const title = this.tabEdit === 'media' || m.type === 'tv' ? `<span class="entity-name">${name}</span>`
+      : `<button class="entity-name media-open" data-act="media-open" data-id="${id}" aria-haspopup="dialog">${name}${icon('arrow')}</button>`;
+    return `<article class="media-card" data-playing="${playing}" data-on="${on}"><div class="media-head"><span class="entity-icon">${icon(MEDIA_GLYPH[m.type])}</span><span class="media-text">${title}<span class="entity-state">${escapeHTML(this.stateText(row))}</span>
       <button class="media-kind" data-act="media-kind" data-id="${id}" aria-haspopup="dialog">${T(m.manual ? 'Wybrano' : 'Wykryto')}: <b>${escapeHTML(T(MEDIA_LABEL[m.type]))}</b></button></span>
       <button class="mini media-pin" data-act="media-pin" data-id="${id}" aria-pressed="${pinned}" ${!pinned && pins.length >= MEDIA_PINS ? 'disabled' : ''}>${icon('pin')}${T(pinned ? 'Przypięte' : 'Przypnij do Domu')}</button></div>
       <div class="media-ctl">${controls}${power}</div></article>`;
+  }
+  playerRow(id) {
+    if (this.ui.page !== 'media' || this.tabEdit === 'media') return;
+    return this.mediaRows().find(m=>m.row.id === id && !m.hidden && m.type !== 'tv')?.row;
+  }
+  openPlayer(id) {
+    if (this.player || !this.playerRow(id)) return;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'media-player';
+    dlg.setAttribute('aria-labelledby','mp-name');
+    this.root.append(dlg);
+    const player = this.player = {id,dlg,locks:[]};
+    dlg.onclose = () => { if (this.player === player) this.closePlayer(); };
+    dlg.addEventListener('error',ev=>{ if (ev.target.tagName === 'IMG') ev.target.remove(); },true);
+    dlg.onclick = ev => {
+      ev.stopPropagation();
+      const cmd = ev.target.closest('button')?.dataset.cmd;
+      if (cmd === 'close') this.closePlayer();
+      else if (cmd) void this.playerCommand(id,cmd);
+    };
+    dlg.oninput = ev => {
+      ev.stopPropagation();
+      this.paintPlayerRange(ev.target,ev.target.valueAsNumber);
+      player.adjusting = ev.target;
+    };
+    dlg.onchange = ev => {
+      ev.stopPropagation();
+      player.adjusting = null;
+      void this.playerCommand(id,ev.target.dataset.cmd,ev.target.valueAsNumber);
+    };
+    dlg.onpointercancel = () => { player.adjusting = null; this.renderPlayer(); };
+    this.renderPlayer();
+    dlg.showModal();
+    // HA przewija czasem kontener w shadow DOM zamiast całej strony.
+    for (let el = this; el; el = el.parentElement || el.getRootNode()?.host) {
+      if (el !== document.scrollingElement && !(el.scrollHeight > el.clientHeight && /auto|scroll/.test(getComputedStyle(el).overflowY))) continue;
+      player.locks.push([el,el.style.overflowY]);
+      el.style.overflowY = 'hidden';
+    }
+  }
+  closePlayer() {
+    const p = this.player;
+    if (!p) return;
+    this.player = null;
+    clearInterval(p.timer);
+    for (const [el,overflow] of p.locks) el.style.overflowY = overflow;
+    p.dlg.close();
+    p.dlg.remove();
+    this.$('.media-open[data-id="'+p.id+'"]')?.focus({preventScroll:true});
+  }
+  // Polecenia i ich parametry wynikają z bieżącego stanu, również w chwili kliknięcia.
+  playerActions(row) {
+    const commands = {}, a = row.attrs, sf = Number(a.supported_features) || 0;
+    if (!available(row) || this.readOnly(row.id)) return commands;
+    if (!this.mediaOn(row)) return sf & MF.on ? {turn_on:{}} : commands;
+    if (sf & MF.shuffle) commands.shuffle_set = {shuffle:!a.shuffle};
+    if (sf & MF.prev) commands.media_previous_track = {};
+    if (row.state === 'playing') {
+      if (sf & MF.pause) commands.media_pause = {};
+    } else if (sf & MF.play) commands.media_play = {};
+    if (sf & MF.next) commands.media_next_track = {};
+    if (sf & MF.stop) commands.media_stop = {};
+    if (sf & MF.repeat) commands.repeat_set = {repeat:a.repeat === 'all' ? 'one' : a.repeat === 'one' ? 'off' : 'all'};
+    if (sf & MF.mute) commands.volume_mute = {is_volume_muted:!a.is_volume_muted};
+    if (sf & MF.volume && Number.isFinite(a.volume_level)) commands.volume_set = {};
+    else if (sf & MF.vstep) { commands.volume_down = {}; commands.volume_up = {}; }
+    if (sf & MF.seek && mediaPosition(row) != null) commands.media_seek = {};
+    return commands;
+  }
+  async playerCommand(id,cmd,value) {
+    const row = this.playerRow(id), key = id+':'+cmd;
+    if (!row || this.pending.has(key)) return;
+    const commands = this.playerActions(row);
+    if (!Object.hasOwn(commands,cmd)) return;
+    const data = commands[cmd];
+    if (cmd === 'media_seek' || cmd === 'volume_set') {
+      if (!Number.isFinite(value)) return;
+      if (cmd === 'media_seek') data.seek_position = Math.min(row.attrs.media_duration,Math.max(0,value));
+      else data.volume_level = Math.min(1,Math.max(0,value / 100));
+    }
+    const ok = await this.call(key,'media_player',cmd,{entity_id:id,...data},'Odtwarzacz nie przyjął polecenia.');
+    if (this.player?.id === id) this.player.dlg.querySelector('[role=status]').textContent = ok ? '' : T('Odtwarzacz nie przyjął polecenia.');
+  }
+  paintPlayerRange(input,value) {
+    if (!input) return;
+    input.value = value;
+    input.style.setProperty('--fill',100 * value / input.max + '%');
+    const label = input.dataset.cmd === 'media_seek' ? mediaTime(value) : value+'%';
+    input.setAttribute('aria-valuetext',label);
+    input.parentElement.querySelector('span').textContent = label;
+  }
+  renderPlayer() {
+    const p = this.player, row = this.playerRow(p.id);
+    if (!row) return this.closePlayer();
+    const {dlg} = p, a = row.attrs, actions = this.playerActions(row);
+    const playing = row.state === 'playing', on = this.mediaOn(row), picture = on && safePic(a.entity_picture);
+    const title = on && a.media_title, artist = on && [a.media_artist,a.media_album_name].filter(Boolean).join(' · ');
+    const controllable = Object.keys(actions).length > 0;
+    const compact = !on || row.state === 'idle' || !controllable || (!picture && !artist);
+    const device = icon(MEDIA_GLYPH[this.mediaInfo(row).type]);
+    const progress = on && mediaPosition(row) != null, vol = this.mediaVol(row);
+    const button = (cmd,label,glyph,pressed,extra='') => {
+      if (cmd !== 'close' && !actions[cmd]) return '';
+      const name = escapeHTML(T(label)), main = ['media_play','media_pause','turn_on'].includes(cmd);
+      return `<button class="round${main ? ' mp-main' : ''}" title="${name}" aria-label="${name}" data-cmd="${cmd}"${pressed == null ? '' : ' aria-pressed="'+pressed+'"'}${extra}>${icon(glyph)}</button>`;
+    };
+    const repeat = a.repeat === 'one' ? 'Powtarzaj utwór' : a.repeat === 'all' ? 'Powtarzaj wszystko' : 'Powtarzanie wyłączone';
+    const mute = button('volume_mute',a.is_volume_muted ? 'Włącz dźwięk' : 'Wycisz',a.is_volume_muted ? 'silent' : 'sound',!!a.is_volume_muted);
+    const range = (cmd,label,max) => `<input type="range" min="0" max="${max}" step="1" data-cmd="${cmd}" title="${T(label)}" aria-label="${T(label)}" ${actions[cmd] ? '' : 'disabled'}>`;
+    const volume = actions.volume_set ? range('volume_set','Głośność',100)+'<span></span>'
+      : actions.volume_up ? button('volume_down','Ciszej','minus')+(vol == null ? '' : vol+'%')+button('volume_up','Głośniej','plus') : '';
+    const html = `<div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
+      <div class="mp-panel"><div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>
+      <div class="mp-info"><small>${escapeHTML(stl(row.state))}</small>
+      ${title ? `<h2>${escapeHTML(title)}</h2>` : ''}${artist ? `<div class="mp-artist">${escapeHTML(artist)}</div>` : ''}
+      ${!controllable ? `<div class="mp-artist">${T('Brak dostępnych elementów sterowania')}</div>` : ''}
+      ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
+      <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
+      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>`;
+    if (p.html !== html) {
+      const focus = this.shadowRoot.activeElement?.dataset.cmd;
+      p.html = html;
+      p.adjusting = null;
+      dlg.toggleAttribute('data-compact',compact);
+      dlg.innerHTML = html;
+      if (focus) (dlg.querySelector('[data-cmd="'+focus+'"]') || dlg.querySelector('.mp-main') || dlg.querySelector('button')).focus({preventScroll:true});
+    }
+    if (p.adjusting?.dataset.cmd !== 'volume_set') this.paintPlayerRange(dlg.querySelector('[data-cmd=volume_set]'),vol);
+    // Bez znacznika czasu licz od ostatniej zmiany pozycji, utworu lub stanu.
+    const marker = JSON.stringify([row.state,a.media_content_id,title,a.media_position]);
+    if (p.marker !== marker) { p.marker = marker; p.since = Date.now(); }
+    const tick = () => {
+      if (p.adjusting?.dataset.cmd === 'media_seek') return;
+      const position = mediaPosition(p.row,Date.now(),p.since);
+      if (position != null) this.paintPlayerRange(dlg.querySelector('[data-cmd=media_seek]'),position);
+    };
+    p.row = row;
+    if (progress) tick();
+    if (progress && playing) p.timer ||= setInterval(tick,1000);
+    else { clearInterval(p.timer); p.timer = null; }
   }
   renderMedia() {
     const list = this.mediaRows(), shown = list.filter(m=>!m.hidden), hid = list.filter(m=>m.hidden), pins = this.mediaPins();
@@ -5935,6 +6141,7 @@ class AuraDomu extends HTMLElement {
     if (page === 'climate') this.renderClimate(named);
     if (page === 'energy') this.renderEnergy(rows);
     if (page === 'media') this.renderMedia();
+    if (this.player) this.renderPlayer();
     if (page === 'security') this.renderSecurity();
     // obraz na żywo tylko na otwartej zakładce Ochrona
     else if (this.signatures['#security-cams']?.includes('camera_proxy_stream')) this.setHTML('#security-cams','');
@@ -10790,6 +10997,8 @@ class AuraDomu extends HTMLElement {
       this.navOpen = false;
     }
     if (!button) {
+      const opener = ev.target.closest?.('.media-card')?.querySelector?.('.media-open');
+      if (opener) return this.openPlayer(opener.dataset.id);
       // rysunek Ochrony: okno, drzwi, domownicy, kamery przewijają do swojej sekcji
       const spot = ev.target.closest?.('[data-jump]');
       if (spot && this.ui.page === 'security') { this.secJump(spot.dataset.jump); return; }
@@ -10909,6 +11118,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'dev-filter') { this.devFilter = button.dataset.mode; this.queue(); }
     if (act === 'ring') this.openRing(button.dataset.ring,id);
     if (act === 'media-quick') this.mediaQuick(id);
+    if (act === 'media-open') this.openPlayer(id);
     if (act === 'media-pin') this.toggleMediaPin(id);
     if (act === 'media-kind') this.openPicker('media',id);
     if (act === 'media-show') this.mediaShow(id);

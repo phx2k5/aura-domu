@@ -1489,6 +1489,13 @@
     "ponad {n} godz.": "meer dan {n} uur",
     "{n} godz.": "{n} uur",
     "Kolumny na Domu": "Kolommen op Thuis",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Geldt voor de kaarten ‘Nu’ en kamers op brede schermen. Op telefoons blijven er altijd 2 kolommen."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Geldt voor de kaarten ‘Nu’ en kamers op brede schermen. Op telefoons blijven er altijd 2 kolommen.",
+    "Głośność": "Volume",
+    "Włącz dźwięk": "Geluid aan",
+    "Odtwarzanie losowe": "Willekeurig afspelen",
+    "Powtarzanie wyłączone": "Herhalen uit",
+    "Powtarzaj wszystko": "Alles herhalen",
+    "Powtarzaj utwór": "Nummer herhalen",
+    "Brak dostępnych elementów sterowania": "Geen bediening beschikbaar"
   }
 }

@@ -50,6 +50,60 @@ function card({config = {}, own = {}, storage = {}} = {}) {
 }
 const kinds = c => Object.fromEntries(c.mediaRows().map(m => [m.row.id, `${m.type}${m.hidden ? ' (hidden)' : ''}`]));
 
+test('odtwarzacz: postęp, pauza, granice i brak czasu dla radia', () => {
+  const {run} = loadCard();
+  const pos = run('(state,attrs)=>mediaPosition({state,attrs},10000,8000)');
+  const attrs = {media_duration:100,media_position:6,media_position_updated_at:new Date(5000).toISOString()};
+  assert.equal(pos('playing',attrs),11);
+  assert.equal(pos('paused',attrs),6);
+  assert.equal(pos('playing',{...attrs,media_position:99}),100);
+  assert.equal(pos('playing',{...attrs,media_position_updated_at:null}),8);
+  assert.equal(pos('playing',{...attrs,media_position_updated_at:new Date(12000).toISOString()}),6);
+  for (const media_duration of [0,null,undefined,Infinity,-5]) assert.equal(pos('playing',{...attrs,media_duration}),null);
+  for (const media_position of [null,undefined,NaN,-1]) assert.equal(pos('playing',{...attrs,media_position}),null);
+});
+
+test('odtwarzacz: tylko obsługiwane akcje, niezależne play/pause, radio i tryb podglądu', () => {
+  const {c} = card(), id = 'media_player.beam';
+  const actions = (state,supported_features,attrs={})=>Object.keys(c.playerActions({id,state,attrs:{supported_features,...attrs}}));
+  assert.deepEqual(actions('playing',16384),[]);
+  assert.deepEqual(actions('paused',1),[]);
+  assert.deepEqual(actions('paused',16384),['media_play']);
+  assert.deepEqual(actions('playing',1),['media_pause']);
+  assert.deepEqual(actions('playing',2|4|1024),['volume_down','volume_up']);
+  assert.deepEqual(actions('playing',32768),['shuffle_set']);
+  assert.deepEqual(actions('playing',262144),['repeat_set']);
+  assert.deepEqual(actions('unavailable',FULL),[]);
+  assert.deepEqual(actions('off',FULL),['turn_on']);
+  c.editEntity(id,o=>{ o.readonly = true; });
+  assert.deepEqual(actions('playing',FULL),[]);
+});
+
+test('odtwarzacz: parametry HA, sprawdzenie uprawnień przy wysłaniu, brak akcji TV', async () => {
+  const {c} = card(), id = 'media_player.beam', sent = [];
+  c.ui.page = 'media';
+  const row = c.playerRow(id);
+  assert.equal(c.playerRow('media_player.fire_tv'),undefined);
+  assert.equal(c.playerRow('media_player.this_device'),undefined);
+  c._hass.callService = async (domain,service,data)=>sent.push([domain,service,data]);
+  Object.assign(row.attrs,{supported_features:2|4|8|32768|262144,media_duration:190,media_position:0,shuffle:true,is_volume_muted:false});
+  await c.playerCommand(id,'volume_set',36);
+  await c.playerCommand(id,'media_seek',250);
+  await c.playerCommand(id,'volume_mute');
+  await c.playerCommand(id,'shuffle_set');
+  for (const mode of ['off','all','one']) {
+    row.attrs.repeat = mode;
+    await c.playerCommand(id,'repeat_set');
+  }
+  await c.playerCommand(id,'media_seek',NaN);
+  row.attrs.supported_features = 0;
+  await c.playerCommand(id,'volume_set',80);
+  assert.deepEqual(plain(sent),[
+    ['volume_set',{volume_level:.36}],['media_seek',{seek_position:190}],['volume_mute',{is_volume_muted:true}],
+    ['shuffle_set',{shuffle:false}],['repeat_set',{repeat:'all'}],['repeat_set',{repeat:'one'}],['repeat_set',{repeat:'off'}]
+  ].map(([cmd,data])=>['media_player',cmd,{entity_id:id,...data}]));
+});
+
 test('rodzaj z modelu i nazwy, a nie tylko z typu HA; głośnik kamery nie jest multimediami', () => {
   assert.deepEqual(kinds(card().c), {
     'media_player.fire_tv':'tv', 'media_player.beam':'soundbar', 'media_player.kitchen_echo':'speaker', 'media_player.kitchen_radio':'radio',

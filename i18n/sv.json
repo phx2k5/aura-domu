@@ -1454,7 +1454,14 @@
     "ponad {n} godz.": "över {n} h",
     "{n} godz.": "{n} h",
     "Kolumny na Domu": "Kolumner på Hem",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gäller korten ”Nu” och rum på breda skärmar. På telefoner är det alltid 2 kolumner."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gäller korten ”Nu” och rum på breda skärmar. På telefoner är det alltid 2 kolumner.",
+    "Głośność": "Volym",
+    "Włącz dźwięk": "Slå på ljudet",
+    "Odtwarzanie losowe": "Blanda",
+    "Powtarzanie wyłączone": "Upprepning av",
+    "Powtarzaj wszystko": "Upprepa alla",
+    "Powtarzaj utwór": "Upprepa spår",
+    "Brak dostępnych elementów sterowania": "Inga kontroller tillgängliga"
   },
   "countries": {
     "Australia": "Australien",
