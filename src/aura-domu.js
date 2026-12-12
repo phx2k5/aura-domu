@@ -84,7 +84,7 @@ button svg{flex:none}
 /* ---------- materiał: jedna paleta, jedno światło ---------- */
 .aura{
   --base:#e8ebef;--high:#f6f8fa;--low:#e2e6eb;--edge:#ffffffb2;--glint:#ffffffba;--lift:#ffffffd9;--drop:#21314935;--inset:#26384e24;--tint:#f5cdb7;
-  --ink:#20252a;--muted:#59636b;--symbol:#8e989b;--accent:#9d4935;--hot:#e68768;--wash:#fbe6dc;--aqua:#4f8a78;--good:#2f7f55;--warn:#a2670f;--bad:#b33c35;
+  --ink:#20252a;--muted:#59636b;--symbol:#8e989b;--accent:#9d4935;--hot:#e68768;--wash:#fbe6dc;--aqua:#4f8a78;--good:#2f7f55;--warn:#a2670f;--bad:#b33c35;--wx-sun:#dc9550;--wx-bolt:#c99430;
   --convex:linear-gradient(145deg,var(--high),var(--low));--concave:linear-gradient(145deg,var(--low),var(--high));
   --raised:-7px -7px 15px var(--lift),8px 10px 18px var(--drop),inset 0 1px 0 var(--edge);
   --raised-sm:-4px -4px 9px var(--lift),5px 6px 12px var(--drop),inset 0 1px 0 var(--edge);
@@ -94,7 +94,7 @@ button svg{flex:none}
   color-scheme:light;zoom:var(--aura-zoom,1);min-height:calc(100vh / var(--aura-zoom,1));background:var(--base);color:var(--ink);padding:0 max(20px,calc((100% - 1192px)/2)) 48px;transition:background .4s,color .4s}
 .aura[data-theme=dark]{color-scheme:dark;
   --base:#15181e;--high:#242932;--low:#191d24;--edge:#ffffff13;--glint:#ffffff1c;--lift:#ffffff0c;--drop:#0009;--inset:#0008;--tint:#7d4638;
-  --ink:#eef0f2;--muted:#a8b1b5;--symbol:#7b878d;--accent:#f6ab8e;--hot:#f29a7c;--wash:#412e2c;--aqua:#a1c6b8;--good:#6fcf9b;--warn:#e9b45a;--bad:#ff9a90}
+  --ink:#eef0f2;--muted:#a8b1b5;--symbol:#7b878d;--accent:#f6ab8e;--hot:#f29a7c;--wash:#412e2c;--aqua:#a1c6b8;--good:#6fcf9b;--warn:#e9b45a;--bad:#ff9a90;--wx-sun:#e3a25e;--wx-bolt:#d9a43d}
 .tile,.entity,.quiet,.theme,.state-chip,.preset,.round,.mini,.toggle,.activity button,.arrow,.label svg,.entity-icon{background:var(--convex);border:1px solid var(--edge)}
 .tile{box-shadow:var(--raised)}
 .entity,.activity button{box-shadow:var(--raised-sm)}
@@ -158,6 +158,18 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .weather{display:flex;align-items:center;gap:8px}
 .weather svg{width:16px;height:16px;color:var(--signal)}
 .weather:empty{display:none}
+.stage[data-forecast]{grid-template-columns:minmax(230px,1fr) auto minmax(210px,.78fr);column-gap:12px}
+.stage[data-forecast] .stage-copy{padding:34px 0 68px clamp(24px,3vw,41px)}
+.stage[data-forecast] .clock{font-size:clamp(54px,7.6vw,102px)}
+.stage-forecast{position:relative;z-index:2;align-self:center;justify-self:center;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(50px,66px);gap:6px;padding:12px 6px 52px;background:none;border:0;box-shadow:none;border-radius:16px;text-align:center;min-width:0;max-width:100%}
+.stage-forecast:hover .sf-day{transform:translateY(-1px)}
+.sf-day{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;transition:transform .2s ease}
+.sf-dow{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.1;white-space:nowrap}
+.sf-day[data-today=true] .sf-dow{color:var(--accent);font-weight:650}
+.wx-ico{width:38px;height:38px;flex:none;overflow:visible}
+.sf-temps{display:flex;flex-direction:column;align-items:center;gap:1px;font-variant-numeric:tabular-nums;line-height:1.18}
+.sf-hi{font-size:14.5px;font-weight:600;color:var(--ink)}
+.sf-lo{font-size:12px;font-weight:450;color:var(--muted)}
 .orb-zone{position:relative;display:grid;place-items:center;min-height:377px;margin-right:10px;isolation:isolate}
 .orbit{position:absolute;width:min(93%,424px);aspect-ratio:1;pointer-events:none;overflow:visible;color:var(--muted);opacity:.59;transform:rotate(-14deg);transition:transform .8s cubic-bezier(.2,.75,.2,1),opacity .55s}
 .stage[data-awake=true] .orbit{transform:rotate(19deg) scale(1.07);opacity:.28}
@@ -1152,6 +1164,60 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .aura[data-mini] .stage-copy:not(.is-event) #summary{grid-column:1 / -1;margin-top:6px}
   .aura[data-mini] .stage-foot{left:26px;min-height:38px}
 }
+@media(min-width:951px){
+  .aura[data-fit] .stage[data-forecast] .clock{font-size:clamp(46px,min(7.6vw,calc(var(--stage-h) * .27)),102px)}
+  .aura[data-short] .stage[data-forecast]{grid-template-columns:minmax(220px,1.05fr) auto minmax(150px,.58fr)}
+  .aura[data-short] .stage[data-forecast] .stage-copy{padding:14px 0 52px 32px}
+  .aura[data-short] .stage-forecast{grid-auto-columns:minmax(44px,58px);gap:4px;padding:10px 4px 44px}
+  .aura[data-short] .stage-forecast .wx-ico{width:32px;height:32px}
+  .aura[data-short] .stage-forecast .sf-day{gap:4px}
+  .aura[data-mini] .stage[data-forecast]{grid-template-columns:minmax(240px,1fr) auto 148px}
+  .aura[data-mini] .stage[data-forecast] .stage-copy{padding:12px 0 46px 26px}
+  .aura[data-mini] .stage[data-forecast] .clock{font-size:58px}
+  .aura[data-mini] .stage-forecast{grid-auto-columns:minmax(40px,50px);gap:3px;padding:6px 4px 42px}
+  .aura[data-mini] .stage-forecast .sf-day{gap:2px}
+  .aura[data-mini] .stage-forecast .sf-dow{font-size:10px}
+  .aura[data-mini] .stage-forecast .wx-ico{width:26px;height:26px}
+  .aura[data-mini] .stage-forecast .sf-hi{font-size:12.5px}
+  .aura[data-mini] .stage-forecast .sf-lo{font-size:10.5px}
+}
+@media(min-width:760px) and (max-width:1080px){
+  .aura[data-nav=side] .stage[data-forecast]{grid-template-columns:.87fr 1.13fr;column-gap:0}
+  .aura[data-nav=side][data-short] .stage[data-forecast]{grid-template-columns:1.5fr .7fr}
+  .aura[data-nav=side][data-mini] .stage[data-forecast]{grid-template-columns:1fr 190px}
+  .aura[data-nav=side] .stage[data-forecast] .stage-copy{padding-bottom:14px}
+  .aura[data-nav=side] .stage[data-forecast] .orb-zone{min-height:200px}
+  .aura[data-nav=side][data-mini] .stage[data-forecast] .orb-zone{min-height:112px}
+  .aura[data-nav=side] .stage[data-forecast] .stage-forecast{grid-column:1 / -1;justify-self:stretch;grid-auto-columns:minmax(0,1fr);padding:4px 24px 54px}
+  .aura[data-nav=side][data-mini] .stage[data-forecast] .stage-forecast{padding:2px 24px 44px}
+}
+@media(max-width:950px){
+  .stage[data-forecast]{grid-template-columns:.87fr 1.13fr;column-gap:0}
+  .aura[data-short] .stage[data-forecast]{grid-template-columns:1.5fr .7fr}
+  .aura[data-mini] .stage[data-forecast]{grid-template-columns:1fr 190px}
+  .stage[data-forecast] .stage-copy{padding-bottom:14px}
+  .stage[data-forecast] .orb-zone{min-height:220px}
+  .aura[data-mini] .stage[data-forecast] .orb-zone{min-height:112px}
+  .stage[data-forecast] .stage-forecast{grid-column:1 / -1;justify-self:stretch;grid-auto-columns:minmax(0,1fr);padding:6px 24px 56px}
+  .aura[data-mini] .stage[data-forecast] .stage-forecast{padding:2px 22px 44px}
+}
+@media(max-width:730px){
+  .stage[data-forecast] .orb-zone{min-height:200px}
+  .stage[data-forecast] .stage-forecast{padding:4px 18px 54px}
+  .stage[data-forecast] .wx-ico{width:34px;height:34px}
+}
+@media(max-width:480px){
+  .stage[data-forecast]{grid-template-columns:1fr 112px}
+  .stage[data-forecast] .stage-copy{padding:14px 0 10px 15px}
+  .stage[data-forecast] .clock{font-size:44px}
+  .stage[data-forecast] .orb-zone{min-height:132px}
+  .stage[data-forecast] .stage-forecast{gap:2px;padding:4px 10px 14px}
+  .stage[data-forecast] .sf-day{gap:4px}
+  .stage[data-forecast] .sf-dow{font-size:10px}
+  .stage[data-forecast] .wx-ico{width:28px;height:28px}
+  .stage[data-forecast] .sf-hi{font-size:13px}
+  .stage[data-forecast] .sf-lo{font-size:11px}
+}
 @media(min-width:951px) and (max-height:900px) and (orientation:landscape){
   .aura:not([data-header=full]) :is(.top){margin-bottom:6px}
   .aura:not([data-header=full]) .presets{margin-top:14px}
@@ -1456,7 +1522,7 @@ const EN = {
   // pogoda
   'z kierunku {d}':'from {d}','wg prognozy na tę godzinę':'from the forecast for this hour','Wiatr':'Wind','Kierunek':'Direction','Wilgotność':'Humidity','Punkt rosy':'Dew point','Ciśnienie':'Pressure','Zachmurzenie':'Cloud cover','Indeks UV':'UV index','Widoczność':'Visibility',
   'Słońce':'Sun','wschód':'sunrise','zachód':'sunset','Wschód':'Sunrise','Zachód':'Sunset','Dziś':'Today','Jutro':'Tomorrow','Kalendarz':'Calendar','cały dzień':'all day','teraz':'now','wydarzenie':'event','wydarzenia':'events','wydarzeń':'events','{x} w najbliższych {d} dniach':'{x} in the next {d} days','Brak wydarzeń w najbliższych {d} dniach.':'No events in the next {d} days.','Ukryj szczegóły wydarzeń':'Hide event details','Wczytuję kalendarz…':'Loading the calendar…','Brak odczytu: {n} z {m} kalendarzy':'No reading: {n} of {m} calendars','Brak odczytu kalendarza z Home Assistant.':'Could not read the calendar from Home Assistant.','Czekam na prognozę z Home Assistant…':'Waiting for the forecast from Home Assistant…','Prognoza niedostępna w Home Assistant.':'Forecast unavailable in Home Assistant.','Najbliższe godziny':'Next hours','Kolejne dni':'Next days',
-  'Brak encji pogody w Home Assistant.':'No weather entity in Home Assistant.',
+  'Brak encji pogody w Home Assistant.':'No weather entity in Home Assistant.','Prognoza na 5 dni':'5-day forecast',
   // ogrzewanie
   'brak połączenia':'offline','grzeje – kocioł pracuje':'heating – boiler on','grzeje – pompa ciepła pracuje':'heating – heat pump on','zawór {v}otwarty – czeka na pompę ciepła':'valve {v}open – waiting for the heat pump','temperatura osiągnięta':'temperature reached','zawór {v}otwarty – grzeje':'valve {v}open – heating','zawór {v}otwarty – czeka na kocioł':'valve {v}open – waiting for the boiler','zawór zamknięty':'valve closed',
   'Komfort':'Comfort','termostat główny':'main thermostat','Auto: {s} wraca do swojego harmonogramu. Pokoje bez zmian.':'Auto: {s} returns to its own schedule. Rooms unchanged.','Komfort: {s} {a}°, pozostałe pokoje {b}°.':'Comfort: {s} {a}°, other rooms {b}°.',
@@ -2338,6 +2404,27 @@ const binArt = (k,i = 0) => `<svg viewBox="0 0 64 86" fill="none" stroke="curren
   <circle cx="20" cy="79" r="5" fill="var(--base)"/><circle cx="20" cy="79" r="1.4" fill="currentColor"/></svg>`;
 const weatherLabels = {'clear-night':'Pogodna noc',cloudy:'Pochmurno',exceptional:'Wyjątkowe warunki',fog:'Mgła',hail:'Grad',lightning:'Burza','lightning-rainy':'Burza z deszczem',partlycloudy:'Częściowe zachmurzenie',pouring:'Ulewa',rainy:'Deszcz',snowy:'Śnieg','snowy-rainy':'Deszcz ze śniegiem',sunny:'Słonecznie',windy:'Wietrznie','windy-variant':'Wietrznie, chmury'};
 const weatherGlyph = {'clear-night':'moon',cloudy:'weather',exceptional:'spark',fog:'fog',hail:'snow',lightning:'storm','lightning-rainy':'storm',partlycloudy:'partly',pouring:'rain',rainy:'rain',snowy:'snow','snowy-rainy':'snow',sunny:'sun',windy:'wind','windy-variant':'wind'};
+// piktogramy 5-dniowej prognozy na scenie Domu: cienka linia (~1.7px) + akcent koloru
+const wxCloud = 'M14 26h20.5a5.5 5.5 0 0 0-1.3-10.8 8.5 8.5 0 0 0-16.5.5A5.5 5.5 0 0 0 14 26z';
+const wxFlake = (x,y) => `<path stroke="var(--aqua)" d="M${x} ${y - 3.2}v6.4M${(x - 2.8).toFixed(1)} ${(y - 1.6).toFixed(1)}l5.6 3.2M${(x + 2.8).toFixed(1)} ${(y - 1.6).toFixed(1)}l-5.6 3.2"/>`;
+const weatherIcons = {
+  sunny:'<circle cx="24" cy="24" r="7.5" stroke="var(--wx-sun,#dc9550)"/><path stroke="var(--wx-sun,#dc9550)" d="M24 8v4M24 36v4M8 24h4M36 24h4M12.7 12.7l2.8 2.8M32.5 32.5l2.8 2.8M35.3 12.7l-2.8 2.8M15.5 32.5l-2.8 2.8"/>',
+  'clear-night':'<path stroke="var(--symbol)" d="M33.5 29A11.5 11.5 0 1 1 21.5 13a10.2 10.2 0 0 0 12 16z"/><path stroke="var(--symbol)" opacity=".7" d="M33 12.5v3M31.5 14h3M37 19v2M36 20h2"/>',
+  partlycloudy:`<path stroke="var(--wx-sun,#dc9550)" d="M25.2 15.6a6.2 6.2 0 1 1 10.2 6.8M30.3 8v2.5M38.1 11.2l-1.8 1.8M41.3 19h-2.5M22.5 11.2l1.8 1.8"/><path stroke="var(--symbol)" transform="translate(-2.5 6.5)" d="${wxCloud}"/>`,
+  cloudy:`<path stroke="var(--symbol)" opacity=".6" d="M25.5 16a6.5 6.5 0 0 1 11.2 3.2 4.4 4.4 0 0 1 .4 8.5"/><path stroke="var(--symbol)" transform="translate(-2.5 6.5)" d="${wxCloud}"/>`,
+  rainy:`<path stroke="var(--symbol)" d="${wxCloud}"/><path stroke="var(--aqua)" d="M16.5 30.5l-2 7.5M24.5 30.5l-2 7.5M32.5 30.5l-2 7.5"/>`,
+  pouring:`<path stroke="var(--symbol)" d="${wxCloud}"/><path stroke="var(--aqua)" d="M14 30l-2.2 8.5M20 30l-1.6 6M25.5 30l-2.2 8.5M31 30l-1.6 6M36 30l-2.2 8.5"/>`,
+  lightning:`<path stroke="var(--symbol)" d="${wxCloud}"/><path stroke="var(--wx-bolt,#c99430)" d="M25.5 28l-5 7h4.6l-2.2 7.5 8-9.5h-4.6l2.2-5"/>`,
+  'lightning-rainy':`<path stroke="var(--symbol)" d="${wxCloud}"/><path stroke="var(--wx-bolt,#c99430)" d="M25 28l-4.5 6.5h4.2l-1.9 7 7.2-8.5h-4.2l1.8-5"/><path stroke="var(--aqua)" d="M14.5 30.5l-1.8 6.5M34.5 30.5l-1.8 6.5"/>`,
+  snowy:`<path stroke="var(--symbol)" d="${wxCloud}"/>${wxFlake(15.5,34)}${wxFlake(24,38.5)}${wxFlake(32.5,34)}`,
+  'snowy-rainy':`<path stroke="var(--symbol)" d="${wxCloud}"/><path stroke="var(--aqua)" d="M15 30.5l-1.8 6.5M29 30.5l-1.8 6.5"/>${wxFlake(21.5,37.5)}${wxFlake(34.5,34.5)}`,
+  hail:`<path stroke="var(--symbol)" d="${wxCloud}"/><path stroke="var(--aqua)" d="M16 29.8l-.9 3M24.5 29.8l-.9 3M33 29.8l-.9 3"/><circle cx="14.2" cy="36.8" r="1.6" stroke="var(--aqua)"/><circle cx="22.7" cy="39.2" r="1.6" stroke="var(--aqua)"/><circle cx="31.2" cy="36.8" r="1.6" stroke="var(--aqua)"/>`,
+  fog:'<path stroke="var(--symbol)" d="M12.5 22.5a5 5 0 0 1 4-4.9 8 8 0 0 1 15.2-.5 4.8 4.8 0 0 1 3.5 5.4"/><path stroke="var(--symbol)" opacity=".82" d="M9.5 27.5h29M13.5 33h25M10.5 38.5h22"/>',
+  windy:'<path stroke="var(--aqua)" d="M9 17.5h19a4 4 0 1 0-3.5-5.8M7.5 24.5h27.5a4.4 4.4 0 1 0-3.8-6.4M12 31.5h17.5a4 4 0 1 1-3.5 5.8"/>',
+  'windy-variant':'<path stroke="var(--symbol)" d="M11 22h17a4.2 4.2 0 0 0-1-8.3 6.5 6.5 0 0 0-12.5.4A4.2 4.2 0 0 0 11 22z"/><path stroke="var(--aqua)" d="M16 28h19.5a3.8 3.8 0 1 0-3.3-5.5M10.5 34h18.5a3.6 3.6 0 1 1-3.1 5.2"/>',
+  exceptional:'<path stroke="var(--wx-bolt,#c99430)" d="M24 10.5 39 36.5a2 2 0 0 1-1.7 3H10.7a2 2 0 0 1-1.7-3z"/><path stroke="var(--wx-bolt,#c99430)" d="M24 20.5v7.5M24 33h.01"/>',
+};
+const weatherIcon = cond => `<svg class="wx-ico" data-cond="${escapeHTML(cond || 'cloudy')}" viewBox="0 0 48 48" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${weatherIcons[cond] || weatherIcons.cloudy}</svg>`;
 const windDirs = ['Pn','Pn-Wsch','Wsch','Pd-Wsch','Pd','Pd-Zach','Zach','Pn-Zach'], windDirsEn = ['N','NE','E','SE','S','SW','W','NW'];
 const stl = state => stateLabels[state] ? T(stateLabels[state]) : state;
 const ownText = (map,key) => map && Object.prototype.hasOwnProperty.call(map,key) && typeof map[key] === 'string' ? map[key] : '';
@@ -3232,7 +3319,7 @@ class AuraDomu extends HTMLElement {
     if (mode === 'full' || innerWidth <= 950 || innerWidth <= innerHeight) { this.fitKey = ''; set(null); return; }
     // przyklejone menu jest niższe i zmienia wysokość strony: mierzymy dopiero po powrocie na górę
     if (root.hasAttribute('data-stuck')) return;
-    const key = [innerWidth,innerHeight,this.zoomNow,this.navMode(),this.homeCols(),this.lang,this.$('#presets').hidden,this.signatures['#presets'],this.signatures['.notice-list'],this.signatures['.overview'],this.signatures['#summary']].join('\u0000');
+    const key = [innerWidth,innerHeight,this.zoomNow,this.navMode(),this.homeCols(),this.lang,this.$('#presets').hidden,this.signatures['#presets'],this.signatures['.notice-list'],this.signatures['.overview'],this.signatures['#summary'],Boolean(this.signatures['#stage-forecast'])].join('\u0000');
     if (!force && key === this.fitKey) return;
     this.fitKey = key;
     const stage = this.$('.stage'), tiles = [...this.$('.overview').children];
@@ -3367,6 +3454,7 @@ class AuraDomu extends HTMLElement {
         <div class="top-right"><span class="connection" id="connection"></span><button class="mini settings-shortcut" data-go="settings" aria-label="${escapeHTML(T('Ustawienia'))}" title="${escapeHTML(T('Ustawienia'))}">${icon('settings')}</button><button class="theme" data-act="theme"></button></div>
       </header>
       <section id="home"><div class="stage" aria-label="${T('Status domu')}"><div class="stage-copy"><span class="date"></span><time class="clock" aria-label="${T('Aktualny czas')}"></time><h1 class="headline">${T('Dom')}</h1><p id="summary" aria-live="polite"></p></div>
+        <button type="button" id="stage-forecast" class="stage-forecast" data-go="weather" aria-label="${escapeHTML(T('Prognoza na 5 dni'))}" hidden></button>
         <div class="orb-zone"><div class="orbit-halo" aria-hidden="true"></div><svg class="orbit" viewBox="0 0 360 360" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".65">
           <circle cx="180" cy="180" r="97" opacity=".43"/><circle cx="180" cy="180" r="119" opacity=".86"/><circle cx="180" cy="180" r="139" class="track"/><circle cx="180" cy="180" r="153" opacity=".37"/>
           <ellipse cx="180" cy="180" rx="158" ry="75" transform="rotate(-32 180 180)" opacity=".66"/><ellipse cx="180" cy="180" rx="157" ry="86" transform="rotate(33 180 180)" opacity=".32"/>
@@ -6110,6 +6198,8 @@ class AuraDomu extends HTMLElement {
       this.setHTML('#room-signals',this.roomSignals(named));
       this.$('#activity').hidden = this.events.length === 0;
       this.setHTML('.activity',this.events.slice(0,6).map((event,i)=>`<button data-index="${i}"><span class="led"></span><span class="entry">${escapeHTML(event.title)}</span><time>${escapeHTML(this.time(event.at))}</time></button>`).join(''));
+      const weather = this.weatherRow();
+      if (weather && available(weather)) this.subscribeForecast(weather);
       this.renderStage();
       this.fitHome();
     } else {
@@ -6218,6 +6308,24 @@ class AuraDomu extends HTMLElement {
   when(at) { return this.dayKey(at) === this.dayKey(Date.now()) ? this.time(at) : `${new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short',timeZone:this._hass?.config?.time_zone}).format(at)} · ${this.time(at)}`; }
   time(at) { return new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:this._hass?.config?.time_zone}).format(at); }
 
+  stageForecastHTML(awake) {
+    if (awake || this.snapshot?.mood === 'alert') return '';
+    const w = this.weatherRow();
+    if (!w || !available(w)) return '';
+    const daily = (this.forecast?.daily || []).slice(0,5);
+    if (!daily.length) return '';
+    const tz = this._hass?.config?.time_zone;
+    const fmtDay = new Intl.DateTimeFormat(loc(),{weekday:'short',timeZone:tz});
+    const deg = v => v == null || !Number.isFinite(Number(v)) ? '—' : `${format(Math.round(Number(v)))}°`;
+    return daily.map(d=>{
+      const ts = Date.parse(d.datetime);
+      const today = this.dayDiff(this.dayKey(ts)) === 0;
+      const label = today ? T('Dziś') : fmtDay.format(new Date(ts)).replace(/\.$/,'').replace(/^./,ch=>ch.toUpperCase());
+      const hasLo = d.templow != null && Number.isFinite(Number(d.templow));
+      return `<span class="sf-day"${today ? ' data-today="true"' : ''}><span class="sf-dow">${escapeHTML(label)}</span>${weatherIcon(d.condition)}<span class="sf-temps"><b class="sf-hi">${escapeHTML(deg(d.temperature))}</b>${hasLo ? `<span class="sf-lo">${escapeHTML(deg(d.templow))}</span>` : ''}</span></span>`;
+    }).join('');
+  }
+
   renderStage() {
     const evt = this.ui.event;
     const stage = this.$('.stage');
@@ -6240,6 +6348,13 @@ class AuraDomu extends HTMLElement {
     const media = status ? '' : this.mediaChips();
     this.setHTML('#summary',status ? escapeHTML(status) : chips + media || escapeHTML(s.brief));
     this.setHTML('#stage-weather',s.weather ? `${icon('weather')}${escapeHTML(s.weather)}` : '');
+    const forecast = this.stageForecastHTML(awake);
+    const fcEl = this.$('#stage-forecast');
+    if (fcEl) {
+      fcEl.hidden = !forecast;
+      this.setHTML('#stage-forecast',forecast);
+      stage.toggleAttribute('data-forecast',Boolean(forecast));
+    }
     if (evt) this.$('.date').textContent = evt.at ? `${T('Zdarzenie')} · ${this.time(evt.at)}` : T(evt.kind === 'energy' ? 'Energia · na żywo' : 'Stan domu');
     const progress = this.$('.signal-progress');
     progress.hidden = !awake;
