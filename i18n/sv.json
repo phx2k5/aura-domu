@@ -1448,6 +1448,7 @@
     "Czas ciszy czujnika": "Gräns för tyst sensor",
     "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Efter så många timmar utan kontakt visas en notis på Hem.",
     "milczący czujnik": "tyst sensor",
+    "milczące czujniki": "tysta sensorer",
     "milczących czujników": "tysta sensorer",
     "ponad {n} godz.": "över {n} h",
     "{n} godz.": "{n} h",
@@ -1480,6 +1481,13 @@
     "UAE": "Förenade arabemiraten",
     "Abu Dhabi": "Abu Dhabi",
     "Czech Republic": "Tjeckien",
-    "Czechia": "Tjeckien"
+    "Czechia": "Tjeckien",
+    "France": "Frankrike",
+    "Germany": "Tyskland",
+    "Great Britain": "Storbritannien",
+    "Portugal": "Portugal",
+    "Russia": "Ryssland",
+    "Turkey": "Turkiet",
+    "Slovakia": "Slovakien"
   }
 }

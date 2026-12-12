@@ -36,7 +36,16 @@
     "Brazil": "Brasilien",
     "Qatar": "Katar",
     "UAE": "VAE",
-    "Abu Dhabi": "Abu Dhabi"
+    "Abu Dhabi": "Abu Dhabi",
+    "Czech Republic": "Tschechien",
+    "Czechia": "Tschechien",
+    "France": "Frankreich",
+    "Germany": "Deutschland",
+    "Great Britain": "Großbritannien",
+    "Portugal": "Portugal",
+    "Russia": "Russland",
+    "Turkey": "Türkei",
+    "Slovakia": "Slowakei"
   },
   "strings": {
     "Wybierz ikonę": "Symbol auswählen",
@@ -1474,6 +1483,7 @@
     "Czas ciszy czujnika": "Meldepause für Sensoren",
     "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Nach so vielen Stunden ohne Kontakt erscheint ein Hinweis auf Zuhause.",
     "milczący czujnik": "stiller Sensor",
+    "milczące czujniki": "stille Sensoren",
     "milczących czujników": "stille Sensoren",
     "ponad {n} godz.": "über {n} Std.",
     "{n} godz.": "{n} Std.",

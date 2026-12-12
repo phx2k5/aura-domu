@@ -39,7 +39,13 @@
     "Turkey": "Turchia",
     "UAE": "Emirati Arabi Uniti",
     "United States": "Stati Uniti",
-    "USA": "Stati Uniti"
+    "USA": "Stati Uniti",
+    "UK": "Regno Unito",
+    "United Kingdom": "Regno Unito",
+    "Abu Dhabi": "Abu Dhabi",
+    "Czech Republic": "Cechia",
+    "Czechia": "Cechia",
+    "Slovakia": "Slovacchia"
   },
   "strings": {
     "Wybierz ikonę": "Scegli icona",
@@ -594,7 +600,7 @@
     "Sesja zaraz się zacznie": "La sessione sta per iniziare",
     "trwa": "in corso",
     "najbliżej": "prossima",
-    "godz.": "ore",
+    "godz.": "h",
     "Do wyścigu": "Alla gara",
     "Wyścig {d} o {h}": "Gara {d} alle {h}",
     "{n} okrążeń": "{n} giri",
@@ -1477,6 +1483,7 @@
     "Czas ciszy czujnika": "Soglia silenzio sensore",
     "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Dopo queste ore senza contatto appare un avviso in Casa.",
     "milczący czujnik": "sensore silenzioso",
+    "milczące czujniki": "sensori silenziosi",
     "milczących czujników": "sensori silenziosi",
     "ponad {n} godz.": "oltre {n} h",
     "{n} godz.": "{n} h",

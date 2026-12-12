@@ -38,7 +38,18 @@
     "UAE": "SAE",
     "Abu Dhabi": "Abú Zabí",
     "Czech Republic": "Česká republika",
-    "Czechia": "Česko"
+    "Czechia": "Česko",
+    "France": "Francie",
+    "Germany": "Německo",
+    "Great Britain": "Velká Británie",
+    "Portugal": "Portugalsko",
+    "Russia": "Rusko",
+    "Turkey": "Turecko",
+    "Slovakia": "Slovensko"
+  },
+  "few": {
+    "dni": "dny",
+    "rzeczy": "položky"
   },
   "strings": {
     "Wybierz ikonę": "Vybrat ikonu",
@@ -1476,6 +1487,7 @@
     "Czas ciszy czujnika": "Doba ticha senzoru",
     "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Po tolika hodinách bez kontaktu se zobrazí upozornění na Domově.",
     "milczący czujnik": "mlčící senzor",
+    "milczące czujniki": "mlčící senzory",
     "milczących czujników": "mlčících senzorů",
     "ponad {n} godz.": "přes {n} h",
     "{n} godz.": "{n} h",

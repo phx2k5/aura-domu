@@ -6,6 +6,7 @@ import {makeHass} from './fixtures.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {englishStrings, languages, inject, cleanLanguage} from '../scripts/i18n.mjs';
 
 function card(language, stored) {
@@ -94,7 +95,7 @@ const TAGGED = Object.keys(englishStrings()).find(k => /<[a-z]/.test(englishStri
 
 test('HTML w tłumaczeniu jest odrzucany w każdym polu, a cudzysłów nie zamknie atrybutu', () => {
   for (const evil of ['<img src=x onerror="">', '</script>', '<b>Taal</b>', 'a < b', 'a > b', '<img src=x']) {
-    for (const patch of [{strings:{'Język':evil}}, {strings:{'nieznany klucz':evil}}, {name:evil}, {and:evil}, {countries:{Poland:evil}}, {wind:[evil,'NE','E','SE','S','SW','W','NW']}]) {
+    for (const patch of [{strings:{'Język':evil}}, {strings:{'nieznany klucz':evil}}, {name:evil}, {and:evil}, {countries:{Poland:evil}}, {few:{dni:evil}}, {wind:[evil,'NE','E','SE','S','SW','W','NW']}]) {
       assert.equal(errorsOf(patch).length, 1, `${evil} ${Object.keys(patch)}`);
     }
   }
@@ -190,11 +191,11 @@ test('tryb „tylko nawiew” i siła nawiewu to różne teksty w każdym język
   assert.equal(card('en').run(`T(stateLabels.fan_only)`), 'Fan only');
 });
 
-test('żaden tekst nie ma dwóch różnych tłumaczeń angielskich', () => {
+test('klucze angielskie są unikalne', () => {
   const src = fs.readFileSync(new URL('../src/aura-domu.js', import.meta.url), 'utf8');
   const from = src.indexOf('const EN = {'), seen = new Map();
   for (const [, k, v] of src.slice(from, src.indexOf('\n};', from)).matchAll(/'((?:[^'\\]|\\.)*)'\s*:\s*'((?:[^'\\]|\\.)*)'/g)) {
-    assert.ok(!seen.has(k) || seen.get(k) === v, `${k}: ${seen.get(k)} / ${v}`);
+    assert.ok(!seen.has(k), `${k}: ${seen.get(k)} / ${v}`);
     seen.set(k, v);
   }
   assert.ok(seen.size > 700);
@@ -214,7 +215,7 @@ test('holenderski (nl): kompletny słownik, nazwa, format dat i liczb, nowe usta
 
 test('każdy tekst T(\'…\') w kodzie ma tłumaczenie EN (inaczej po angielsku widać polski, np. „Edytuj”)', async () => {
   const {execFileSync} = await import('node:child_process');
-  const out = execFileSync(process.execPath, [new URL('../scripts/untranslated.mjs', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')], {encoding:'utf8'});
+  const out = execFileSync(process.execPath, [fileURLToPath(new URL('../scripts/untranslated.mjs', import.meta.url))], {encoding:'utf8'});
   assert.match(out, /^OK/);
 });
 
@@ -227,7 +228,51 @@ test('fr, cs, sv, it: kompletne słowniki, nazwy, format liczb', async () => {
     assert.equal(l.locale, locale);
     assert.deepEqual(Object.keys(l.strings).sort(), Object.keys(tpl.strings).sort(), code);
     assert.equal(Object.values(l.strings).filter(v => !v).length, 0, code);
-    assert.deepEqual(Object.keys(l).filter(k => !['name','locale','and','wind','countries','strings'].includes(k)), [], code);
+    assert.deepEqual(Object.keys(l).filter(k => !['name','locale','and','wind','countries','few','strings'].includes(k)), [], code);
     assert.equal(new Intl.NumberFormat(l.locale).format(21.5), code === 'th' ? '21.5' : '21,5');
   }
+});
+
+test('liczebniki po zmianie języka, również gdy polskie formy są identyczne', () => {
+  const {run} = card('pl');
+  const counts = [0,1,2,3,4,5,11,12,14,21,22,25,101];
+  for (const [lang, forms, expected] of [
+    ['pl','światło światła świateł','2011122222122'],
+    ['cs','světlo světla světel','2011122222222'],
+    ['sk','svetlo svetlá svetiel','2011122222222'],
+    ['ru','светильник светильника светильников','2011122220120'],
+  ]) {
+    run("setLang('" + lang + "')");
+    counts.forEach((n,i) => assert.equal(run("plN(" + n + ",'światło','światła','świateł')"), n + ' ' + forms.split(' ')[expected[i]],lang + ': ' + n));
+  }
+  assert.equal(run("plN(2,'rzecz','rzeczy','rzeczy')"),'2 пункта');
+  assert.equal(run("setLang('cs'); plN(2,'dzień','dni','dni')"),'2 dny');
+  assert.equal(run("setLang('sk'); plN(2,'milczący czujnik','milczące czujniki','milczących czujników')"),'2 mlčiace senzory');
+  assert.equal(run("setLang('ro'); plN(20,'kamera','kamery','kamer')"),'20 de camere');
+});
+
+test('czas ładowania, pracy i ustawienia z ułamkiem minuty', () => {
+  const {run,c} = card('de');
+  assert.equal(run('durationHM(75)'), '1 Std. 15 Min.');
+  assert.equal(run('durationHM(15)'), '15 Min.');
+  assert.equal(run('durationHM(15,true)'), '0 Std. 15 Min.');
+  c.config = {screensaver:90,idle_animations:90};
+  let html = '';
+  c.setHTML = (_,v) => { html += v; };
+  c.renderSettings([],[]);
+  assert.ok(html.split('1,5').length >= 3);
+  assert.ok(!html.includes('1.5 Min.'));
+  assert.equal(run("setLang('ru'); durationHM(75)"), '1 ч 15 мин');
+  assert.equal(run("setLang('en'); durationHM(75)"), '1 h 15 min');
+});
+
+test('kraje F1 i słowniki językowe', () => {
+  const {run} = card('pl'), countries = run('Object.keys(F1_COUNTRY)');
+  for (const [code,lang] of Object.entries(languages())) {
+    const raw = JSON.parse(fs.readFileSync(new URL('../i18n/' + code + '.json',import.meta.url),'utf8'));
+    for (const k of Object.keys(raw)) assert.ok(!Object.hasOwn(raw.strings,k),code + ': ' + k);
+    for (const k of countries) assert.ok(lang.countries[k]?.trim(),code + ': ' + k);
+  }
+  assert.equal(run("setLang('es'); country('Germany')"),'Alemania');
+  assert.equal(run("country('Unknown')"),'Unknown');
 });

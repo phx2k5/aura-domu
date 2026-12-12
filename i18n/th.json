@@ -38,7 +38,14 @@
     "UAE": "สหรัฐอาหรับเอมิเรตส์",
     "Abu Dhabi": "อาบูดาบี",
     "Czech Republic": "เช็กเกีย",
-    "Czechia": "เช็กเกีย"
+    "Czechia": "เช็กเกีย",
+    "France": "ฝรั่งเศส",
+    "Germany": "เยอรมนี",
+    "Great Britain": "เกาะบริเตนใหญ่",
+    "Portugal": "โปรตุเกส",
+    "Russia": "รัสเซีย",
+    "Turkey": "ตุรกี",
+    "Slovakia": "สโลวะเกีย"
   },
   "strings": {
     "Wybierz ikonę": "เลือกไอคอน",
@@ -1476,6 +1483,7 @@
     "Czas ciszy czujnika": "ระยะเวลาเซนเซอร์เงียบ",
     "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "หลังจากไม่มีการติดต่อตามจำนวนชั่วโมงนี้ จะมีข้อความแจ้งเตือนที่หน้าบ้าน",
     "milczący czujnik": "เซนเซอร์เงียบ",
+    "milczące czujniki": "เซนเซอร์เงียบ",
     "milczących czujników": "เซนเซอร์เงียบ",
     "ponad {n} godz.": "เกิน {n} ชม.",
     "{n} godz.": "{n} ชม.",

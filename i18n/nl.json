@@ -36,7 +36,16 @@
     "Brazil": "Brazilië",
     "Qatar": "Qatar",
     "UAE": "Verenigde Arabische Emiraten",
-    "Abu Dhabi": "Abu Dhabi"
+    "Abu Dhabi": "Abu Dhabi",
+    "Czech Republic": "Tsjechië",
+    "Czechia": "Tsjechië",
+    "France": "Frankrijk",
+    "Germany": "Duitsland",
+    "Great Britain": "Groot-Brittannië",
+    "Portugal": "Portugal",
+    "Russia": "Rusland",
+    "Turkey": "Turkije",
+    "Slovakia": "Slowakije"
   },
   "strings": {
     "Wybierz ikonę": "Pictogram kiezen",
@@ -1474,6 +1483,7 @@
     "Czas ciszy czujnika": "Stiltedrempel sensor",
     "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Na zoveel uur zonder contact verschijnt een melding op Thuis.",
     "milczący czujnik": "stille sensor",
+    "milczące czujniki": "stille sensoren",
     "milczących czujników": "stille sensoren",
     "ponad {n} godz.": "meer dan {n} uur",
     "{n} godz.": "{n} uur",
