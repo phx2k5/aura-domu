@@ -1468,7 +1468,6 @@
     "Wyłączony": "Ανενεργή",
     "{n} s": "{n} δευτ.",
     "{n} min": "{n} λεπ.",
-    "Zegar i pogoda": "Ρολόι και καιρός",
     "Czarny ekran": "Μαύρη οθόνη",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Μετά από αυτόν τον χρόνο χωρίς άγγιγμα εμφανίζεται ρολόι ή μαύρη οθόνη. Αγγίξτε για επιστροφή. Το κουδούνι και ο συναγερμός την κλείνουν επίσης.",
     "Pokaż teraz": "Εμφάνιση τώρα",
@@ -1497,6 +1496,10 @@
     "Powtarzaj wszystko": "Επανάληψη όλων",
     "Powtarzaj utwór": "Επανάληψη κομματιού",
     "Brak dostępnych elementów sterowania": "Δεν υπάρχουν διαθέσιμα χειριστήρια",
-    "Prognoza na 5 dni": "Πρόγνωση 5 ημερών"
+    "Prognoza na 5 dni": "Πρόγνωση 5 ημερών",
+    "Kula i orbita": "Σφαίρα και δακτύλιοι",
+    "Stacja i pogoda": "Σταθμός και καιρός",
+    "Horyzont": "Ορίζοντας",
+    "Minimalny": "Μινιμαλιστικό"
   }
 }

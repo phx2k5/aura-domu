@@ -50,8 +50,10 @@ test('piktogramy pogody: wszystkie 15 stanów HA jako cienka linia 48×48 z pale
   const css = run('AURA_CSS');
   assert.match(css, /--wx-sun:#dc9550;--wx-bolt:#c99430/);
   assert.match(css, /--wx-sun:#e3a25e;--wx-bolt:#d9a43d/);
-  assert.match(css, /\.stage-forecast\{[^}]*background:none;border:0;box-shadow:none/);
+  assert.match(css, /\.stage-forecast\{[^}]*justify-self:start[^}]*background:none;border:0;box-shadow:none/);
   assert.match(css, /\.sf-day\[data-today=true\] \.sf-dow\{color:var\(--accent\)/);
+  // na telefonie (<=480px) 5-dniowa prognoza jest ukryta
+  assert.match(css, /@media\(max-width:480px\)\{[\s\S]*?\.stage\[data-forecast\] \.stage-forecast\{display:none!important\}/);
 });
 
 test('Dom: prognoza pokazuje maksymalnie 5 dni, oznacza Dziś akcentem, zaokrągla max/min i chowa brakującą min', () => {

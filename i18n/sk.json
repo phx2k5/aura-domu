@@ -1472,7 +1472,6 @@
     "Wyłączony": "Vypnutý",
     "{n} s": "{n} s",
     "{n} min": "{n} min",
-    "Zegar i pogoda": "Hodiny a počasie",
     "Czarny ekran": "Čierna obrazovka",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Po tomto čase bez dotyku sa zobrazia hodiny alebo čierna obrazovka. Ťuknutím sa vrátite. Zatvorí ho aj zvonček a alarm.",
     "Pokaż teraz": "Zobraziť teraz",
@@ -1501,6 +1500,10 @@
     "Powtarzaj wszystko": "Opakovať všetko",
     "Powtarzaj utwór": "Opakovať skladbu",
     "Brak dostępnych elementów sterowania": "Ovládanie nie je dostupné",
-    "Prognoza na 5 dni": "Predpoveď na 5 dní"
+    "Prognoza na 5 dni": "Predpoveď na 5 dní",
+    "Kula i orbita": "Guľa a obežné dráhy",
+    "Stacja i pogoda": "Stanica a počasie",
+    "Horyzont": "Horizont",
+    "Minimalny": "Minimálny"
   }
 }

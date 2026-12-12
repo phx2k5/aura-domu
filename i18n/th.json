@@ -1468,7 +1468,6 @@
     "Wyłączony": "ปิด",
     "{n} s": "{n} วินาที",
     "{n} min": "{n} นาที",
-    "Zegar i pogoda": "นาฬิกาและสภาพอากาศ",
     "Czarny ekran": "หน้าจอสีดำ",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "เมื่อไม่มีการแตะตามเวลานี้ จะแสดงนาฬิกาหรือหน้าจอสีดำ แตะเพื่อกลับ กริ่งประตูและสัญญาณเตือนก็ปิดได้เช่นกัน",
     "Pokaż teraz": "แสดงตอนนี้",
@@ -1497,6 +1496,10 @@
     "Powtarzaj wszystko": "เล่นซ้ำทั้งหมด",
     "Powtarzaj utwór": "เล่นเพลงเดิมซ้ำ",
     "Brak dostępnych elementów sterowania": "ไม่มีตัวควบคุม",
-    "Prognoza na 5 dni": "พยากรณ์อากาศ 5 วัน"
+    "Prognoza na 5 dni": "พยากรณ์อากาศ 5 วัน",
+    "Kula i orbita": "ลูกแก้วและวงแหวน",
+    "Stacja i pogoda": "สถานีและสภาพอากาศ",
+    "Horyzont": "ขอบฟ้า",
+    "Minimalny": "มินิมอล"
   }
 }

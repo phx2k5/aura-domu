@@ -172,3 +172,73 @@ test('wygaszacz: dzwonek zamyka go także poza zakładką Dom', () => {
   assert.equal(el.hidden, true);
   clearTimeout(c.saverTimer); clearTimeout(c.idleTimer); clearInterval(c.saverClock);
 });
+
+test('wygaszacz: wybór 4 stylów (Kula i orbita, Stacja i pogoda, Horyzont, Minimalny) i ich renderowanie', () => {
+  for (const style of ['clock', 'station', 'horizon', 'oled', 'black']) {
+    assert.equal(card({screensaver_style:style}).c.saverStyle(), style);
+    const {c} = card();
+    tap(c, 'saver-style', style);
+    assert.equal(c.saverStyle(), style);
+  }
+  // alias 'aura' z YAML mapuje na domyślny styl 'clock' (Kula i orbita)
+  assert.equal(card({screensaver_style:'aura'}).c.saverStyle(), 'clock');
+
+  const subs = [];
+  const makeFor = style => {
+    const k = loadCard();
+    const c = new k.AuraDomu();
+    const hass = makeHass({
+      language: 'pl',
+      entities: [
+        {id:'weather.dom', name:'Pogoda', state:'partlycloudy', attrs:{temperature:14, supported_features:1}},
+        {id:'climate.salon', name:'Salon', state:'heat', attrs:{current_temperature:21.4}},
+      ],
+    });
+    const daily = Array.from({length:5}, (_, i) => ({
+      datetime: new Date(Date.now() + i * 864e5).toISOString(),
+      condition: 'sunny', temperature: 16 - i, templow: 7 - i,
+    }));
+    hass.connection = {subscribeMessage:(cb, msg) => { subs.push(msg); cb({forecast: daily}); return Promise.resolve(() => {}); }};
+    c.config = {screensaver:300, screensaver_style:style};
+    c._hass = hass; c.queue = () => {}; c.toast = () => {}; c.render = () => {};
+    c.applyLang();
+    c.snapshot = {hue:35, caption:'Spokojnie', brief:'Wszystkie światła zgaszone'};
+    c.forecast = {daily};
+    const el = {hidden:true, dataset:{}, innerHTML:'', style:{setProperty(){}}};
+    Object.defineProperty(c, 'isConnected', {get: () => true});
+    c.$ = sel => sel === '.saver' ? el : null;
+    c.ui = {page:'settings'};
+    c.showSaver(true);
+    clearTimeout(c.saverTimer); clearInterval(c.saverClock);
+    c.unsubscribeForecast();
+    return el;
+  };
+
+  // A: Kula i orbita
+  const aura = makeFor('clock');
+  assert.equal(aura.dataset.style, 'clock');
+  assert.match(aura.innerHTML, /saver-aura/);
+  assert.match(aura.innerHTML, /saver-orb/);
+  assert.match(aura.innerHTML, /class="wx-ico"/);
+  assert.match(aura.innerHTML, /W domu/);
+
+  // B: Stacja i pogoda + 5 dni + subskrypcja prognozy
+  const station = makeFor('station');
+  assert.equal(station.dataset.style, 'station');
+  assert.match(station.innerHTML, /saver-station/);
+  assert.match(station.innerHTML, /saver-days/);
+  assert.equal((station.innerHTML.match(/class="sf-day"/g) || []).length, 5);
+  assert.ok(subs.some(m => m.type === 'weather/subscribe_forecast' && m.forecast_type === 'daily'));
+
+  // D: Horyzont (pejzaż weatherScene)
+  const horizon = makeFor('horizon');
+  assert.equal(horizon.dataset.style, 'horizon');
+  assert.match(horizon.innerHTML, /saver-hz-top/);
+  assert.match(horizon.innerHTML, /class="wx-scene"/);
+
+  // E: Minimalny (OLED)
+  const oled = makeFor('oled');
+  assert.equal(oled.dataset.style, 'oled');
+  assert.match(oled.innerHTML, /saver-oled/);
+  assert.match(oled.innerHTML, /saver-colon/);
+});

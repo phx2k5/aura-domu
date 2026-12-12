@@ -1433,7 +1433,6 @@
     "Wyłączony": "Av",
     "{n} s": "{n} s",
     "{n} min": "{n} min",
-    "Zegar i pogoda": "Klocka och väder",
     "Czarny ekran": "Svart skärm",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Efter så lång tid utan beröring visas en klocka eller en svart skärm. Tryck för att gå tillbaka. Dörrklockan och larm stänger den också.",
     "Pokaż teraz": "Visa nu",
@@ -1462,7 +1461,11 @@
     "Powtarzaj wszystko": "Upprepa alla",
     "Powtarzaj utwór": "Upprepa spår",
     "Brak dostępnych elementów sterowania": "Inga kontroller tillgängliga",
-    "Prognoza na 5 dni": "5-dagarsprognos"
+    "Prognoza na 5 dni": "5-dagarsprognos",
+    "Kula i orbita": "Klot och ringar",
+    "Stacja i pogoda": "Station och väder",
+    "Horyzont": "Horisont",
+    "Minimalny": "Minimal"
   },
   "countries": {
     "Australia": "Australien",

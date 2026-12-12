@@ -1468,7 +1468,6 @@
     "Wyłączony": "Desligado",
     "{n} s": "{n} s",
     "{n} min": "{n} min",
-    "Zegar i pogoda": "Relógio e meteorologia",
     "Czarny ekran": "Ecrã preto",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Após este tempo sem toque, aparece um relógio ou um ecrã preto. Toca para voltar. A campainha e os alarmes também a fecham.",
     "Pokaż teraz": "Mostrar agora",
@@ -1497,6 +1496,10 @@
     "Powtarzaj wszystko": "Repetir tudo",
     "Powtarzaj utwór": "Repetir faixa",
     "Brak dostępnych elementów sterowania": "Sem controlos disponíveis",
-    "Prognoza na 5 dni": "Previsão para 5 dias"
+    "Prognoza na 5 dni": "Previsão para 5 dias",
+    "Kula i orbita": "Esfera e anéis",
+    "Stacja i pogoda": "Estação e tempo",
+    "Horyzont": "Horizonte",
+    "Minimalny": "Minimalista"
   }
 }

@@ -1468,7 +1468,6 @@
     "Wyłączony": "Disattivato",
     "{n} s": "{n} s",
     "{n} min": "{n} min",
-    "Zegar i pogoda": "Orologio e meteo",
     "Czarny ekran": "Schermo nero",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Dopo questo tempo senza tocchi compare un orologio o uno schermo nero. Tocca per tornare. Anche il campanello e gli allarmi lo chiudono.",
     "Pokaż teraz": "Mostra ora",
@@ -1497,6 +1496,10 @@
     "Powtarzaj wszystko": "Ripeti tutto",
     "Powtarzaj utwór": "Ripeti brano",
     "Brak dostępnych elementów sterowania": "Nessun controllo disponibile",
-    "Prognoza na 5 dni": "Previsioni a 5 giorni"
+    "Prognoza na 5 dni": "Previsioni a 5 giorni",
+    "Kula i orbita": "Sfera e anelli",
+    "Stacja i pogoda": "Stazione e meteo",
+    "Horyzont": "Orizzonte",
+    "Minimalny": "Minimale"
   }
 }

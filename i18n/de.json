@@ -1468,7 +1468,6 @@
     "Wyłączony": "Aus",
     "{n} s": "{n} Sek.",
     "{n} min": "{n} Min.",
-    "Zegar i pogoda": "Uhr und Wetter",
     "Czarny ekran": "Schwarzer Bildschirm",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Wenn so lange niemand den Bildschirm berührt, erscheint eine Uhr oder ein schwarzer Bildschirm. Zum Zurückkehren einfach antippen. Türklingel und Alarm beenden ihn ebenfalls.",
     "Pokaż teraz": "Jetzt anzeigen",
@@ -1497,6 +1496,10 @@
     "Powtarzaj wszystko": "Alle wiederholen",
     "Powtarzaj utwór": "Titel wiederholen",
     "Brak dostępnych elementów sterowania": "Keine Steuerung verfügbar",
-    "Prognoza na 5 dni": "5-Tage-Vorhersage"
+    "Prognoza na 5 dni": "5-Tage-Vorhersage",
+    "Kula i orbita": "Kugel und Ringe",
+    "Stacja i pogoda": "Station und Wetter",
+    "Horyzont": "Horizont",
+    "Minimalny": "Minimal"
   }
 }

@@ -1468,7 +1468,6 @@
     "Wyłączony": "Fra",
     "{n} s": "{n} s",
     "{n} min": "{n} min",
-    "Zegar i pogoda": "Ur og vejr",
     "Czarny ekran": "Sort skærm",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Efter denne tid uden berøring vises et ur eller en sort skærm. Tryk for at vende tilbage. Dørklokke og alarm lukker den også.",
     "Pokaż teraz": "Vis nu",
@@ -1497,6 +1496,10 @@
     "Powtarzaj wszystko": "Gentag alle",
     "Powtarzaj utwór": "Gentag nummer",
     "Brak dostępnych elementów sterowania": "Ingen betjening tilgængelig",
-    "Prognoza na 5 dni": "5-dages vejrudsigt"
+    "Prognoza na 5 dni": "5-dages vejrudsigt",
+    "Kula i orbita": "Kugle og ringe",
+    "Stacja i pogoda": "Station og vejr",
+    "Horyzont": "Horisont",
+    "Minimalny": "Minimal"
   }
 }

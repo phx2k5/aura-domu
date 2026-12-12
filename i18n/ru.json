@@ -1471,7 +1471,6 @@
     "Wyłączony": "Выключен",
     "{n} s": "{n} с",
     "{n} min": "{n} мин",
-    "Zegar i pogoda": "Часы и погода",
     "Czarny ekran": "Чёрный экран",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "После этого времени без касания появляются часы или чёрный экран. Нажмите, чтобы вернуться. Дверной звонок и тревоги тоже закрывают заставку.",
     "Pokaż teraz": "Показать сейчас",
@@ -1500,6 +1499,10 @@
     "Powtarzaj wszystko": "Повторять всё",
     "Powtarzaj utwór": "Повторять трек",
     "Brak dostępnych elementów sterowania": "Управление недоступно",
-    "Prognoza na 5 dni": "Прогноз на 5 дней"
+    "Prognoza na 5 dni": "Прогноз на 5 дней",
+    "Kula i orbita": "Сфера и кольца",
+    "Stacja i pogoda": "Станция и погода",
+    "Horyzont": "Горизонт",
+    "Minimalny": "Минимальный"
   }
 }

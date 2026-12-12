@@ -158,10 +158,10 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .weather{display:flex;align-items:center;gap:8px}
 .weather svg{width:16px;height:16px;color:var(--signal)}
 .weather:empty{display:none}
-.stage[data-forecast]{grid-template-columns:minmax(230px,1fr) auto minmax(210px,.78fr);column-gap:12px}
+.stage[data-forecast]{grid-template-columns:minmax(215px,.74fr) auto minmax(240px,1fr);column-gap:10px}
 .stage[data-forecast] .stage-copy{padding:34px 0 68px clamp(24px,3vw,41px)}
 .stage[data-forecast] .clock{font-size:clamp(54px,7.6vw,102px)}
-.stage-forecast{position:relative;z-index:2;align-self:center;justify-self:center;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(50px,66px);gap:6px;padding:12px 6px 52px;background:none;border:0;box-shadow:none;border-radius:16px;text-align:center;min-width:0;max-width:100%}
+.stage-forecast{position:relative;z-index:2;align-self:center;justify-self:start;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(50px,64px);gap:6px;padding:0 6px 96px;background:none;border:0;box-shadow:none;border-radius:16px;text-align:center;min-width:0;max-width:100%}
 .stage-forecast:hover .sf-day{transform:translateY(-1px)}
 .sf-day{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;transition:transform .2s ease}
 .sf-dow{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.1;white-space:nowrap}
@@ -1166,15 +1166,15 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 }
 @media(min-width:951px){
   .aura[data-fit] .stage[data-forecast] .clock{font-size:clamp(46px,min(7.6vw,calc(var(--stage-h) * .27)),102px)}
-  .aura[data-short] .stage[data-forecast]{grid-template-columns:minmax(220px,1.05fr) auto minmax(150px,.58fr)}
+  .aura[data-short] .stage[data-forecast]{grid-template-columns:minmax(210px,.82fr) auto minmax(180px,.82fr)}
   .aura[data-short] .stage[data-forecast] .stage-copy{padding:14px 0 52px 32px}
-  .aura[data-short] .stage-forecast{grid-auto-columns:minmax(44px,58px);gap:4px;padding:10px 4px 44px}
+  .aura[data-short] .stage-forecast{grid-auto-columns:minmax(44px,56px);gap:4px;padding:0 4px 68px}
   .aura[data-short] .stage-forecast .wx-ico{width:32px;height:32px}
   .aura[data-short] .stage-forecast .sf-day{gap:4px}
-  .aura[data-mini] .stage[data-forecast]{grid-template-columns:minmax(240px,1fr) auto 148px}
+  .aura[data-mini] .stage[data-forecast]{grid-template-columns:minmax(235px,.86fr) auto minmax(150px,.74fr)}
   .aura[data-mini] .stage[data-forecast] .stage-copy{padding:12px 0 46px 26px}
   .aura[data-mini] .stage[data-forecast] .clock{font-size:58px}
-  .aura[data-mini] .stage-forecast{grid-auto-columns:minmax(40px,50px);gap:3px;padding:6px 4px 42px}
+  .aura[data-mini] .stage-forecast{grid-auto-columns:minmax(40px,50px);gap:3px;padding:0 4px 54px}
   .aura[data-mini] .stage-forecast .sf-day{gap:2px}
   .aura[data-mini] .stage-forecast .sf-dow{font-size:10px}
   .aura[data-mini] .stage-forecast .wx-ico{width:26px;height:26px}
@@ -1185,38 +1185,33 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .aura[data-nav=side] .stage[data-forecast]{grid-template-columns:.87fr 1.13fr;column-gap:0}
   .aura[data-nav=side][data-short] .stage[data-forecast]{grid-template-columns:1.5fr .7fr}
   .aura[data-nav=side][data-mini] .stage[data-forecast]{grid-template-columns:1fr 190px}
-  .aura[data-nav=side] .stage[data-forecast] .stage-copy{padding-bottom:14px}
-  .aura[data-nav=side] .stage[data-forecast] .orb-zone{min-height:200px}
+  .aura[data-nav=side] .stage[data-forecast] .stage-copy{padding-bottom:10px}
+  .aura[data-nav=side] .stage[data-forecast] .orb-zone{min-height:190px}
   .aura[data-nav=side][data-mini] .stage[data-forecast] .orb-zone{min-height:112px}
-  .aura[data-nav=side] .stage[data-forecast] .stage-forecast{grid-column:1 / -1;justify-self:stretch;grid-auto-columns:minmax(0,1fr);padding:4px 24px 54px}
-  .aura[data-nav=side][data-mini] .stage[data-forecast] .stage-forecast{padding:2px 24px 44px}
+  .aura[data-nav=side] .stage[data-forecast] .stage-forecast{grid-column:1 / -1;justify-self:stretch;grid-auto-columns:minmax(0,1fr);padding:0 24px 58px}
+  .aura[data-nav=side][data-mini] .stage[data-forecast] .stage-forecast{padding:0 24px 46px}
 }
 @media(max-width:950px){
   .stage[data-forecast]{grid-template-columns:.87fr 1.13fr;column-gap:0}
   .aura[data-short] .stage[data-forecast]{grid-template-columns:1.5fr .7fr}
   .aura[data-mini] .stage[data-forecast]{grid-template-columns:1fr 190px}
-  .stage[data-forecast] .stage-copy{padding-bottom:14px}
-  .stage[data-forecast] .orb-zone{min-height:220px}
+  .stage[data-forecast] .stage-copy{padding-bottom:10px}
+  .stage[data-forecast] .orb-zone{min-height:190px}
   .aura[data-mini] .stage[data-forecast] .orb-zone{min-height:112px}
-  .stage[data-forecast] .stage-forecast{grid-column:1 / -1;justify-self:stretch;grid-auto-columns:minmax(0,1fr);padding:6px 24px 56px}
-  .aura[data-mini] .stage[data-forecast] .stage-forecast{padding:2px 22px 44px}
+  .stage[data-forecast] .stage-forecast{grid-column:1 / -1;justify-self:stretch;grid-auto-columns:minmax(0,1fr);padding:0 24px 60px}
+  .aura[data-mini] .stage[data-forecast] .stage-forecast{padding:0 22px 46px}
 }
 @media(max-width:730px){
-  .stage[data-forecast] .orb-zone{min-height:200px}
-  .stage[data-forecast] .stage-forecast{padding:4px 18px 54px}
+  .stage[data-forecast] .orb-zone{min-height:185px}
+  .stage[data-forecast] .stage-forecast{padding:0 18px 56px}
   .stage[data-forecast] .wx-ico{width:34px;height:34px}
 }
 @media(max-width:480px){
   .stage[data-forecast]{grid-template-columns:1fr 112px}
-  .stage[data-forecast] .stage-copy{padding:14px 0 10px 15px}
+  .stage[data-forecast] .stage-copy{padding:14px 0 14px 15px}
   .stage[data-forecast] .clock{font-size:44px}
   .stage[data-forecast] .orb-zone{min-height:132px}
-  .stage[data-forecast] .stage-forecast{gap:2px;padding:4px 10px 14px}
-  .stage[data-forecast] .sf-day{gap:4px}
-  .stage[data-forecast] .sf-dow{font-size:10px}
-  .stage[data-forecast] .wx-ico{width:28px;height:28px}
-  .stage[data-forecast] .sf-hi{font-size:13px}
-  .stage[data-forecast] .sf-lo{font-size:11px}
+  .stage[data-forecast] .stage-forecast{display:none!important}
 }
 @media(min-width:951px) and (max-height:900px) and (orientation:landscape){
   .aura:not([data-header=full]) :is(.top){margin-bottom:6px}
@@ -1289,9 +1284,69 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .page-hero-options{min-width:0;width:max-content;max-width:calc(100vw - 32px);flex-wrap:wrap}
 }
 
-.saver{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;color:#d9dde2;cursor:none;touch-action:none;user-select:none;-webkit-user-select:none;animation:rise .6s ease both}.saver[hidden]{display:none}
-.saver-box{display:grid;justify-items:center;gap:6px;text-align:center;transition:transform 2s ease}.saver-time{font-size:min(26vw,40vh);font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.saver-date{font-size:min(4.4vw,5.5vh);color:#9aa1a9;text-transform:capitalize}
-.saver-wx{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font-size:min(4.4vw,5.5vh);color:#c4c9cf}.saver-wx svg{width:1.4em;height:1.4em}.saver-hint{margin-top:22px;font-size:13px;color:#5d636a}.saver[data-style=black] .saver-box{display:none}
+.saver{--ink:#eef0f2;--muted:#8f9aa3;--symbol:#8b97a0;--accent:#f6ab8e;--hot:#f29a7c;--aqua:#a1c6b8;--high:#161c26;--low:#0e1219;--wx-sun:#e3a25e;--wx-bolt:#d9a43d;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#05070b;color:var(--ink);cursor:none;touch-action:none;user-select:none;-webkit-user-select:none;animation:rise .6s ease both}.saver[hidden]{display:none}
+.saver[data-style=black]{background:#000}
+.saver[data-style=clock]{background:radial-gradient(ellipse at 75% 52%,hsl(var(--saver-hue,30) 78% 64% / .16),transparent 54%),#07090e}
+.saver[data-style=station]{background:#040609}
+.saver[data-style=horizon]{background:linear-gradient(180deg,#060910 0%,#0c121e 66%,#101722 100%);display:flex;flex-direction:column;justify-content:space-between;align-items:stretch}
+.saver[data-style=oled]{background:#000}
+.saver-box{transition:transform 2s ease}
+.saver-time{display:block;font-size:clamp(66px,12vw,140px);font-weight:250;line-height:.95;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.saver-date{display:inline-flex;align-items:center;gap:10px;font-size:clamp(13px,1.8vw,18px);letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.saver-date-line::before{content:'';width:22px;height:1px;background:var(--hot);box-shadow:0 0 10px var(--hot)}
+.saver-wx{display:inline-flex;align-items:center;gap:10px;font-size:clamp(16px,2.2vw,22px);color:#d6dce2}
+.saver-wx .wx-ico{width:1.65em;height:1.65em}
+.saver-wx b{font-weight:550;color:var(--ink)}
+.saver-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:clamp(14px,1.7vw,18px);color:var(--muted)}
+.saver-meta b{font-weight:500;color:#dce2e8}
+.saver-dot{width:3px;height:3px;border-radius:50%;background:#4a535c;flex:none}
+.saver-status{font-size:clamp(13px,1.4vw,15px);color:#65707b}
+.saver-hint{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:12px;color:#555e67;pointer-events:none}
+.saver-aura{width:min(940px,88vw);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(200px,.85fr);align-items:center;gap:clamp(22px,4vw,52px)}
+.saver-aura-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.saver-aura-orb{position:relative;display:grid;place-items:center;min-height:240px}
+.saver-orbit{position:absolute;width:min(100%,320px);aspect-ratio:1;opacity:.5;color:var(--symbol);pointer-events:none;overflow:visible}
+.saver-orbit .s-pt{transform-origin:120px 120px;animation:orbit 44s linear infinite}
+.saver-orbit .s-pt.rev{animation-direction:reverse;animation-duration:68s}
+.saver-orb{width:clamp(124px,17vw,202px);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 34% 23%,#f7f8ffe0,transparent 30%),radial-gradient(ellipse at 73% 78%,hsl(var(--saver-hue,30) 75% 70% / .46),transparent 42%),radial-gradient(circle at 35% 29%,hsl(var(--saver-hue,30) 28% 80%),hsl(var(--saver-hue,30) 18% 44%) 54%,hsl(var(--saver-hue,30) 20% 22%) 88%);box-shadow:inset -12px -14px 26px #070c17b8,inset 7px 9px 14px #fff3,0 24px 40px -18px hsl(var(--saver-hue,30) 70% 55% / .3);animation:float 6.5s ease-in-out infinite}
+.saver-station{width:min(880px,88vw);display:flex;flex-direction:column;gap:clamp(20px,3.6vh,36px)}
+.saver-st-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.saver-st-now{display:flex;align-items:center;gap:14px;padding-bottom:6px}
+.saver-st-now .wx-ico{width:clamp(48px,7vw,70px);height:clamp(48px,7vw,70px)}
+.saver-st-temp{font-size:clamp(30px,5vw,50px);font-weight:300;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.saver-st-sub{font-size:clamp(13px,1.5vw,16px);color:var(--muted);margin-top:4px}
+.saver-rule{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13) 14%,rgba(255,255,255,.13) 86%,transparent)}
+.saver-days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center}
+.saver-days .sf-day{gap:7px}
+.saver-days .sf-dow{font-size:clamp(12px,1.4vw,14px)}
+.saver-days .wx-ico{width:clamp(34px,4.5vw,46px);height:clamp(34px,4.5vw,46px)}
+.saver-days .sf-temps{flex-direction:row;gap:7px}
+.saver-days .sf-hi{font-size:clamp(15px,1.8vw,19px)}
+.saver-days .sf-lo{font-size:clamp(13px,1.5vw,16px)}
+.saver-hz-top{width:min(960px,88vw);margin:clamp(34px,9vh,92px) auto 0;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative;z-index:2}
+.saver-hz-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:6px}
+.saver-hz-art{width:100%;max-height:46vh;display:flex;align-items:flex-end;opacity:.85;pointer-events:none}
+.saver-hz-art .wx-scene{width:100%;max-height:46vh;margin:0;color:#7c8a98}
+.saver-hz-art .wx-scene .cloud{fill:#141a24}
+.saver-hz-art .wx-scene .window{fill:color-mix(in srgb,var(--hot) 50%,transparent);stroke:var(--accent);filter:drop-shadow(0 0 6px var(--hot))}
+.saver-oled{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:24px;max-width:92vw}
+.saver-oled .saver-time{font-size:clamp(74px,16vw,156px);font-weight:200;color:#dce1e7}
+.saver-colon{color:var(--accent);animation:saver-pulse 2.6s ease-in-out infinite}
+@keyframes saver-pulse{50%{opacity:.4}}
+.saver-oled-rule{width:min(160px,36vw);height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 52%,transparent),transparent)}
+.saver-oled-meta{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:clamp(14px,1.8vw,18px);color:var(--muted)}
+.saver-oled-meta .wx-ico{width:24px;height:24px}
+.saver-oled-meta .saver-wx{font-size:inherit;gap:6px;color:#c5cdd5}
+@media(max-width:720px){
+  .saver-aura{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .saver-aura-copy{align-items:center}
+  .saver-aura-orb{min-height:170px}
+  .saver-orb{width:106px}
+  .saver-orbit{width:196px}
+  .saver-st-top,.saver-hz-top{flex-direction:column;align-items:center;text-align:center}
+  .saver-hz-right{align-items:center}
+  .saver-days .sf-temps{flex-direction:column;gap:1px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scene svg{opacity:1;transform:none}.scene .beam,.room-banner .drawing{stroke-dashoffset:0}.signal-progress{display:none}}
 `;
 
@@ -1723,7 +1778,7 @@ const EN = {
   'Czujnik mocy':'Power sensor',
   'Zegar':'Clock','24 h':'24 h','12 h (AM/PM)':'12 h (AM/PM)',
   'Czujnik':'Sensor','Zamek':'Lock','Ogień':'Fire','Gotowanie':'Cooking','Kąpiel':'Bath','Pranie':'Laundry',
-  'Pełny ekran (bez paska i menu Home Assistanta)':'Full screen (no Home Assistant header or sidebar)','Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.':'The Home Assistant menu comes back with “Show HA menu” in the Dashboard tile.','Wygaszacz ekranu':'Screensaver','Wyłączony':'Off','{n} s':'{n} s','{n} min':'{n} min','Zegar i pogoda':'Clock and weather','Czarny ekran':'Black screen','Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.':'After this time without touch, a clock or a black screen appears. Tap to return. The doorbell and alarms close it too.','Pokaż teraz':'Show now','Stuknij, aby wrócić':'Tap to return',
+  'Pełny ekran (bez paska i menu Home Assistanta)':'Full screen (no Home Assistant header or sidebar)','Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.':'The Home Assistant menu comes back with “Show HA menu” in the Dashboard tile.','Wygaszacz ekranu':'Screensaver','Wyłączony':'Off','{n} s':'{n} s','{n} min':'{n} min','Kula i orbita':'Orb and rings','Stacja i pogoda':'Station and weather','Horyzont':'Horizon','Minimalny':'Minimal','Czarny ekran':'Black screen','Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.':'After this time without touch, a clock or a black screen appears. Tap to return. The doorbell and alarms close it too.','Pokaż teraz':'Show now','Stuknij, aby wrócić':'Tap to return',
   'Ukryj nazwy obszarów':'Hide area names','Pokaż nazwy obszarów':'Show area names','Ostatni ruch {t}':'Last motion {t}','Kontakt {t}':'Contact {t}','Wycisz syrenę':'Silence siren','Nie udało się wyciszyć syreny.':'Could not silence the siren.','Milczące czujniki':'Silent sensors','Czujnik na baterii nie zgłosił się ponad {n} godz.':'Battery sensor silent for over {n} h','Czas ciszy czujnika':'Sensor silence threshold','Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.':'After this many hours without contact, a notice appears on Home.','milczący czujnik':'silent sensor','milczące czujniki':'silent sensors','milczących czujników':'silent sensors','ponad {n} godz.':'over {n} h','{n} godz.':'{n} h',
   'Kolumny na Domu':'Home screen columns','Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.':'Applies to “Now” cards and rooms on wide screens. Phones always keep 2 columns.',
   'Wybrane: {n}':'Chosen: {n}','Rodzaje odpadów':'Waste types','Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.':'Types from your bin calendar appear by themselves. One missing? Type a word from the event name and add it. Tap a type to change its name, colour or icon.','Dodaj rodzaj':'Add type','Słowo z nazwy terminu, np. Bio':'Word from the event name, e.g. Bio','Słowo kluczowe: {n}':'Keyword: {n}','W kalendarzu: {n}':'In the calendar: {n}','Kolor':'Colour','Nazwa':'Name','Przywróć: {n}':'Reset: {n}','oliwkowy':'olive','turkusowy':'teal','pomarańczowy':'orange','Kosz':'Bin','Worek':'Bag','Liść':'Leaf','Kartka':'Paper','Butelka':'Bottle','Choinka':'Christmas tree','Meble':'Furniture','Elektronika':'Electronics','Ostrzeżenie':'Warning','choinki':'Christmas trees','odpady wielkogabarytowe':'bulky waste','elektroodpady':'electronics','odpady niebezpieczne':'hazardous waste','w zakładce Kalendarz':'in the Calendar tab','Gdzie pokazać kosze':'Where to show bins','Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.':'Without a tab of their own the menu is shorter. The Home card stays.','W zakładce Kalendarz':'In the Calendar tab','Osobna zakładka':'Own tab',
@@ -2752,6 +2807,7 @@ const SCALES = [80,90,100,110,120];
 const HOME_COLS = ['auto','3','4','5'];
 // wygaszacz ekranu: czasy do wyboru w Ustawieniach (sekundy bez dotyku)
 const SAVER_TIMES = [60,300,900,1800];
+const SAVER_STYLES = ['clock','station','horizon','oled','black'];
 // pełny ekran bez paska i menu bocznego HA (jak dodatek kiosk-mode); style trafiają do: hui-root (pasek pulpitu),
 // home-assistant-main (menu boczne) i ha-drawer (ramka menu; .mdc-drawer w starszych wersjach HA)
 const KIOSK_CSS = {
@@ -3404,7 +3460,8 @@ class AuraDomu extends HTMLElement {
   saverStyle() {
     let v = null;
     try { v = localStorage.getItem('aura-domu:saver-style'); } catch {}
-    return ['clock','black'].includes(v) ? v : ['clock','black'].includes(this.config?.screensaver_style) ? this.config.screensaver_style : 'clock';
+    const norm = s => s === 'aura' ? 'clock' : SAVER_STYLES.includes(s) ? s : null;
+    return norm(v) || norm(this.config?.screensaver_style) || 'clock';
   }
   armSaver() {
     clearTimeout(this.saverTimer);
@@ -3420,6 +3477,20 @@ class AuraDomu extends HTMLElement {
     if (el) el.hidden = !on;
     if (on) { this.drawSaver(); this.saverClock = setInterval(()=>this.drawSaver(),15000); } else this.armSaver();
   }
+  saverForecastDays() {
+    const daily = (this.forecast?.daily || []).slice(0,5);
+    if (!daily.length) return '';
+    const tz = this._hass?.config?.time_zone;
+    const fmtDay = new Intl.DateTimeFormat(loc(),{weekday:'short',timeZone:tz});
+    const deg = v => v == null || !Number.isFinite(Number(v)) ? '—' : `${format(Math.round(Number(v)))}°`;
+    return daily.map(d=>{
+      const ts = Date.parse(d.datetime);
+      const today = this.dayDiff(this.dayKey(ts)) === 0;
+      const label = today ? T('Dziś') : fmtDay.format(new Date(ts)).replace(/\.$/,'').replace(/^./,ch=>ch.toUpperCase());
+      const hasLo = d.templow != null && Number.isFinite(Number(d.templow));
+      return `<span class="sf-day"${today ? ' data-today="true"' : ''}><span class="sf-dow">${escapeHTML(label)}</span>${weatherIcon(d.condition)}<span class="sf-temps"><b class="sf-hi">${escapeHTML(deg(d.temperature))}</b>${hasLo ? `<span class="sf-lo">${escapeHTML(deg(d.templow))}</span>` : ''}</span></span>`;
+    }).join('');
+  }
   drawSaver() {
     const el = this.$('.saver');
     if (!el || el.hidden) return;
@@ -3430,15 +3501,55 @@ class AuraDomu extends HTMLElement {
     const time = new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
     const date = new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now);
     const w = this.weatherRow();
-    let wx = '';
-    if (w && available(w)) {
-      const cond = w.state === 'sunny' && this.isNight() ? 'clear-night' : w.state;
-      const temp = Number(w.attrs?.temperature);
-      wx = `<span class="saver-wx">${icon(weatherGlyph[cond] || 'weather')}${Number.isFinite(temp) ? `<b>${escapeHTML(format(temp))}°</b>` : ''}<span>${escapeHTML(weatherLabels[cond] ? T(weatherLabels[cond]) : stl(cond))}</span></span>`;
-    }
+    const hasW = Boolean(w && available(w));
+    if (hasW && style === 'station') this.subscribeForecast(w);
+    const night = this.isNight();
+    const cond = hasW ? (w.state === 'sunny' && night ? 'clear-night' : w.state) : (night ? 'clear-night' : 'sunny');
+    const temp = hasW ? Number(w.attrs?.temperature) : NaN;
+    const tempText = Number.isFinite(temp) ? `${format(temp)}°` : '';
+    const wxLabel = hasW ? (weatherLabels[cond] ? T(weatherLabels[cond]) : stl(cond)) : '';
+    let houseVal = null;
+    try { houseVal = this.houseTemp()?.value; } catch {}
+    const houseText = houseVal != null && Number.isFinite(Number(houseVal)) ? `${T('W domu')} <b>${escapeHTML(format(houseVal))}°</b>` : '';
+    const hint = `<span class="saver-hint">${escapeHTML(T('Stuknij, aby wrócić'))}</span>`;
     // co minutę napis przesuwa się trochę, żeby nie wypalał się w ekranie
-    const m = Math.floor(now.getTime() / 60000), dx = (m * 7) % 9 - 4, dy = (m * 5) % 7 - 3;
-    el.innerHTML = `<div class="saver-box" style="transform:translate(${dx}vw,${dy}vh)"><time class="saver-time">${escapeHTML(time)}</time><span class="saver-date">${escapeHTML(date)}</span>${wx}<span class="saver-hint">${escapeHTML(T('Stuknij, aby wrócić'))}</span></div>`;
+    const m = Math.floor(now.getTime() / 60000), dx = (m * 7) % 7 - 3, dy = (m * 5) % 5 - 2;
+    const shift = `transform:translate(${dx}vw,${dy}vh)`;
+
+    if (style === 'station') {
+      const days = hasW ? this.saverForecastDays() : '';
+      const nowWx = hasW ? `<div class="saver-st-now">${weatherIcon(cond)}<div>${tempText ? `<div class="saver-st-temp">${escapeHTML(tempText)}</div>` : ''}<div class="saver-st-sub">${houseText || escapeHTML(wxLabel)}</div></div></div>`
+        : houseText ? `<div class="saver-st-now"><div class="saver-st-sub">${houseText}</div></div>` : '';
+      el.innerHTML = `<div class="saver-box saver-station" style="${shift}"><div class="saver-st-top"><div><span class="saver-date">${escapeHTML(date)}</span><time class="saver-time">${escapeHTML(time)}</time></div>${nowWx}</div>${days ? `<div class="saver-rule"></div><div class="saver-days">${days}</div>` : ''}</div>${hint}`;
+      return;
+    }
+
+    if (style === 'horizon') {
+      const unit = w?.attrs?.temperature_unit || this.tempUnit();
+      const tempC = Number.isFinite(temp) ? convertTemp(temp,unit,'°C') : 15;
+      const right = hasW || houseText ? `<div class="saver-hz-right">${hasW ? `<span class="saver-wx">${weatherIcon(cond)}${tempText ? `<b>${escapeHTML(tempText)}</b>` : ''}</span>` : ''}${houseText ? `<span class="saver-meta">${houseText}</span>` : ''}</div>` : '';
+      el.innerHTML = `<div class="saver-box saver-hz-top" style="${shift}"><div><time class="saver-time">${escapeHTML(time)}</time><span class="saver-date">${escapeHTML(date)}</span></div>${right}</div><div class="saver-hz-art" aria-hidden="true">${weatherScene(cond,night,tempC)}</div>${hint}`;
+      return;
+    }
+
+    if (style === 'oled') {
+      const colonTime = escapeHTML(time).replace(':', '<span class="saver-colon">:</span>');
+      const parts = [
+        `<span>${escapeHTML(date)}</span>`,
+        hasW ? `<span class="saver-wx">${weatherIcon(cond)}${tempText ? `<b>${escapeHTML(tempText)}</b>` : ''}</span>` : '',
+        houseText ? `<span>${houseText}</span>` : '',
+      ].filter(Boolean).join('<span class="saver-dot"></span>');
+      el.innerHTML = `<div class="saver-box saver-oled" style="${shift}"><time class="saver-time">${colonTime}</time><div class="saver-oled-rule"></div><div class="saver-oled-meta">${parts}</div></div>${hint}`;
+      return;
+    }
+
+    // styl domyślny ('clock' / 'aura'): Kula i orbita
+    const hue = this.snapshot?.hue ?? 30;
+    el.style?.setProperty?.('--saver-hue',String(hue));
+    const wx = hasW ? `<span class="saver-wx">${weatherIcon(cond)}${tempText ? `<b>${escapeHTML(tempText)}</b>` : ''}<span>${escapeHTML(wxLabel)}</span></span>` : '';
+    const meta = [wx,houseText ? `<span>${houseText}</span>` : ''].filter(Boolean).join('<span class="saver-dot"></span>');
+    const status = this.snapshot ? [this.snapshot.caption,this.snapshot.brief].filter(Boolean).join(' · ') : '';
+    el.innerHTML = `<div class="saver-box saver-aura" style="${shift}"><div class="saver-aura-copy"><span class="saver-date saver-date-line">${escapeHTML(date)}</span><time class="saver-time">${escapeHTML(time)}</time>${meta ? `<div class="saver-meta">${meta}</div>` : ''}${status ? `<div class="saver-status">${escapeHTML(status)}</div>` : ''}</div><div class="saver-aura-orb" aria-hidden="true"><svg class="saver-orbit" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width=".65"><circle cx="120" cy="120" r="76" opacity=".55"/><circle cx="120" cy="120" r="94" stroke-dasharray="3 5" opacity=".65"/><ellipse cx="120" cy="120" rx="104" ry="48" transform="rotate(-28 120 120)" opacity=".5"/><g class="s-pt"><circle cx="120" cy="44" r="3" fill="var(--hot)" stroke="none"/></g><g class="s-pt rev"><circle cx="120" cy="214" r="2" fill="var(--aqua)" stroke="none"/></g></svg><div class="saver-orb"></div></div></div>${hint}`;
   }
 
   queue() {
@@ -6242,6 +6353,7 @@ class AuraDomu extends HTMLElement {
     if (page === 'f1') this.renderF1();
     if (page === 'football') this.renderFootball();
     if (this.editing) this.renderEditor();
+    if (this.saverOn) this.drawSaver();
     this.shadowRoot.querySelectorAll('[data-act="covers"]').forEach(b=>b.classList.toggle('arm',this.lockArm === `covers:${b.dataset.cmd}`));
     if (this.playEnter) { this.playEnter = false; this.playSectionEnter(page); }
     if (this.idle) this.shadowRoot.querySelectorAll('svg').forEach(svg=>{ try { svg.pauseAnimations?.(); } catch {} });
@@ -10525,7 +10637,7 @@ class AuraDomu extends HTMLElement {
       <p class="note-line set-label">${T('Pełny ekran (bez paska i menu Home Assistanta)')}</p><div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="kiosk-mode" data-mode="${k}" aria-pressed="${this.kioskOn() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
       <p class="note-line">${T('Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.')}</p>
       <p class="note-line set-label">${T('Wygaszacz ekranu')}</p><div class="modes">${saverBtns}</div>
-      ${saverMs ? `<div class="modes">${['clock','black'].map(k=>`<button class="preset" data-act="saver-style" data-mode="${k}" aria-pressed="${this.saverStyle() === k}">${icon(k === 'clock' ? 'clock' : 'moon')}${T(k === 'clock' ? 'Zegar i pogoda' : 'Czarny ekran')}</button>`).join('')}</div>` : ''}
+      <div class="modes">${[['clock','Kula i orbita','spark'],['station','Stacja i pogoda','weather'],['horizon','Horyzont','home'],['oled','Minimalny','clock'],['black','Czarny ekran','moon']].map(([k,l,g])=>`<button class="preset" data-act="saver-style" data-mode="${k}" aria-pressed="${this.saverStyle() === k}">${icon(g)}${T(l)}</button>`).join('')}</div>
       <p class="note-line">${T('Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.')}</p>
       <div class="device-actions"><button class="mini" data-act="saver-test">${icon('moon')}${T('Pokaż teraz')}</button></div>
       <p class="note-line set-label">${T('Szybkie menu w pokojach')}</p><div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="room-menu" data-mode="${k}" aria-pressed="${this.roomMenu() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
@@ -11177,7 +11289,11 @@ class AuraDomu extends HTMLElement {
       this.armSaver();
       this.queue();
     }
-    if (act === 'saver-style') { try { localStorage.setItem('aura-domu:saver-style',button.dataset.mode === 'black' ? 'black' : 'clock'); } catch {} this.queue(); }
+    if (act === 'saver-style') {
+      const m = button.dataset.mode === 'aura' ? 'clock' : SAVER_STYLES.includes(button.dataset.mode) ? button.dataset.mode : 'clock';
+      try { localStorage.setItem('aura-domu:saver-style',m); } catch {}
+      this.queue();
+    }
     if (act === 'saver-test') this.showSaver(true);
     if (act === 'anim-mode') {
       try { localStorage.setItem('aura-domu:anim',button.dataset.mode); } catch {}

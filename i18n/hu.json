@@ -1468,7 +1468,6 @@
     "Wyłączony": "Ki",
     "{n} s": "{n} mp",
     "{n} min": "{n} perc",
-    "Zegar i pogoda": "Óra és időjárás",
     "Czarny ekran": "Fekete képernyő",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Ennyi tétlenség után óra vagy fekete képernyő jelenik meg. Koppintson a visszatéréshez. A csengő és a riasztások is bezárják.",
     "Pokaż teraz": "Megjelenítés most",
@@ -1497,6 +1496,10 @@
     "Powtarzaj wszystko": "Összes ismétlése",
     "Powtarzaj utwór": "Szám ismétlése",
     "Brak dostępnych elementów sterowania": "Nincs elérhető vezérlő",
-    "Prognoza na 5 dni": "5 napos előrejelzés"
+    "Prognoza na 5 dni": "5 napos előrejelzés",
+    "Kula i orbita": "Gömb és gyűrűk",
+    "Stacja i pogoda": "Állomás és időjárás",
+    "Horyzont": "Horizont",
+    "Minimalny": "Minimális"
   }
 }

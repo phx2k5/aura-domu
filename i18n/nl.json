@@ -1468,7 +1468,6 @@
     "Wyłączony": "Uit",
     "{n} s": "{n} s",
     "{n} min": "{n} min",
-    "Zegar i pogoda": "Klok en weer",
     "Czarny ekran": "Zwart scherm",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Na deze tijd zonder aanraking verschijnt een klok of een zwart scherm. Tik om terug te gaan. De deurbel en alarmen sluiten het ook.",
     "Pokaż teraz": "Nu tonen",
@@ -1497,6 +1496,10 @@
     "Powtarzaj wszystko": "Alles herhalen",
     "Powtarzaj utwór": "Nummer herhalen",
     "Brak dostępnych elementów sterowania": "Geen bediening beschikbaar",
-    "Prognoza na 5 dni": "5-daagse voorspelling"
+    "Prognoza na 5 dni": "5-daagse voorspelling",
+    "Kula i orbita": "Bol en ringen",
+    "Stacja i pogoda": "Station en weer",
+    "Horyzont": "Horizon",
+    "Minimalny": "Minimaal"
   }
 }

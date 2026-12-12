@@ -1468,7 +1468,6 @@
     "Wyłączony": "Désactivé",
     "{n} s": "{n} s",
     "{n} min": "{n} min",
-    "Zegar i pogoda": "Horloge et météo",
     "Czarny ekran": "Écran noir",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Après ce délai sans toucher, une horloge ou un écran noir apparaît. Touchez pour revenir. La sonnette et les alarmes le ferment aussi.",
     "Pokaż teraz": "Afficher maintenant",
@@ -1497,6 +1496,10 @@
     "Powtarzaj wszystko": "Tout répéter",
     "Powtarzaj utwór": "Répéter le morceau",
     "Brak dostępnych elementów sterowania": "Aucune commande disponible",
-    "Prognoza na 5 dni": "Prévisions sur 5 jours"
+    "Prognoza na 5 dni": "Prévisions sur 5 jours",
+    "Kula i orbita": "Sphère et anneaux",
+    "Stacja i pogoda": "Station et météo",
+    "Horyzont": "Horizon",
+    "Minimalny": "Minimal"
   }
 }

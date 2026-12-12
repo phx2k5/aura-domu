@@ -1469,7 +1469,6 @@
     "Wyłączony": "Oprit",
     "{n} s": "{n} s",
     "{n} min": "{n} min",
-    "Zegar i pogoda": "Ceas și vreme",
     "Czarny ekran": "Ecran negru",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "După acest timp fără atingere apare un ceas sau un ecran negru. Atinge pentru a reveni. Soneria și alarmele îl închid și ele.",
     "Pokaż teraz": "Arată acum",
@@ -1498,6 +1497,10 @@
     "Powtarzaj wszystko": "Repetă tot",
     "Powtarzaj utwór": "Repetă piesa",
     "Brak dostępnych elementów sterowania": "Nu există comenzi disponibile",
-    "Prognoza na 5 dni": "Prognoză pe 5 zile"
+    "Prognoza na 5 dni": "Prognoză pe 5 zile",
+    "Kula i orbita": "Sferă și inele",
+    "Stacja i pogoda": "Stație și meteo",
+    "Horyzont": "Orizont",
+    "Minimalny": "Minimal"
   }
 }

@@ -1468,7 +1468,6 @@
     "Wyłączony": "Desactivado",
     "{n} s": "{n} s",
     "{n} min": "{n} min",
-    "Zegar i pogoda": "Reloj y tiempo",
     "Czarny ekran": "Pantalla negra",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Tras este tiempo sin tocar, se muestra un reloj o una pantalla negra. Toca para volver. El timbre y las alarmas también lo cierran.",
     "Pokaż teraz": "Mostrar ahora",
@@ -1497,6 +1496,10 @@
     "Powtarzaj wszystko": "Repetir todo",
     "Powtarzaj utwór": "Repetir pista",
     "Brak dostępnych elementów sterowania": "No hay controles disponibles",
-    "Prognoza na 5 dni": "Previsión de 5 días"
+    "Prognoza na 5 dni": "Previsión de 5 días",
+    "Kula i orbita": "Esfera y anillos",
+    "Stacja i pogoda": "Estación y tiempo",
+    "Horyzont": "Horizonte",
+    "Minimalny": "Minimalista"
   }
 }
