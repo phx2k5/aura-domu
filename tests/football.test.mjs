@@ -58,7 +58,7 @@ test('mecz na wyjeździe: gospodarz po lewej', () => {
 
 test('forma z historii HA: ostatnie wyniki bez powtórzeń, W/R/P', async () => {
   const {c, html} = card([team('PRE')]);
-  const at = d => new Date(Date.now() - d * 864e5).toISOString();
+  const now = Date.now(), at = d => new Date(now - d * 864e5).toISOString();
   const a = (d, ts, os) => ({...team('POST').attrs, date:at(d), team_score:String(ts), opponent_score:String(os)});
   c._hass.callWS = async () => ({'sensor.team_tracker_ncl':[{s:'POST', a:a(3, 2, 1)}, {s:'POST', a:a(3, 2, 1)}, {s:'PRE', a:a(1, 0, 0)}, {s:'POST', a:a(10, 1, 1)}, {s:'POST', a:a(17, 0, 2)}]});
   await c.loadFootballHistory('sensor.team_tracker_ncl');
