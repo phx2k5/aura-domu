@@ -242,3 +242,55 @@ test('wygaszacz: wybór 4 stylów (Kula i orbita, Stacja i pogoda, Horyzont, Min
   assert.match(oled.innerHTML, /saver-oled/);
   assert.match(oled.innerHTML, /saver-colon/);
 });
+
+test('wygaszacz: ochrona OLED we wszystkich stylach i brak resetu DOM/animacji orbity przy odświeżaniu danych', () => {
+  const {c, run} = card({screensaver:300});
+  // CSS: kropki orbity krążą wokół środka viewBox, a wskazówka gaśnie po kilku sekundach
+  const css = run('AURA_CSS');
+  assert.match(css, /\.saver-orbit \.s-pt\{transform-box:view-box;transform-origin:120px 120px;animation:orbit/);
+  assert.match(css, /\.saver-hz-art\{[^}]*transition:transform/);
+  assert.match(css, /@keyframes saver-hint\{/);
+
+  // każdy styl przesuwa treść co minutę (w tym pejzaż w Horyzoncie)
+  const t1 = new Date('2026-12-12T20:00:00Z'), t2 = new Date('2026-12-12T20:01:00Z');
+  for (const style of ['clock', 'station', 'horizon', 'oled']) {
+    const s1 = c.saverShift(t1, style), s2 = c.saverShift(t2, style);
+    assert.match(s1.box, /^translate\(-?\d+vw,-?\d+vh\)$/, style);
+    assert.notEqual(s1.box, s2.box, `${style} box shift changes each minute`);
+    if (style === 'horizon') {
+      assert.match(s1.art, /^translate\(-?\d+vw,-?\d+vh\)$/);
+      assert.notEqual(s1.art, s2.art);
+    }
+  }
+
+  // odświeżenie danych nie przebudowuje innerHTML, więc animacja kropek na orbicie działa bez przerw
+  let writes = 0, html = '';
+  const nodes = {
+    '.saver-aura': {style:{transform:''}},
+    '.saver-date': {textContent:''},
+    '.saver-time': {textContent:''},
+    '.saver-meta': {hidden:false, innerHTML:''},
+    '.saver-status': {hidden:false, textContent:''},
+  };
+  const el = {
+    hidden: false, dataset: {}, style: {setProperty(){}},
+    get innerHTML() { return html; },
+    set innerHTML(v) { writes++; html = v; },
+    querySelector: sel => writes > 0 ? nodes[sel] || null : null,
+  };
+  Object.defineProperty(c, 'isConnected', {get: () => true});
+  c.$ = sel => sel === '.saver' ? el : null;
+  c.ui = {page:'home'};
+  c.snapshot = {hue:30, caption:'Spokojnie', brief:'Wszystkie światła zgaszone'};
+  c.showSaver(true);
+  assert.equal(writes, 1);
+  // ponowne wywołania drawSaver() (np. przy zmianach encji HA) nie nadpisują innerHTML
+  c.snapshot = {hue:42, caption:'Dom pracuje', brief:'1 wł.'};
+  c.drawSaver();
+  c.drawSaver();
+  assert.equal(writes, 1);
+  assert.equal(nodes['.saver-status'].textContent, 'Dom pracuje · 1 wł.');
+  assert.match(nodes['.saver-aura'].style.transform, /^translate\(/);
+  c.showSaver(false);
+  clearTimeout(c.saverTimer); clearInterval(c.saverClock);
+});

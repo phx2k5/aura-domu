@@ -1301,13 +1301,15 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .saver-meta b{font-weight:500;color:#dce2e8}
 .saver-dot{width:3px;height:3px;border-radius:50%;background:#4a535c;flex:none}
 .saver-status{font-size:clamp(13px,1.4vw,15px);color:#65707b}
-.saver-hint{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:12px;color:#555e67;pointer-events:none}
+.saver-hint{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:12px;color:#555e67;pointer-events:none;animation:saver-hint 9s ease forwards}
+@keyframes saver-hint{0%,70%{opacity:1}100%{opacity:0}}
 .saver-aura{width:min(940px,88vw);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(200px,.85fr);align-items:center;gap:clamp(22px,4vw,52px)}
 .saver-aura-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
 .saver-aura-orb{position:relative;display:grid;place-items:center;min-height:240px}
-.saver-orbit{position:absolute;width:min(100%,320px);aspect-ratio:1;opacity:.5;color:var(--symbol);pointer-events:none;overflow:visible}
-.saver-orbit .s-pt{transform-origin:120px 120px;animation:orbit 44s linear infinite}
-.saver-orbit .s-pt.rev{animation-direction:reverse;animation-duration:68s}
+.saver-orbit{position:absolute;width:min(100%,320px);aspect-ratio:1;opacity:.58;color:var(--symbol);pointer-events:none;overflow:visible}
+.saver-orbit .s-ring{transform-box:view-box;transform-origin:120px 120px;animation:orbit 96s linear infinite}
+.saver-orbit .s-pt{transform-box:view-box;transform-origin:120px 120px;animation:orbit 24s linear infinite;filter:drop-shadow(0 0 4px var(--hot))}
+.saver-orbit .s-pt.rev{animation-direction:reverse;animation-duration:38s;filter:drop-shadow(0 0 4px var(--aqua))}
 .saver-orb{width:clamp(124px,17vw,202px);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 34% 23%,#f7f8ffe0,transparent 30%),radial-gradient(ellipse at 73% 78%,hsl(var(--saver-hue,30) 75% 70% / .46),transparent 42%),radial-gradient(circle at 35% 29%,hsl(var(--saver-hue,30) 28% 80%),hsl(var(--saver-hue,30) 18% 44%) 54%,hsl(var(--saver-hue,30) 20% 22%) 88%);box-shadow:inset -12px -14px 26px #070c17b8,inset 7px 9px 14px #fff3,0 24px 40px -18px hsl(var(--saver-hue,30) 70% 55% / .3);animation:float 6.5s ease-in-out infinite}
 .saver-station{width:min(880px,88vw);display:flex;flex-direction:column;gap:clamp(20px,3.6vh,36px)}
 .saver-st-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -1325,7 +1327,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .saver-days .sf-lo{font-size:clamp(13px,1.5vw,16px)}
 .saver-hz-top{width:min(960px,88vw);margin:clamp(34px,9vh,92px) auto 0;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative;z-index:2}
 .saver-hz-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:6px}
-.saver-hz-art{width:100%;max-height:46vh;display:flex;align-items:flex-end;opacity:.85;pointer-events:none}
+.saver-hz-art{width:112%;margin-left:-6%;max-height:46vh;display:flex;align-items:flex-end;opacity:.85;pointer-events:none;transition:transform 2.4s ease}
 .saver-hz-art .wx-scene{width:100%;max-height:46vh;margin:0;color:#7c8a98}
 .saver-hz-art .wx-scene .cloud{fill:#141a24}
 .saver-hz-art .wx-scene .window{fill:color-mix(in srgb,var(--hot) 50%,transparent);stroke:var(--accent);filter:drop-shadow(0 0 6px var(--hot))}
@@ -1347,7 +1349,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .saver-hz-right{align-items:center}
   .saver-days .sf-temps{flex-direction:column;gap:1px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scene svg{opacity:1;transform:none}.scene .beam,.room-banner .drawing{stroke-dashoffset:0}.signal-progress{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scene svg{opacity:1;transform:none}.scene .beam,.room-banner .drawing{stroke-dashoffset:0}.signal-progress,.saver-orbit .s-pt{display:none}}
 `;
 
 const glyphs = {
@@ -3042,7 +3044,7 @@ class AuraDomu extends HTMLElement {
     for (const type of ['pointerdown','pointermove','keydown','wheel']) window.removeEventListener(type,this.onActivity);
     document.removeEventListener('visibilitychange',this.onVisibility);
     clearTimeout(this.idleTimer);
-    clearTimeout(this.saverTimer); clearInterval(this.saverClock); this.saverOn = false;
+    clearTimeout(this.saverTimer); clearInterval(this.saverClock); this.saverOn = false; this.saverKey = null;
     const saver = this.$('.saver'); if (saver) saver.hidden = true;
     (this.kioskRecheck || []).forEach(clearTimeout); this.kioskRecheck = null;
     this.applyKiosk();
@@ -3472,10 +3474,21 @@ class AuraDomu extends HTMLElement {
     const el = this.$('.saver');
     clearInterval(this.saverClock);
     // nie przy edycji pulpitu, w ukrytej karcie ani przy alarmie na ekranie
-    if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority)) { this.saverOn = false; this.armSaver(); return; }
+    if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority)) { this.saverOn = false; this.saverKey = null; this.armSaver(); return; }
     this.saverOn = Boolean(on);
+    if (!on) this.saverKey = null;
     if (el) el.hidden = !on;
     if (on) { this.drawSaver(); this.saverClock = setInterval(()=>this.drawSaver(),15000); } else this.armSaver();
+  }
+  saverShift(now,style) {
+    // co minutę płynne przesunięcie przeciw wypalaniu ekranu (OLED / tablet na ścianie)
+    const m = Math.floor(now.getTime() / 60000);
+    if (style === 'oled') return {box:`translate(${(m * 7) % 17 - 8}vw,${(m * 5) % 15 - 7}vh)`};
+    if (style === 'horizon') return {
+      box:`translate(${(m * 7) % 11 - 5}vw,${(m * 5) % 7 - 3}vh)`,
+      art:`translate(${(m * 3) % 9 - 4}vw,${(m * 2) % 5 - 2}vh)`,
+    };
+    return {box:`translate(${(m * 7) % 11 - 5}vw,${(m * 5) % 9 - 4}vh)`};
   }
   saverForecastDays() {
     const daily = (this.forecast?.daily || []).slice(0,5);
@@ -3496,7 +3509,7 @@ class AuraDomu extends HTMLElement {
     if (!el || el.hidden) return;
     const style = this.saverStyle();
     el.dataset.style = style;
-    if (style === 'black') { el.innerHTML = ''; return; }
+    if (style === 'black') { this.saverKey = 'black'; el.innerHTML = ''; return; }
     const now = new Date(), timeZone = this._hass?.config?.time_zone;
     const time = new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
     const date = new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now);
@@ -3512,23 +3525,51 @@ class AuraDomu extends HTMLElement {
     try { houseVal = this.houseTemp()?.value; } catch {}
     const houseText = houseVal != null && Number.isFinite(Number(houseVal)) ? `${T('W domu')} <b>${escapeHTML(format(houseVal))}°</b>` : '';
     const hint = `<span class="saver-hint">${escapeHTML(T('Stuknij, aby wrócić'))}</span>`;
-    // co minutę napis przesuwa się trochę, żeby nie wypalał się w ekranie
-    const m = Math.floor(now.getTime() / 60000), dx = (m * 7) % 7 - 3, dy = (m * 5) % 5 - 2;
-    const shift = `transform:translate(${dx}vw,${dy}vh)`;
+    const shift = this.saverShift(now,style);
+    const setNode = (sel,html,asText = false) => {
+      const n = el.querySelector?.(sel);
+      if (!n) return;
+      if (asText) { if (n.textContent !== html) n.textContent = html; }
+      else if (n.innerHTML !== html) n.innerHTML = html;
+    };
 
     if (style === 'station') {
       const days = hasW ? this.saverForecastDays() : '';
-      const nowWx = hasW ? `<div class="saver-st-now">${weatherIcon(cond)}<div>${tempText ? `<div class="saver-st-temp">${escapeHTML(tempText)}</div>` : ''}<div class="saver-st-sub">${houseText || escapeHTML(wxLabel)}</div></div></div>`
-        : houseText ? `<div class="saver-st-now"><div class="saver-st-sub">${houseText}</div></div>` : '';
-      el.innerHTML = `<div class="saver-box saver-station" style="${shift}"><div class="saver-st-top"><div><span class="saver-date">${escapeHTML(date)}</span><time class="saver-time">${escapeHTML(time)}</time></div>${nowWx}</div>${days ? `<div class="saver-rule"></div><div class="saver-days">${days}</div>` : ''}</div>${hint}`;
+      const nowWx = hasW ? `${weatherIcon(cond)}<div>${tempText ? `<div class="saver-st-temp">${escapeHTML(tempText)}</div>` : ''}<div class="saver-st-sub">${houseText || escapeHTML(wxLabel)}</div></div>`
+        : houseText ? `<div class="saver-st-sub">${houseText}</div>` : '';
+      const key = `station:${Boolean(days)}`;
+      if (this.saverKey === key && el.querySelector?.('.saver-station')) {
+        const box = el.querySelector('.saver-station');
+        if (box.style) box.style.transform = shift.box;
+        setNode('.saver-date',date,true);
+        setNode('.saver-time',time,true);
+        const nowEl = el.querySelector('.saver-st-now');
+        if (nowEl) { nowEl.hidden = !nowWx; if (nowEl.innerHTML !== nowWx) nowEl.innerHTML = nowWx; }
+        if (days) setNode('.saver-days',days);
+        return;
+      }
+      this.saverKey = key;
+      el.innerHTML = `<div class="saver-box saver-station" style="transform:${shift.box}"><div class="saver-st-top"><div><span class="saver-date">${escapeHTML(date)}</span><time class="saver-time">${escapeHTML(time)}</time></div><div class="saver-st-now"${nowWx ? '' : ' hidden'}>${nowWx}</div></div>${days ? `<div class="saver-rule"></div><div class="saver-days">${days}</div>` : ''}</div>${hint}`;
       return;
     }
 
     if (style === 'horizon') {
       const unit = w?.attrs?.temperature_unit || this.tempUnit();
       const tempC = Number.isFinite(temp) ? convertTemp(temp,unit,'°C') : 15;
-      const right = hasW || houseText ? `<div class="saver-hz-right">${hasW ? `<span class="saver-wx">${weatherIcon(cond)}${tempText ? `<b>${escapeHTML(tempText)}</b>` : ''}</span>` : ''}${houseText ? `<span class="saver-meta">${houseText}</span>` : ''}</div>` : '';
-      el.innerHTML = `<div class="saver-box saver-hz-top" style="${shift}"><div><time class="saver-time">${escapeHTML(time)}</time><span class="saver-date">${escapeHTML(date)}</span></div>${right}</div><div class="saver-hz-art" aria-hidden="true">${weatherScene(cond,night,tempC)}</div>${hint}`;
+      const right = hasW || houseText ? `${hasW ? `<span class="saver-wx">${weatherIcon(cond)}${tempText ? `<b>${escapeHTML(tempText)}</b>` : ''}</span>` : ''}${houseText ? `<span class="saver-meta">${houseText}</span>` : ''}` : '';
+      const key = `horizon:${cond}:${night}:${tempC < 12}`;
+      if (this.saverKey === key && el.querySelector?.('.saver-hz-top')) {
+        const box = el.querySelector('.saver-hz-top'), art = el.querySelector('.saver-hz-art');
+        if (box?.style) box.style.transform = shift.box;
+        if (art?.style) art.style.transform = shift.art;
+        setNode('.saver-time',time,true);
+        setNode('.saver-date',date,true);
+        const rEl = el.querySelector('.saver-hz-right');
+        if (rEl) { rEl.hidden = !right; if (rEl.innerHTML !== right) rEl.innerHTML = right; }
+        return;
+      }
+      this.saverKey = key;
+      el.innerHTML = `<div class="saver-box saver-hz-top" style="transform:${shift.box}"><div><time class="saver-time">${escapeHTML(time)}</time><span class="saver-date">${escapeHTML(date)}</span></div><div class="saver-hz-right"${right ? '' : ' hidden'}>${right}</div></div><div class="saver-hz-art" style="transform:${shift.art}" aria-hidden="true">${weatherScene(cond,night,tempC)}</div>${hint}`;
       return;
     }
 
@@ -3539,17 +3580,39 @@ class AuraDomu extends HTMLElement {
         hasW ? `<span class="saver-wx">${weatherIcon(cond)}${tempText ? `<b>${escapeHTML(tempText)}</b>` : ''}</span>` : '',
         houseText ? `<span>${houseText}</span>` : '',
       ].filter(Boolean).join('<span class="saver-dot"></span>');
-      el.innerHTML = `<div class="saver-box saver-oled" style="${shift}"><time class="saver-time">${colonTime}</time><div class="saver-oled-rule"></div><div class="saver-oled-meta">${parts}</div></div>${hint}`;
+      const key = 'oled';
+      if (this.saverKey === key && el.querySelector?.('.saver-oled')) {
+        const box = el.querySelector('.saver-oled');
+        if (box.style) box.style.transform = shift.box;
+        setNode('.saver-time',colonTime);
+        setNode('.saver-oled-meta',parts);
+        return;
+      }
+      this.saverKey = key;
+      el.innerHTML = `<div class="saver-box saver-oled" style="transform:${shift.box}"><time class="saver-time">${colonTime}</time><div class="saver-oled-rule"></div><div class="saver-oled-meta">${parts}</div></div>${hint}`;
       return;
     }
 
-    // styl domyślny ('clock' / 'aura'): Kula i orbita
+    // styl domyślny ('clock' / 'aura'): Kula i orbita (nie przebudowuje SVG orbity przy odświeżeniu danych, więc animacja krąży bez przerw)
     const hue = this.snapshot?.hue ?? 30;
     el.style?.setProperty?.('--saver-hue',String(hue));
     const wx = hasW ? `<span class="saver-wx">${weatherIcon(cond)}${tempText ? `<b>${escapeHTML(tempText)}</b>` : ''}<span>${escapeHTML(wxLabel)}</span></span>` : '';
     const meta = [wx,houseText ? `<span>${houseText}</span>` : ''].filter(Boolean).join('<span class="saver-dot"></span>');
     const status = this.snapshot ? [this.snapshot.caption,this.snapshot.brief].filter(Boolean).join(' · ') : '';
-    el.innerHTML = `<div class="saver-box saver-aura" style="${shift}"><div class="saver-aura-copy"><span class="saver-date saver-date-line">${escapeHTML(date)}</span><time class="saver-time">${escapeHTML(time)}</time>${meta ? `<div class="saver-meta">${meta}</div>` : ''}${status ? `<div class="saver-status">${escapeHTML(status)}</div>` : ''}</div><div class="saver-aura-orb" aria-hidden="true"><svg class="saver-orbit" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width=".65"><circle cx="120" cy="120" r="76" opacity=".55"/><circle cx="120" cy="120" r="94" stroke-dasharray="3 5" opacity=".65"/><ellipse cx="120" cy="120" rx="104" ry="48" transform="rotate(-28 120 120)" opacity=".5"/><g class="s-pt"><circle cx="120" cy="44" r="3" fill="var(--hot)" stroke="none"/></g><g class="s-pt rev"><circle cx="120" cy="214" r="2" fill="var(--aqua)" stroke="none"/></g></svg><div class="saver-orb"></div></div></div>${hint}`;
+    const key = 'clock';
+    if (this.saverKey === key && el.querySelector?.('.saver-aura')) {
+      const box = el.querySelector('.saver-aura');
+      if (box.style) box.style.transform = shift.box;
+      setNode('.saver-date',date,true);
+      setNode('.saver-time',time,true);
+      const mEl = el.querySelector('.saver-meta');
+      if (mEl) { mEl.hidden = !meta; if (mEl.innerHTML !== meta) mEl.innerHTML = meta; }
+      const sEl = el.querySelector('.saver-status');
+      if (sEl) { sEl.hidden = !status; if (sEl.textContent !== status) sEl.textContent = status; }
+      return;
+    }
+    this.saverKey = key;
+    el.innerHTML = `<div class="saver-box saver-aura" style="transform:${shift.box}"><div class="saver-aura-copy"><span class="saver-date saver-date-line">${escapeHTML(date)}</span><time class="saver-time">${escapeHTML(time)}</time><div class="saver-meta"${meta ? '' : ' hidden'}>${meta}</div><div class="saver-status"${status ? '' : ' hidden'}>${escapeHTML(status)}</div></div><div class="saver-aura-orb" aria-hidden="true"><svg class="saver-orbit" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width=".65"><circle cx="120" cy="120" r="76" opacity=".55"/><circle cx="120" cy="120" r="94" stroke-dasharray="3 5" opacity=".68" class="s-ring"/><ellipse cx="120" cy="120" rx="104" ry="48" transform="rotate(-28 120 120)" opacity=".5"/><circle cx="120" cy="44" r="3.4" fill="var(--hot)" stroke="none" class="s-pt"/><circle cx="120" cy="214" r="2.4" fill="var(--aqua)" stroke="none" class="s-pt rev"/></svg><div class="saver-orb"></div></div></div>${hint}`;
   }
 
   queue() {
@@ -3603,6 +3666,7 @@ class AuraDomu extends HTMLElement {
     const saver = this.$('.saver');
     for (const type of ['pointerdown','pointermove','pointerup','touchstart','touchend','mousedown','mouseup','wheel']) saver.addEventListener(type,ev=>ev.stopPropagation(),{passive:true});
     saver.addEventListener('click',ev=>{ ev.preventDefault(); ev.stopPropagation(); this.showSaver(false); this.wake(); });
+    this.saverKey = null;
     if (this.saverOn) { this.saverOn = false; clearInterval(this.saverClock); this.armSaver(); }
     // Enter w polu kreatora drużyn: jak „Dalej”, bez wysyłania formularza (to przeładowałoby stronę)
     this.root.addEventListener('submit', ev => { if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
