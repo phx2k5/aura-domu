@@ -2578,7 +2578,7 @@ const heatPumpScene = `<svg class="wx-scene illustration hp-scene" viewBox="0 0 
   </svg>`;
 const pageOfHash = Object.fromEntries(Object.entries(pages).map(([k,v])=>[v,k]));
 const sensorGlyph = {window:'door',door:'door',leak:'water',motion:'sensor',co:'shield',battery:'bolt',pm:'fan',aq:'fan',temperature:'thermo',humidity:'water'};
-const deviceGlyph = {washer:'wash',dryer:'wash',dishwasher:'wash',coffee:'coffee',oven:'fire',vacuum:'vacuum',purifier:'fan',printer:'device',pet_feeder:'device',litter_box:'device'};
+const deviceGlyph = {valve:'water',washer:'wash',dryer:'wash',dishwasher:'wash',coffee:'coffee',oven:'fire',vacuum:'vacuum',purifier:'fan',printer:'device',pet_feeder:'device',litter_box:'device'};
 const deviceLabels = {door:'Drzwi',start_time:'Start',duration:'Czas trwania',status:'Stan',stage:'Etap',remaining:'Pozostało',progress:'Postęp',end_time:'Koniec',layer:'Warstwa',total_layers:'Warstw',task:'Zadanie',nozzle:'Dysza',nozzle_target:'Dysza · cel',bed:'Stół',bed_target:'Stół · cel',pm25:'PM2.5',filter:'Filtr',portions:'Porcje',visits:'Wizyty dziś',weight:'Waga kota',duration:'Czas wizyty',uses:'Użycia',last:'Ostatnia porcja',battery:'Bateria',bin_full:'Pojemnik',water_full:'Zbiornik wody',program:'Program',temperature:'Temperatura',entity:'Urządzenie'};
 const deviceActions = {clean:'Czyszczenie',feed:'Nakarm',pause:'Wstrzymaj',resume:'Wznów',stop:'Zatrzymaj',power:'Zasilanie',light:'Światło'};
 const HEADER_MODES = ['auto','full','compact','hidden'];
@@ -4637,6 +4637,8 @@ class AuraDomu extends HTMLElement {
         }
         else if (row.domain === 'media_player') { if (!camDevs.has(registry[row.id]?.device_id)) cfg.media.push(item); }
         else if (row.domain === 'vacuum') (cfg.devices ||= []).push({type:'vacuum',name:item.name,entity:row.id});
+        // zawory (nawadnianie, zawór wody lub gazu): kafelek urządzenia z otwórz/zamknij na dwa stuknięcia
+        else if (row.domain === 'valve') (cfg.devices ||= []).push({type:'valve',name:item.name,entity:row.id});
         else if (row.domain === 'cover') {
           const kind = this.coverKind(row,{type:row.kind});
           if (kind === 'gate' || kind === 'door') locks.push({entity:row.id,name:`${item.name} · ${area.name}`,...(dc === 'garage' || dc === kind ? {} : {type:kind})});
@@ -6623,8 +6625,9 @@ class AuraDomu extends HTMLElement {
     const status = this.row(device.status) || this.row(device.entity);
     const main = this.row(device.entity);
     const appliance = ['washer','dryer','dishwasher','coffee','oven'].includes(device.type);
+    const valve = main?.domain === 'valve' ? main : null;
     // AGD: „on” (Miele), „programmed”, „initial” (LG) itp. to gotowość, nie praca
-    const busy = status && available(status) && !/^(off|idle|standby|finished|zakonczony|gotowa|gotowy|ready|none|unknown|inactive|program_ended|end|delayedstart|delayed_start|stop|stopped|power_off|poweroff)$/i.test(fold(status.state))
+    const busy = valve ? ['open','opening'].includes(valve.state) : status && available(status) && !/^(off|idle|standby|finished|zakonczony|gotowa|gotowy|ready|none|unknown|inactive|program_ended|end|delayedstart|delayed_start|stop|stopped|power_off|poweroff)$/i.test(fold(status.state))
       && !(appliance && /^(on|programmed|waiting_to_start|initial|reservation|not_connected|failure|service|program_interrupted)$/.test(fold(status.state)));
     const rowsHTML = Object.entries(device).filter(([key,value])=>!deviceSkip.has(key) && key !== 'status' && key !== 'entity' && !deviceActions[key] && typeof value === 'string').map(([key,id])=>{
       const row = this.row(id);
@@ -6644,12 +6647,19 @@ class AuraDomu extends HTMLElement {
       if (row.domain === 'button') return `<button class="mini${sure && this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="press" data-id="${id}"${sure ? this.confirmAttrs(row.id) : ''} ${!available(row) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(sure ? this.confirmLabel(row.id,this.displayText(name)) : this.displayText(name))}</button>`;
       if (powerDomains.has(row.domain)) return `<button class="mini" data-act="toggle" data-id="${id}" aria-pressed="${row.state === 'on'}" ${!['on','off'].includes(row.state) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(this.displayText(name))}</button>`;
       return '';
-    }).join('') + (main && !appliance ? `<button class="mini" data-act="details" data-id="${escapeHTML(main.id)}">${icon('more')}${escapeHTML(T('Więcej'))}</button>` : '');
+    }).join('') + (valve ? this.valveButton(valve) : '') + (main && !appliance ? `<button class="mini" data-act="details" data-id="${escapeHTML(main.id)}">${icon('more')}${escapeHTML(T('Więcej'))}</button>` : '');
     const glyph = deviceGlyph[device.type] || 'device';
     const program = appliance && !busy ? this.programPicker(device) : '';
     return `<article class="tile${busy ? ' active' : ''}"><span class="label">${icon(glyph)}${escapeHTML(this.displayText(device.name || T('Urządzenie')))}</span>
       <div class="card-body"><span class="big-value">${escapeHTML(status ? this.applianceState(status) : '—')}</span>${problems.length ? `<small class="warn">Problem: ${escapeHTML(problems.map(r=>this.labelFor(r)).join(', '))}</small>` : ''}
       ${rowsHTML ? `<div class="device-rows">${rowsHTML}</div>` : ''}${program}${actions ? `<div class="device-actions">${actions}</div>` : ''}</div></article>`;
+  }
+  // zawór (valve.*): jeden przycisk otwórz/zamknij, zawsze na dwa stuknięcia (zawór wody lub gazu nie przełącza się przypadkiem)
+  valveButton(row) {
+    const open = ['open','opening'].includes(row.state), cmd = open ? 'close_valve' : 'open_valve', sf = Number(row.attrs.supported_features);
+    // supported_features: 1 = otwórz, 2 = zamknij (bez atrybutu: oba)
+    if (Number.isFinite(sf) && sf > 0 && !(sf & (open ? 2 : 1))) return '';
+    return `<button class="mini${this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="valve" data-cmd="${cmd}" data-id="${escapeHTML(row.id)}"${this.confirmAttrs(row.id)} aria-pressed="${open}" ${!available(row) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('water')}${escapeHTML(this.confirmLabel(row.id,T(open ? 'Zamknij' : 'Otwórz')))}</button>`;
   }
   // wybór programu i start (Home Connect: wybór w „wybranym programie”, start = ten sam program w „aktywnym programie”);
   // start tylko przy włączonym na urządzeniu zdalnym starcie (Fernstart), inaczej podpowiedź
@@ -11018,6 +11028,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'all-off') void this.allOff();
     if (act === 'temp') this.stepTemp(id,Number(step));
     if (act === 'scene') void this.activateScene(id);
+    if (act === 'valve' && ['open_valve','close_valve'].includes(button.dataset.cmd)) void this.call(id,'valve',button.dataset.cmd,{entity_id:id},'Urządzenie nie przyjęło polecenia.');
     if (act === 'press') void this.call(id,'button','press',{entity_id:id},'Urządzenie nie przyjęło polecenia.');
     if (act === 'hvac') void this.call(`${id}:set_hvac_mode`,'climate','set_hvac_mode',{entity_id:id,hvac_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'ac') { const data = {entity_id:id}; if (button.dataset.field) data[button.dataset.field] = button.dataset.val; void this.call(`${id}:${button.dataset.cmd}`,'climate',button.dataset.cmd,data,'Klimatyzacja nie przyjęła polecenia.'); }
