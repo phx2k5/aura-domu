@@ -660,6 +660,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .nav{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
 .nav::-webkit-scrollbar{display:none}
 .nav button{flex:none;white-space:nowrap}
+.aura[data-nav=top] .nav button[data-clipped]:not(:focus-visible){opacity:0;pointer-events:none}
 /* komputer: strzałki przy przewijanym pasku (myszka nie ma poziomego przewijania); telefon przewija palcem jak dotąd */
 .nav-arrow{display:none;flex:none;width:30px;height:30px;border-radius:50%;color:var(--muted);background:var(--convex);box-shadow:var(--raised-xs);font-size:15px;line-height:1;align-self:center}
 .nav-arrow:hover{color:var(--ink)}
@@ -2791,7 +2792,7 @@ class AuraDomu extends HTMLElement {
       link.dataset.auraFont = '';
       document.head.append(link);
     }
-    if (!this.root) this.mount(); else this.observeTop();
+    if (!this.root) this.mount(); else { this.observeTop(); this.observeNavLabels(); }
     this.startPrefs();
     window.addEventListener('popstate',this.onPop);
     window.addEventListener('hashchange',this.onPop);
@@ -2827,6 +2828,7 @@ class AuraDomu extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.navLabels?.disconnect();
     this.artWatch?.disconnect(); this.artWatch = null; this.artFit = null;
     this.stopPrefs();
     this.topObserver?.disconnect();
@@ -3353,6 +3355,12 @@ class AuraDomu extends HTMLElement {
       ev.preventDefault();
       navEl.scrollLeft += ev.deltaY;
     },{passive:false});
+    this.observeNavLabels();
+    this.$('.nav').addEventListener('focusin', ev=>{
+      if (this.root.dataset.nav === 'top' && ev.target.matches('button[data-clipped]')) {
+        ev.target.scrollIntoView({block:'nearest',inline:'center'});
+      }
+    });
     this.root.addEventListener('scroll', ev => { if (ev.target?.classList?.contains('nav')) this.navEdges(); }, {capture:true,passive:true});
     this.root.addEventListener('focusout', ev => {
       if (!this.navOpen) return;
@@ -5955,6 +5963,20 @@ class AuraDomu extends HTMLElement {
     top.toggleAttribute('data-scroll-left',row && max > 2 && nav.scrollLeft > 2);
     top.toggleAttribute('data-scroll-right',row && max > 2 && nav.scrollLeft < max - 2);
     // pojawienie się strzałki zwęża pasek: aktywna zakładka mogła wyjść poza krawędź, więc jeszcze raz ją pokazujemy
+  }
+  // Nie pokazuj fragmentów napisów w 10-pikselowej masce paska. Przyciski
+  // zachowują miejsce i kolejność fokusu, także po zmianie języka lub skali.
+  observeNavLabels() {
+    this.navLabels?.disconnect();
+    const nav = this.$('.nav');
+    if (!nav || typeof IntersectionObserver !== 'function') return;
+    this.navLabels = new IntersectionObserver(entries=>{
+      for (const {target,rootBounds,boundingClientRect,intersectionRatio} of entries) {
+        const fits = rootBounds && boundingClientRect.width <= rootBounds.width;
+        target.parentElement.toggleAttribute('data-clipped',Boolean(fits && intersectionRatio < 1));
+      }
+    },{root:nav,rootMargin:'0px -10px',threshold:1});
+    nav.querySelectorAll('[data-go] .nav-txt').forEach(label=>this.navLabels.observe(label));
   }
   // aktywna zakładka zawsze widoczna w przewijanym pasku (także po obróceniu ekranu)
   revealTab(again = false) {
