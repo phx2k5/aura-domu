@@ -14,6 +14,7 @@ merged into the single card file at build time. A text that is not translated ye
    - `wind`: 8 compass directions, starting at N and going clockwise
    - optional `countries`: English country name to your name, for the F1 tab
    - optional `plural`: `"ro"` for Romanian number forms. Leave it out otherwise.
+   - optional `few`: translations for the `few` plural category when Polish uses the same key for two forms, e.g. Czech `{"dni":"dny"}`.
 3. In `strings`, replace each English value with your translation.
    - Keys are the Polish originals. Do not change them.
    - Keep `{placeholders}` exactly as they are.

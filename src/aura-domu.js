@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.30
+// Aura domu — karta Home Assistanta · v0.19.32
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.30 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.32 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -84,7 +84,7 @@ button svg{flex:none}
 /* ---------- materiał: jedna paleta, jedno światło ---------- */
 .aura{
   --base:#e8ebef;--high:#f6f8fa;--low:#e2e6eb;--edge:#ffffffb2;--glint:#ffffffba;--lift:#ffffffd9;--drop:#21314935;--inset:#26384e24;--tint:#f5cdb7;
-  --ink:#20252a;--muted:#59636b;--symbol:#8e989b;--accent:#9d4935;--hot:#e68768;--wash:#fbe6dc;--aqua:#4f8a78;--good:#2f7f55;--warn:#a2670f;--bad:#b33c35;
+  --ink:#20252a;--muted:#59636b;--symbol:#8e989b;--accent:#9d4935;--hot:#e68768;--wash:#fbe6dc;--aqua:#4f8a78;--good:#2f7f55;--warn:#a2670f;--bad:#b33c35;--wx-sun:#dc9550;--wx-bolt:#c99430;
   --convex:linear-gradient(145deg,var(--high),var(--low));--concave:linear-gradient(145deg,var(--low),var(--high));
   --raised:-7px -7px 15px var(--lift),8px 10px 18px var(--drop),inset 0 1px 0 var(--edge);
   --raised-sm:-4px -4px 9px var(--lift),5px 6px 12px var(--drop),inset 0 1px 0 var(--edge);
@@ -94,7 +94,7 @@ button svg{flex:none}
   color-scheme:light;zoom:var(--aura-zoom,1);min-height:calc(100vh / var(--aura-zoom,1));background:var(--base);color:var(--ink);padding:0 max(20px,calc((100% - 1192px)/2)) 48px;transition:background .4s,color .4s}
 .aura[data-theme=dark]{color-scheme:dark;
   --base:#15181e;--high:#242932;--low:#191d24;--edge:#ffffff13;--glint:#ffffff1c;--lift:#ffffff0c;--drop:#0009;--inset:#0008;--tint:#7d4638;
-  --ink:#eef0f2;--muted:#a8b1b5;--symbol:#7b878d;--accent:#f6ab8e;--hot:#f29a7c;--wash:#412e2c;--aqua:#a1c6b8;--good:#6fcf9b;--warn:#e9b45a;--bad:#ff9a90}
+  --ink:#eef0f2;--muted:#a8b1b5;--symbol:#7b878d;--accent:#f6ab8e;--hot:#f29a7c;--wash:#412e2c;--aqua:#a1c6b8;--good:#6fcf9b;--warn:#e9b45a;--bad:#ff9a90;--wx-sun:#e3a25e;--wx-bolt:#d9a43d}
 .tile,.entity,.quiet,.theme,.state-chip,.preset,.round,.mini,.toggle,.activity button,.arrow,.label svg,.entity-icon{background:var(--convex);border:1px solid var(--edge)}
 .tile{box-shadow:var(--raised)}
 .entity,.activity button{box-shadow:var(--raised-sm)}
@@ -158,6 +158,18 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .weather{display:flex;align-items:center;gap:8px}
 .weather svg{width:16px;height:16px;color:var(--signal)}
 .weather:empty{display:none}
+.stage[data-forecast]{grid-template-columns:minmax(215px,.74fr) auto minmax(240px,1fr);column-gap:10px}
+.stage[data-forecast] .stage-copy{padding:34px 0 68px clamp(24px,3vw,41px)}
+.stage[data-forecast] .clock{font-size:clamp(54px,7.6vw,102px)}
+.stage-forecast{position:relative;z-index:2;align-self:center;justify-self:start;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(50px,64px);gap:6px;padding:0 6px 96px;background:none;border:0;box-shadow:none;border-radius:16px;text-align:center;min-width:0;max-width:100%}
+.stage-forecast:hover .sf-day{transform:translateY(-1px)}
+.sf-day{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;transition:transform .2s ease}
+.sf-dow{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.1;white-space:nowrap}
+.sf-day[data-today=true] .sf-dow{color:var(--accent);font-weight:650}
+.wx-ico{width:38px;height:38px;flex:none;overflow:visible}
+.sf-temps{display:flex;flex-direction:column;align-items:center;gap:1px;font-variant-numeric:tabular-nums;line-height:1.18}
+.sf-hi{font-size:14.5px;font-weight:600;color:var(--ink)}
+.sf-lo{font-size:12px;font-weight:450;color:var(--muted)}
 .orb-zone{position:relative;display:grid;place-items:center;min-height:377px;margin-right:10px;isolation:isolate}
 .orbit{position:absolute;width:min(93%,424px);aspect-ratio:1;pointer-events:none;overflow:visible;color:var(--muted);opacity:.59;transform:rotate(-14deg);transition:transform .8s cubic-bezier(.2,.75,.2,1),opacity .55s}
 .stage[data-awake=true] .orbit{transform:rotate(19deg) scale(1.07);opacity:.28}
@@ -434,6 +446,58 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .media-chip[data-playing=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm),0 0 0 1px color-mix(in srgb,var(--hot) 45%,transparent)}
 .media-chip[data-playing=true] svg{color:var(--accent)}
 .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.media-card:has(.media-open){cursor:pointer}
+.media-text .media-open{display:flex;align-items:center;gap:6px;text-align:start}
+.media-open svg{width:15px;flex:none;color:var(--accent)}
+.media-player{color:var(--ink);background:var(--base);border:1px solid var(--edge);border-radius:28px;padding:24px;width:min(760px,94vw);max-width:94vw;max-height:94dvh;box-shadow:0 22px 70px #0004;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
+.media-player::backdrop{background:#12192775;backdrop-filter:blur(1.6px)}
+.mp-head,.mp-name,.mp-rail,.mp-keys{display:flex;align-items:center;gap:10px}
+.mp-head{justify-content:space-between;margin-bottom:14px}
+.mp-name{min-width:0;font-size:17px;font-weight:600}
+.mp-name svg{width:21px;flex:none;color:var(--accent)}
+.mp-panel{display:grid;grid-template-columns:42% minmax(0,1fr);gap:28px;align-items:center}
+.mp-art{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:20px;background:var(--concave);box-shadow:var(--raised-sm);color:var(--muted)}
+.mp-art svg{width:34%}
+.mp-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mp-info h2{font-size:27px;margin:6px 0}
+.mp-info small,.mp-rail,.mp-artist{color:var(--muted);font-size:14px}
+.mp-info small{font-size:13px}
+.mp-info small:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--hot);margin-inline-end:7px;vertical-align:middle}
+.mp-rail{margin-top:14px;font-size:13px;font-variant-numeric:tabular-nums}
+.mp-rail input{min-width:0;flex:1;margin:0;width:100%;accent-color:var(--accent);cursor:pointer;height:26px}
+.mp-rail input::-webkit-slider-container{background:transparent}
+@supports selector(input::-webkit-slider-thumb){.mp-rail input{appearance:none;background:transparent}}
+.mp-rail input:disabled{cursor:default}
+.mp-rail input::-webkit-slider-runnable-track{border-radius:8px;height:6px;background:linear-gradient(to right,var(--accent) var(--fill),var(--low) var(--fill));box-shadow:var(--sunken-sm)}
+.mp-rail input::-webkit-slider-thumb{appearance:none;background:var(--accent);width:13px;height:13px;border-radius:50%;margin-top:-3.5px}
+.mp-rail input::-moz-range-track{height:6px;background:var(--low);box-shadow:var(--sunken-sm)}
+.mp-rail input::-moz-range-progress,.mp-rail input::-moz-range-thumb{background:var(--accent)}
+.mp-keys{justify-content:center;flex-wrap:wrap;margin-top:16px}
+.mp-keys:empty{display:none}
+.media-player .round{flex:none;width:38px;height:38px;position:relative}
+.media-player .round svg{width:19px;height:19px}
+.mp-keys .round{width:42px;height:42px}
+.mp-keys .mp-main{width:58px;height:58px;color:var(--accent)}
+.mp-keys .mp-main svg{width:26px;height:26px}
+.mp-keys [data-cmd=shuffle_set]{margin-inline-end:auto}
+.mp-keys [data-cmd=repeat_set]{margin-inline-start:auto}
+.media-player [aria-pressed=true]{color:var(--accent);background:var(--concave);box-shadow:var(--sunken-sm),0 0 0 1px var(--accent)}
+.media-player [data-one]::after{content:'1';position:absolute;right:-3px;bottom:-3px;font-size:11px;line-height:16px;width:16px;border-radius:50%;background:var(--ink);color:var(--base)}
+.media-player[data-compact]{width:min(440px,93vw);padding:18px}
+.media-player[data-compact] .mp-panel{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.media-player[data-compact] .mp-art{width:52px;border-radius:16px}
+.media-player[data-compact] .mp-info{text-align:start}
+.media-player[data-compact] h2{font-size:20px}
+@media(max-width:640px){
+  .media-player{padding:18px;width:min(94vw,420px)}
+  .mp-panel{grid-template-columns:100%;gap:16px}
+  .mp-art{width:min(54vw,26dvh,225px);margin:auto}
+  .mp-info{text-align:center}
+  .mp-info h2{font-size:22px}
+  .mp-keys{gap:6px}
+  .mp-keys .round{width:38px;height:38px}
+  .mp-keys .mp-main{width:50px;height:50px}
+}
 .media-card{display:grid;gap:10px;min-width:0;padding:14px 14px 12px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm)}
 .media-card[data-playing=true]{background:linear-gradient(90deg,var(--wash),transparent 70%),var(--convex)}
 .media-card[data-playing=true] .entity-icon{color:var(--accent)}
@@ -660,6 +724,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .nav{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
 .nav::-webkit-scrollbar{display:none}
 .nav button{flex:none;white-space:nowrap}
+.aura[data-nav=top] .nav button[data-clipped]:not(:focus-visible){opacity:0;pointer-events:none}
 /* komputer: strzałki przy przewijanym pasku (myszka nie ma poziomego przewijania); telefon przewija palcem jak dotąd */
 .nav-arrow{display:none;flex:none;width:30px;height:30px;border-radius:50%;color:var(--muted);background:var(--convex);box-shadow:var(--raised-xs);font-size:15px;line-height:1;align-self:center}
 .nav-arrow:hover{color:var(--ink)}
@@ -1101,6 +1166,55 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .aura[data-mini] .stage-copy:not(.is-event) #summary{grid-column:1 / -1;margin-top:6px}
   .aura[data-mini] .stage-foot{left:26px;min-height:38px}
 }
+@media(min-width:951px){
+  .aura[data-fit] .stage[data-forecast] .clock{font-size:clamp(46px,min(7.6vw,calc(var(--stage-h) * .27)),102px)}
+  .aura[data-short] .stage[data-forecast]{grid-template-columns:minmax(210px,.82fr) auto minmax(180px,.82fr)}
+  .aura[data-short] .stage[data-forecast] .stage-copy{padding:14px 0 52px 32px}
+  .aura[data-short] .stage-forecast{grid-auto-columns:minmax(44px,56px);gap:4px;padding:0 4px 68px}
+  .aura[data-short] .stage-forecast .wx-ico{width:32px;height:32px}
+  .aura[data-short] .stage-forecast .sf-day{gap:4px}
+  .aura[data-mini] .stage[data-forecast]{grid-template-columns:minmax(235px,.86fr) auto minmax(150px,.74fr)}
+  .aura[data-mini] .stage[data-forecast] .stage-copy{padding:12px 0 46px 26px}
+  .aura[data-mini] .stage[data-forecast] .clock{font-size:58px}
+  .aura[data-mini] .stage-forecast{grid-auto-columns:minmax(40px,50px);gap:3px;padding:0 4px 54px}
+  .aura[data-mini] .stage-forecast .sf-day{gap:2px}
+  .aura[data-mini] .stage-forecast .sf-dow{font-size:10px}
+  .aura[data-mini] .stage-forecast .wx-ico{width:26px;height:26px}
+  .aura[data-mini] .stage-forecast .sf-hi{font-size:12.5px}
+  .aura[data-mini] .stage-forecast .sf-lo{font-size:10.5px}
+}
+@media(min-width:760px) and (max-width:1080px){
+  .aura[data-nav=side] .stage[data-forecast]{grid-template-columns:.87fr 1.13fr;column-gap:0}
+  .aura[data-nav=side][data-short] .stage[data-forecast]{grid-template-columns:1.5fr .7fr}
+  .aura[data-nav=side][data-mini] .stage[data-forecast]{grid-template-columns:1fr 190px}
+  .aura[data-nav=side] .stage[data-forecast] .stage-copy{padding-bottom:10px}
+  .aura[data-nav=side] .stage[data-forecast] .orb-zone{min-height:190px}
+  .aura[data-nav=side][data-mini] .stage[data-forecast] .orb-zone{min-height:112px}
+  .aura[data-nav=side] .stage[data-forecast] .stage-forecast{grid-column:1 / -1;justify-self:stretch;grid-auto-columns:minmax(0,1fr);padding:0 24px 58px}
+  .aura[data-nav=side][data-mini] .stage[data-forecast] .stage-forecast{padding:0 24px 46px}
+}
+@media(max-width:950px){
+  .stage[data-forecast]{grid-template-columns:.87fr 1.13fr;column-gap:0}
+  .aura[data-short] .stage[data-forecast]{grid-template-columns:1.5fr .7fr}
+  .aura[data-mini] .stage[data-forecast]{grid-template-columns:1fr 190px}
+  .stage[data-forecast] .stage-copy{padding-bottom:10px}
+  .stage[data-forecast] .orb-zone{min-height:190px}
+  .aura[data-mini] .stage[data-forecast] .orb-zone{min-height:112px}
+  .stage[data-forecast] .stage-forecast{grid-column:1 / -1;justify-self:stretch;grid-auto-columns:minmax(0,1fr);padding:0 24px 60px}
+  .aura[data-mini] .stage[data-forecast] .stage-forecast{padding:0 22px 46px}
+}
+@media(max-width:730px){
+  .stage[data-forecast] .orb-zone{min-height:185px}
+  .stage[data-forecast] .stage-forecast{padding:0 18px 56px}
+  .stage[data-forecast] .wx-ico{width:34px;height:34px}
+}
+@media(max-width:480px){
+  .stage[data-forecast]{grid-template-columns:1fr 112px}
+  .stage[data-forecast] .stage-copy{padding:14px 0 14px 15px}
+  .stage[data-forecast] .clock{font-size:44px}
+  .stage[data-forecast] .orb-zone{min-height:132px}
+  .stage[data-forecast] .stage-forecast{display:none!important}
+}
 @media(min-width:951px) and (max-height:900px) and (orientation:landscape){
   .aura:not([data-header=full]) :is(.top){margin-bottom:6px}
   .aura:not([data-header=full]) .presets{margin-top:14px}
@@ -1172,15 +1286,78 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .page-hero-options{min-width:0;width:max-content;max-width:calc(100vw - 32px);flex-wrap:wrap}
 }
 
-.saver{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;color:#d9dde2;cursor:none;touch-action:none;user-select:none;-webkit-user-select:none;animation:rise .6s ease both}.saver[hidden]{display:none}
-.saver-box{display:grid;justify-items:center;gap:6px;text-align:center;transition:transform 2s ease}.saver-time{font-size:min(26vw,40vh);font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.saver-date{font-size:min(4.4vw,5.5vh);color:#9aa1a9;text-transform:capitalize}
-.saver-wx{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font-size:min(4.4vw,5.5vh);color:#c4c9cf}.saver-wx svg{width:1.4em;height:1.4em}.saver-hint{margin-top:22px;font-size:13px;color:#5d636a}.saver[data-style=black] .saver-box{display:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scene svg{opacity:1;transform:none}.scene .beam,.room-banner .drawing{stroke-dashoffset:0}.signal-progress{display:none}}
+.saver{--ink:#eef0f2;--muted:#8f9aa3;--symbol:#8b97a0;--accent:#f6ab8e;--hot:#f29a7c;--aqua:#a1c6b8;--high:#161c26;--low:#0e1219;--wx-sun:#e3a25e;--wx-bolt:#d9a43d;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#05070b;color:var(--ink);cursor:none;touch-action:none;user-select:none;-webkit-user-select:none;animation:rise .6s ease both}.saver[hidden]{display:none}
+.saver[data-style=black]{background:#000}
+.saver[data-style=clock]{background:radial-gradient(ellipse at 75% 52%,hsl(var(--saver-hue,30) 78% 64% / .16),transparent 54%),#07090e}
+.saver[data-style=station]{background:#040609}
+.saver[data-style=horizon]{background:linear-gradient(180deg,#060910 0%,#0c121e 66%,#101722 100%);display:flex;flex-direction:column;justify-content:space-between;align-items:stretch}
+.saver[data-style=oled]{background:#000}
+.saver-box{transition:transform 2s ease}
+.saver-time{display:block;font-size:clamp(66px,12vw,140px);font-weight:250;line-height:.95;letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.saver-date{display:inline-flex;align-items:center;gap:10px;font-size:clamp(13px,1.8vw,18px);letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.saver-date-line::before{content:'';width:22px;height:1px;background:var(--hot);box-shadow:0 0 10px var(--hot)}
+.saver-wx{display:inline-flex;align-items:center;gap:10px;font-size:clamp(16px,2.2vw,22px);color:#d6dce2}
+.saver-wx .wx-ico{width:1.65em;height:1.65em}
+.saver-wx b{font-weight:550;color:var(--ink)}
+.saver-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:clamp(14px,1.7vw,18px);color:var(--muted)}
+.saver-meta b{font-weight:500;color:#dce2e8}
+.saver-dot{width:3px;height:3px;border-radius:50%;background:#4a535c;flex:none}
+.saver-status{font-size:clamp(13px,1.4vw,15px);color:#65707b}
+.saver-hint{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:12px;color:#555e67;pointer-events:none;animation:saver-hint 9s ease forwards}
+@keyframes saver-hint{0%,70%{opacity:1}100%{opacity:0}}
+.saver-aura{width:min(940px,88vw);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(200px,.85fr);align-items:center;gap:clamp(22px,4vw,52px)}
+.saver-aura-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.saver-aura-orb{position:relative;display:grid;place-items:center;min-height:240px}
+.saver-orbit{position:absolute;width:min(100%,320px);aspect-ratio:1;opacity:.58;color:var(--symbol);pointer-events:none;overflow:visible}
+.saver-orbit .s-ring{transform-box:view-box;transform-origin:120px 120px;animation:orbit 96s linear infinite}
+.saver-orbit .s-pt{transform-box:view-box;transform-origin:120px 120px;animation:orbit 24s linear infinite;filter:drop-shadow(0 0 4px var(--hot))}
+.saver-orbit .s-pt.rev{animation-direction:reverse;animation-duration:38s;filter:drop-shadow(0 0 4px var(--aqua))}
+.saver-orb{width:clamp(124px,17vw,202px);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 34% 23%,#f7f8ffe0,transparent 30%),radial-gradient(ellipse at 73% 78%,hsl(var(--saver-hue,30) 75% 70% / .46),transparent 42%),radial-gradient(circle at 35% 29%,hsl(var(--saver-hue,30) 28% 80%),hsl(var(--saver-hue,30) 18% 44%) 54%,hsl(var(--saver-hue,30) 20% 22%) 88%);box-shadow:inset -12px -14px 26px #070c17b8,inset 7px 9px 14px #fff3,0 24px 40px -18px hsl(var(--saver-hue,30) 70% 55% / .3);animation:float 6.5s ease-in-out infinite}
+.saver-station{width:min(880px,88vw);display:flex;flex-direction:column;gap:clamp(20px,3.6vh,36px)}
+.saver-st-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.saver-st-now{display:flex;align-items:center;gap:14px;padding-bottom:6px}
+.saver-st-now .wx-ico{width:clamp(48px,7vw,70px);height:clamp(48px,7vw,70px)}
+.saver-st-temp{font-size:clamp(30px,5vw,50px);font-weight:300;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.saver-st-sub{font-size:clamp(13px,1.5vw,16px);color:var(--muted);margin-top:4px}
+.saver-rule{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13) 14%,rgba(255,255,255,.13) 86%,transparent)}
+.saver-days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;text-align:center}
+.saver-days .sf-day{gap:7px}
+.saver-days .sf-dow{font-size:clamp(12px,1.4vw,14px)}
+.saver-days .wx-ico{width:clamp(34px,4.5vw,46px);height:clamp(34px,4.5vw,46px)}
+.saver-days .sf-temps{flex-direction:row;gap:7px}
+.saver-days .sf-hi{font-size:clamp(15px,1.8vw,19px)}
+.saver-days .sf-lo{font-size:clamp(13px,1.5vw,16px)}
+.saver-hz-top{width:min(960px,88vw);margin:clamp(34px,9vh,92px) auto 0;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative;z-index:2}
+.saver-hz-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:6px}
+.saver-hz-art{width:112%;margin-left:-6%;max-height:46vh;display:flex;align-items:flex-end;opacity:.85;pointer-events:none;transition:transform 2.4s ease}
+.saver-hz-art .wx-scene{width:100%;max-height:46vh;margin:0;color:#7c8a98}
+.saver-hz-art .wx-scene .cloud{fill:#141a24}
+.saver-hz-art .wx-scene .window{fill:color-mix(in srgb,var(--hot) 50%,transparent);stroke:var(--accent);filter:drop-shadow(0 0 6px var(--hot))}
+.saver-oled{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:24px;max-width:92vw}
+.saver-oled .saver-time{font-size:clamp(74px,16vw,156px);font-weight:200;color:#dce1e7}
+.saver-colon{color:var(--accent);animation:saver-pulse 2.6s ease-in-out infinite}
+@keyframes saver-pulse{50%{opacity:.4}}
+.saver-oled-rule{width:min(160px,36vw);height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 52%,transparent),transparent)}
+.saver-oled-meta{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:clamp(14px,1.8vw,18px);color:var(--muted)}
+.saver-oled-meta .wx-ico{width:24px;height:24px}
+.saver-oled-meta .saver-wx{font-size:inherit;gap:6px;color:#c5cdd5}
+@media(max-width:720px){
+  .saver-aura{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .saver-aura-copy{align-items:center}
+  .saver-aura-orb{min-height:170px}
+  .saver-orb{width:106px}
+  .saver-orbit{width:196px}
+  .saver-st-top,.saver-hz-top{flex-direction:column;align-items:center;text-align:center}
+  .saver-hz-right{align-items:center}
+  .saver-days .sf-temps{flex-direction:column;gap:1px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scene svg{opacity:1;transform:none}.scene .beam,.room-banner .drawing{stroke-dashoffset:0}.signal-progress,.saver-orbit .s-pt{display:none}}
 `;
 
 const glyphs = {
   // piłka o kształcie owalu (futbol amerykański i australijski)
   oval:'M4 20C4 11 11 4 20 4C20 13 13 20 4 20z M8.5 15.5l7-7 M10 12l2 2 M11.8 10.2l2 2 M8.2 13.8l2 2',
+  sound:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12',silent:'M3 9h4l5-4v14l-5-4H3z M16 10l5 5m0-5-5 5',shuffle:'M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3',repeat:'M3 11V9q0-3 3-3h14m-3-3 3 3-3 3m4 4v2q0 3-3 3H4m3-3-3 3 3 3',
   bullets:'M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01',
   search:'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13 M15.4 15.4 20 20',
   plane:'M21 15.5 13.5 11V5.5a1.5 1.5 0 0 0-3 0V11L3 15.5v2l7.5-2.3V19L8.5 20.5V22l3.5-1 3.5 1v-1.5L13.5 19v-3.8l7.5 2.3z',
@@ -1278,6 +1455,7 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Głośność':'Volume','Włącz dźwięk':'Unmute','Odtwarzanie losowe':'Shuffle','Powtarzanie wyłączone':'Repeat off','Powtarzaj wszystko':'Repeat all','Powtarzaj utwór':'Repeat one','Brak dostępnych elementów sterowania':'No controls available',
   'Wybierz ikonę':'Choose icon','Na pewno? Stuknij ponownie, aby usunąć':'Sure? Tap again to delete',
   'Własny obrazek':'Own picture','Szukaj ikony po angielsku, np. car':'Search icons in English, for example car','Brak wyników. Każdą ikonę MDI wpiszesz też nazwą, np. mdi:flower-tulip.':'No results. You can also type any MDI icon by name, for example mdi:flower-tulip.',
   'Kafelki: {n}':'Tiles: {n}','Podaj ścieżkę obrazka z folderu www, np. /local/ikona.png':'Enter a picture path from the www folder, for example /local/icon.png','Więcej ikon z Home Assistant':'More icons from Home Assistant','Wszystkie ikony':'All icons','Własny obrazek jako ikona (plik z folderu www w Home Assistant)':'Own picture as icon (file from the www folder in Home Assistant)','Użyj':'Use','Własny obrazek na górze':'Own picture on top',
@@ -1377,12 +1555,12 @@ const EN = {
   // ochrona
   'Brak skonfigurowanych czujników ochrony':'No security sensors configured','Nieznane odczyty: {n}':'Unknown readings: {n}','Niedostępne odczyty: {n}':'Unavailable readings: {n}',
   'Wszystko w porządku':'All good','brak odczytu':'no reading','Niepełne dane':'Incomplete data','Alarm!':'Alarm!','{n} bez odczytu':'{n} without a reading','słaba bateria':'low battery','słabe baterie':'low batteries','słabych baterii':'low batteries','Czujniki działają, nie ma alarmów':'Sensors are working, no alarms','Tryb ochrony':'Security mode','Okna':'Windows','Przyciski pozycji na kafelku (najwyżej 4)':'Position buttons on the tile (up to 4)','Domyślne':'Default','Domowy komfort':'Home comfort','Czujniki bez odczytu są ukryte. Pokażesz je w „Dostosuj”.':'The sensors without a reading are hidden. Show them in “Customise”.','Wentylatory':'Fans','Stuknij ponownie, aby przełączyć':'Tap again to switch','Pytaj przed przełączeniem':'Confirm before switching','Czujniki drzwi':'Doors','Drzwi i okna':'Doors and windows','Wycieki i czad':'Leaks and CO','Ruch i obecność':'Motion and presence',
-  'Dzwonek':'Doorbell','Osoba':'Person','Ruch':'Motion','Kamera wyłączona':'Camera off','Spokój':'Quiet','Kamery':'Cameras','Grzej/chłodź':'Heat/cool','Grzej':'Heat','Chłodź':'Cool','Osusz':'Dry','Wentylator':'Fan','Niski':'Low','Średni':'Medium','Wysoki':'High','Średnio-niski':'Medium-low','Średnio-wysoki':'Medium-high','Cichy':'Quiet','Turbo':'Turbo','Mocny':'Strong','Domyślnie':'Default','Pełny ruch':'Full swing','Oba kierunki':'Both','Góra–dół':'Up–down','Lewo–prawo':'Left–right','Stały: góra':'Fixed: top','Stały: wyżej':'Fixed: upper','Stały: środek':'Fixed: middle','Stały: niżej':'Fixed: lower','Stały: dół':'Fixed: bottom','Ruch: góra':'Swing: top','Ruch: wyżej':'Swing: upper','Ruch: środek':'Swing: middle','Ruch: niżej':'Swing: lower','Ruch: dół':'Swing: bottom','Lewo':'Left','Lewo-środek':'Left-centre','Środek':'Centre','Prawo-środek':'Right-centre','Prawo':'Right','Normalny':'Normal','Sen':'Sleep','Aktywność':'Activity','Siła nawiewu':'Fan speed','Kierunek góra–dół':'Vertical swing','Kierunek lewo–prawo':'Horizontal swing','Tryb pracy':'Preset','Poprzedni':'Previous','Następny':'Next','Klimatyzacja nie przyjęła polecenia.':'The air conditioner rejected the command.','Brama nie przyjęła polecenia.':'The gate rejected the command.','Pozycja':'Position','roleta':'blind','rolety':'blinds','rolet':'blinds','Brak rolet w konfiguracji pokoi.':'No blinds in the room configuration.','{x} z {n}':'{x} of {n}','Otwórz':'Open','Rolety i bramy':'Blinds and gates','Rolety':'Blinds','zamknięte':'closed','otwarta':'open','otwarte':'open','otwartych':'open','Otwórz wszystkie':'Open all','Zamknij wszystkie':'Close all','Zamknij':'Close','Zatrzymaj':'Stop','Roleta nie przyjęła polecenia.':'The blind rejected the command.','Rolety nie przyjęły polecenia.':'The blinds rejected the command.','Zamki i bramy':'Locks and gates','Stuknij ponownie':'Tap again','Zamek nie przyjął polecenia.':'The lock rejected the command.','Odryglowane':'Unlocked','Domownicy':'Household','W domu {n}/{m}':'At home {n}/{m}','Pozostałe':'Other','Otwiera się':'Opening','Zamyka się':'Closing','Zamykanie':'Locking','Otwieranie':'Unlocking','Zacięty':'Jammed','{n} wł.':'{n} on','Brak podglądu':'No preview','Nagrywa':'Recording','Baterie czujników':'Sensor batteries','Dodaj sekcję „security_page” w konfiguracji karty.':'Add a “security_page” section to the card configuration.',
+  'Dzwonek':'Doorbell','Osoba':'Person','Ruch':'Motion','Kamera wyłączona':'Camera off','Spokój':'Quiet','Kamery':'Cameras','Grzej/chłodź':'Heat/cool','Grzej':'Heat','Chłodź':'Cool','Osusz':'Dry','Wentylator':'Fan','Niski':'Low','Średni':'Medium','Wysoki':'High','Średnio-niski':'Medium-low','Średnio-wysoki':'Medium-high','Cichy':'Quiet','Turbo':'Turbo','Mocny':'Strong','Domyślnie':'Default','Pełny ruch':'Full swing','Oba kierunki':'Both','Góra–dół':'Up–down','Lewo–prawo':'Left–right','Stały: góra':'Fixed: top','Stały: wyżej':'Fixed: upper','Stały: środek':'Fixed: middle','Stały: niżej':'Fixed: lower','Stały: dół':'Fixed: bottom','Ruch: góra':'Swing: top','Ruch: wyżej':'Swing: upper','Ruch: środek':'Swing: middle','Ruch: niżej':'Swing: lower','Ruch: dół':'Swing: bottom','Lewo':'Left','Lewo-środek':'Left-centre','Środek':'Centre','Prawo-środek':'Right-centre','Prawo':'Right','Normalny':'Normal','Sen':'Sleep','Aktywność':'Activity','Siła nawiewu':'Fan speed','Kierunek góra–dół':'Vertical swing','Kierunek lewo–prawo':'Horizontal swing','Tryb pracy':'Preset','Poprzedni':'Previous','Następny':'Next','Klimatyzacja nie przyjęła polecenia.':'The air conditioner rejected the command.','Brama nie przyjęła polecenia.':'The gate rejected the command.','Pozycja':'Position','roleta':'blind','rolety':'blinds','rolet':'blinds','Brak rolet w konfiguracji pokoi.':'No blinds in the room configuration.','{x} z {n}':'{x} of {n}','Rolety i bramy':'Blinds and gates','Rolety':'Blinds','zamknięte':'closed','otwarta':'open','otwarte':'open','otwartych':'open','Otwórz wszystkie':'Open all','Zamknij wszystkie':'Close all','Roleta nie przyjęła polecenia.':'The blind rejected the command.','Rolety nie przyjęły polecenia.':'The blinds rejected the command.','Zamki i bramy':'Locks and gates','Stuknij ponownie':'Tap again','Zamek nie przyjął polecenia.':'The lock rejected the command.','Odryglowane':'Unlocked','Domownicy':'Household','W domu {n}/{m}':'At home {n}/{m}','Pozostałe':'Other','Otwiera się':'Opening','Zamyka się':'Closing','Zamykanie':'Locking','Otwieranie':'Unlocking','Zacięty':'Jammed','{n} wł.':'{n} on','Brak podglądu':'No preview','Nagrywa':'Recording','Baterie czujników':'Sensor batteries','Dodaj sekcję „security_page” w konfiguracji karty.':'Add a “security_page” section to the card configuration.',
   // F1
   'stan toru':'track status','za {x}':'in {x}','dzień':'day','dni':'days','za {n} godz.':'in {n} h','za {n} min':'in {n} min','Sesja':'Session','Na żywo':'Live','{s} trwa':'{s} is on','Runda':'Round','z':'of','Tydzień wyścigowy':'Race week',
   'Pierwszy trening już blisko':'First practice is close','Pierwszy trening za {x}':'First practice in {x}','Lider {n} +{p} pkt':'Leader {n} +{p} pts','Brak danych':'No data','czekam na stan toru':'waiting for track status','lider':'leader',
   'Stan toru':'Track status','Okrążenie':'Lap','Do końca':'Remaining','Na torze':'At the track','tor':'track','Automatyzacja F1':'F1 automation','automatyzacja włączona':'automation on','automatyzacja wyłączona':'automation off','otwórz pokój z telewizorem':'open the TV room',
-  'Sesja zaraz się zacznie':'Session about to start','trwa':'now','najbliżej':'next','godz.':'hrs','Do wyścigu':'Until the race','Wyścig {d} o {h}':'Race {d} at {h}','{n} okrążeń':'{n} laps','weekend ze sprintem':'sprint weekend','Następny wyścig':'Next race','zakończona':'finished',
+  'Sesja zaraz się zacznie':'Session about to start','trwa':'now','najbliżej':'next','godz.':'h','Do wyścigu':'Until the race','Wyścig {d} o {h}':'Race {d} at {h}','{n} okrążeń':'{n} laps','weekend ze sprintem':'sprint weekend','Następny wyścig':'Next race','zakończona':'finished',
   'runda':'round','po {x}':'after {x}','rundzie':'round','rundach':'rounds','Broni zwycięstwa':'Defending winner','start z':'started','Ostatni zwycięzcy':'Recent winners','Pole position → zwycięstwo':'Pole position → win','w ostatnich wyścigach tutaj':'in recent races here',
   'Nie dojeżdża do mety':'Did not finish','kierowców w ostatnich latach':'of drivers in recent years','Obrys toru':'Track outline','deszcz':'rain','wiatr':'wind','Kwalifikacje':'Qualifying','Wyścig':'Race','Okrążenia':'Laps','Tryb bez spoilerów':'No-spoiler mode','włączony':'on','wyłączony':'off',
   'wyścig':'race','wyścigi':'races','wyścigów':'races','Trening 1':'Practice 1','Trening 2':'Practice 2','Trening 3':'Practice 3','Kwalifikacje do sprintu':'Sprint qualifying',
@@ -1403,7 +1581,7 @@ const EN = {
   // pogoda
   'z kierunku {d}':'from {d}','wg prognozy na tę godzinę':'from the forecast for this hour','Wiatr':'Wind','Kierunek':'Direction','Wilgotność':'Humidity','Punkt rosy':'Dew point','Ciśnienie':'Pressure','Zachmurzenie':'Cloud cover','Indeks UV':'UV index','Widoczność':'Visibility',
   'Słońce':'Sun','wschód':'sunrise','zachód':'sunset','Wschód':'Sunrise','Zachód':'Sunset','Dziś':'Today','Jutro':'Tomorrow','Kalendarz':'Calendar','cały dzień':'all day','teraz':'now','wydarzenie':'event','wydarzenia':'events','wydarzeń':'events','{x} w najbliższych {d} dniach':'{x} in the next {d} days','Brak wydarzeń w najbliższych {d} dniach.':'No events in the next {d} days.','Ukryj szczegóły wydarzeń':'Hide event details','Wczytuję kalendarz…':'Loading the calendar…','Brak odczytu: {n} z {m} kalendarzy':'No reading: {n} of {m} calendars','Brak odczytu kalendarza z Home Assistant.':'Could not read the calendar from Home Assistant.','Czekam na prognozę z Home Assistant…':'Waiting for the forecast from Home Assistant…','Prognoza niedostępna w Home Assistant.':'Forecast unavailable in Home Assistant.','Najbliższe godziny':'Next hours','Kolejne dni':'Next days',
-  'Brak encji pogody w Home Assistant.':'No weather entity in Home Assistant.',
+  'Brak encji pogody w Home Assistant.':'No weather entity in Home Assistant.','Prognoza na 5 dni':'5-day forecast',
   // ogrzewanie
   'brak połączenia':'offline','grzeje – kocioł pracuje':'heating – boiler on','grzeje – pompa ciepła pracuje':'heating – heat pump on','zawór {v}otwarty – czeka na pompę ciepła':'valve {v}open – waiting for the heat pump','temperatura osiągnięta':'temperature reached','zawór {v}otwarty – grzeje':'valve {v}open – heating','zawór {v}otwarty – czeka na kocioł':'valve {v}open – waiting for the boiler','zawór zamknięty':'valve closed',
   'Komfort':'Comfort','termostat główny':'main thermostat','Auto: {s} wraca do swojego harmonogramu. Pokoje bez zmian.':'Auto: {s} returns to its own schedule. Rooms unchanged.','Komfort: {s} {a}°, pozostałe pokoje {b}°.':'Comfort: {s} {a}°, other rooms {b}°.',
@@ -1424,7 +1602,7 @@ const EN = {
   'Rodzaj domu':'Home type','Dom z kotłem':'House with boiler','Mieszkanie bez kotła':'Flat without boiler','Zakładka Ogrzewanie ma ten sam układ. Dom: kocioł i czas pracy kotła. Mieszkanie: przegląd pokoi zamiast kotła.':'The Heating tab keeps the same layout. House: boiler and boiler run time. Flat: room overview instead of the boiler.',
   'Termostaty':'Thermostats','Ogrzewanie i klimatyzacja':'Heating and air conditioning','Klimatyzacja':'Air conditioning','Brak świateł. Przełącznik ścienny oznaczysz jako „Światło” w oknie urządzenia.':'No lights. You can mark a wall switch as “Light” in its device window.','Światła niedostępne':'Lights unavailable','niedostępne: {n}':'unavailable: {n}','Pokoje grzeją':'Rooms heating','Przegląd':'Overview','średnia temperatura pokoi':'average room temperature','Średnia zadana':'Average target','Najchłodniej':'Coldest',
   // ustawienia
-  'Jasny':'Light','Ciemny':'Dark','Jak w systemie':'System','Ten ekran':'This screen','Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.':'These settings are remembered on this device. Other screens keep their own choice.','Język':'Language','Jakość powietrza':'Air quality','jakość powietrza':'air quality','Bardzo dobra':'Very good','Dobra':'Good','Umiarkowana':'Moderate','Dostateczna':'Sufficient','Zła':'Poor','Bardzo zła':'Very poor','Indeks':'Index','Menu':'Menu','Górne':'Top','Boczne':'Side','Dolne':'Bottom','Więcej':'More','Zwiń':'Close','Animacje':'Animations','Zawsze':'Always','Stop po {n} min bez dotyku':'Stop after {n} min without touch','Stop po {n} s bez dotyku':'Stop after {n} s without touch','Wyłączone':'Off','Jak w Home Assistant':'Same as Home Assistant','Pulpit':'Dashboard',
+  'Jasny':'Light','Ciemny':'Dark','Automatyczny':'Automatic','Automatyczny motyw: jasny od wschodu słońca, ciemny po zachodzie.':'Automatic theme: light from sunrise, dark after sunset.','Ten ekran':'This screen','Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.':'These settings are remembered on this device. Other screens keep their own choice.','Język':'Language','Jakość powietrza':'Air quality','jakość powietrza':'air quality','Bardzo dobra':'Very good','Dostateczna':'Sufficient','Zła':'Poor','Bardzo zła':'Very poor','Indeks':'Index','Menu':'Menu','Górne':'Top','Boczne':'Side','Dolne':'Bottom','Więcej':'More','Zwiń':'Close','Animacje':'Animations','Zawsze':'Always','Stop po {n} min bez dotyku':'Stop after {n} min without touch','Stop po {n} s bez dotyku':'Stop after {n} s without touch','Jak w Home Assistant':'Same as Home Assistant','Pulpit':'Dashboard',
   'Pokoje i urządzenia zmieniasz w konfiguracji karty (lista „rooms”).':'Rooms and devices are set in the card configuration (the “rooms” list).','Pulpit może zmieniać tylko administrator.':'Only an administrator can change the dashboard.','Edytuj pulpit':'Edit dashboard','Pokaż menu HA':'Show HA menu',
   'Konto':'Account','administrator':'administrator','użytkownik':'user','Połączenie':'Connection','Połączono':'Connected','Wersja HA':'HA version','Urządzenia, integracje, użytkownicy i pozostałe pulpity ustawia się w Home Assistant.':'Devices, integrations, users and other dashboards are managed in Home Assistant.',
   'Otwórz ustawienia Home Assistant':'Open Home Assistant settings','widoczna w menu':'shown in the menu','ukryta':'hidden','brak danych w Home Assistant':'no data in Home Assistant','Ukryj zakładkę {n}':'Hide the {n} tab','Pokaż zakładkę {n}':'Show the {n} tab','Zakładki w menu':'Menu tabs',
@@ -1605,8 +1783,8 @@ const EN = {
   'Czujnik mocy':'Power sensor',
   'Zegar':'Clock','24 h':'24 h','12 h (AM/PM)':'12 h (AM/PM)',
   'Czujnik':'Sensor','Zamek':'Lock','Ogień':'Fire','Gotowanie':'Cooking','Kąpiel':'Bath','Pranie':'Laundry',
-  'Pełny ekran (bez paska i menu Home Assistanta)':'Full screen (no Home Assistant header or sidebar)','Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.':'The Home Assistant menu comes back with “Show HA menu” in the Dashboard tile.','Wygaszacz ekranu':'Screensaver','Wyłączony':'Off','{n} s':'{n} s','{n} min':'{n} min','Zegar i pogoda':'Clock and weather','Czarny ekran':'Black screen','Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.':'After this time without touch, a clock or a black screen appears. Tap to return. The doorbell and alarms close it too.','Pokaż teraz':'Show now','Stuknij, aby wrócić':'Tap to return',
-  'Ukryj nazwy obszarów':'Hide area names','Pokaż nazwy obszarów':'Show area names','Ostatni ruch {t}':'Last motion {t}','Kontakt {t}':'Contact {t}','Wycisz syrenę':'Silence siren','Nie udało się wyciszyć syreny.':'Could not silence the siren.','Milczące czujniki':'Silent sensors','Czujnik na baterii nie zgłosił się ponad {n} godz.':'Battery sensor silent for over {n} h','Czas ciszy czujnika':'Sensor silence threshold','Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.':'After this many hours without contact, a notice appears on Home.','milczący czujnik':'silent sensor','milczących czujników':'silent sensors','ponad {n} godz.':'over {n} h','{n} godz.':'{n} h',
+  'Pełny ekran (bez paska i menu Home Assistanta)':'Full screen (no Home Assistant header or sidebar)','Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.':'The Home Assistant menu comes back with “Show HA menu” in the Dashboard tile.','Wygaszacz ekranu':'Screensaver','Wyłączony':'Off','{n} s':'{n} s','{n} min':'{n} min','Kula i orbita':'Orb and rings','Stacja i pogoda':'Station and weather','Horyzont':'Horizon','Minimalny':'Minimal','Czarny ekran':'Black screen','Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.':'After this time without touch, a clock or a black screen appears. Tap to return. The doorbell and alarms close it too.','Pokaż teraz':'Show now','Stuknij, aby wrócić':'Tap to return',
+  'Ukryj nazwy obszarów':'Hide area names','Pokaż nazwy obszarów':'Show area names','Ostatni ruch {t}':'Last motion {t}','Kontakt {t}':'Contact {t}','Wycisz syrenę':'Silence siren','Nie udało się wyciszyć syreny.':'Could not silence the siren.','Milczące czujniki':'Silent sensors','Czujnik na baterii nie zgłosił się ponad {n} godz.':'Battery sensor silent for over {n} h','Czas ciszy czujnika':'Sensor silence threshold','Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.':'After this many hours without contact, a notice appears on Home.','milczący czujnik':'silent sensor','milczące czujniki':'silent sensors','milczących czujników':'silent sensors','ponad {n} godz.':'over {n} h','{n} godz.':'{n} h',
   'Kolumny na Domu':'Home screen columns','Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.':'Applies to “Now” cards and rooms on wide screens. Phones always keep 2 columns.',
   'Wybrane: {n}':'Chosen: {n}','Rodzaje odpadów':'Waste types','Rodzaje z kalendarza koszy pojawiają się same. Brakuje jakiegoś? Wpisz słowo z nazwy terminu i dodaj. Stuknij rodzaj, aby zmienić nazwę, kolor albo ikonę.':'Types from your bin calendar appear by themselves. One missing? Type a word from the event name and add it. Tap a type to change its name, colour or icon.','Dodaj rodzaj':'Add type','Słowo z nazwy terminu, np. Bio':'Word from the event name, e.g. Bio','Słowo kluczowe: {n}':'Keyword: {n}','W kalendarzu: {n}':'In the calendar: {n}','Kolor':'Colour','Nazwa':'Name','Przywróć: {n}':'Reset: {n}','oliwkowy':'olive','turkusowy':'teal','pomarańczowy':'orange','Kosz':'Bin','Worek':'Bag','Liść':'Leaf','Kartka':'Paper','Butelka':'Bottle','Choinka':'Christmas tree','Meble':'Furniture','Elektronika':'Electronics','Ostrzeżenie':'Warning','choinki':'Christmas trees','odpady wielkogabarytowe':'bulky waste','elektroodpady':'electronics','odpady niebezpieczne':'hazardous waste','w zakładce Kalendarz':'in the Calendar tab','Gdzie pokazać kosze':'Where to show bins','Bez osobnej zakładki menu jest krótsze. Karta na Domu zostaje.':'Without a tab of their own the menu is shorter. The Home card stays.','W zakładce Kalendarz':'In the Calendar tab','Osobna zakładka':'Own tab',
   'Komunikaty':'Notices','Komunikaty na Domu':'Notices on Home','Komunikaty Home Assistanta':'Home Assistant notifications','Komunikat Home Assistanta':'Home Assistant notification',
@@ -1640,7 +1818,7 @@ const T = (text, vars) => {
   return out;
 };
 const loc = () => I18N[LANG]?.locale || LANG_LOCALE[LANG] || 'en-GB';
-const setLang = lang => { if (lang === LANG) return; LANG = lang; number = new Intl.NumberFormat(loc(),{maximumFractionDigits:1}); rateNumber = new Intl.NumberFormat(loc(),{maximumFractionDigits:4}); };
+const setLang = lang => { if (lang === LANG) return; LANG = lang; pluralRules = null; number = new Intl.NumberFormat(loc(),{maximumFractionDigits:1}); rateNumber = new Intl.NumberFormat(loc(),{maximumFractionDigits:4}); };
 const labels = {light:'Światła',switch:'Przełączniki',climate:'Termostaty i klima',sensor:'Czujniki',binary_sensor:'Czujniki dwustanowe',weather:'Pogoda',media_player:'Multimedia',cover:'Rolety i bramy',fan:'Wentylatory',vacuum:'Odkurzacze',camera:'Kamery',lock:'Zamki',alarm_control_panel:'Alarmy',automation:'Automatyzacje',script:'Skrypty',scene:'Sceny',person:'Osoby',device_tracker:'Lokalizacja',update:'Aktualizacje',button:'Przyciski',event:'Zdarzenia',input_boolean:'Przełączniki pomocnicze',number:'Pola liczbowe',select:'Listy wyboru',humidifier:'Nawilżacze',water_heater:'Podgrzewacze wody',calendar:'Kalendarze',timer:'Minutniki',sun:'Słońce',counter:'Liczniki'};
 const glyphFor = {light:'light',switch:'power',climate:'thermo',sensor:'sensor',binary_sensor:'sensor',weather:'weather',fan:'fan',lock:'door',cover:'door',camera:'shield',alarm_control_panel:'shield',automation:'bolt',event:'bell',input_boolean:'power',humidifier:'water',water_heater:'water',update:'arrow',button:'power',sun:'sun',scene:'spark'};
 const stateLabels = {unavailable:'Niedostępne',unknown:'Nieznany stan',on:'Wł.',off:'Wył.',heat:'Grzanie',cool:'Chłodzenie',heat_cool:'Grzanie i chłodzenie',auto:'Auto',idle:'Bezczynne',heating:'Grzeje',cooling:'Chłodzi',dry:'Osuszanie',fan_only:'Nawiew',open:'Otwarte',closed:'Zamknięte',locked:'Zamknięty',unlocked:'Odblokowany',disarmed:'Rozbrojony',armed_home:'Uzbrojony w domu',armed_away:'Uzbrojony poza domem',armed_night:'Tryb nocny',triggered:'Alarm',playing:'Odtwarzanie',paused:'Wstrzymane',home:'W domu',not_home:'Poza domem',cloudy:'Pochmurno',partlycloudy:'Częściowe zachmurzenie',rainy:'Deszcz',pouring:'Ulewa',sunny:'Słonecznie','clear-night':'Pogodna noc',snowy:'Śnieg',fog:'Mgła',windy:'Wietrznie',docked:'W stacji',cleaning:'Sprząta',returning:'Wraca',active:'Aktywne',finished:'Zakończone',standby:'Czuwanie',online:'Online',offline:'Offline',excellent:'Doskonała',good:'Dobra',moderate:'Umiarkowana',fair:'Umiarkowana',poor:'Słaba',very_poor:'Bardzo słaba',finish:'Zakończony',failed:'Błąd',running:'Pracuje',printing:'Drukuje',prepare:'Przygotowanie',pause:'Pauza',ready:'Gotowe',error:'Błąd',opening:'Otwiera się',closing:'Zamyka się',locking:'Zamykanie',unlocking:'Otwieranie',jammed:'Zacięty',recording:'Nagrywa',streaming:'Na żywo'};
@@ -2171,11 +2349,24 @@ const F1_SES = [['first_practice_start','Trening 1','clock',60],['second_practic
 const F1_SNAME = {race:'Wyścig',qualifying:'Kwalifikacje',sprint:'Sprint','sprint qualifying':'Kwalifikacje do sprintu','sprint shootout':'Kwalifikacje do sprintu','practice 1':'Trening 1','practice 2':'Trening 2','practice 3':'Trening 3'};
 const F1_TRACK = {CLEAR:['ok','Zielona flaga','tor czysty, ścigamy się'],GREEN:['ok','Zielona flaga','tor czysty, ścigamy się'],YELLOW:['warn','Żółta flaga','uwaga, zdarzenie na torze'],DOUBLE_YELLOW:['warn','Podwójna żółta','niebezpieczeństwo na torze'],
   VSC:['warn','Wirtualny SC','neutralizacja na całym torze'],VSC_ENDING:['warn','Koniec VSC','zaraz wracamy do ścigania'],SC:['warn','Safety car','stawka jedzie za samochodem bezpieczeństwa'],RED:['bad','Czerwona flaga','sesja przerwana']};
-const F1_COUNTRY = {Australia:'Australia',China:'Chiny',Japan:'Japonia',Bahrain:'Bahrajn','Saudi Arabia':'Arabia Saudyjska',USA:'USA','United States':'USA',Italy:'Włochy',Monaco:'Monako',Spain:'Hiszpania',Canada:'Kanada',Austria:'Austria',UK:'Wielka Brytania','United Kingdom':'Wielka Brytania',Belgium:'Belgia',Hungary:'Węgry',Netherlands:'Holandia',Azerbaijan:'Azerbejdżan',Singapore:'Singapur',Mexico:'Meksyk',Brazil:'Brazylia',Qatar:'Katar',UAE:'ZEA','Abu Dhabi':'Abu Zabi'};
+const F1_COUNTRY = {Australia:'Australia',China:'Chiny',Japan:'Japonia',Bahrain:'Bahrajn','Saudi Arabia':'Arabia Saudyjska',USA:'USA','United States':'USA',Italy:'Włochy',Monaco:'Monako',Spain:'Hiszpania',Canada:'Kanada',Austria:'Austria',UK:'Wielka Brytania','United Kingdom':'Wielka Brytania',Belgium:'Belgia',Hungary:'Węgry',Netherlands:'Holandia',Azerbaijan:'Azerbejdżan',Singapore:'Singapur',Mexico:'Meksyk',Brazil:'Brazylia',Qatar:'Katar',UAE:'ZEA','Abu Dhabi':'Abu Zabi','Czech Republic':'Czechy',Czechia:'Czechy',France:'Francja',Germany:'Niemcy','Great Britain':'Wielka Brytania',Portugal:'Portugalia',Russia:'Rosja',Turkey:'Turcja',Slovakia:'Słowacja'};
 const F1_TEAM = {mercedes:'MER',ferrari:'FER',red_bull:'RBR',mclaren:'MCL',rb:'RB',aston_martin:'AMR',alpine:'ALP',williams:'WIL',haas:'HAA',sauber:'SAU',audi:'AUD',cadillac:'CAD'};
 const F1_TEAM_COL = {mercedes:'#27f4d2',ferrari:'#e8002d',red_bull:'#3671c6',mclaren:'#ff8000',rb:'#6692ff',aston_martin:'#229971',alpine:'#ff87bc',williams:'#64c4ff',haas:'#b6babd',sauber:'#52e252',audi:'#c0c0c0',cadillac:'#d4af37'};
-const plN = (n,a,b,c) => LANG === 'pl' ? `${n} ${n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c}`
-  : I18N[LANG]?.plural === 'ro' ? `${n} ${n >= 20 && (n % 100 === 0 || n % 100 >= 20) && ownText(I18N[LANG].strings,c) ? 'de ' : ''}${T(n === 1 ? a : c)}` : `${n} ${T(n === 1 ? a : c)}`;
+let pluralRules;
+const countLabel = (n,a,b,c) => {
+  const form = (pluralRules ||= new Intl.PluralRules(loc())).select(n);
+  if (form === 'one') return T(a);
+  if (form === 'few' && LANG !== 'ro') return ownText(I18N[LANG]?.few,b) || T(b);
+  return T(c);
+};
+const plN = (n,a,b,c) => {
+  const de = I18N[LANG]?.plural === 'ro' && n >= 20 && (n % 100 === 0 || n % 100 >= 20) && ownText(I18N[LANG].strings,c);
+  return `${n} ${de ? 'de ' : ''}${countLabel(n,a,b,c)}`;
+};
+const durationHM = (min, showHours = min >= 60) => {
+  const hours = showHours ? T('{n} godz.',{n:Math.floor(min / 60)}) + ' ' : '';
+  return hours + T('{n} min',{n:min % 60});
+};
 // bolid na stronie F1: statyczny szkic (obrazek od użytkownika), w ciemnym motywie odwracany przez CSS
 // stadion w stylu linii: misa z trybunami i dachem, cztery maszty, światło na boisku; w trakcie meczu światła pulsują
 // skrót z nazwy, gdy integracja go nie podaje (np. „Man City” → MCI, „Leeds” → LEE)
@@ -2273,6 +2464,27 @@ const binArt = (k,i = 0) => `<svg viewBox="0 0 64 86" fill="none" stroke="curren
   <circle cx="20" cy="79" r="5" fill="var(--base)"/><circle cx="20" cy="79" r="1.4" fill="currentColor"/></svg>`;
 const weatherLabels = {'clear-night':'Pogodna noc',cloudy:'Pochmurno',exceptional:'Wyjątkowe warunki',fog:'Mgła',hail:'Grad',lightning:'Burza','lightning-rainy':'Burza z deszczem',partlycloudy:'Częściowe zachmurzenie',pouring:'Ulewa',rainy:'Deszcz',snowy:'Śnieg','snowy-rainy':'Deszcz ze śniegiem',sunny:'Słonecznie',windy:'Wietrznie','windy-variant':'Wietrznie, chmury'};
 const weatherGlyph = {'clear-night':'moon',cloudy:'weather',exceptional:'spark',fog:'fog',hail:'snow',lightning:'storm','lightning-rainy':'storm',partlycloudy:'partly',pouring:'rain',rainy:'rain',snowy:'snow','snowy-rainy':'snow',sunny:'sun',windy:'wind','windy-variant':'wind'};
+// piktogramy 5-dniowej prognozy na scenie Domu: cienka linia (~1.7px) + akcent koloru
+const wxCloud = 'M14 26h20.5a5.5 5.5 0 0 0-1.3-10.8 8.5 8.5 0 0 0-16.5.5A5.5 5.5 0 0 0 14 26z';
+const wxFlake = (x,y) => `<path stroke="var(--aqua)" d="M${x} ${y - 3.2}v6.4M${(x - 2.8).toFixed(1)} ${(y - 1.6).toFixed(1)}l5.6 3.2M${(x + 2.8).toFixed(1)} ${(y - 1.6).toFixed(1)}l-5.6 3.2"/>`;
+const weatherIcons = {
+  sunny:'<circle cx="24" cy="24" r="7.5" stroke="var(--wx-sun,#dc9550)"/><path stroke="var(--wx-sun,#dc9550)" d="M24 8v4M24 36v4M8 24h4M36 24h4M12.7 12.7l2.8 2.8M32.5 32.5l2.8 2.8M35.3 12.7l-2.8 2.8M15.5 32.5l-2.8 2.8"/>',
+  'clear-night':'<path stroke="var(--symbol)" d="M33.5 29A11.5 11.5 0 1 1 21.5 13a10.2 10.2 0 0 0 12 16z"/><path stroke="var(--symbol)" opacity=".7" d="M33 12.5v3M31.5 14h3M37 19v2M36 20h2"/>',
+  partlycloudy:`<path stroke="var(--wx-sun,#dc9550)" d="M25.2 15.6a6.2 6.2 0 1 1 10.2 6.8M30.3 8v2.5M38.1 11.2l-1.8 1.8M41.3 19h-2.5M22.5 11.2l1.8 1.8"/><path stroke="var(--symbol)" transform="translate(-2.5 6.5)" d="${wxCloud}"/>`,
+  cloudy:`<path stroke="var(--symbol)" opacity=".6" d="M25.5 16a6.5 6.5 0 0 1 11.2 3.2 4.4 4.4 0 0 1 .4 8.5"/><path stroke="var(--symbol)" transform="translate(-2.5 6.5)" d="${wxCloud}"/>`,
+  rainy:`<path stroke="var(--symbol)" d="${wxCloud}"/><path stroke="var(--aqua)" d="M16.5 30.5l-2 7.5M24.5 30.5l-2 7.5M32.5 30.5l-2 7.5"/>`,
+  pouring:`<path stroke="var(--symbol)" d="${wxCloud}"/><path stroke="var(--aqua)" d="M14 30l-2.2 8.5M20 30l-1.6 6M25.5 30l-2.2 8.5M31 30l-1.6 6M36 30l-2.2 8.5"/>`,
+  lightning:`<path stroke="var(--symbol)" d="${wxCloud}"/><path stroke="var(--wx-bolt,#c99430)" d="M25.5 28l-5 7h4.6l-2.2 7.5 8-9.5h-4.6l2.2-5"/>`,
+  'lightning-rainy':`<path stroke="var(--symbol)" d="${wxCloud}"/><path stroke="var(--wx-bolt,#c99430)" d="M25 28l-4.5 6.5h4.2l-1.9 7 7.2-8.5h-4.2l1.8-5"/><path stroke="var(--aqua)" d="M14.5 30.5l-1.8 6.5M34.5 30.5l-1.8 6.5"/>`,
+  snowy:`<path stroke="var(--symbol)" d="${wxCloud}"/>${wxFlake(15.5,34)}${wxFlake(24,38.5)}${wxFlake(32.5,34)}`,
+  'snowy-rainy':`<path stroke="var(--symbol)" d="${wxCloud}"/><path stroke="var(--aqua)" d="M15 30.5l-1.8 6.5M29 30.5l-1.8 6.5"/>${wxFlake(21.5,37.5)}${wxFlake(34.5,34.5)}`,
+  hail:`<path stroke="var(--symbol)" d="${wxCloud}"/><path stroke="var(--aqua)" d="M16 29.8l-.9 3M24.5 29.8l-.9 3M33 29.8l-.9 3"/><circle cx="14.2" cy="36.8" r="1.6" stroke="var(--aqua)"/><circle cx="22.7" cy="39.2" r="1.6" stroke="var(--aqua)"/><circle cx="31.2" cy="36.8" r="1.6" stroke="var(--aqua)"/>`,
+  fog:'<path stroke="var(--symbol)" d="M12.5 22.5a5 5 0 0 1 4-4.9 8 8 0 0 1 15.2-.5 4.8 4.8 0 0 1 3.5 5.4"/><path stroke="var(--symbol)" opacity=".82" d="M9.5 27.5h29M13.5 33h25M10.5 38.5h22"/>',
+  windy:'<path stroke="var(--aqua)" d="M9 17.5h19a4 4 0 1 0-3.5-5.8M7.5 24.5h27.5a4.4 4.4 0 1 0-3.8-6.4M12 31.5h17.5a4 4 0 1 1-3.5 5.8"/>',
+  'windy-variant':'<path stroke="var(--symbol)" d="M11 22h17a4.2 4.2 0 0 0-1-8.3 6.5 6.5 0 0 0-12.5.4A4.2 4.2 0 0 0 11 22z"/><path stroke="var(--aqua)" d="M16 28h19.5a3.8 3.8 0 1 0-3.3-5.5M10.5 34h18.5a3.6 3.6 0 1 1-3.1 5.2"/>',
+  exceptional:'<path stroke="var(--wx-bolt,#c99430)" d="M24 10.5 39 36.5a2 2 0 0 1-1.7 3H10.7a2 2 0 0 1-1.7-3z"/><path stroke="var(--wx-bolt,#c99430)" d="M24 20.5v7.5M24 33h.01"/>',
+};
+const weatherIcon = cond => `<svg class="wx-ico" data-cond="${escapeHTML(cond || 'cloudy')}" viewBox="0 0 48 48" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${weatherIcons[cond] || weatherIcons.cloudy}</svg>`;
 const windDirs = ['Pn','Pn-Wsch','Wsch','Pd-Wsch','Pd','Pd-Zach','Zach','Pn-Zach'], windDirsEn = ['N','NE','E','SE','S','SW','W','NW'];
 const stl = state => stateLabels[state] ? T(stateLabels[state]) : state;
 const ownText = (map,key) => map && Object.prototype.hasOwnProperty.call(map,key) && typeof map[key] === 'string' ? map[key] : '';
@@ -2600,6 +2812,7 @@ const SCALES = [80,90,100,110,120];
 const HOME_COLS = ['auto','3','4','5'];
 // wygaszacz ekranu: czasy do wyboru w Ustawieniach (sekundy bez dotyku)
 const SAVER_TIMES = [60,300,900,1800];
+const SAVER_STYLES = ['clock','station','horizon','oled','black'];
 // pełny ekran bez paska i menu bocznego HA (jak dodatek kiosk-mode); style trafiają do: hui-root (pasek pulpitu),
 // home-assistant-main (menu boczne) i ha-drawer (ramka menu; .mdc-drawer w starszych wersjach HA)
 const KIOSK_CSS = {
@@ -2611,7 +2824,15 @@ const KIOSK_CSS = {
 const MEDIA_KINDS = ['tv','soundbar','speaker','radio','receiver','other'];
 const MEDIA_LABEL = {tv:'Telewizor',soundbar:'Soundbar',speaker:'Głośnik',radio:'Radio',receiver:'Amplituner',other:'Inne'};
 const MEDIA_GLYPH = {tv:'tv',soundbar:'soundbar',speaker:'speaker',radio:'radio',receiver:'receiver',other:'mediaOther'};
-const MF = {pause:1,volume:4,prev:16,next:32,on:128,off:256,vstep:1024,stop:4096,play:16384};
+const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,stop:4096,play:16384,shuffle:32768,repeat:262144};
+const mediaTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2,'0')}`;
+function mediaPosition(row,now = Date.now(),fallback) {
+  const {media_position:p,media_duration:d,media_position_updated_at:at} = row.attrs;
+  if (!Number.isFinite(p) || p < 0 || !Number.isFinite(d) || d <= 0) return null;
+  const stamp = Date.parse(at) || fallback;
+  const elapsed = row.state === 'playing' && Number.isFinite(stamp) ? Math.max(0,now - stamp) / 1000 : 0;
+  return Math.min(d,p + elapsed);
+}
 const MEDIA_PINS = 3;
 // typ z HA bywa błędny (np. telewizor Fire TV jako głośnik), więc najpierw model i nazwa
 const MEDIA_RULES = [
@@ -2694,10 +2915,8 @@ class AuraDomu extends HTMLElement {
     this.powerLog = [];
     this.signatures = {};
     this.onPop = () => this.fromHash();
-    this.darkQuery = matchMedia('(prefers-color-scheme: dark)');
     this.themeMode = 'auto';
     try { const t = localStorage.getItem('aura-domu:theme'); this.themeMode = ['light','dark','auto'].includes(t) ? t : 'auto'; } catch {}
-    this.onScheme = () => { if (this.themeMode === 'auto') this.queue(); };
   }
 
   setConfig(config) {
@@ -2781,7 +3000,7 @@ class AuraDomu extends HTMLElement {
       link.dataset.auraFont = '';
       document.head.append(link);
     }
-    if (!this.root) this.mount(); else this.observeTop();
+    if (!this.root) this.mount(); else { this.observeTop(); this.observeNavLabels(); }
     this.startPrefs();
     window.addEventListener('popstate',this.onPop);
     window.addEventListener('hashchange',this.onPop);
@@ -2791,7 +3010,6 @@ class AuraDomu extends HTMLElement {
       clearTimeout(this.topTimer); this.topTimer = setTimeout(()=>{ this.observeTop(); this.fitHome(true); this.placeRing(); this.fitArt(); },250);
     };
     window.addEventListener('resize',this.onResize);
-    this.darkQuery.addEventListener?.('change',this.onScheme);
     this.onPointerEnd ||= ev => { this.dragging = false; this.pressEnd(ev); };
     for (const type of ['pointerup','pointercancel']) window.addEventListener(type,this.onPointerEnd);
     this.onRingMove ||= ev => this.ringMove(ev);
@@ -2812,11 +3030,13 @@ class AuraDomu extends HTMLElement {
     this.kioskRecheck = [300,1500,5000].map(ms=>setTimeout(()=>this.applyKiosk(),ms));
     this.fromHash(true);
     this.tick();
-    this.clockTimer = setInterval(() => { this.tick(); if (this.ui.page === 'f1' || this.ui.page === 'football') this.queue(); }, 10000);
+    this.clockTimer = setInterval(() => { this.tick(); if (this.ui.page === 'f1' || this.ui.page === 'football' || this.themeMode === 'auto' && this.theme !== this.resolveTheme()) this.queue(); }, 10000);
     this.queue();
   }
 
   disconnectedCallback() {
+    this.navLabels?.disconnect();
+    this.closePlayer();
     this.artWatch?.disconnect(); this.artWatch = null; this.artFit = null;
     this.stopPrefs();
     this.topObserver?.disconnect();
@@ -2827,13 +3047,12 @@ class AuraDomu extends HTMLElement {
     for (const type of ['pointerdown','pointermove','keydown','wheel']) window.removeEventListener(type,this.onActivity);
     document.removeEventListener('visibilitychange',this.onVisibility);
     clearTimeout(this.idleTimer);
-    clearTimeout(this.saverTimer); clearInterval(this.saverClock); this.saverOn = false;
+    clearTimeout(this.saverTimer); clearInterval(this.saverClock); this.saverOn = false; this.saverKey = null;
     const saver = this.$('.saver'); if (saver) saver.hidden = true;
     (this.kioskRecheck || []).forEach(clearTimeout); this.kioskRecheck = null;
     this.applyKiosk();
     this.stopSectionEnter();
     window.removeEventListener('resize',this.onResize);
-    this.darkQuery.removeEventListener?.('change',this.onScheme);
     for (const type of ['pointerup','pointercancel']) window.removeEventListener(type,this.onPointerEnd);
     window.removeEventListener('pointermove',this.onRingMove);
     for (const type of ['pointerup','pointercancel']) window.removeEventListener(type,this.onRingEnd);
@@ -3161,7 +3380,7 @@ class AuraDomu extends HTMLElement {
     if (mode === 'full' || innerWidth <= 950 || innerWidth <= innerHeight) { this.fitKey = ''; set(null); return; }
     // przyklejone menu jest niższe i zmienia wysokość strony: mierzymy dopiero po powrocie na górę
     if (root.hasAttribute('data-stuck')) return;
-    const key = [innerWidth,innerHeight,this.zoomNow,this.navMode(),this.homeCols(),this.lang,this.$('#presets').hidden,this.signatures['#presets'],this.signatures['.setup-card'],this.signatures['.notice-list'],this.signatures['.overview'],this.signatures['#summary']].join('\u0000');
+    const key = [innerWidth,innerHeight,this.zoomNow,this.navMode(),this.homeCols(),this.lang,this.$('#presets').hidden,this.signatures['#presets'],this.signatures['.setup-card'],this.signatures['.notice-list'],this.signatures['.overview'],this.signatures['#summary'],Boolean(this.signatures['#stage-forecast'])].join('\u0000');
     if (!force && key === this.fitKey) return;
     this.fitKey = key;
     const stage = this.$('.stage'), tiles = [...this.$('.overview').children];
@@ -3246,7 +3465,8 @@ class AuraDomu extends HTMLElement {
   saverStyle() {
     let v = null;
     try { v = localStorage.getItem('aura-domu:saver-style'); } catch {}
-    return ['clock','black'].includes(v) ? v : ['clock','black'].includes(this.config?.screensaver_style) ? this.config.screensaver_style : 'clock';
+    const norm = s => s === 'aura' ? 'clock' : SAVER_STYLES.includes(s) ? s : null;
+    return norm(v) || norm(this.config?.screensaver_style) || 'clock';
   }
   armSaver() {
     clearTimeout(this.saverTimer);
@@ -3257,30 +3477,145 @@ class AuraDomu extends HTMLElement {
     const el = this.$('.saver');
     clearInterval(this.saverClock);
     // nie przy edycji pulpitu, w ukrytej karcie ani przy alarmie na ekranie
-    if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority)) { this.saverOn = false; this.armSaver(); return; }
+    if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority)) { this.saverOn = false; this.saverKey = null; this.armSaver(); return; }
     this.saverOn = Boolean(on);
+    if (!on) this.saverKey = null;
     if (el) el.hidden = !on;
     if (on) { this.drawSaver(); this.saverClock = setInterval(()=>this.drawSaver(),15000); } else this.armSaver();
+  }
+  saverShift(now,style) {
+    // co minutę płynne przesunięcie przeciw wypalaniu ekranu (OLED / tablet na ścianie)
+    const m = Math.floor(now.getTime() / 60000);
+    if (style === 'oled') return {box:`translate(${(m * 7) % 17 - 8}vw,${(m * 5) % 15 - 7}vh)`};
+    if (style === 'horizon') return {
+      box:`translate(${(m * 7) % 11 - 5}vw,${(m * 5) % 7 - 3}vh)`,
+      art:`translate(${(m * 3) % 9 - 4}vw,${(m * 2) % 5 - 2}vh)`,
+    };
+    return {box:`translate(${(m * 7) % 11 - 5}vw,${(m * 5) % 9 - 4}vh)`};
+  }
+  saverForecastDays() {
+    const daily = (this.forecast?.daily || []).slice(0,5);
+    if (!daily.length) return '';
+    const tz = this._hass?.config?.time_zone;
+    const fmtDay = new Intl.DateTimeFormat(loc(),{weekday:'short',timeZone:tz});
+    const deg = v => v == null || !Number.isFinite(Number(v)) ? '—' : `${format(Math.round(Number(v)))}°`;
+    return daily.map(d=>{
+      const ts = Date.parse(d.datetime);
+      const today = this.dayDiff(this.dayKey(ts)) === 0;
+      const label = today ? T('Dziś') : fmtDay.format(new Date(ts)).replace(/\.$/,'').replace(/^./,ch=>ch.toUpperCase());
+      const hasLo = d.templow != null && Number.isFinite(Number(d.templow));
+      return `<span class="sf-day"${today ? ' data-today="true"' : ''}><span class="sf-dow">${escapeHTML(label)}</span>${weatherIcon(d.condition)}<span class="sf-temps"><b class="sf-hi">${escapeHTML(deg(d.temperature))}</b>${hasLo ? `<span class="sf-lo">${escapeHTML(deg(d.templow))}</span>` : ''}</span></span>`;
+    }).join('');
   }
   drawSaver() {
     const el = this.$('.saver');
     if (!el || el.hidden) return;
     const style = this.saverStyle();
     el.dataset.style = style;
-    if (style === 'black') { el.innerHTML = ''; return; }
+    if (style === 'black') { this.saverKey = 'black'; el.innerHTML = ''; return; }
     const now = new Date(), timeZone = this._hass?.config?.time_zone;
     const time = new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
     const date = new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now);
     const w = this.weatherRow();
-    let wx = '';
-    if (w && available(w)) {
-      const cond = w.state === 'sunny' && this.isNight() ? 'clear-night' : w.state;
-      const temp = Number(w.attrs?.temperature);
-      wx = `<span class="saver-wx">${icon(weatherGlyph[cond] || 'weather')}${Number.isFinite(temp) ? `<b>${escapeHTML(format(temp))}°</b>` : ''}<span>${escapeHTML(weatherLabels[cond] ? T(weatherLabels[cond]) : stl(cond))}</span></span>`;
+    const hasW = Boolean(w && available(w));
+    if (hasW && style === 'station') this.subscribeForecast(w);
+    const night = this.isNight();
+    const cond = hasW ? (w.state === 'sunny' && night ? 'clear-night' : w.state) : (night ? 'clear-night' : 'sunny');
+    const temp = hasW ? Number(w.attrs?.temperature) : NaN;
+    const tempText = Number.isFinite(temp) ? `${format(temp)}°` : '';
+    const wxLabel = hasW ? (weatherLabels[cond] ? T(weatherLabels[cond]) : stl(cond)) : '';
+    let houseVal = null;
+    try { houseVal = this.houseTemp()?.value; } catch {}
+    const houseText = houseVal != null && Number.isFinite(Number(houseVal)) ? `${T('W domu')} <b>${escapeHTML(format(houseVal))}°</b>` : '';
+    const hint = `<span class="saver-hint">${escapeHTML(T('Stuknij, aby wrócić'))}</span>`;
+    const shift = this.saverShift(now,style);
+    const setNode = (sel,html,asText = false) => {
+      const n = el.querySelector?.(sel);
+      if (!n) return;
+      if (asText) { if (n.textContent !== html) n.textContent = html; }
+      else if (n.innerHTML !== html) n.innerHTML = html;
+    };
+
+    if (style === 'station') {
+      const days = hasW ? this.saverForecastDays() : '';
+      const nowWx = hasW ? `${weatherIcon(cond)}<div>${tempText ? `<div class="saver-st-temp">${escapeHTML(tempText)}</div>` : ''}<div class="saver-st-sub">${houseText || escapeHTML(wxLabel)}</div></div>`
+        : houseText ? `<div class="saver-st-sub">${houseText}</div>` : '';
+      const key = `station:${Boolean(days)}`;
+      if (this.saverKey === key && el.querySelector?.('.saver-station')) {
+        const box = el.querySelector('.saver-station');
+        if (box.style) box.style.transform = shift.box;
+        setNode('.saver-date',date,true);
+        setNode('.saver-time',time,true);
+        const nowEl = el.querySelector('.saver-st-now');
+        if (nowEl) { nowEl.hidden = !nowWx; if (nowEl.innerHTML !== nowWx) nowEl.innerHTML = nowWx; }
+        if (days) setNode('.saver-days',days);
+        return;
+      }
+      this.saverKey = key;
+      el.innerHTML = `<div class="saver-box saver-station" style="transform:${shift.box}"><div class="saver-st-top"><div><span class="saver-date">${escapeHTML(date)}</span><time class="saver-time">${escapeHTML(time)}</time></div><div class="saver-st-now"${nowWx ? '' : ' hidden'}>${nowWx}</div></div>${days ? `<div class="saver-rule"></div><div class="saver-days">${days}</div>` : ''}</div>${hint}`;
+      return;
     }
-    // co minutę napis przesuwa się trochę, żeby nie wypalał się w ekranie
-    const m = Math.floor(now.getTime() / 60000), dx = (m * 7) % 9 - 4, dy = (m * 5) % 7 - 3;
-    el.innerHTML = `<div class="saver-box" style="transform:translate(${dx}vw,${dy}vh)"><time class="saver-time">${escapeHTML(time)}</time><span class="saver-date">${escapeHTML(date)}</span>${wx}<span class="saver-hint">${escapeHTML(T('Stuknij, aby wrócić'))}</span></div>`;
+
+    if (style === 'horizon') {
+      const unit = w?.attrs?.temperature_unit || this.tempUnit();
+      const tempC = Number.isFinite(temp) ? convertTemp(temp,unit,'°C') : 15;
+      const right = hasW || houseText ? `${hasW ? `<span class="saver-wx">${weatherIcon(cond)}${tempText ? `<b>${escapeHTML(tempText)}</b>` : ''}</span>` : ''}${houseText ? `<span class="saver-meta">${houseText}</span>` : ''}` : '';
+      const key = `horizon:${cond}:${night}:${tempC < 12}`;
+      if (this.saverKey === key && el.querySelector?.('.saver-hz-top')) {
+        const box = el.querySelector('.saver-hz-top'), art = el.querySelector('.saver-hz-art');
+        if (box?.style) box.style.transform = shift.box;
+        if (art?.style) art.style.transform = shift.art;
+        setNode('.saver-time',time,true);
+        setNode('.saver-date',date,true);
+        const rEl = el.querySelector('.saver-hz-right');
+        if (rEl) { rEl.hidden = !right; if (rEl.innerHTML !== right) rEl.innerHTML = right; }
+        return;
+      }
+      this.saverKey = key;
+      el.innerHTML = `<div class="saver-box saver-hz-top" style="transform:${shift.box}"><div><time class="saver-time">${escapeHTML(time)}</time><span class="saver-date">${escapeHTML(date)}</span></div><div class="saver-hz-right"${right ? '' : ' hidden'}>${right}</div></div><div class="saver-hz-art" style="transform:${shift.art}" aria-hidden="true">${weatherScene(cond,night,tempC)}</div>${hint}`;
+      return;
+    }
+
+    if (style === 'oled') {
+      const colonTime = escapeHTML(time).replace(':', '<span class="saver-colon">:</span>');
+      const parts = [
+        `<span>${escapeHTML(date)}</span>`,
+        hasW ? `<span class="saver-wx">${weatherIcon(cond)}${tempText ? `<b>${escapeHTML(tempText)}</b>` : ''}</span>` : '',
+        houseText ? `<span>${houseText}</span>` : '',
+      ].filter(Boolean).join('<span class="saver-dot"></span>');
+      const key = 'oled';
+      if (this.saverKey === key && el.querySelector?.('.saver-oled')) {
+        const box = el.querySelector('.saver-oled');
+        if (box.style) box.style.transform = shift.box;
+        setNode('.saver-time',colonTime);
+        setNode('.saver-oled-meta',parts);
+        return;
+      }
+      this.saverKey = key;
+      el.innerHTML = `<div class="saver-box saver-oled" style="transform:${shift.box}"><time class="saver-time">${colonTime}</time><div class="saver-oled-rule"></div><div class="saver-oled-meta">${parts}</div></div>${hint}`;
+      return;
+    }
+
+    // styl domyślny ('clock' / 'aura'): Kula i orbita (nie przebudowuje SVG orbity przy odświeżeniu danych, więc animacja krąży bez przerw)
+    const hue = this.snapshot?.hue ?? 30;
+    el.style?.setProperty?.('--saver-hue',String(hue));
+    const wx = hasW ? `<span class="saver-wx">${weatherIcon(cond)}${tempText ? `<b>${escapeHTML(tempText)}</b>` : ''}<span>${escapeHTML(wxLabel)}</span></span>` : '';
+    const meta = [wx,houseText ? `<span>${houseText}</span>` : ''].filter(Boolean).join('<span class="saver-dot"></span>');
+    const status = this.snapshot ? [this.snapshot.caption,this.snapshot.brief].filter(Boolean).join(' · ') : '';
+    const key = 'clock';
+    if (this.saverKey === key && el.querySelector?.('.saver-aura')) {
+      const box = el.querySelector('.saver-aura');
+      if (box.style) box.style.transform = shift.box;
+      setNode('.saver-date',date,true);
+      setNode('.saver-time',time,true);
+      const mEl = el.querySelector('.saver-meta');
+      if (mEl) { mEl.hidden = !meta; if (mEl.innerHTML !== meta) mEl.innerHTML = meta; }
+      const sEl = el.querySelector('.saver-status');
+      if (sEl) { sEl.hidden = !status; if (sEl.textContent !== status) sEl.textContent = status; }
+      return;
+    }
+    this.saverKey = key;
+    el.innerHTML = `<div class="saver-box saver-aura" style="transform:${shift.box}"><div class="saver-aura-copy"><span class="saver-date saver-date-line">${escapeHTML(date)}</span><time class="saver-time">${escapeHTML(time)}</time><div class="saver-meta"${meta ? '' : ' hidden'}>${meta}</div><div class="saver-status"${status ? '' : ' hidden'}>${escapeHTML(status)}</div></div><div class="saver-aura-orb" aria-hidden="true"><svg class="saver-orbit" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width=".65"><circle cx="120" cy="120" r="76" opacity=".55"/><circle cx="120" cy="120" r="94" stroke-dasharray="3 5" opacity=".68" class="s-ring"/><ellipse cx="120" cy="120" rx="104" ry="48" transform="rotate(-28 120 120)" opacity=".5"/><circle cx="120" cy="44" r="3.4" fill="var(--hot)" stroke="none" class="s-pt"/><circle cx="120" cy="214" r="2.4" fill="var(--aqua)" stroke="none" class="s-pt rev"/></svg><div class="saver-orb"></div></div></div>${hint}`;
   }
 
   queue() {
@@ -3289,12 +3624,14 @@ class AuraDomu extends HTMLElement {
   }
 
   mount() {
+    this.closePlayer();
     this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><main class="aura">
       <div class="top-sentinel" aria-hidden="true"></div><header class="top"><button class="brand" data-go="home" aria-label="${T('Dom')}"><span class="brand-mark" aria-hidden="true"></span><span id="brand">Aura domu</span></button>
         <button class="nav-arrow left" data-act="nav-scroll" data-dir="-1" aria-label="${T('Przewiń zakładki w lewo')}">‹</button><nav class="nav" aria-label="${T('Widoki dashboardu')}"><button data-go="home" title="${T('Dom')}"><span class="nav-ico">${icon('home')}</span><span class="nav-txt">${T('Dom')}</span></button><button data-go="rooms" title="${T('Pokoje')}"><span class="nav-ico">${icon('rooms')}</span><span class="nav-txt">${T('Pokoje')}</span></button><button data-go="climate" title="${T('Klimat')}"><span class="nav-ico">${icon('thermo')}</span><span class="nav-txt">${T('Klimat')}</span></button><button data-go="heating" hidden title="${T('Ogrzewanie')}"><span class="nav-ico">${icon('fire')}</span><span class="nav-txt">${T('Ogrzewanie')}</span></button><button data-go="covers" hidden title="${T('Rolety')}"><span class="nav-ico">${icon('blinds')}</span><span class="nav-txt">${T('Rolety')}</span></button><button data-go="media" hidden title="${T('Multimedia')}"><span class="nav-ico">${icon('film')}</span><span class="nav-txt">${T('Multimedia')}</span></button><button data-go="weather" hidden title="${T('Pogoda')}"><span class="nav-ico">${icon('weather')}</span><span class="nav-txt">${T('Pogoda')}</span></button><button data-go="calendar" hidden title="${T('Kalendarz')}"><span class="nav-ico">${icon('calendar')}</span><span class="nav-txt">${T('Kalendarz')}</span></button><button data-go="energy" title="${T('Energia')}"><span class="nav-ico">${icon('bolt')}</span><span class="nav-txt">${T('Energia')}</span></button><button data-go="security" title="${T('Ochrona')}"><span class="nav-ico">${icon('shield')}</span><span class="nav-txt">${T('Ochrona')}</span></button><button data-go="persons" hidden title="${T('Osoby')}"><span class="nav-ico">${icon('person')}</span><span class="nav-txt">${T('Osoby')}</span></button><button data-go="bins" hidden title="${T('Kosze')}"><span class="nav-ico">${icon('bin')}</span><span class="nav-txt">${T('Kosze')}</span></button><button data-go="f1" hidden title="F1"><span class="nav-ico">${icon('flag')}</span><span class="nav-txt">F1</span></button><button data-go="football" hidden title="${T('Piłka nożna')}"><span class="nav-ico">${icon('ball')}</span><span class="nav-txt">${T('Piłka')}</span></button>${OWN_TABS.map(k=>`<button data-go="${k}" hidden title="${T('Własna zakładka')}"><span class="nav-ico">${icon('spark')}</span><span class="nav-txt">${T('Własna zakładka')}</span></button>`).join('')}<button data-go="settings" title="${T('Ustawienia')}"><span class="nav-ico">${icon('settings')}</span><span class="nav-txt">${T('Ustawienia')}</span></button><button class="nav-more" data-act="nav-more" title="${T('Więcej')}"><span class="nav-ico">${icon('more')}</span><span class="nav-txt">${T('Więcej')}</span></button></nav><button class="nav-arrow right" data-act="nav-scroll" data-dir="1" aria-label="${T('Przewiń zakładki w prawo')}">›</button>
         <div class="top-right"><span class="connection" id="connection"></span><button class="mini settings-shortcut" data-go="settings" aria-label="${escapeHTML(T('Ustawienia'))}" title="${escapeHTML(T('Ustawienia'))}">${icon('settings')}</button><button class="theme" data-act="theme"></button></div>
       </header>
       <section id="home"><div class="stage" aria-label="${T('Status domu')}"><div class="stage-copy"><span class="date"></span><time class="clock" aria-label="${T('Aktualny czas')}"></time><h1 class="headline">${T('Dom')}</h1><p id="summary" aria-live="polite"></p></div>
+        <button type="button" id="stage-forecast" class="stage-forecast" data-go="weather" aria-label="${escapeHTML(T('Prognoza na 5 dni'))}" hidden></button>
         <div class="orb-zone"><div class="orbit-halo" aria-hidden="true"></div><svg class="orbit" viewBox="0 0 360 360" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".65">
           <circle cx="180" cy="180" r="97" opacity=".43"/><circle cx="180" cy="180" r="119" opacity=".86"/><circle cx="180" cy="180" r="139" class="track"/><circle cx="180" cy="180" r="153" opacity=".37"/>
           <ellipse cx="180" cy="180" rx="158" ry="75" transform="rotate(-32 180 180)" opacity=".66"/><ellipse cx="180" cy="180" rx="157" ry="86" transform="rotate(33 180 180)" opacity=".32"/>
@@ -3333,6 +3670,7 @@ class AuraDomu extends HTMLElement {
     const saver = this.$('.saver');
     for (const type of ['pointerdown','pointermove','pointerup','touchstart','touchend','mousedown','mouseup','wheel']) saver.addEventListener(type,ev=>ev.stopPropagation(),{passive:true});
     saver.addEventListener('click',ev=>{ ev.preventDefault(); ev.stopPropagation(); this.showSaver(false); this.wake(); });
+    this.saverKey = null;
     if (this.saverOn) { this.saverOn = false; clearInterval(this.saverClock); this.armSaver(); }
     // Enter w polu kreatora drużyn: jak „Dalej”, bez wysyłania formularza (to przeładowałoby stronę)
     this.root.addEventListener('submit', ev => { if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
@@ -3344,6 +3682,12 @@ class AuraDomu extends HTMLElement {
       ev.preventDefault();
       navEl.scrollLeft += ev.deltaY;
     },{passive:false});
+    this.observeNavLabels();
+    this.$('.nav').addEventListener('focusin', ev=>{
+      if (this.root.dataset.nav === 'top' && ev.target.matches('button[data-clipped]')) {
+        ev.target.scrollIntoView({block:'nearest',inline:'center'});
+      }
+    });
     this.root.addEventListener('scroll', ev => { if (ev.target?.classList?.contains('nav')) this.navEdges(); }, {capture:true,passive:true});
     this.root.addEventListener('focusout', ev => {
       if (!this.navOpen) return;
@@ -3980,10 +4324,152 @@ class AuraDomu extends HTMLElement {
     const pinned = pins.includes(row.id), name = escapeHTML(this.labelFor(row));
     const controls = on ? `${has(MF.prev) ? b('media_previous_track','Poprzedni','prev') : ''}${has(MF.pause) || has(MF.play) ? b('media_play_pause',playing ? 'Wstrzymaj' : 'Graj',playing ? 'pause' : 'play') : ''}${has(MF.next) ? b('media_next_track','Następny','next') : ''}<span class="media-gap"></span>${has(MF.volume) || has(MF.vstep) ? `${b('volume_down','Ciszej','minus')}${vol != null ? `<span class="media-vol">${vol}%</span>` : ''}${b('volume_up','Głośniej','plus')}` : ''}` : '<span class="media-gap"></span>';
     const power = has(on ? MF.off : MF.on) ? b(on ? 'turn_off' : 'turn_on',on ? 'Wyłącz' : 'Włącz','power') : '';
-    return `<article class="media-card" data-playing="${playing}" data-on="${on}"><div class="media-head"><span class="entity-icon">${icon(MEDIA_GLYPH[m.type])}</span><span class="media-text"><span class="entity-name">${name}</span><span class="entity-state">${escapeHTML(this.stateText(row))}</span>
+    const title = this.tabEdit === 'media' || m.type === 'tv' ? `<span class="entity-name">${name}</span>`
+      : `<button class="entity-name media-open" data-act="media-open" data-id="${id}" aria-haspopup="dialog">${name}${icon('arrow')}</button>`;
+    return `<article class="media-card" data-playing="${playing}" data-on="${on}"><div class="media-head"><span class="entity-icon">${icon(MEDIA_GLYPH[m.type])}</span><span class="media-text">${title}<span class="entity-state">${escapeHTML(this.stateText(row))}</span>
       <button class="media-kind" data-act="media-kind" data-id="${id}" aria-haspopup="dialog">${T(m.manual ? 'Wybrano' : 'Wykryto')}: <b>${escapeHTML(T(MEDIA_LABEL[m.type]))}</b></button></span>
       <button class="mini media-pin" data-act="media-pin" data-id="${id}" aria-pressed="${pinned}" ${!pinned && pins.length >= MEDIA_PINS ? 'disabled' : ''}>${icon('pin')}${T(pinned ? 'Przypięte' : 'Przypnij do Domu')}</button></div>
       <div class="media-ctl">${controls}${power}</div></article>`;
+  }
+  playerRow(id) {
+    if (this.ui.page !== 'media' || this.tabEdit === 'media') return;
+    return this.mediaRows().find(m=>m.row.id === id && !m.hidden && m.type !== 'tv')?.row;
+  }
+  openPlayer(id) {
+    if (this.player || !this.playerRow(id)) return;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'media-player';
+    dlg.setAttribute('aria-labelledby','mp-name');
+    this.root.append(dlg);
+    const player = this.player = {id,dlg,locks:[]};
+    dlg.onclose = () => { if (this.player === player) this.closePlayer(); };
+    dlg.addEventListener('error',ev=>{ if (ev.target.tagName === 'IMG') ev.target.remove(); },true);
+    dlg.onclick = ev => {
+      ev.stopPropagation();
+      const cmd = ev.target.closest('button')?.dataset.cmd;
+      if (cmd === 'close') this.closePlayer();
+      else if (cmd) void this.playerCommand(id,cmd);
+    };
+    dlg.oninput = ev => {
+      ev.stopPropagation();
+      this.paintPlayerRange(ev.target,ev.target.valueAsNumber);
+      player.adjusting = ev.target;
+    };
+    dlg.onchange = ev => {
+      ev.stopPropagation();
+      player.adjusting = null;
+      void this.playerCommand(id,ev.target.dataset.cmd,ev.target.valueAsNumber);
+    };
+    dlg.onpointercancel = () => { player.adjusting = null; this.renderPlayer(); };
+    this.renderPlayer();
+    dlg.showModal();
+    // HA przewija czasem kontener w shadow DOM zamiast całej strony.
+    for (let el = this; el; el = el.parentElement || el.getRootNode()?.host) {
+      if (el !== document.scrollingElement && !(el.scrollHeight > el.clientHeight && /auto|scroll/.test(getComputedStyle(el).overflowY))) continue;
+      player.locks.push([el,el.style.overflowY]);
+      el.style.overflowY = 'hidden';
+    }
+  }
+  closePlayer() {
+    const p = this.player;
+    if (!p) return;
+    this.player = null;
+    clearInterval(p.timer);
+    for (const [el,overflow] of p.locks) el.style.overflowY = overflow;
+    p.dlg.close();
+    p.dlg.remove();
+    this.$('.media-open[data-id="'+p.id+'"]')?.focus({preventScroll:true});
+  }
+  // Polecenia i ich parametry wynikają z bieżącego stanu, również w chwili kliknięcia.
+  playerActions(row) {
+    const commands = {}, a = row.attrs, sf = Number(a.supported_features) || 0;
+    if (!available(row) || this.readOnly(row.id)) return commands;
+    if (!this.mediaOn(row)) return sf & MF.on ? {turn_on:{}} : commands;
+    if (sf & MF.shuffle) commands.shuffle_set = {shuffle:!a.shuffle};
+    if (sf & MF.prev) commands.media_previous_track = {};
+    if (row.state === 'playing') {
+      if (sf & MF.pause) commands.media_pause = {};
+    } else if (sf & MF.play) commands.media_play = {};
+    if (sf & MF.next) commands.media_next_track = {};
+    if (sf & MF.stop) commands.media_stop = {};
+    if (sf & MF.repeat) commands.repeat_set = {repeat:a.repeat === 'all' ? 'one' : a.repeat === 'one' ? 'off' : 'all'};
+    if (sf & MF.mute) commands.volume_mute = {is_volume_muted:!a.is_volume_muted};
+    if (sf & MF.volume && Number.isFinite(a.volume_level)) commands.volume_set = {};
+    else if (sf & MF.vstep) { commands.volume_down = {}; commands.volume_up = {}; }
+    if (sf & MF.seek && mediaPosition(row) != null) commands.media_seek = {};
+    return commands;
+  }
+  async playerCommand(id,cmd,value) {
+    const row = this.playerRow(id), key = id+':'+cmd;
+    if (!row || this.pending.has(key)) return;
+    const commands = this.playerActions(row);
+    if (!Object.hasOwn(commands,cmd)) return;
+    const data = commands[cmd];
+    if (cmd === 'media_seek' || cmd === 'volume_set') {
+      if (!Number.isFinite(value)) return;
+      if (cmd === 'media_seek') data.seek_position = Math.min(row.attrs.media_duration,Math.max(0,value));
+      else data.volume_level = Math.min(1,Math.max(0,value / 100));
+    }
+    const ok = await this.call(key,'media_player',cmd,{entity_id:id,...data},'Odtwarzacz nie przyjął polecenia.');
+    if (this.player?.id === id) this.player.dlg.querySelector('[role=status]').textContent = ok ? '' : T('Odtwarzacz nie przyjął polecenia.');
+  }
+  paintPlayerRange(input,value) {
+    if (!input) return;
+    input.value = value;
+    input.style.setProperty('--fill',100 * value / input.max + '%');
+    const label = input.dataset.cmd === 'media_seek' ? mediaTime(value) : value+'%';
+    input.setAttribute('aria-valuetext',label);
+    input.parentElement.querySelector('span').textContent = label;
+  }
+  renderPlayer() {
+    const p = this.player, row = this.playerRow(p.id);
+    if (!row) return this.closePlayer();
+    const {dlg} = p, a = row.attrs, actions = this.playerActions(row);
+    const playing = row.state === 'playing', on = this.mediaOn(row), picture = on && safePic(a.entity_picture);
+    const title = on && a.media_title, artist = on && [a.media_artist,a.media_album_name].filter(Boolean).join(' · ');
+    const controllable = Object.keys(actions).length > 0;
+    const compact = !on || row.state === 'idle' || !controllable || (!picture && !artist);
+    const device = icon(MEDIA_GLYPH[this.mediaInfo(row).type]);
+    const progress = on && mediaPosition(row) != null, vol = this.mediaVol(row);
+    const button = (cmd,label,glyph,pressed,extra='') => {
+      if (cmd !== 'close' && !actions[cmd]) return '';
+      const name = escapeHTML(T(label)), main = ['media_play','media_pause','turn_on'].includes(cmd);
+      return `<button class="round${main ? ' mp-main' : ''}" title="${name}" aria-label="${name}" data-cmd="${cmd}"${pressed == null ? '' : ' aria-pressed="'+pressed+'"'}${extra}>${icon(glyph)}</button>`;
+    };
+    const repeat = a.repeat === 'one' ? 'Powtarzaj utwór' : a.repeat === 'all' ? 'Powtarzaj wszystko' : 'Powtarzanie wyłączone';
+    const mute = button('volume_mute',a.is_volume_muted ? 'Włącz dźwięk' : 'Wycisz',a.is_volume_muted ? 'silent' : 'sound',!!a.is_volume_muted);
+    const range = (cmd,label,max) => `<input type="range" min="0" max="${max}" step="1" data-cmd="${cmd}" title="${T(label)}" aria-label="${T(label)}" ${actions[cmd] ? '' : 'disabled'}>`;
+    const volume = actions.volume_set ? range('volume_set','Głośność',100)+'<span></span>'
+      : actions.volume_up ? button('volume_down','Ciszej','minus')+(vol == null ? '' : vol+'%')+button('volume_up','Głośniej','plus') : '';
+    const html = `<div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
+      <div class="mp-panel"><div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>
+      <div class="mp-info"><small>${escapeHTML(stl(row.state))}</small>
+      ${title ? `<h2>${escapeHTML(title)}</h2>` : ''}${artist ? `<div class="mp-artist">${escapeHTML(artist)}</div>` : ''}
+      ${!controllable ? `<div class="mp-artist">${T('Brak dostępnych elementów sterowania')}</div>` : ''}
+      ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
+      <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
+      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>`;
+    if (p.html !== html) {
+      const focus = this.shadowRoot.activeElement?.dataset.cmd;
+      p.html = html;
+      p.adjusting = null;
+      dlg.toggleAttribute('data-compact',compact);
+      dlg.innerHTML = html;
+      if (focus) (dlg.querySelector('[data-cmd="'+focus+'"]') || dlg.querySelector('.mp-main') || dlg.querySelector('button')).focus({preventScroll:true});
+    }
+    if (p.adjusting?.dataset.cmd !== 'volume_set') this.paintPlayerRange(dlg.querySelector('[data-cmd=volume_set]'),vol);
+    // Bez znacznika czasu licz od ostatniej zmiany pozycji, utworu lub stanu.
+    const marker = JSON.stringify([row.state,a.media_content_id,title,a.media_position]);
+    if (p.marker !== marker) { p.marker = marker; p.since = Date.now(); }
+    const tick = () => {
+      if (p.adjusting?.dataset.cmd === 'media_seek') return;
+      const position = mediaPosition(p.row,Date.now(),p.since);
+      if (position != null) this.paintPlayerRange(dlg.querySelector('[data-cmd=media_seek]'),position);
+    };
+    p.row = row;
+    if (progress) tick();
+    if (progress && playing) p.timer ||= setInterval(tick,1000);
+    else { clearInterval(p.timer); p.timer = null; }
   }
   renderMedia() {
     const list = this.mediaRows(), shown = list.filter(m=>!m.hidden), hid = list.filter(m=>m.hidden), pins = this.mediaPins();
@@ -5809,7 +6295,7 @@ class AuraDomu extends HTMLElement {
       if (k && tabKeyOk(k)) d.open = this.tabEdit === k;
     });
     this.root.toggleAttribute('data-edit',Boolean(this.editMode));
-    this.theme = this.themeMode === 'auto' ? (this.darkQuery.matches ? 'dark' : 'light') : this.themeMode;
+    this.theme = this.resolveTheme();
     this.root.dataset.theme = this.theme;
     this.root.dataset.nav = this.navMode();
     this.applyScreen();
@@ -5894,6 +6380,8 @@ class AuraDomu extends HTMLElement {
       this.setHTML('#room-signals',this.roomSignals(named));
       this.$('#activity').hidden = this.events.length === 0;
       this.setHTML('.activity',this.events.slice(0,6).map((event,i)=>`<button data-index="${i}"><span class="led"></span><span class="entry">${escapeHTML(event.title)}</span><time>${escapeHTML(this.time(event.at))}</time></button>`).join(''));
+      const weather = this.weatherRow();
+      if (weather && available(weather)) this.subscribeForecast(weather);
       this.renderStage();
       this.fitHome();
     } else {
@@ -5925,6 +6413,7 @@ class AuraDomu extends HTMLElement {
     if (page === 'climate') this.renderClimate(named);
     if (page === 'energy') this.renderEnergy(rows);
     if (page === 'media') this.renderMedia();
+    if (this.player) this.renderPlayer();
     if (page === 'security') this.renderSecurity();
     // obraz na żywo tylko na otwartej zakładce Ochrona
     else if (this.signatures['#security-cams']?.includes('camera_proxy_stream')) this.setHTML('#security-cams','');
@@ -5935,6 +6424,7 @@ class AuraDomu extends HTMLElement {
     if (page === 'f1') this.renderF1();
     if (page === 'football') this.renderFootball();
     if (this.editing) this.renderEditor();
+    if (this.saverOn) this.drawSaver();
     this.shadowRoot.querySelectorAll('[data-act="covers"]').forEach(b=>b.classList.toggle('arm',this.lockArm === `covers:${b.dataset.cmd}`));
     if (this.playEnter) { this.playEnter = false; this.playSectionEnter(page); }
     if (this.idle) this.shadowRoot.querySelectorAll('svg').forEach(svg=>{ try { svg.pauseAnimations?.(); } catch {} });
@@ -5949,6 +6439,20 @@ class AuraDomu extends HTMLElement {
     top.toggleAttribute('data-scroll-left',row && max > 2 && nav.scrollLeft > 2);
     top.toggleAttribute('data-scroll-right',row && max > 2 && nav.scrollLeft < max - 2);
     // pojawienie się strzałki zwęża pasek: aktywna zakładka mogła wyjść poza krawędź, więc jeszcze raz ją pokazujemy
+  }
+  // Nie pokazuj fragmentów napisów w 10-pikselowej masce paska. Przyciski
+  // zachowują miejsce i kolejność fokusu, także po zmianie języka lub skali.
+  observeNavLabels() {
+    this.navLabels?.disconnect();
+    const nav = this.$('.nav');
+    if (!nav || typeof IntersectionObserver !== 'function') return;
+    this.navLabels = new IntersectionObserver(entries=>{
+      for (const {target,rootBounds,boundingClientRect,intersectionRatio} of entries) {
+        const fits = rootBounds && boundingClientRect.width <= rootBounds.width;
+        target.parentElement.toggleAttribute('data-clipped',Boolean(fits && intersectionRatio < 1));
+      }
+    },{root:nav,rootMargin:'0px -10px',threshold:1});
+    nav.querySelectorAll('[data-go] .nav-txt').forEach(label=>this.navLabels.observe(label));
   }
   // aktywna zakładka zawsze widoczna w przewijanym pasku (także po obróceniu ekranu)
   revealTab(again = false) {
@@ -5987,6 +6491,24 @@ class AuraDomu extends HTMLElement {
   when(at) { return this.dayKey(at) === this.dayKey(Date.now()) ? this.time(at) : `${new Intl.DateTimeFormat(loc(),{day:'numeric',month:'short',timeZone:this._hass?.config?.time_zone}).format(at)} · ${this.time(at)}`; }
   time(at) { return new Intl.DateTimeFormat(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12(),timeZone:this._hass?.config?.time_zone}).format(at); }
 
+  stageForecastHTML(awake) {
+    if (awake || this.snapshot?.mood === 'alert') return '';
+    const w = this.weatherRow();
+    if (!w || !available(w)) return '';
+    const daily = (this.forecast?.daily || []).slice(0,5);
+    if (!daily.length) return '';
+    const tz = this._hass?.config?.time_zone;
+    const fmtDay = new Intl.DateTimeFormat(loc(),{weekday:'short',timeZone:tz});
+    const deg = v => v == null || !Number.isFinite(Number(v)) ? '—' : `${format(Math.round(Number(v)))}°`;
+    return daily.map(d=>{
+      const ts = Date.parse(d.datetime);
+      const today = this.dayDiff(this.dayKey(ts)) === 0;
+      const label = today ? T('Dziś') : fmtDay.format(new Date(ts)).replace(/\.$/,'').replace(/^./,ch=>ch.toUpperCase());
+      const hasLo = d.templow != null && Number.isFinite(Number(d.templow));
+      return `<span class="sf-day"${today ? ' data-today="true"' : ''}><span class="sf-dow">${escapeHTML(label)}</span>${weatherIcon(d.condition)}<span class="sf-temps"><b class="sf-hi">${escapeHTML(deg(d.temperature))}</b>${hasLo ? `<span class="sf-lo">${escapeHTML(deg(d.templow))}</span>` : ''}</span></span>`;
+    }).join('');
+  }
+
   renderStage() {
     const evt = this.ui.event;
     const stage = this.$('.stage');
@@ -6009,6 +6531,13 @@ class AuraDomu extends HTMLElement {
     const media = status ? '' : this.mediaChips();
     this.setHTML('#summary',status ? escapeHTML(status) : chips + media || escapeHTML(s.brief));
     this.setHTML('#stage-weather',s.weather ? `${icon('weather')}${escapeHTML(s.weather)}` : '');
+    const forecast = this.stageForecastHTML(awake);
+    const fcEl = this.$('#stage-forecast');
+    if (fcEl) {
+      fcEl.hidden = !forecast;
+      this.setHTML('#stage-forecast',forecast);
+      stage.toggleAttribute('data-forecast',Boolean(forecast));
+    }
     if (evt) this.$('.date').textContent = evt.at ? `${T('Zdarzenie')} · ${this.time(evt.at)}` : T(evt.kind === 'energy' ? 'Energia · na żywo' : 'Stan domu');
     const progress = this.$('.signal-progress');
     progress.hidden = !awake;
@@ -7568,7 +8097,7 @@ class AuraDomu extends HTMLElement {
   evRows(ev,info) {
     const v = id => this.evVal(id), n = id => this.evNum(id), rows = [];
     const add = (label,value,cls = '') => { if (value) rows.push([label,value,cls]); };
-    if (info.charging) { const h = n(ev.time_to_full), u = String(this.row(ev.time_to_full)?.attrs.unit_of_measurement || 'h'); if (h != null && h > 0) { const min = Math.round(/min/.test(u) ? h : h * 60); add('Pełne za',min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min} min`); } }
+    if (info.charging) { const h = n(ev.time_to_full), u = String(this.row(ev.time_to_full)?.attrs.unit_of_measurement || 'h'); if (h != null && h > 0) { const min = Math.round(/min/.test(u) ? h : h * 60); add('Pełne za',durationHM(min)); } }
     const lim = n(ev.charge_limit); add('Limit ładowania',lim == null ? '' : `${format(lim)}%`);
     const kwh = n(ev.energy_added); add(info.charging ? 'Dodano' : 'Ostatnie ładowanie',kwh == null || kwh <= 0 ? '' : format(kwh,'kWh'));
     // zamki: lock.* (locked/unlocked); binary_sensor z klasą lock: on = otwarte; bez klasy: on = zamknięte
@@ -8281,8 +8810,8 @@ class AuraDomu extends HTMLElement {
   }
   fbCountdown(t) {
     const left = Math.max(0,t - Date.now()), d = Math.floor(left / 864e5), h = Math.floor(left % 864e5 / 36e5), m = Math.floor(left % 36e5 / 6e4), sec = Math.floor(left % 6e4 / 1e3);
-    const cell = (v,l,k) => `<div><b data-k="${k}">${v}</b><small>${T(l)}</small></div>`;
-    return `<div class="f1-cd fb-cd" data-t="${t}" aria-label="${escapeHTML(T('Do meczu'))}">${d ? cell(d,d === 1 ? 'dzień' : 'dni','d') + cell(h,'godz.','h') + cell(m,'min','m') : cell(h,'godz.','h') + cell(m,'min','m') + cell(sec,'sek.','s')}</div>`;
+    const cell = (v,l,k) => `<div><b data-k="${k}">${v}</b><small>${k === 'd' ? countLabel(v,'dzień','dni','dni') : T(l)}</small></div>`;
+    return `<div class="f1-cd fb-cd" data-t="${t}" aria-label="${escapeHTML(T('Do meczu'))}">${d ? cell(d,'dni','d') + cell(h,'godz.','h') + cell(m,'min','m') : cell(h,'godz.','h') + cell(m,'min','m') + cell(sec,'sek.','s')}</div>`;
   }
   // co sekundę tylko liczby w odliczaniu (bez przebudowy zakładki)
   fbTickStart() {
@@ -8651,7 +9180,7 @@ class AuraDomu extends HTMLElement {
     } else {
       const rs = Date.parse(A.race_start), left = rs - Date.now(), nx = S.find(s=>s.next);
       const badge = lv.pre ? `${T('Sesja zaraz się zacznie')}${nx ? ` · ${nx.n}` : ''}` : wk?.state === 'on' && nx ? `${T('Tydzień wyścigowy')} · ${T(nx.st === 'now' ? 'trwa' : 'najbliżej')} ${nx.n}` : '';
-      const cd = left > 0 ? `<div class="f1-cd" aria-label="${T('Do wyścigu')}"><div><b>${Math.floor(left / 864e5)}</b><small>${T(Math.floor(left / 864e5) === 1 ? 'dzień' : 'dni')}</small></div><div><b>${Math.floor(left % 864e5 / 36e5)}</b><small>${LANG === 'en' && Math.floor(left % 864e5 / 36e5) === 1 ? 'hr' : T('godz.')}</small></div><div><b>${Math.floor(left % 36e5 / 6e4)}</b><small>min</small></div></div>` : '';
+      const cd = left > 0 ? `<div class="f1-cd" aria-label="${T('Do wyścigu')}"><div><b>${Math.floor(left / 864e5)}</b><small>${countLabel(Math.floor(left / 864e5),'dzień','dni','dni')}</small></div><div><b>${Math.floor(left % 864e5 / 36e5)}</b><small>${T('godz.')}</small></div><div><b>${Math.floor(left % 36e5 / 6e4)}</b><small>${T('min')}</small></div></div>` : '';
       const sub = [Number.isNaN(rs) ? '' : T('Wyścig {d} o {h}',{d:this.f1Day(rs,true),h:this.time(rs)}),num(A.scheduled_laps) ? T('{n} okrążeń',{n:A.scheduled_laps}) : '',A.sprint_start ? T('weekend ze sprintem') : ''].filter(Boolean).join(' · ');
       top = `<div class="f1-hero sizeable-hero"><div class="f1-copy">${badge ? `<span class="f1-badge"><i></i>${escapeHTML(badge)}</span>` : ''}<span class="f1-eye">${A.country_flag_url ? `<img src="${escapeHTML(A.country_flag_url)}" alt="" onerror="this.remove()">` : ''}${T('Runda')} ${escapeHTML(A.round || '—')} · ${escapeHTML(A.circuit_name || '')}</span>
         <span class="f1-name">${escapeHTML(A.race_name || T('Następny wyścig'))}</span><span class="f1-sub">${escapeHTML(sub)}</span>${cd}</div>${f1Scene()}</div>`;
@@ -9264,6 +9793,10 @@ class AuraDomu extends HTMLElement {
     if (sun && available(sun)) return sun.state === 'below_horizon';
     const h = this.hour();
     return h < 7 || h >= 19;
+  }
+  // motyw: ręczny (jasny/ciemny) albo automatyczny wg wschodu i zachodu słońca (encja sun.sun z lokalizacji HA; bez niej 7–19)
+  resolveTheme() {
+    return this.themeMode === 'auto' ? (this.isNight() ? 'dark' : 'light') : this.themeMode;
   }
   subscribeForecast(w) {
     const conn = this._hass?.connection;
@@ -9888,7 +10421,7 @@ class AuraDomu extends HTMLElement {
     const footItems = [
       gasTile && {key:'heat:gas',label:T('Gaz dziś'),w:'1fr',html:`<article class="tile"><span class="label">${icon('fire')}${T('Gaz dziś')}</span><div class="card-body"><span class="big-value">${escapeHTML(gasKwh ? this.stateText(gasKwh) : gasStats)}</span>${gasCost ? `<small>${T('koszt')} ${escapeHTML(money(gasCost))}</small>` : ''}</div></article>`},
       !hide.has('modes') && {key:'heat:modes',label:T('Tryb ogrzewania'),w:'1.6fr',html:`<article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div><p class="note-line">${escapeHTML(note)}</p></div></article>`},
-      !hide.has('runtime') && {key:'heat:runtime',label:T(runLabel),w:'1fr',html:`<article class="tile"><span class="label">${icon('clock')}${T(runLabel)}</span><div class="card-body"><span class="big-value">${m == null ? '—' : `${Math.floor(m / 60)} h ${m % 60} min`}</span><small>${T(p.boiler && this.row(p.boiler) ? 'według kotła' : this.heatOwnState() ? 'według pompy ciepła' : 'według żądań termostatu')}</small></div></article>`}
+      !hide.has('runtime') && {key:'heat:runtime',label:T(runLabel),w:'1fr',html:`<article class="tile"><span class="label">${icon('clock')}${T(runLabel)}</span><div class="card-body"><span class="big-value">${m == null ? '—' : durationHM(m,true)}</span><small>${T(p.boiler && this.row(p.boiler) ? 'według kotła' : this.heatOwnState() ? 'według pompy ciepła' : 'według żądań termostatu')}</small></div></article>`}
     ].filter(Boolean);
     const fg = this.resolveTabGroup('heating',footItems), fgKeys = fg.visible.map(x=>x.key);
     const foot = this.heatFoot(`heat-foot${gasTile ? '' : ' no-gas'}`,fg.visible.map((it,i)=>[editing ? this.wrapEditableTile('heating',it,i,fg.visible.length,fgKeys) : it.html,it.w]),hide.size > 0 || fg.hidden.length > 0 || Boolean(this.tabCustom('heating').order.length));
@@ -10212,26 +10745,27 @@ class AuraDomu extends HTMLElement {
     const navBtn = (key,label,glyph) => `<button class="preset" data-act="nav-mode" data-mode="${key}" aria-pressed="${navNow === key}">${icon(glyph)}${T(label)}</button>`;
     const animNow = this.animMode();
     this.renderPageScene('settings','Wygląd Aury',T('Ten ekran'),'',[
-      ['sun',T({light:'Jasny',dark:'Ciemny',auto:'Jak w systemie'}[this.themeMode] || 'Jak w systemie')],
+      ['sun',T({light:'Jasny',dark:'Ciemny',auto:'Automatyczny'}[this.themeMode] || 'Automatyczny')],
       ['rooms',T({top:'Górne',side:'Boczne',bottom:'Dolne'}[navNow])]
     ]);
     const anim = (key,label,glyph) => `<button class="preset" data-act="anim-mode" data-mode="${key}" aria-pressed="${animNow === key}">${icon(glyph)}${T(label)}</button>`;
     const headNow = this.headerMode(), scaleNow = Math.round(this.screenScale() * 100), colsNow = this.homeCols();
     // wygaszacz: wyłączony, czasy z listy i (gdy YAML ma inny) czas z YAML
     const saverMs = this.saverDelay(), saverSecs = [...new Set([...SAVER_TIMES,...(saverMs ? [saverMs / 1000] : [])])].sort((a,b)=>a - b);
-    const saverLabel = n => n < 60 ? T('{n} s',{n}) : T('{n} min',{n:Math.round(n / 6) / 10});
+    const saverLabel = n => n < 60 ? T('{n} s',{n}) : T('{n} min',{n:number.format(n / 60)});
     const saverBtns = `<button class="preset" data-act="saver-time" data-mode="off" aria-pressed="${!saverMs}">${icon('power')}${T('Wyłączony')}</button>${saverSecs.map(n=>`<button class="preset" data-act="saver-time" data-mode="${n}" aria-pressed="${saverMs === n * 1000}">${icon('clock')}${escapeHTML(saverLabel(n))}</button>`).join('')}`;
     const zoomable = typeof CSS === 'undefined' || !CSS.supports || CSS.supports('zoom','0.9');
     const head = (key,label,glyph) => `<button class="preset" data-act="header-mode" data-mode="${key}" aria-pressed="${headNow === key}">${icon(glyph)}${T(label)}</button>`;
-    const screen = tile('sun','Ten ekran',`<p class="note-line">${T('Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.')}</p><div class="modes">${mode('light','Jasny','sun')}${mode('dark','Ciemny','moon')}${mode('auto','Jak w systemie','spark')}</div>
+    const screen = tile('sun','Ten ekran',`<p class="note-line">${T('Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.')}</p><div class="modes">${mode('light','Jasny','sun')}${mode('dark','Ciemny','moon')}${mode('auto','Automatyczny','spark')}</div>
+      <p class="note-line">${T('Automatyczny motyw: jasny od wschodu słońca, ciemny po zachodzie.')}</p>
       <p class="note-line set-label">${T('Język')}</p>${this.pickButton('lang','lang-pick')}
       <p class="note-line set-label">${T('Zegar')}</p><div class="modes">${[['auto','Jak w Home Assistant'],['24','24 h'],['12','12 h (AM/PM)']].map(([k,l])=>`<button class="preset" data-act="clock-mode" data-mode="${k}" aria-pressed="${this.clockMode() === k}">${icon('clock')}${escapeHTML(T(l))}</button>`).join('')}</div>
       <p class="note-line set-label">${T('Menu')}</p><div class="modes">${navBtn('top','Górne','arrow')}${navBtn('side','Boczne','rooms')}${navBtn('bottom','Dolne','more')}</div>
-      <p class="note-line set-label">${T('Animacje')}</p><div class="modes">${anim('on','Zawsze','spark')}${anim('idle',this.idleDelay() < 6e4 ? T('Stop po {n} s bez dotyku',{n:Math.round(this.idleDelay() / 1000)}) : T('Stop po {n} min bez dotyku',{n:Math.round(this.idleDelay() / 6e4 * 10) / 10}),'clock')}${anim('off','Wyłączone','power')}</div>
+      <p class="note-line set-label">${T('Animacje')}</p><div class="modes">${anim('on','Zawsze','spark')}${anim('idle',this.idleDelay() < 6e4 ? T('Stop po {n} s bez dotyku',{n:Math.round(this.idleDelay() / 1000)}) : T('Stop po {n} min bez dotyku',{n:number.format(this.idleDelay() / 6e4)}),'clock')}${anim('off','Wyłączone','power')}</div>
       <p class="note-line set-label">${T('Pełny ekran (bez paska i menu Home Assistanta)')}</p><div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="kiosk-mode" data-mode="${k}" aria-pressed="${this.kioskOn() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
       <p class="note-line">${T('Menu Home Assistanta wraca przyciskiem „Pokaż menu HA” w kafelku Pulpit.')}</p>
       <p class="note-line set-label">${T('Wygaszacz ekranu')}</p><div class="modes">${saverBtns}</div>
-      ${saverMs ? `<div class="modes">${['clock','black'].map(k=>`<button class="preset" data-act="saver-style" data-mode="${k}" aria-pressed="${this.saverStyle() === k}">${icon(k === 'clock' ? 'clock' : 'moon')}${T(k === 'clock' ? 'Zegar i pogoda' : 'Czarny ekran')}</button>`).join('')}</div>` : ''}
+      <div class="modes">${[['clock','Kula i orbita','spark'],['station','Stacja i pogoda','weather'],['horizon','Horyzont','home'],['oled','Minimalny','clock'],['black','Czarny ekran','moon']].map(([k,l,g])=>`<button class="preset" data-act="saver-style" data-mode="${k}" aria-pressed="${this.saverStyle() === k}">${icon(g)}${T(l)}</button>`).join('')}</div>
       <p class="note-line">${T('Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.')}</p>
       <div class="device-actions"><button class="mini" data-act="saver-test">${icon('moon')}${T('Pokaż teraz')}</button></div>
       <p class="note-line set-label">${T('Szybkie menu w pokojach')}</p><div class="modes">${['on','off'].map(k=>`<button class="preset" data-act="room-menu" data-mode="${k}" aria-pressed="${this.roomMenu() === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
@@ -10818,6 +11352,8 @@ class AuraDomu extends HTMLElement {
       this.navOpen = false;
     }
     if (!button) {
+      const opener = ev.target.closest?.('.media-card')?.querySelector?.('.media-open');
+      if (opener) return this.openPlayer(opener.dataset.id);
       // rysunek Ochrony: okno, drzwi, domownicy, kamery przewijają do swojej sekcji
       const spot = ev.target.closest?.('[data-jump]');
       if (spot && this.ui.page === 'security') { this.secJump(spot.dataset.jump); return; }
@@ -10881,7 +11417,11 @@ class AuraDomu extends HTMLElement {
       this.armSaver();
       this.queue();
     }
-    if (act === 'saver-style') { try { localStorage.setItem('aura-domu:saver-style',button.dataset.mode === 'black' ? 'black' : 'clock'); } catch {} this.queue(); }
+    if (act === 'saver-style') {
+      const m = button.dataset.mode === 'aura' ? 'clock' : SAVER_STYLES.includes(button.dataset.mode) ? button.dataset.mode : 'clock';
+      try { localStorage.setItem('aura-domu:saver-style',m); } catch {}
+      this.queue();
+    }
     if (act === 'saver-test') this.showSaver(true);
     if (act === 'anim-mode') {
       try { localStorage.setItem('aura-domu:anim',button.dataset.mode); } catch {}
@@ -10937,6 +11477,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'dev-filter') { this.devFilter = button.dataset.mode; this.queue(); }
     if (act === 'ring') this.openRing(button.dataset.ring,id);
     if (act === 'media-quick') this.mediaQuick(id);
+    if (act === 'media-open') this.openPlayer(id);
     if (act === 'media-pin') this.toggleMediaPin(id);
     if (act === 'media-kind') this.openPicker('media',id);
     if (act === 'media-show') this.mediaShow(id);
@@ -11301,7 +11842,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.30 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.32 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

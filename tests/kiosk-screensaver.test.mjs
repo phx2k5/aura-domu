@@ -172,3 +172,125 @@ test('wygaszacz: dzwonek zamyka go także poza zakładką Dom', () => {
   assert.equal(el.hidden, true);
   clearTimeout(c.saverTimer); clearTimeout(c.idleTimer); clearInterval(c.saverClock);
 });
+
+test('wygaszacz: wybór 4 stylów (Kula i orbita, Stacja i pogoda, Horyzont, Minimalny) i ich renderowanie', () => {
+  for (const style of ['clock', 'station', 'horizon', 'oled', 'black']) {
+    assert.equal(card({screensaver_style:style}).c.saverStyle(), style);
+    const {c} = card();
+    tap(c, 'saver-style', style);
+    assert.equal(c.saverStyle(), style);
+  }
+  // alias 'aura' z YAML mapuje na domyślny styl 'clock' (Kula i orbita)
+  assert.equal(card({screensaver_style:'aura'}).c.saverStyle(), 'clock');
+
+  const subs = [];
+  const makeFor = style => {
+    const k = loadCard();
+    const c = new k.AuraDomu();
+    const hass = makeHass({
+      language: 'pl',
+      entities: [
+        {id:'weather.dom', name:'Pogoda', state:'partlycloudy', attrs:{temperature:14, supported_features:1}},
+        {id:'climate.salon', name:'Salon', state:'heat', attrs:{current_temperature:21.4}},
+      ],
+    });
+    const daily = Array.from({length:5}, (_, i) => ({
+      datetime: new Date(Date.now() + i * 864e5).toISOString(),
+      condition: 'sunny', temperature: 16 - i, templow: 7 - i,
+    }));
+    hass.connection = {subscribeMessage:(cb, msg) => { subs.push(msg); cb({forecast: daily}); return Promise.resolve(() => {}); }};
+    c.config = {screensaver:300, screensaver_style:style};
+    c._hass = hass; c.queue = () => {}; c.toast = () => {}; c.render = () => {};
+    c.applyLang();
+    c.snapshot = {hue:35, caption:'Spokojnie', brief:'Wszystkie światła zgaszone'};
+    c.forecast = {daily};
+    const el = {hidden:true, dataset:{}, innerHTML:'', style:{setProperty(){}}};
+    Object.defineProperty(c, 'isConnected', {get: () => true});
+    c.$ = sel => sel === '.saver' ? el : null;
+    c.ui = {page:'settings'};
+    c.showSaver(true);
+    clearTimeout(c.saverTimer); clearInterval(c.saverClock);
+    c.unsubscribeForecast();
+    return el;
+  };
+
+  // A: Kula i orbita
+  const aura = makeFor('clock');
+  assert.equal(aura.dataset.style, 'clock');
+  assert.match(aura.innerHTML, /saver-aura/);
+  assert.match(aura.innerHTML, /saver-orb/);
+  assert.match(aura.innerHTML, /class="wx-ico"/);
+  assert.match(aura.innerHTML, /W domu/);
+
+  // B: Stacja i pogoda + 5 dni + subskrypcja prognozy
+  const station = makeFor('station');
+  assert.equal(station.dataset.style, 'station');
+  assert.match(station.innerHTML, /saver-station/);
+  assert.match(station.innerHTML, /saver-days/);
+  assert.equal((station.innerHTML.match(/class="sf-day"/g) || []).length, 5);
+  assert.ok(subs.some(m => m.type === 'weather/subscribe_forecast' && m.forecast_type === 'daily'));
+
+  // D: Horyzont (pejzaż weatherScene)
+  const horizon = makeFor('horizon');
+  assert.equal(horizon.dataset.style, 'horizon');
+  assert.match(horizon.innerHTML, /saver-hz-top/);
+  assert.match(horizon.innerHTML, /class="wx-scene"/);
+
+  // E: Minimalny (OLED)
+  const oled = makeFor('oled');
+  assert.equal(oled.dataset.style, 'oled');
+  assert.match(oled.innerHTML, /saver-oled/);
+  assert.match(oled.innerHTML, /saver-colon/);
+});
+
+test('wygaszacz: ochrona OLED we wszystkich stylach i brak resetu DOM/animacji orbity przy odświeżaniu danych', () => {
+  const {c, run} = card({screensaver:300});
+  // CSS: kropki orbity krążą wokół środka viewBox, a wskazówka gaśnie po kilku sekundach
+  const css = run('AURA_CSS');
+  assert.match(css, /\.saver-orbit \.s-pt\{transform-box:view-box;transform-origin:120px 120px;animation:orbit/);
+  assert.match(css, /\.saver-hz-art\{[^}]*transition:transform/);
+  assert.match(css, /@keyframes saver-hint\{/);
+
+  // każdy styl przesuwa treść co minutę (w tym pejzaż w Horyzoncie)
+  const t1 = new Date('2026-12-12T20:00:00Z'), t2 = new Date('2026-12-12T20:01:00Z');
+  for (const style of ['clock', 'station', 'horizon', 'oled']) {
+    const s1 = c.saverShift(t1, style), s2 = c.saverShift(t2, style);
+    assert.match(s1.box, /^translate\(-?\d+vw,-?\d+vh\)$/, style);
+    assert.notEqual(s1.box, s2.box, `${style} box shift changes each minute`);
+    if (style === 'horizon') {
+      assert.match(s1.art, /^translate\(-?\d+vw,-?\d+vh\)$/);
+      assert.notEqual(s1.art, s2.art);
+    }
+  }
+
+  // odświeżenie danych nie przebudowuje innerHTML, więc animacja kropek na orbicie działa bez przerw
+  let writes = 0, html = '';
+  const nodes = {
+    '.saver-aura': {style:{transform:''}},
+    '.saver-date': {textContent:''},
+    '.saver-time': {textContent:''},
+    '.saver-meta': {hidden:false, innerHTML:''},
+    '.saver-status': {hidden:false, textContent:''},
+  };
+  const el = {
+    hidden: false, dataset: {}, style: {setProperty(){}},
+    get innerHTML() { return html; },
+    set innerHTML(v) { writes++; html = v; },
+    querySelector: sel => writes > 0 ? nodes[sel] || null : null,
+  };
+  Object.defineProperty(c, 'isConnected', {get: () => true});
+  c.$ = sel => sel === '.saver' ? el : null;
+  c.ui = {page:'home'};
+  c.snapshot = {hue:30, caption:'Spokojnie', brief:'Wszystkie światła zgaszone'};
+  c.showSaver(true);
+  assert.equal(writes, 1);
+  // ponowne wywołania drawSaver() (np. przy zmianach encji HA) nie nadpisują innerHTML
+  c.snapshot = {hue:42, caption:'Dom pracuje', brief:'1 wł.'};
+  c.drawSaver();
+  c.drawSaver();
+  assert.equal(writes, 1);
+  assert.equal(nodes['.saver-status'].textContent, 'Dom pracuje · 1 wł.');
+  assert.match(nodes['.saver-aura'].style.transform, /^translate\(/);
+  c.showSaver(false);
+  clearTimeout(c.saverTimer); clearInterval(c.saverClock);
+});

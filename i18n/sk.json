@@ -39,7 +39,17 @@
     "Abu Dhabi": "Abú Zabí",
     "Slovakia": "Slovensko",
     "Czech Republic": "Česká republika",
-    "Czechia": "Česko"
+    "Czechia": "Česko",
+    "France": "Francúzsko",
+    "Germany": "Nemecko",
+    "Great Britain": "Veľká Británia",
+    "Portugal": "Portugalsko",
+    "Russia": "Rusko",
+    "Turkey": "Turecko"
+  },
+  "few": {
+    "dni": "dni",
+    "rzeczy": "veci"
   },
   "strings": {
     "Wybierz ikonę": "Vybrať ikonu",
@@ -839,7 +849,8 @@
     "Najchłodniej": "Najchladnejšie",
     "Jasny": "Svetlý",
     "Ciemny": "Tmavý",
-    "Jak w systemie": "Podľa systému",
+    "Automatyczny": "Automatický",
+    "Automatyczny motyw: jasny od wschodu słońca, ciemny po zachodzie.": "Automatický motív: svetlý od východu slnka, tmavý po západe.",
     "Ten ekran": "Táto obrazovka",
     "Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.": "Tieto nastavenia si pamätá toto zariadenie. Ostatné obrazovky majú vlastnú voľbu.",
     "Język": "Jazyk",
@@ -1461,7 +1472,6 @@
     "Wyłączony": "Vypnutý",
     "{n} s": "{n} s",
     "{n} min": "{n} min",
-    "Zegar i pogoda": "Hodiny a počasie",
     "Czarny ekran": "Čierna obrazovka",
     "Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.": "Po tomto čase bez dotyku sa zobrazia hodiny alebo čierna obrazovka. Ťuknutím sa vrátite. Zatvorí ho aj zvonček a alarm.",
     "Pokaż teraz": "Zobraziť teraz",
@@ -1477,10 +1487,23 @@
     "Czas ciszy czujnika": "Čas ticha senzora",
     "Po tylu godzinach bez kontaktu pojawia się komunikat na Domu.": "Po toľkých hodinách bez kontaktu sa zobrazí upozornenie na Domove.",
     "milczący czujnik": "mlčiaci senzor",
+    "milczące czujniki": "mlčiace senzory",
     "milczących czujników": "mlčiacich senzorov",
     "ponad {n} godz.": "vyše {n} h",
     "{n} godz.": "{n} h",
     "Kolumny na Domu": "Stĺpce na Domove",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Platí pre karty „Teraz“ a miestnosti na širokej obrazovke. Na telefóne zostávajú vždy 2 stĺpce."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Platí pre karty „Teraz“ a miestnosti na širokej obrazovke. Na telefóne zostávajú vždy 2 stĺpce.",
+    "Głośność": "Hlasitosť",
+    "Włącz dźwięk": "Zapnúť zvuk",
+    "Odtwarzanie losowe": "Náhodné prehrávanie",
+    "Powtarzanie wyłączone": "Opakovanie vypnuté",
+    "Powtarzaj wszystko": "Opakovať všetko",
+    "Powtarzaj utwór": "Opakovať skladbu",
+    "Brak dostępnych elementów sterowania": "Ovládanie nie je dostupné",
+    "Prognoza na 5 dni": "Predpoveď na 5 dní",
+    "Kula i orbita": "Guľa a obežné dráhy",
+    "Stacja i pogoda": "Stanica a počasie",
+    "Horyzont": "Horizont",
+    "Minimalny": "Minimálny"
   }
 }

@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.19.32
+
+- PL: **Pełny odtwarzacz muzyki (zakładka Multimedia):** kliknięcie karty głośnika, soundbara, radia lub amplitunera otwiera teraz okno odtwarzacza dopasowane do możliwości urządzenia — okładka utworu, suwak postępu na żywo, głośność i wyciszenie, losowe odtwarzanie oraz powtarzanie (`off` / `all` / `one`), bez ingerencji w tryb „Dostosuj” ani karty TV.
+- EN: **Full music player dialog (Media tab):** tapping a speaker, soundbar, radio or receiver card now opens a capability-aware player dialog with artwork, live progress slider, volume and mute, shuffle, and repeat (`off` / `all` / `one`), while keeping Customise mode and TV cards untouched.
+- PL: **5-dniowa prognoza pogody na ekranie Dom:** w górnej scenie zakładki **Dom** (na komputerze i tablecie, ukryta na telefonie oraz podczas zdarzeń i alarmów) pojawia się 5-dniowa prognoza pogody z 15 nowymi wektorowymi piktogramami w stylu cienkiej linii z akcentem koloru; stuknięcie prognozy otwiera zakładkę **Pogoda**.
+- EN: **5-day weather forecast on Home:** on desktop and tablet screens, the upper **Home** stage now shows a 5-day forecast with 15 crisp thin-line vector weather pictograms (hidden on phones and during stage events or alarms); tapping it opens the **Weather** tab.
+- PL: **Nowe style wygaszacza ekranu:** w **Ustawienia → Ten ekran → Wygaszacz ekranu** można teraz wybrać spośród 5 wyglądów: **Kula i orbita** (domyślny z płynną animacją orbit i kolorem temperatury domu), **Stacja i pogoda** (z 5-dniową prognozą), **Horyzont** (z żywym pejzażem pogody), **Minimalny** (głęboka czerń OLED) oraz **Czarny ekran** — wszystkie z płynną ochroną przed wypalaniem ekranu.
+- EN: **Selectable screensaver styles:** in **Settings → This screen → Screensaver**, choose between 5 styles: **Orb and rings** (default, with smooth orbit animation and house-temperature tint), **Station and weather** (with 5-day forecast), **Horizon** (with live weather scenery), **Minimal** (deep OLED black), and **Black screen** — all with smooth burn-in pixel shift.
+- PL: **Tłumaczenia:** wszystkie 17 języków zaktualizowane bez braków (`1453/1453`).
+- EN: **Translations:** all 17 languages updated with zero missing strings (`1453/1453`).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.31
+
+- PL: **Automatyczny motyw według słońca:** przycisk **Jak w systemie** w **Ustawienia → Ten ekran** zmienił nazwę na **Automatyczny** — od wschodu słońca ustawia motyw jasny, a po zachodzie ciemny (na podstawie `sun.sun` z lokalizacji Home Assistanta, bez ręcznych godzin).
+- EN: **Automatic sunrise/sunset theme:** the **System** button in **Settings → This screen** is now **Automatic** — it switches to the light theme from sunrise and the dark theme after sunset using Home Assistant's `sun.sun` location entity, with no manual schedule needed.
+- PL: **Pokoje — zawory, nawilżacze i termostaty-nakładki:** encje `valve.*` (nawadnianie, zawory wody i gazu) pojawiają się jako kafelki urządzeń z bezpiecznym przyciskiem Otwórz/Zamknij na dwa stuknięcia; nawilżacze (`humidifier.*`) dostały przycisk zasilania i ikonę wody, a kafelki urządzeń (poza AGD) mają przycisk **Więcej** otwierający okno szczegółów HA; głowice TRV sterowane przez Versatile Thermostat lub Better Thermostat są ukrywane automatycznie (można je przywrócić w oknie urządzenia).
+- EN: **Rooms — valves, humidifiers and wrapper thermostats:** `valve.*` entities (irrigation, water or gas valves) now appear as device tiles with a two-tap Open/Close button; humidifiers (`humidifier.*`) get a power button and water icon, and non-appliance device tiles show a **More** button for HA details; TRVs managed by Versatile Thermostat or Better Thermostat are hidden automatically (and can still be shown again in the device dialog).
+- PL: **Czytelność i nawigacja:** dodane kafelki czujników dobierają ikonę według `device_class`; sporty inne niż piłka nożna (np. NFL, NBA, NHL) pokazują tablicę wyników i właściwą ikonę zamiast piłki nożnej; górny pasek zakładek ukrywa częściowo ucięte napisy na krawędziach zarówno na komputerze, jak i na ekranach dotykowych.
+- EN: **Visual clarity and navigation:** added sensor tiles pick their icon from `device_class`; non-soccer sports (such as NFL, NBA, NHL) show a scoreboard and matching sport icon instead of soccer artwork; the top navigation bar avoids partially clipped tab labels at the edges on both desktop and touch screens.
+- PL: **Tłumaczenia i formatowanie:** poprawione formy liczby mnogiej przez `Intl.PluralRules` (w tym czeski, słowacki, rosyjski i rumuński), lokalizowane czasy trwania i ułamki minut, uzupełnione nazwy krajów F1 oraz komplet 17 języków bez braków (`1442/1442`).
+- EN: **Translations and formatting:** improved plural forms via `Intl.PluralRules` (including Czech, Slovak, Russian and Romanian), localised durations and decimal minutes, complete F1 country translations, and all 17 languages up to date with zero missing strings (`1442/1442`).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.30
 
 - PL: **Pełny ekran i wygaszacz na tablet:** w **Ustawienia → Ten ekran** (lub przez `kiosk: true`, `screensaver: 300`, `screensaver_style: clock|black` w YAML) można włączyć wbudowany tryb pełnego ekranu bez dodatku `kiosk-mode` (bezpieczne wyjście przez **Pokaż menu HA**, **Edytuj pulpit** lub `?disable_km`) oraz wygaszacz z zegarem i pogodą albo czarnym ekranem (z delikatnym ruchem przeciw wypalaniu, zamykany stuknięciem, dzwonkiem lub alarmem, z przyciskiem **Pokaż teraz**).

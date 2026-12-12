@@ -231,6 +231,23 @@
       "home-columns.test.mjs",
       "tab-customise.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.31 PRs #112 #113 #114 #115 #116 #117 #121 #122, automatic sunrise/sunset theme": [
+      "auto-theme.test.mjs",
+      "humidifier-controls-109.test.mjs",
+      "room-valves-89.test.mjs",
+      "wrapper-thermostats-93.test.mjs",
+      "sensor-icons-94.test.mjs",
+      "sport-art-83.test.mjs",
+      "nav-labels.test.mjs",
+      "football.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.32 PR #123 music player dialog, Home 5-day weather forecast and 4 screensaver styles": [
+      "media.test.mjs",
+      "home-forecast.test.mjs",
+      "kiosk-screensaver.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
