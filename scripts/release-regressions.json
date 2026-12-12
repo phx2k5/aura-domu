@@ -208,6 +208,29 @@
       "zone-presence.test.mjs",
       "picker.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.28 PRs #82 #90 #101 #108, unified tab customisation": [
+      "heat-pump.test.mjs",
+      "heat-pump-detect.test.mjs",
+      "heating-tiles-hide.test.mjs",
+      "boiler-control.test.mjs",
+      "split-power-multi-alarm.test.mjs",
+      "tab-customise.test.mjs",
+      "picker.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.29 PR #91 own tabs": [
+      "own-tabs-79.test.mjs",
+      "tab-customise.test.mjs",
+      "picker.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.30 PR #57 wall tablet, #94 readability fixes, Home columns": [
+      "kiosk-screensaver.test.mjs",
+      "readability-94.test.mjs",
+      "home-columns.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

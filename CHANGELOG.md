@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.19.30
+
+- PL: **Pełny ekran i wygaszacz na tablet:** w **Ustawienia → Ten ekran** (lub przez `kiosk: true`, `screensaver: 300`, `screensaver_style: clock|black` w YAML) można włączyć wbudowany tryb pełnego ekranu bez dodatku `kiosk-mode` (bezpieczne wyjście przez **Pokaż menu HA**, **Edytuj pulpit** lub `?disable_km`) oraz wygaszacz z zegarem i pogodą albo czarnym ekranem (z delikatnym ruchem przeciw wypalaniu, zamykany stuknięciem, dzwonkiem lub alarmem, z przyciskiem **Pokaż teraz**).
+- EN: **Wall tablet full screen and screensaver:** in **Settings → This screen** (or `kiosk: true`, `screensaver: 300`, `screensaver_style: clock|black` in YAML), enable built-in full screen without the `kiosk-mode` add-on (safe exits via **Show HA menu**, **Edit dashboard** or `?disable_km`) and a clock-and-weather or black screensaver (subtle burn-in shift, closed by tap, doorbell or alarms, with a **Show now** preview button).
+- PL: **Kolumny na ekranie Dom:** w **Ustawienia → Ten ekran → Kolumny na Domu** (lub przez `home_columns` w YAML) można wybrać liczbę kolumn dla kart „Teraz” i pokoi na szerokim ekranie: **Automatycznie / 3 / 4 / 5** (zapamiętywane per urządzenie; na telefonie zawsze zostają 2 kolumny).
+- EN: **Home screen columns:** in **Settings → This screen → Home screen columns** (or `home_columns` in YAML), choose the number of columns for the “Now” cards and rooms on wide screens: **Auto / 3 / 4 / 5** (saved per device; phones always keep 2 columns).
+- PL: **Poprawki czytelności (Ochrona, Dostosuj i Komunikaty):** opcja **Ukryj nazwy obszarów** pod dodanymi kafelkami w trybie „Dostosuj”; czas ostatniego ruchu (`Ostatni ruch …`) i ostatniego kontaktu czujników bateryjnych (`Kontakt …`) w Ochronie; godzina rozpoczęcia alarmu dymu/zalania i przycisk **Wycisz syrenę** (gdy urządzenie udostępnia encję wyciszenia); opcjonalny komunikat **Milczące czujniki** na ekranie Dom (12 / 24 / 48 godz. bez kontaktu).
+- EN: **Readability improvements (Security, Customise and Notices):** **Hide area names** toggle for added tiles in Customise mode; last motion time and last contact time for battery/sleeping safety sensors in Security; alarm start time and a **Silence siren** button for active smoke/leak alarms (when the device exposes a mute entity); optional **Silent sensors** notice on Home (12 / 24 / 48 h without contact).
+- PL: **Pełne tłumaczenia:** wszystkie 17 języków zaktualizowane bez braków (`1440/1440`).
+- EN: **Complete translations:** all 17 languages updated with zero missing strings (`1440/1440`).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.29
+
+- PL: **Własne zakładki:** w **Ustawienia → Zakładki w menu → Dodaj zakładkę** można utworzyć do 5 własnych zakładek z wybraną nazwą, ikoną (ikony Aury, ponad 110 ikon Home Assistant z wyszukiwaniem, dowolna nazwa `mdi:` lub własny plik `/local/…` z folderu `www`) oraz opcjonalnym obrazkiem na górze. Kafelki dowolnych encji (światła ze ściemniaczem, przełączniki, rolety i bramy, termostaty, multimedia, sceny i skrypty, czujniki, kamery) dodaje się i układa trybikiem „Dostosuj” (`◀ ▶`, `▲ ▼`, rozmiar obrazka, usuwanie). Ustawienia własnych zakładek zapisują się w osobnej sekcji konta HA, więc działają na wszystkich urządzeniach i przetrwają aktualizacje.
+- EN: **Custom tabs:** in **Settings → Menu tabs → Add tab**, you can create up to 5 custom tabs with your own name, icon (Aura icons, 110+ Home Assistant icons with search, any `mdi:` icon by name, or an image from `/local/…`) and an optional picture on top. Add and arrange tiles for any entity (lights with dimmer, switches, blinds and gates, thermostats, media, scenes and scripts, sensors, cameras) using the Customise gear button (`◀ ▶`, `▲ ▼`, picture size, remove). Custom tabs are saved in their own section of your HA account, so they stay across devices and updates.
+- PL: **Pełne tłumaczenia:** wszystkie 17 języków (w tym hiszpański i węgierski) zawierają pełny zestaw napisów dla własnych zakładek.
+- EN: **Full translations:** all 17 languages (including Spanish and Hungarian) include the complete set of texts for custom tabs.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.28
+
+- PL: **Pompa ciepła (zakładka Ogrzewanie):** opcjonalny kafelek pompy ciepła (domyślnie wyłączony; włączany w Ustawienia → Pompa ciepła lub przez `heating_page.heat_pump`) z rysunkiem jednostki zewnętrznej, wierszami stanu, mocy, modulacji, zasilania/powrotu/zadanej, CWU, prądu i ciepła dziś, wyliczanego COP, odszraniania, grzałki i usterki, wykrywaniem jednoznacznych czujników oraz czystszym układem bez termostatów pokojowych.
+- EN: **Heat pump (Heating tab):** optional heat pump tile (off by default; enabled in Settings → Heat pump or via `heating_page.heat_pump`) with outdoor unit artwork, status, power, modulation, flow/return/target temperatures, hot water, electricity and heat today, calculated COP, defrost, electric backup heater and fault rows, unambiguous sensor detection, and a cleaner layout without room thermostats.
+- PL: **Język węgierski (`hu`):** pełne tłumaczenie interfejsu (łącznie 17 języków), do wyboru w Ustawienia → Język lub automatycznie z profilu Home Assistant.
+- EN: **Hungarian translation (`hu`):** full interface translation (17 languages in total), selectable in Settings → Language or automatically from your Home Assistant profile.
+- PL: **Spójne „Dostosuj” na wszystkich zakładkach:** trybik pozwala ukrywać, przywracać oraz przesuwać w poziomie (`◀ ▶`) i w pionie (`▲ ▼`) wszystkie kafelki i bloki na zakładkach (w tym pompę ciepła, tryby/pracę/plan ogrzewania, pełną kartę EV, przepływ energii, urządzenia, jakość powietrza, pyłki, prognozy i zwierzęta), a trybik Ochrony przeniesiono do nagłówka obok tytułu.
+- EN: **Consistent Customise mode across tabs:** the gear button now lets you hide, restore and reorder tiles and blocks both horizontally (`◀ ▶`) and vertically (`▲ ▼`) across tabs (including heat pump, heating modes/runtime/plan, full EV card, energy flow, devices, air quality, pollen, forecasts and pets), and the Security gear button moved into the title header.
+- PL: **Przycisk Wł./Wył. na kafelku kotła:** gdy `heating_page.boiler` jest przełącznikiem (`switch` lub `input_boolean`), w Ustawienia → Kafelki w zakładce Ogrzewanie (lub przez `heating_page.boiler_control: true`) można włączyć bezpieczny przycisk sterowania na dwa stuknięcia.
+- EN: **Optional boiler on/off button:** when `heating_page.boiler` is a `switch` or `input_boolean`, Settings → Tiles on the Heating tab (or `heating_page.boiler_control: true`) can add a safe two-tap on/off button to the boiler tile.
+- PL: **Energia (osobne czujniki mocy) i Ochrona (wiele paneli alarmu):** obsługa osobnych dodatnich czujników poboru/oddawania sieci (`grid_import_power`/`grid_export_power`) oraz ładowania/rozładowania magazynu (`battery_charge_power`/`battery_discharge_power`) w YAML, Ustawieniach i wykrywaniu; `security_page.alarm` obsługuje listę wielu paneli alarmu z osobnymi chipami sekcji i wspólnym stanem.
+- EN: **Energy (separate power sensors) and Security (multiple alarm panels):** support for separate positive grid import/export (`grid_import_power`/`grid_export_power`) and battery charge/discharge (`battery_charge_power`/`battery_discharge_power`) sensors in YAML, Settings and auto-detection; `security_page.alarm` now accepts a list of alarm panels with per-section chips and a combined state.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.27
 
 - PL: **Język hiszpański (`es`):** pełne tłumaczenie interfejsu (łącznie 16 języków), do wyboru w Ustawienia → Język lub automatycznie z profilu Home Assistant.
