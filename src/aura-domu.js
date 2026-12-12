@@ -2588,6 +2588,15 @@ const heatPumpScene = `<svg class="wx-scene illustration hp-scene" viewBox="0 0 
     <path class="hp-flow" d="M476 212h72m-72 16h72"/>
   </svg>`;
 const pageOfHash = Object.fromEntries(Object.entries(pages).map(([k,v])=>[v,k]));
+// #94: symbol kafelka czujnika z device_class (termometr dla temperatury itd.); bez klasy: symbol domeny, jak dotąd
+const CLASS_GLYPHS = {
+  sensor:{temperature:'thermo',humidity:'water',moisture:'water',water:'water',illuminance:'sun',power:'bolt',energy:'bolt',current:'bolt',voltage:'bolt',apparent_power:'bolt',reactive_power:'bolt',power_factor:'bolt',
+    battery:'battery',carbon_dioxide:'fan',carbon_monoxide:'shield',pm1:'fan',pm10:'fan',pm25:'fan',volatile_organic_compounds:'fan',volatile_organic_compounds_parts:'fan',aqi:'fan',nitrogen_dioxide:'fan',ozone:'fan',
+    wind_speed:'wind',precipitation:'rain',precipitation_intensity:'rain',pressure:'weather',atmospheric_pressure:'weather',gas:'fire'},
+  binary_sensor:{door:'door',garage_door:'door',opening:'door',window:'door',moisture:'water',motion:'sensor',occupancy:'person',presence:'person',smoke:'fire',gas:'fire',heat:'fire',
+    carbon_monoxide:'shield',safety:'shield',battery:'battery',plug:'plug',power:'bolt',lock:'lock',light:'sun',sound:'bell',vibration:'bell'},
+};
+const classGlyph = row => CLASS_GLYPHS[row?.domain]?.[row?.attrs?.device_class] || '';
 const sensorGlyph = {window:'door',door:'door',leak:'water',motion:'sensor',co:'shield',battery:'bolt',pm:'fan',aq:'fan',temperature:'thermo',humidity:'water'};
 const deviceGlyph = {valve:'water',washer:'wash',dryer:'wash',dishwasher:'wash',coffee:'coffee',oven:'fire',vacuum:'vacuum',purifier:'fan',printer:'device',pet_feeder:'device',litter_box:'device'};
 const deviceLabels = {door:'Drzwi',start_time:'Start',duration:'Czas trwania',status:'Stan',stage:'Etap',remaining:'Pozostało',progress:'Postęp',end_time:'Koniec',layer:'Warstwa',total_layers:'Warstw',task:'Zadanie',nozzle:'Dysza',nozzle_target:'Dysza · cel',bed:'Stół',bed_target:'Stół · cel',pm25:'PM2.5',filter:'Filtr',portions:'Porcje',visits:'Wizyty dziś',weight:'Waga kota',duration:'Czas wizyty',uses:'Użycia',last:'Ostatnia porcja',battery:'Bateria',bin_full:'Pojemnik',water_full:'Zbiornik wody',program:'Program',temperature:'Temperatura',entity:'Urządzenie'};
@@ -3024,7 +3033,7 @@ class AuraDomu extends HTMLElement {
       const label = escapeHTML(this.labelFor(row)), run = !this.readOnly(id) ? `<button class="toggle" data-act="scene" data-id="${escapeHTML(id)}" aria-label="${escapeHTML(T('Start'))} · ${label}" ${!available(row) || this.pending.has(id) ? 'disabled' : ''}>${icon('play')}</button>` : '';
       return this.entityTile(row,{...item,glyph:row.domain === 'scene' ? 'spark' : 'play'},run);
     }
-    return this.entityTile(row,{...item,glyph:glyphFor[row.domain] || (row.domain === 'valve' ? 'water' : 'device')});
+    return this.entityTile(row,{...item,glyph:classGlyph(row) || glyphFor[row.domain] || (row.domain === 'valve' ? 'water' : 'device')});
   }
   renderOwnTab(key) {
     const editing = this.tabEdit === key, tc = this.tabCustom(key);
@@ -6076,7 +6085,7 @@ class AuraDomu extends HTMLElement {
     const canToggle = !ro && item.toggle !== false && toggleDomains.has(row.domain) && ['on','off'].includes(row.state);
     const dimmable = !ro && row.domain === 'light' && row.state === 'on' && row.attrs.brightness != null && !(row.attrs.supported_color_modes || []).every(mode=>mode === 'onoff');
     const warn = item.warn ?? (!available(row) || (row.domain === 'binary_sensor' && row.state === 'on' && (criticalClasses.has(row.attrs.device_class) || row.attrs.device_class === 'problem')));
-    const glyph = this.prefs().entities[row.id]?.icon || item.glyph || (item.type && sensorGlyph[item.type]) || glyphFor[row.domain];
+    const glyph = this.prefs().entities[row.id]?.icon || item.glyph || (item.type && sensorGlyph[item.type]) || classGlyph(row) || glyphFor[row.domain];
     const off = !available(row);
     return `<article class="entity${dimmable ? ' has-dim' : ''}" data-on="${isOn}" data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="details" data-id="${id}" title="${id}">
       <span class="entity-icon">${icon(glyph)}</span><span class="entity-text"><span class="entity-name">${label}</span><span class="entity-state">${escapeHTML(item.state || this.stateText(row))}</span></span></button>
