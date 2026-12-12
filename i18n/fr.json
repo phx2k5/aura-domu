@@ -1452,6 +1452,21 @@
     "ponad {n} godz.": "plus de {n} h",
     "{n} godz.": "{n} h",
     "Kolumny na Domu": "Colonnes sur Accueil",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "S’applique aux cartes « Maintenant » et aux pièces sur grand écran. Sur téléphone, il y a toujours 2 colonnes."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "S’applique aux cartes « Maintenant » et aux pièces sur grand écran. Sur téléphone, il y a toujours 2 colonnes.",
+    "Szybka konfiguracja": "Configuration rapide",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Détecté : {a} et {b}. Est-ce correct ?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Détecté : {a}. Est-ce correct ?",
+    "mieszkanie bez kotła": "appartement sans chaudière",
+    "dom z kotłem": "maison avec chaudière",
+    "klimatyzacja jest": "climatisation présente",
+    "brak klimatyzacji": "pas de climatisation",
+    "Tak, zgadza się": "Oui, c’est correct",
+    "Popraw": "Modifier",
+    "Później": "Plus tard",
+    "Zmienisz to później w Ustawieniach.": "Vous pourrez le modifier plus tard dans les Réglages.",
+    "Klimatyzacja w domu": "Climatisation à la maison",
+    "Jest": "Présente",
+    "Uruchom ponownie": "Relancer",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Demande le type de logement et la climatisation. Enregistré sur votre compte HA."
   }
 }

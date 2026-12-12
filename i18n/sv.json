@@ -1452,7 +1452,22 @@
     "ponad {n} godz.": "över {n} h",
     "{n} godz.": "{n} h",
     "Kolumny na Domu": "Kolumner på Hem",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gäller korten ”Nu” och rum på breda skärmar. På telefoner är det alltid 2 kolumner."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gäller korten ”Nu” och rum på breda skärmar. På telefoner är det alltid 2 kolumner.",
+    "Szybka konfiguracja": "Snabbinställning",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Hittade: {a} och {b}. Stämmer det?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Hittade: {a}. Stämmer det?",
+    "mieszkanie bez kotła": "lägenhet utan värmepanna",
+    "dom z kotłem": "hus med värmepanna",
+    "klimatyzacja jest": "luftkonditionering finns",
+    "brak klimatyzacji": "ingen luftkonditionering",
+    "Tak, zgadza się": "Ja, det stämmer",
+    "Popraw": "Ändra",
+    "Później": "Senare",
+    "Zmienisz to później w Ustawieniach.": "Du kan ändra detta senare i Inställningar.",
+    "Klimatyzacja w domu": "Luftkonditionering hemma",
+    "Jest": "Finns",
+    "Uruchom ponownie": "Kör igen",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Frågar om boendetyp och luftkonditionering. Sparas på ditt HA-konto."
   },
   "countries": {
     "Australia": "Australien",

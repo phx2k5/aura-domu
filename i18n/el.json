@@ -1452,6 +1452,21 @@
     "ponad {n} godz.": "πάνω από {n} ώρες",
     "{n} godz.": "{n} ώρες",
     "Kolumny na Domu": "Στήλες στο Σπίτι",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Ισχύει για τις κάρτες «Τώρα» και τα δωμάτια σε μεγάλες οθόνες. Στα τηλέφωνα μένουν πάντα 2 στήλες."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Ισχύει για τις κάρτες «Τώρα» και τα δωμάτια σε μεγάλες οθόνες. Στα τηλέφωνα μένουν πάντα 2 στήλες.",
+    "Szybka konfiguracja": "Γρήγορη ρύθμιση",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Εντοπίστηκε: {a} και {b}. Είναι σωστό;",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Εντοπίστηκε: {a}. Είναι σωστό;",
+    "mieszkanie bez kotła": "διαμέρισμα χωρίς λέβητα",
+    "dom z kotłem": "σπίτι με λέβητα",
+    "klimatyzacja jest": "υπάρχει κλιματισμός",
+    "brak klimatyzacji": "δεν υπάρχει κλιματισμός",
+    "Tak, zgadza się": "Ναι, είναι σωστό",
+    "Popraw": "Αλλαγή",
+    "Później": "Αργότερα",
+    "Zmienisz to później w Ustawieniach.": "Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.",
+    "Klimatyzacja w domu": "Κλιματισμός στο σπίτι",
+    "Jest": "Υπάρχει",
+    "Uruchom ponownie": "Εκτέλεση ξανά",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Ρωτά για τον τύπο κατοικίας και τον κλιματισμό. Αποθηκεύεται στον λογαριασμό σας HA."
   }
 }

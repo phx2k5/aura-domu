@@ -1478,6 +1478,21 @@
     "ponad {n} godz.": "über {n} Std.",
     "{n} godz.": "{n} Std.",
     "Kolumny na Domu": "Spalten auf Zuhause",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gilt für die Karten „Jetzt“ und Räume auf breiten Bildschirmen. Auf dem Handy bleiben es immer 2 Spalten."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gilt für die Karten „Jetzt“ und Räume auf breiten Bildschirmen. Auf dem Handy bleiben es immer 2 Spalten.",
+    "Szybka konfiguracja": "Schnelle Einrichtung",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Erkannt: {a} und {b}. Stimmt das?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Erkannt: {a}. Stimmt das?",
+    "mieszkanie bez kotła": "Wohnung ohne Heizkessel",
+    "dom z kotłem": "Haus mit Heizkessel",
+    "klimatyzacja jest": "Klimaanlage vorhanden",
+    "brak klimatyzacji": "keine Klimaanlage",
+    "Tak, zgadza się": "Ja, stimmt",
+    "Popraw": "Ändern",
+    "Później": "Später",
+    "Zmienisz to później w Ustawieniach.": "Du kannst das später in den Einstellungen ändern.",
+    "Klimatyzacja w domu": "Klimaanlage im Haushalt",
+    "Jest": "Vorhanden",
+    "Uruchom ponownie": "Erneut starten",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Fragt nach Wohnart und Klimaanlage. Gespeichert in deinem HA-Konto."
   }
 }

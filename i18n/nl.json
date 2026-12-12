@@ -1478,6 +1478,21 @@
     "ponad {n} godz.": "meer dan {n} uur",
     "{n} godz.": "{n} uur",
     "Kolumny na Domu": "Kolommen op Thuis",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Geldt voor de kaarten ‘Nu’ en kamers op brede schermen. Op telefoons blijven er altijd 2 kolommen."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Geldt voor de kaarten ‘Nu’ en kamers op brede schermen. Op telefoons blijven er altijd 2 kolommen.",
+    "Szybka konfiguracja": "Snelle installatie",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Gevonden: {a} en {b}. Klopt dat?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Gevonden: {a}. Klopt dat?",
+    "mieszkanie bez kotła": "appartement zonder ketel",
+    "dom z kotłem": "huis met ketel",
+    "klimatyzacja jest": "airco aanwezig",
+    "brak klimatyzacji": "geen airco",
+    "Tak, zgadza się": "Ja, klopt",
+    "Popraw": "Aanpassen",
+    "Później": "Later",
+    "Zmienisz to później w Ustawieniach.": "Je kunt dit later wijzigen in Instellingen.",
+    "Klimatyzacja w domu": "Airco in huis",
+    "Jest": "Aanwezig",
+    "Uruchom ponownie": "Opnieuw starten",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Vraagt naar woningtype en airco. Opgeslagen in je HA-account."
   }
 }

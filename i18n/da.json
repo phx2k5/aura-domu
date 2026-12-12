@@ -1452,6 +1452,21 @@
     "ponad {n} godz.": "over {n} t",
     "{n} godz.": "{n} t",
     "Kolumny na Domu": "Kolonner på Hjem",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gælder kortene “Nu” og rum på brede skærme. Telefoner beholder altid 2 kolonner."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Gælder kortene “Nu” og rum på brede skærme. Telefoner beholder altid 2 kolonner.",
+    "Szybka konfiguracja": "Hurtig opsætning",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Fundet: {a} og {b}. Er det rigtigt?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Fundet: {a}. Er det rigtigt?",
+    "mieszkanie bez kotła": "lejlighed uden kedel",
+    "dom z kotłem": "hus med kedel",
+    "klimatyzacja jest": "aircondition findes",
+    "brak klimatyzacji": "ingen aircondition",
+    "Tak, zgadza się": "Ja, det er rigtigt",
+    "Popraw": "Ret",
+    "Później": "Senere",
+    "Zmienisz to później w Ustawieniach.": "Du kan ændre det senere i Indstillinger.",
+    "Klimatyzacja w domu": "Aircondition i hjemmet",
+    "Jest": "Findes",
+    "Uruchom ponownie": "Kør igen",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Spørger om boligtype og aircondition. Gemmes på din HA-konto."
   }
 }

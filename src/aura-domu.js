@@ -877,6 +877,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .f1-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .f1-grid > .wide,.cards > .wide-tile{grid-column:1 / -1}
 .gen-yaml{width:100%;max-height:360px;overflow:auto;margin:6px 0 0;padding:14px 16px;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm);font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);white-space:pre;user-select:text}
+.setup-card{display:grid;gap:10px;padding:14px 16px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs)}
+.setup-card .modes{display:flex;flex-wrap:wrap;gap:8px}
 .mini.arm{outline:2px dashed var(--accent);outline-offset:2px}
 .tab-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%}
 .tab-toggles .toggle{margin-right:0;width:38px;height:38px}
@@ -1453,6 +1455,7 @@ const EN = {
   'Nic tu jeszcze nie zmieniono.':'Nothing changed yet.','Brak ukrytych urządzeń.':'No hidden devices.','Nic do sprawdzenia.':'Nothing to check.','{n} więcej — zawęź wyszukiwanie':'{n} more — refine the search','Zapis':'Saved in','Twoje konto HA · wszystkie Twoje urządzenia':'Your HA account · all your devices','Tylko ta przeglądarka':'This browser only','Twoje zmiany':'Your changes','Domyślne dla domu':'Home defaults',
   'Ukryte, przemianowane i ręcznie wybrane urządzenia zapisują się na Twoim koncie Home Assistanta i działają na każdym Twoim urządzeniu. Kopia przenosi je na inne konto, np. tabletu na ścianie. Karta nie zmienia niczego w Home Assistant.':'Hidden, renamed and manually chosen devices are saved on your Home Assistant account and apply on all your devices. A backup copy moves them to another account, such as a wall tablet. The card never changes anything in Home Assistant.',
   'Kopia ustawień':'Copy as text','Zapisz jako plik':'Save as file','Wczytaj z pliku':'Restore from file','Kopia zapasowa Home Assistanta (Ustawienia → System → Kopie zapasowe) zawiera też te ustawienia, więc automatyczne kopie HA chronią je bez dodatkowej konfiguracji.':'Home Assistant backups (Settings → System → Backups) include these settings too, so automatic HA backups protect them with no extra setup.','Kopie zapasowe HA':'HA backups','Zapisano plik z kopią ustawień.':'Settings backup file saved.','Nie udało się zapisać pliku. Użyj „Kopia ustawień”.':'Could not save the file. Use “Copy as text”.','Nie udało się odczytać pliku.':'Could not read the file.','Wczytaj kopię':'Restore from text','Wklej kopię ustawień':'Paste the settings backup','Wczytaj':'Restore','Skopiowano kopię ustawień do schowka':'Settings backup copied to the clipboard',
+  'Szybka konfiguracja':'Quick setup','Rozpoznaliśmy: {a} i {b}. Zgadza się?':'We detected: {a} and {b}. Is that right?','Rozpoznaliśmy: {a}. Zgadza się?':'We detected: {a}. Is that right?','mieszkanie bez kotła':'flat without a boiler','dom z kotłem':'house with a boiler','klimatyzacja jest':'air conditioning present','brak klimatyzacji':'no air conditioning','Tak, zgadza się':'Yes, that is right','Popraw':'Change','Później':'Later','Zmienisz to później w Ustawieniach.':'You can change this later in Settings.','Klimatyzacja w domu':'Air conditioning at home','Jest':'Yes','Uruchom ponownie':'Run again','Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.':'Asks about home type and air conditioning. Saved to your HA account.',
   'To nie jest kopia ustawień Aura domu.':'This is not an Aura domu settings backup.','Ustawienia wczytane.':'Settings restored.','Nie udało się zapisać ustawień w Home Assistant. Zostały w tej przeglądarce.':'Could not save settings to Home Assistant. They are kept in this browser.',
   'Przeglądarka nie pozwala na schowek. Zaznacz tekst poniżej i skopiuj ręcznie.':'The browser blocks the clipboard. Select the text below and copy it manually.',
   'Przeglądarka nie pozwala na schowek. Zaznacz YAML poniżej i skopiuj ręcznie.':'The browser blocks the clipboard. Select the YAML below and copy it manually.',
@@ -3142,7 +3145,7 @@ class AuraDomu extends HTMLElement {
     if (mode === 'full' || innerWidth <= 950 || innerWidth <= innerHeight) { this.fitKey = ''; set(null); return; }
     // przyklejone menu jest niższe i zmienia wysokość strony: mierzymy dopiero po powrocie na górę
     if (root.hasAttribute('data-stuck')) return;
-    const key = [innerWidth,innerHeight,this.zoomNow,this.navMode(),this.homeCols(),this.lang,this.$('#presets').hidden,this.signatures['#presets'],this.signatures['.notice-list'],this.signatures['.overview'],this.signatures['#summary']].join('\u0000');
+    const key = [innerWidth,innerHeight,this.zoomNow,this.navMode(),this.homeCols(),this.lang,this.$('#presets').hidden,this.signatures['#presets'],this.signatures['.setup-card'],this.signatures['.notice-list'],this.signatures['.overview'],this.signatures['#summary']].join('\u0000');
     if (!force && key === this.fitKey) return;
     this.fitKey = key;
     const stage = this.$('.stage'), tiles = [...this.$('.overview').children];
@@ -3284,6 +3287,7 @@ class AuraDomu extends HTMLElement {
         </svg><div class="orb-contact" aria-hidden="true"></div><div class="scene" aria-hidden="true">${signalScenes}</div><button class="orb" data-act="orb" aria-label="${T('Pokaż zdarzenie lub stan domu')}" aria-pressed="false"></button><span class="orb-caption"></span></div>
         <div class="stage-foot"><span id="stage-weather" class="weather"></span><button data-act="power" class="quiet" hidden>${T('Pobór prądu')}</button><button data-act="close-event" class="quiet" hidden>${T('Zamknij podgląd')}</button></div><button class="close-x" data-act="close-event" aria-label="${T('Zamknij podgląd zdarzenia')}">×</button><span class="signal-progress" aria-hidden="true" hidden></span></div>
         <div class="presets" id="presets" role="group" aria-label="${T('Sceny')}" hidden></div>
+        <section class="section" id="setup" aria-labelledby="setup-heading" hidden><div class="section-head"><h2 id="setup-heading">${T('Szybka konfiguracja')}</h2></div><div class="setup-card"></div></section>
         <section class="section" id="notices" aria-labelledby="notices-heading" hidden><div class="section-head"><h2 id="notices-heading">${T('Komunikaty')}</h2></div><div class="notice-list" aria-live="polite"></div></section>
         <section class="section" aria-labelledby="now-heading"><div class="section-head"><h2 id="now-heading">${T('Teraz')}</h2><button class="mini cog" data-act="tab-edit" data-val="home" aria-pressed="false" aria-label="${escapeHTML(T('Dostosuj'))}" title="${escapeHTML(T('Dostosuj'))}">${icon('settings')}</button></div><div id="home-edit"></div><div class="overview"></div></section>
         <section class="section"><div class="section-head"><h2>${T('Pokoje')}</h2><button class="quiet" data-go="rooms">${T('Wszystkie pokoje')}</button></div><div class="rooms" id="home-rooms"></div></section>
@@ -5829,6 +5833,9 @@ class AuraDomu extends HTMLElement {
       const presets = this.presets(rows);
       this.$('#presets').hidden = !presets;
       this.setHTML('#presets',presets);
+      const setup = this.setupNeeded();
+      this.$('#setup').hidden = !setup;
+      this.setHTML('.setup-card',setup ? this.setupHTML() : '');
       // komunikaty: tylko to, co wymaga uwagi (pasek znika, gdy nic nie ma)
       if (this.noticeOn('ha')) this.subscribeNotices(); else this.unsubscribeNotices();
       const notes = this.noticeList(rows);
@@ -9346,6 +9353,63 @@ class AuraDomu extends HTMLElement {
       return this.heatSourceIn(reg,byId,rows) ? 'boiler' : 'rooms';
     });
   }
+  // szybka konfiguracja przy pierwszym uruchomieniu: karta pokazuje, co rozpoznała (dom/mieszkanie, klimatyzacja) i pyta, czy się zgadza
+  setupFacts() {
+    const sys = this.heatCfg() ? this.heatSystem() : null;
+    return {heat:sys ? (sys === 'rooms' ? 'apartment' : 'house') : null,ac:this.getModel().rows.some(r=>!r.hidden && !r.vehicle && this.isAC(r))};
+  }
+  setupNeeded() {
+    if (this.config?.setup === false || this.setupSkip || this.editMode) return false;
+    const v = this.uiPrefs().setup_done;
+    if (v === true) return false;
+    const f = this.setupFacts();
+    if (!f.heat && !f.ac) return false;
+    if (v === false) return true;
+    const store = this.ensureStore();
+    return store.status === 'synced' && !prefsCount(store.user);
+  }
+  // opcjonalny krok: własne komunikaty z czujników i pomocników (bez YAML); tylko gdy jest z czego wybierać
+  setupNoticeHTML() {
+    const has = this.getModel().rows.some(r=>!r.hidden && !r.vehicle && (['binary_sensor','input_boolean','switch'].includes(r.domain) || ['sensor','input_text','input_select'].includes(r.domain) && !Number.isFinite(Number(r.state)) && !r.attrs.device_class));
+    if (!has) return '';
+    const n = strList(this.uiPrefs().notice_entities).length;
+    return `<span class="label">${T('Własne komunikaty')}</span><p class="note-line">${T('Czujnik albo pomocnik z HA, np. „Poczta w skrzynce”, albo czujnik szablonu z listą komunikatów. Komunikat pojawia się, gdy jest włączony albo ma treść.')}</p>
+      <div class="device-actions"><button class="mini" data-act="pick" data-pick="ui" data-id="notice_entities" aria-haspopup="dialog">${n ? `${T('Edytuj')} (${n})` : `+ ${T('Dodaj')}`}</button></div>`;
+  }
+  setupHTML() {
+    const f = this.setupFacts(), d = this.setupDraft;
+    const heatTxt = h => T(h === 'apartment' ? 'mieszkanie bez kotła' : 'dom z kotłem'), acTxt = a => T(a ? 'klimatyzacja jest' : 'brak klimatyzacji');
+    if (!d) return `<p class="note-line">${f.heat ? T('Rozpoznaliśmy: {a} i {b}. Zgadza się?',{a:heatTxt(f.heat),b:acTxt(f.ac)}) : T('Rozpoznaliśmy: {a}. Zgadza się?',{a:acTxt(f.ac)})}</p>
+      <div class="device-actions"><button class="mini" data-act="setup-ok">${icon('spark')}${T('Tak, zgadza się')}</button><button class="mini" data-act="setup-edit">${icon('settings')}${T('Popraw')}</button><button class="mini" data-act="setup-later">${T('Później')}</button></div>
+      ${this.setupNoticeHTML()}
+      <p class="note-line">${T('Zmienisz to później w Ustawieniach.')}</p>`;
+    const opt = (act,val,on,label) => `<button class="preset" data-act="${act}" data-val="${val}" aria-pressed="${on}">${label}</button>`;
+    return `${f.heat ? `<span class="label">${T('Rodzaj domu')}</span><div class="modes">${opt('setup-type','house',d.heat === 'house',T('Dom z kotłem'))}${opt('setup-type','apartment',d.heat === 'apartment',T('Mieszkanie bez kotła'))}</div>` : ''}
+      <span class="label">${T('Klimatyzacja w domu')}</span><div class="modes">${opt('setup-ac','1',d.ac,T('Jest'))}${opt('setup-ac','0',!d.ac,T('Brak'))}</div>
+      ${this.setupNoticeHTML()}
+      <div class="device-actions"><button class="mini" data-act="setup-save">${icon('spark')}${T('Zapisz')}</button><button class="mini" data-act="setup-later">${T('Później')}</button></div>`;
+  }
+  // zatwierdzenie: wybór dotyczy tylko tego, co różni się od rozpoznanego; reszta zostaje automatyczna
+  setupApply(choice) {
+    const f = this.setupFacts();
+    this.setPrefs(q=>{
+      q.ui.setup_done = true;
+      if (choice && f.heat && choice.heat !== f.heat) q.rooms['@home'] = {...(q.rooms['@home'] || {}),type:choice.heat};
+    });
+    if (choice && choice.ac !== f.ac) {
+      const hidden = this.hiddenTabs().includes('climate');
+      if (hidden === choice.ac) this.toggleTab('climate');
+    }
+    this.setupDraft = null;
+    this.queue();
+  }
+  setupTile() {
+    const f = this.setupFacts();
+    if (!f.heat && !f.ac) return '';
+    return `<article class="tile wide-tile" id="setup-tile"><span class="label">${icon('spark')}${T('Szybka konfiguracja')}</span><div class="card-body">
+      <p class="note-line">${T('Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.')}</p>
+      <div class="device-actions"><button class="mini" data-act="setup-again">${icon('arrow')}${T('Uruchom ponownie')}</button></div></div></article>`;
+  }
   // „Rodzaj domu” z Ustawień (konto HA, `rooms['@home']`): auto (domyślnie), house (kocioł), apartment (bez kotła)
   homeType() { const t = this.roomPrefs('@home').type; return ['house','apartment'].includes(t) ? t : 'auto'; }
   homeTypeTile() {
@@ -10273,7 +10337,7 @@ class AuraDomu extends HTMLElement {
     const jump = (key,label,glyph) => `<button class="mini" data-act="settings-jump" data-val="${key}">${icon(glyph)}${escapeHTML(secName(key,label))}</button>`;
     const section = (key,label,glyph,body) => `<section data-settings-section="${key}" aria-labelledby="set-sec-${key}" tabindex="-1"><h2 class="settings-sec-head" id="set-sec-${key}">${icon(glyph)}${escapeHTML(secName(key,label))}</h2>${body}</section>`;
     const appearance = `<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${tabs}`;
-    const homeSec = `${homeTile}${noticeTile}${homeData}${roomTile}${this.homeTypeTile()}`;
+    const homeSec = `${homeTile}${noticeTile}${homeData}${roomTile}${this.homeTypeTile()}${this.setupTile()}`;
     const heatingSec = `${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const devicesSec = `${devs}${this.sportTile()}`;
     const advancedSec = `${aura}${gen}<div class="settings-bottom">${dash}${ha}</div>`;
@@ -10911,6 +10975,13 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'boiler-ctl') { const next = !this.heatBoilerControl(), yaml = this.heatCfg()?.boiler_control === true; this.setPrefs(p=>{ if (next === yaml) delete p.ui.boiler_control; else p.ui.boiler_control = next; }); }
     if (act === 'boiler-power') this.boilerPower();
+    if (act === 'setup-ok') this.setupApply(null);
+    if (act === 'setup-edit') { this.setupDraft = {...this.setupFacts()}; this.queue(); }
+    if (act === 'setup-later') { this.setupSkip = true; this.setupDraft = null; this.queue(); }
+    if (act === 'setup-type' && ['house','apartment'].includes(button.dataset.val) && this.setupDraft) { this.setupDraft.heat = button.dataset.val; this.queue(); }
+    if (act === 'setup-ac' && this.setupDraft) { this.setupDraft.ac = button.dataset.val === '1'; this.queue(); }
+    if (act === 'setup-save' && this.setupDraft) this.setupApply(this.setupDraft);
+    if (act === 'setup-again') { this.setupSkip = false; this.setupDraft = null; this.setPrefs(q=>{ q.ui.setup_done = false; }); this.navigate('home'); }
     if (act === 'home-type' && ['auto','house','apartment'].includes(button.dataset.mode)) this.setPrefs(p=>{ if (button.dataset.mode === 'auto') delete p.rooms['@home']; else p.rooms['@home'] = {type:button.dataset.mode}; });
     if (act === 'clim-mode' && ['thermostat','room','all','selected'].includes(button.dataset.mode)) this.setPrefs(p=>{ const o = {...(isObj(p.rooms['@climate']) ? p.rooms['@climate'] : {})}; if (button.dataset.mode === 'thermostat') delete o.mode; else o.mode = button.dataset.mode; if (Object.keys(o).length) p.rooms['@climate'] = o; else delete p.rooms['@climate']; });
     if (act === 'clim-room' && button.dataset.val) this.setPrefs(p=>{ p.rooms['@climate'] = {...(isObj(p.rooms['@climate']) ? p.rooms['@climate'] : {}),mode:'room',room:button.dataset.val.slice(0,64)}; });

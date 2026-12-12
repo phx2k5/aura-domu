@@ -1480,6 +1480,21 @@
     "ponad {n} godz.": "เกิน {n} ชม.",
     "{n} godz.": "{n} ชม.",
     "Kolumny na Domu": "จำนวนคอลัมน์ในหน้าบ้าน",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "ใช้กับการ์ด “ตอนนี้” และห้องบนหน้าจอกว้าง บนโทรศัพท์จะแสดง 2 คอลัมน์เสมอ"
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "ใช้กับการ์ด “ตอนนี้” และห้องบนหน้าจอกว้าง บนโทรศัพท์จะแสดง 2 คอลัมน์เสมอ",
+    "Szybka konfiguracja": "ตั้งค่าอย่างรวดเร็ว",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "ตรวจพบ: {a} และ {b} ถูกต้องไหม",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "ตรวจพบ: {a} ถูกต้องไหม",
+    "mieszkanie bez kotła": "อพาร์ตเมนต์ที่ไม่มีหม้อต้มน้ำร้อน",
+    "dom z kotłem": "บ้านที่มีหม้อต้มน้ำร้อน",
+    "klimatyzacja jest": "มีเครื่องปรับอากาศ",
+    "brak klimatyzacji": "ไม่มีเครื่องปรับอากาศ",
+    "Tak, zgadza się": "ใช่ ถูกต้อง",
+    "Popraw": "แก้ไข",
+    "Później": "ภายหลัง",
+    "Zmienisz to później w Ustawieniach.": "คุณเปลี่ยนได้ภายหลังในการตั้งค่า",
+    "Klimatyzacja w domu": "เครื่องปรับอากาศในบ้าน",
+    "Jest": "มี",
+    "Uruchom ponownie": "เริ่มใหม่",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "ถามเกี่ยวกับประเภทที่พักและเครื่องปรับอากาศ บันทึกในบัญชี HA ของคุณ"
   }
 }

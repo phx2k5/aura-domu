@@ -1481,6 +1481,21 @@
     "ponad {n} godz.": "oltre {n} h",
     "{n} godz.": "{n} h",
     "Kolumny na Domu": "Colonne in Casa",
-    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Vale per le schede «Ora» e le stanze su schermi larghi. Sul telefono restano sempre 2 colonne."
+    "Dotyczy kart „Teraz” i pokoi na szerokim ekranie. Na telefonie zawsze zostają 2 kolumny.": "Vale per le schede «Ora» e le stanze su schermi larghi. Sul telefono restano sempre 2 colonne.",
+    "Szybka konfiguracja": "Configurazione rapida",
+    "Rozpoznaliśmy: {a} i {b}. Zgadza się?": "Rilevato: {a} e {b}. È corretto?",
+    "Rozpoznaliśmy: {a}. Zgadza się?": "Rilevato: {a}. È corretto?",
+    "mieszkanie bez kotła": "appartamento senza caldaia",
+    "dom z kotłem": "casa con caldaia",
+    "klimatyzacja jest": "climatizzazione presente",
+    "brak klimatyzacji": "nessuna climatizzazione",
+    "Tak, zgadza się": "Sì, è corretto",
+    "Popraw": "Modifica",
+    "Później": "Più tardi",
+    "Zmienisz to później w Ustawieniach.": "Puoi cambiarlo in seguito nelle Impostazioni.",
+    "Klimatyzacja w domu": "Climatizzazione in casa",
+    "Jest": "Presente",
+    "Uruchom ponownie": "Riavvia",
+    "Pyta o rodzaj domu i klimatyzację. Wybór zapisuje Twoje konto HA.": "Chiede il tipo di abitazione e la climatizzazione. Salvato nel tuo account HA."
   }
 }
