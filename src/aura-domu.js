@@ -1423,7 +1423,7 @@ const EN = {
   'Rodzaj domu':'Home type','Dom z kotłem':'House with boiler','Mieszkanie bez kotła':'Flat without boiler','Zakładka Ogrzewanie ma ten sam układ. Dom: kocioł i czas pracy kotła. Mieszkanie: przegląd pokoi zamiast kotła.':'The Heating tab keeps the same layout. House: boiler and boiler run time. Flat: room overview instead of the boiler.',
   'Termostaty':'Thermostats','Ogrzewanie i klimatyzacja':'Heating and air conditioning','Klimatyzacja':'Air conditioning','Brak świateł. Przełącznik ścienny oznaczysz jako „Światło” w oknie urządzenia.':'No lights. You can mark a wall switch as “Light” in its device window.','Światła niedostępne':'Lights unavailable','niedostępne: {n}':'unavailable: {n}','Pokoje grzeją':'Rooms heating','Przegląd':'Overview','średnia temperatura pokoi':'average room temperature','Średnia zadana':'Average target','Najchłodniej':'Coldest',
   // ustawienia
-  'Jasny':'Light','Ciemny':'Dark','Jak w systemie':'System','Ten ekran':'This screen','Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.':'These settings are remembered on this device. Other screens keep their own choice.','Język':'Language','Jakość powietrza':'Air quality','jakość powietrza':'air quality','Bardzo dobra':'Very good','Dostateczna':'Sufficient','Zła':'Poor','Bardzo zła':'Very poor','Indeks':'Index','Menu':'Menu','Górne':'Top','Boczne':'Side','Dolne':'Bottom','Więcej':'More','Zwiń':'Close','Animacje':'Animations','Zawsze':'Always','Stop po {n} min bez dotyku':'Stop after {n} min without touch','Stop po {n} s bez dotyku':'Stop after {n} s without touch','Jak w Home Assistant':'Same as Home Assistant','Pulpit':'Dashboard',
+  'Jasny':'Light','Ciemny':'Dark','Automatyczny':'Automatic','Automatyczny motyw: jasny od wschodu słońca, ciemny po zachodzie.':'Automatic theme: light from sunrise, dark after sunset.','Ten ekran':'This screen','Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.':'These settings are remembered on this device. Other screens keep their own choice.','Język':'Language','Jakość powietrza':'Air quality','jakość powietrza':'air quality','Bardzo dobra':'Very good','Dostateczna':'Sufficient','Zła':'Poor','Bardzo zła':'Very poor','Indeks':'Index','Menu':'Menu','Górne':'Top','Boczne':'Side','Dolne':'Bottom','Więcej':'More','Zwiń':'Close','Animacje':'Animations','Zawsze':'Always','Stop po {n} min bez dotyku':'Stop after {n} min without touch','Stop po {n} s bez dotyku':'Stop after {n} s without touch','Jak w Home Assistant':'Same as Home Assistant','Pulpit':'Dashboard',
   'Pokoje i urządzenia zmieniasz w konfiguracji karty (lista „rooms”).':'Rooms and devices are set in the card configuration (the “rooms” list).','Pulpit może zmieniać tylko administrator.':'Only an administrator can change the dashboard.','Edytuj pulpit':'Edit dashboard','Pokaż menu HA':'Show HA menu',
   'Konto':'Account','administrator':'administrator','użytkownik':'user','Połączenie':'Connection','Połączono':'Connected','Wersja HA':'HA version','Urządzenia, integracje, użytkownicy i pozostałe pulpity ustawia się w Home Assistant.':'Devices, integrations, users and other dashboards are managed in Home Assistant.',
   'Otwórz ustawienia Home Assistant':'Open Home Assistant settings','widoczna w menu':'shown in the menu','ukryta':'hidden','brak danych w Home Assistant':'no data in Home Assistant','Ukryj zakładkę {n}':'Hide the {n} tab','Pokaż zakładkę {n}':'Show the {n} tab','Zakładki w menu':'Menu tabs',
@@ -2705,10 +2705,8 @@ class AuraDomu extends HTMLElement {
     this.powerLog = [];
     this.signatures = {};
     this.onPop = () => this.fromHash();
-    this.darkQuery = matchMedia('(prefers-color-scheme: dark)');
     this.themeMode = 'auto';
     try { const t = localStorage.getItem('aura-domu:theme'); this.themeMode = ['light','dark','auto'].includes(t) ? t : 'auto'; } catch {}
-    this.onScheme = () => { if (this.themeMode === 'auto') this.queue(); };
   }
 
   setConfig(config) {
@@ -2802,7 +2800,6 @@ class AuraDomu extends HTMLElement {
       clearTimeout(this.topTimer); this.topTimer = setTimeout(()=>{ this.observeTop(); this.fitHome(true); this.placeRing(); this.fitArt(); },250);
     };
     window.addEventListener('resize',this.onResize);
-    this.darkQuery.addEventListener?.('change',this.onScheme);
     this.onPointerEnd ||= ev => { this.dragging = false; this.pressEnd(ev); };
     for (const type of ['pointerup','pointercancel']) window.addEventListener(type,this.onPointerEnd);
     this.onRingMove ||= ev => this.ringMove(ev);
@@ -2823,7 +2820,7 @@ class AuraDomu extends HTMLElement {
     this.kioskRecheck = [300,1500,5000].map(ms=>setTimeout(()=>this.applyKiosk(),ms));
     this.fromHash(true);
     this.tick();
-    this.clockTimer = setInterval(() => { this.tick(); if (this.ui.page === 'f1' || this.ui.page === 'football') this.queue(); }, 10000);
+    this.clockTimer = setInterval(() => { this.tick(); if (this.ui.page === 'f1' || this.ui.page === 'football' || this.themeMode === 'auto' && this.theme !== this.resolveTheme()) this.queue(); }, 10000);
     this.queue();
   }
 
@@ -2845,7 +2842,6 @@ class AuraDomu extends HTMLElement {
     this.applyKiosk();
     this.stopSectionEnter();
     window.removeEventListener('resize',this.onResize);
-    this.darkQuery.removeEventListener?.('change',this.onScheme);
     for (const type of ['pointerup','pointercancel']) window.removeEventListener(type,this.onPointerEnd);
     window.removeEventListener('pointermove',this.onRingMove);
     for (const type of ['pointerup','pointercancel']) window.removeEventListener(type,this.onRingEnd);
@@ -5826,7 +5822,7 @@ class AuraDomu extends HTMLElement {
       if (k && tabKeyOk(k)) d.open = this.tabEdit === k;
     });
     this.root.toggleAttribute('data-edit',Boolean(this.editMode));
-    this.theme = this.themeMode === 'auto' ? (this.darkQuery.matches ? 'dark' : 'light') : this.themeMode;
+    this.theme = this.resolveTheme();
     this.root.dataset.theme = this.theme;
     this.root.dataset.nav = this.navMode();
     this.applyScreen();
@@ -9293,6 +9289,10 @@ class AuraDomu extends HTMLElement {
     const h = this.hour();
     return h < 7 || h >= 19;
   }
+  // motyw: ręczny (jasny/ciemny) albo automatyczny wg wschodu i zachodu słońca (encja sun.sun z lokalizacji HA; bez niej 7–19)
+  resolveTheme() {
+    return this.themeMode === 'auto' ? (this.isNight() ? 'dark' : 'light') : this.themeMode;
+  }
   subscribeForecast(w) {
     const conn = this._hass?.connection;
     // subskrypcja należy do pary encja + połączenie: po ponownym połączeniu z HA (nowy obiekt) zakładamy ją od nowa;
@@ -10183,7 +10183,7 @@ class AuraDomu extends HTMLElement {
     const navBtn = (key,label,glyph) => `<button class="preset" data-act="nav-mode" data-mode="${key}" aria-pressed="${navNow === key}">${icon(glyph)}${T(label)}</button>`;
     const animNow = this.animMode();
     this.renderPageScene('settings','Wygląd Aury',T('Ten ekran'),'',[
-      ['sun',T({light:'Jasny',dark:'Ciemny',auto:'Jak w systemie'}[this.themeMode] || 'Jak w systemie')],
+      ['sun',T({light:'Jasny',dark:'Ciemny',auto:'Automatyczny'}[this.themeMode] || 'Automatyczny')],
       ['rooms',T({top:'Górne',side:'Boczne',bottom:'Dolne'}[navNow])]
     ]);
     const anim = (key,label,glyph) => `<button class="preset" data-act="anim-mode" data-mode="${key}" aria-pressed="${animNow === key}">${icon(glyph)}${T(label)}</button>`;
@@ -10194,7 +10194,8 @@ class AuraDomu extends HTMLElement {
     const saverBtns = `<button class="preset" data-act="saver-time" data-mode="off" aria-pressed="${!saverMs}">${icon('power')}${T('Wyłączony')}</button>${saverSecs.map(n=>`<button class="preset" data-act="saver-time" data-mode="${n}" aria-pressed="${saverMs === n * 1000}">${icon('clock')}${escapeHTML(saverLabel(n))}</button>`).join('')}`;
     const zoomable = typeof CSS === 'undefined' || !CSS.supports || CSS.supports('zoom','0.9');
     const head = (key,label,glyph) => `<button class="preset" data-act="header-mode" data-mode="${key}" aria-pressed="${headNow === key}">${icon(glyph)}${T(label)}</button>`;
-    const screen = tile('sun','Ten ekran',`<p class="note-line">${T('Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.')}</p><div class="modes">${mode('light','Jasny','sun')}${mode('dark','Ciemny','moon')}${mode('auto','Jak w systemie','spark')}</div>
+    const screen = tile('sun','Ten ekran',`<p class="note-line">${T('Te ustawienia zapamiętuje to urządzenie. Inne ekrany mają własny wybór.')}</p><div class="modes">${mode('light','Jasny','sun')}${mode('dark','Ciemny','moon')}${mode('auto','Automatyczny','spark')}</div>
+      <p class="note-line">${T('Automatyczny motyw: jasny od wschodu słońca, ciemny po zachodzie.')}</p>
       <p class="note-line set-label">${T('Język')}</p>${this.pickButton('lang','lang-pick')}
       <p class="note-line set-label">${T('Zegar')}</p><div class="modes">${[['auto','Jak w Home Assistant'],['24','24 h'],['12','12 h (AM/PM)']].map(([k,l])=>`<button class="preset" data-act="clock-mode" data-mode="${k}" aria-pressed="${this.clockMode() === k}">${icon('clock')}${escapeHTML(T(l))}</button>`).join('')}</div>
       <p class="note-line set-label">${T('Menu')}</p><div class="modes">${navBtn('top','Górne','arrow')}${navBtn('side','Boczne','rooms')}${navBtn('bottom','Dolne','more')}</div>
