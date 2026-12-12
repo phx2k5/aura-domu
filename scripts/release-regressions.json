@@ -242,6 +242,12 @@
       "nav-labels.test.mjs",
       "football.test.mjs",
       "i18n.test.mjs"
+    ],
+    "0.19.32 PR #123 music player dialog, Home 5-day weather forecast and 4 screensaver styles": [
+      "media.test.mjs",
+      "home-forecast.test.mjs",
+      "kiosk-screensaver.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [

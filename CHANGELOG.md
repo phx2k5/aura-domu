@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.19.32
+
+- PL: **Pełny odtwarzacz muzyki (zakładka Multimedia):** kliknięcie karty głośnika, soundbara, radia lub amplitunera otwiera teraz okno odtwarzacza dopasowane do możliwości urządzenia — okładka utworu, suwak postępu na żywo, głośność i wyciszenie, losowe odtwarzanie oraz powtarzanie (`off` / `all` / `one`), bez ingerencji w tryb „Dostosuj” ani karty TV.
+- EN: **Full music player dialog (Media tab):** tapping a speaker, soundbar, radio or receiver card now opens a capability-aware player dialog with artwork, live progress slider, volume and mute, shuffle, and repeat (`off` / `all` / `one`), while keeping Customise mode and TV cards untouched.
+- PL: **5-dniowa prognoza pogody na ekranie Dom:** w górnej scenie zakładki **Dom** (na komputerze i tablecie, ukryta na telefonie oraz podczas zdarzeń i alarmów) pojawia się 5-dniowa prognoza pogody z 15 nowymi wektorowymi piktogramami w stylu cienkiej linii z akcentem koloru; stuknięcie prognozy otwiera zakładkę **Pogoda**.
+- EN: **5-day weather forecast on Home:** on desktop and tablet screens, the upper **Home** stage now shows a 5-day forecast with 15 crisp thin-line vector weather pictograms (hidden on phones and during stage events or alarms); tapping it opens the **Weather** tab.
+- PL: **Nowe style wygaszacza ekranu:** w **Ustawienia → Ten ekran → Wygaszacz ekranu** można teraz wybrać spośród 5 wyglądów: **Kula i orbita** (domyślny z płynną animacją orbit i kolorem temperatury domu), **Stacja i pogoda** (z 5-dniową prognozą), **Horyzont** (z żywym pejzażem pogody), **Minimalny** (głęboka czerń OLED) oraz **Czarny ekran** — wszystkie z płynną ochroną przed wypalaniem ekranu.
+- EN: **Selectable screensaver styles:** in **Settings → This screen → Screensaver**, choose between 5 styles: **Orb and rings** (default, with smooth orbit animation and house-temperature tint), **Station and weather** (with 5-day forecast), **Horizon** (with live weather scenery), **Minimal** (deep OLED black), and **Black screen** — all with smooth burn-in pixel shift.
+- PL: **Tłumaczenia:** wszystkie 17 języków zaktualizowane bez braków (`1453/1453`).
+- EN: **Translations:** all 17 languages updated with zero missing strings (`1453/1453`).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.31
 
 - PL: **Automatyczny motyw według słońca:** przycisk **Jak w systemie** w **Ustawienia → Ten ekran** zmienił nazwę na **Automatyczny** — od wschodu słońca ustawia motyw jasny, a po zachodzie ciemny (na podstawie `sun.sun` z lokalizacji Home Assistanta, bez ręcznych godzin).
