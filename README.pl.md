@@ -209,12 +209,7 @@ Samo `type: custom:aura-domu` wystarczy, żeby zobaczyć cały pulpit. Karta bud
 
 > Przypisz urządzenia do obszarów (**Ustawienia → Obszary**), a pokoje ułożą się same.
 
-### Gotowa konfiguracja
-W zakładce **Ustawienia → Gotowa konfiguracja** zobaczysz wszystko, co karta dobrała, jako YAML:
-
-- **Kopiuj** — wklej w edytorze YAML pulpitu (edycja pulpitu → ⋮) i dopasuj.
-
-Potem zostaje tylko poprawić nazwy, dopisać urządzenia (pralka, drukarka, kuweta…) i usunąć to, czego nie chcesz.
+W sekcji **Ustawienia → Gotowa konfiguracja** znajdziesz automatycznie wykrytą konfigurację w formacie YAML. Wybierz **Kopiuj** i wklej ją w edytorze YAML pulpitu (**Edytuj pulpit → ⋮**). Możesz wtedy zmienić nazwy, dodać urządzenia (np. pralkę, drukarkę lub kuwetę) i usunąć zbędne wpisy.
 
 ## Zmiana urządzeń bez YAML
 
@@ -274,6 +269,7 @@ Więcej przykładów:
 | [`examples/rooms-and-devices.yaml`](examples/rooms-and-devices.yaml) | Pokoje i urządzenia: pralka, suszarka, drukarka 3D, kuweta, karmnik, oczyszczacz |
 | [`examples/tabs.yaml`](examples/tabs.yaml) | Ogrzewanie, Energia, Ochrona, Kosze, F1, ukrywanie zakładek |
 | [`examples/bins.yaml`](examples/bins.yaml) | Kosze bez integracji (kolor, pierwszy odbiór, co ile dni) |
+| [`examples/bins-kinds.yaml`](examples/bins-kinds.yaml) | Własna nazwa, kolor i ikona dla każdego rodzaju odpadów |
 | [`examples/calendar.yaml`](examples/calendar.yaml) | Zakładka Kalendarz: które kalendarze, nazwy, kolory, ile dni |
 
 ## Wszystkie opcje
@@ -304,6 +300,7 @@ Więcej przykładów:
 | `heating_page.heat_pump` | Opcjonalne, domyślnie wyłączone. Dodaje kafelek pompy ciepła w zakładce Ogrzewanie (to samo bez YAML: Ustawienia → Pompa ciepła). Każdy klucz to jeden wiersz: `status`, `power`, `modulation`, `flow_temp`, `return_temp`, `flow_target`, `hot_water` (`water_heater` albo czujnik temperatury), `energy_today`, `heat_today`, `cop`, `defrost`, `aux_heater`, `fault`. Pominięte wiersze Aura uzupełnia tylko wtedy, gdy pasuje dokładnie jeden czujnik pompy (po nazwie w kilku językach, np. zasilanie / Vorlauf, powrót / Rücklauf, odszranianie / Abtauung, usterka / Störung, albo to samo urządzenie w HA); inaczej wiersz czeka na wybór w Ustawieniach. Bez `cop` Aura liczy COP z dziś: `heat_today` / `energy_today`. Bez `boiler:` o stanie grzeje / czuwa decyduje `power` pompy (powyżej 50 W albo `boiler_on_power`). |
 | `heating_page.system` | `boiler` (domyślnie przy własnym `heating_page`): karta kotła, obiegi i czas pracy kotła. `rooms`: same termostaty pokojowe, dla mieszkania albo ciepła sieciowego bez kotła w HA. `auto`: wybór jak w konfiguracji automatycznej. Ustawione tutaj ma pierwszeństwo przed Ustawieniami → Rodzaj domu. |
 | `heating_page.hide_tiles` | Kafelki, których ma nie być w zakładce Ogrzewanie: `modes` (Tryb ogrzewania), `runtime` (Praca kotła dziś), `plan` (Plan ogrzewania). Domyślnie wszystkie widoczne. **Ustawienia → Kafelki w zakładce Ogrzewanie** ukrywają dodatkowe kafelki dla konta HA albo z powrotem pokazują kafelek ukryty tutaj. |
+| `heating_page.boiler_control` | Ustawienie `true` dodaje do kafelka kotła przycisk włączania i wyłączania, jeśli `heating_page.boiler` wskazuje encję `switch` lub `input_boolean` (np. przekaźnik sterujący kotłem). Pierwsze stuknięcie wyświetla prośbę o potwierdzenie, drugie przełącza kocioł. Domyślnie `false` (tylko podgląd). Wybór w **Ustawienia → Kafelki w zakładce Ogrzewanie** zapisuje się na koncie HA i ma pierwszeństwo przed YAML. |
 | `bins` | `{calendar, sensor, types, kinds, schedule, today_until}` — Waste Collection Schedule jest wykrywany sam. `kinds`: własna nazwa, kolor i ikona dla rodzaju odpadów (też w **Ustawienia → Rodzaje odpadów**), zob. [`examples/bins-kinds.yaml`](examples/bins-kinds.yaml). `today_until: "12:00"`: od tej godziny dzisiejszy odbiór jest zakończony i widać następny (domyślnie cały dzień; także w **Ustawienia → Dzisiejszy odbiór**). `calendar` to jeden kalendarz albo lista (np. osobny kalendarz dla każdego koloru kosza); także w **Ustawienia → Kalendarze koszy**. **Bez integracji?** Użyj `schedule`: lista koszy z `color`, `type`, `start` (pierwszy odbiór) i `every` (co ile dni) albo `weeks`, albo pojedyncze `dates` — zobacz [`examples/bins.yaml`](examples/bins.yaml). |
 | `f1` | Nadpisanie encji F1 Sensor, np. `{led: automation.flagi_f1}`. |
 | `calendar` | `{entities, days}` — kalendarze zakładki Kalendarz (`entity`, `name`, `color`), domyślnie wszystkie `calendar.*` oprócz harmonogramu koszy; `days` 1–60 (domyślnie 14); `calendar: false` wyłącza zakładkę. |
@@ -330,7 +327,7 @@ Więcej przykładów:
 | `home_columns` | Liczba kolumn na ekranie Dom na szerokim ekranie (`auto`, `3`, `4` albo `5`; domyślnie `auto`). Na danym urządzeniu można to zmienić w **Ustawienia → Ten ekran → Kolumny na Domu**. Na telefonie zawsze zostają 2 kolumny. |
 | `pollen` | `{entities: [...]}` — pyłki na zakładce Pogoda; domyślnie wykrywane z integracji pyłków w Home Assistant (DWD Pollenflug, Google Pollen, AccuWeather, Tomorrow.io, Polleninformation.at…). Bez nich Ustawienia → Dom i domownicy → Pyłki z internetu (albo `{web: true}`) pobiera pyłki z Open-Meteo dla lokalizacji domu (tylko Europa, wysyła zaokrągloną lokalizację do Open-Meteo, domyślnie wyłączone); `false` wyłącza. |
 | `idle_animations` | Po ilu sekundach bez dotyku zatrzymać animacje w pętli (domyślnie `120`; `0` = zawsze w ruchu; `false` = bez animacji w pętli). Dotyk, dzwonek albo alarm je budzi. Na danym urządzeniu można to zmienić w **Ustawienia → Animacje**. |
-| `persons` | Zakładka **Osoby**: lista `{entity, name, battery, battery_state, location, health}`; każde pole poza `entity` jest opcjonalne i wykrywane z aplikacji Companion; `false` wyłącza zakładkę. Domyślnie lista `people` albo wszystkie `person.*`. |
+| `persons` | Zakładka **Osoby**: lista `{entity, name, battery, battery_state, location, health}` (zob. [Osoby](#osoby)). Tylko pole `entity` jest wymagane. Pozostałe dane Aura wykrywa automatycznie w aplikacji Companion. Wartość `false` wyłącza zakładkę. Domyślnie lista `people` albo wszystkie `person.*`. |
 | `persons_header` | Góra zakładki Osoby: `auto` (domyślnie: *W domu 2/6* z chipem *W domu: …* i przygaszonym *Poza domem: …*, skrócone np. *Anna, Ben +4*), `summary` (sama liczba) albo `none` (bez obrazka). Wybór z koła zębatego obok tytułu wygrywa na danym ekranie. |
 | `persons_address` | `true` pokazuje ulicę i miasto na kartach Osób. Domyślnie wyłączone; także w Ustawienia → Dom i domownicy. |
 | `persons_since` | `true` dopisuje na kartach Osób, od kiedy osoba jest w danej strefie (*Poza domem od 08:25*). Domyślnie wyłączone. |
