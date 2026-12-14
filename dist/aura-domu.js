@@ -8762,7 +8762,8 @@ class AuraDomu extends HTMLElement {
     }
     if (!cfg.current && !cfg.forecast) return null;
     // Błędne odwołanie nie może udawać celowego braku prognozy lub czasu końca.
-    cfg.missingForecast = !!yaml.forecast && !cfg.forecast;
+    cfg.hasCurrent = !!(cfg.current || yaml.current);
+    cfg.hasForecast = !!(cfg.forecast || yaml.forecast);
     cfg.invalidEnd = !!yaml.interval_end && !cfg.interval_end;
     const field = k => {
       const n = E[`peak_${k}`] ?? peakNumber(yaml[k]);
@@ -8789,7 +8790,11 @@ class AuraDomu extends HTMLElement {
     } else {
       const timeZone = this._hass?.config?.time_zone || 'UTC';
       try {
-        const [h,m] = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone}).format(now).split(':').map(Number);
+        if (this.peakClock?.zone !== timeZone) {
+          const fmt = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone});
+          this.peakClock = {zone:timeZone,fmt};
+        }
+        const [h,m] = this.peakClock.fmt.format(now).split(':').map(Number);
         const minutes = h * 60 + m;
         left = Math.min(1440 - minutes,p.interval - minutes % p.interval);
       } catch { return '—'; }
@@ -8801,18 +8806,18 @@ class AuraDomu extends HTMLElement {
     const p = this.peakConfig();
     if (!p) return '';
     const cur = this.peakW(p.current), fc = p.forecast ? this.peakW(p.forecast) : null, limit = p.limit == null ? null : this.peakW(p.limit);
-    const forecast = fc != null || !p.current, main = forecast ? fc : cur;
+    const forecast = fc != null || !p.hasCurrent, main = forecast ? fc : cur;
     // Zachowaj znak przepływu. Brak prognozy lub ujemna moc nie potwierdzają bezpiecznego poboru.
     let level = '';
     if (main != null && main >= 0 && limit > 0) {
       if (main > limit) level = 'alert';
-      else if (main >= limit * p.warn) level = 'warn';
-      else if (!p.missingForecast && (!p.forecast || fc != null) && (!p.current || cur != null)) level = 'ok';
+      else if (main / limit >= p.warn) level = 'warn';
+      else if ((!p.hasForecast || fc != null) && (!p.hasCurrent || cur != null)) level = 'ok';
     }
     const what = T(forecast ? 'Prognoza na koniec okresu' : 'Bieżący okres'), state = {ok:'w normie',warn:'blisko limitu',alert:'powyżej limitu'}[level];
     const lines = [
-      (p.forecast || p.missingForecast) && !forecast && ['Prognoza na koniec okresu','—'],
-      fc != null && p.current && ['Bieżący okres',fmtW(cur)],
+      p.hasForecast && !forecast && ['Prognoza na koniec okresu','—'],
+      forecast && p.hasCurrent && ['Bieżący okres',fmtW(cur)],
       p.last && ['Poprzedni okres',fmtW(this.peakW(p.last))],
       p.month_max && ['Najwyższy w miesiącu',fmtW(this.peakW(p.month_max))],
       p.limit != null && ['Limit mocy',limit > 0 ? fmtW(limit) : '—'],

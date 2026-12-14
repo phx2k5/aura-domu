@@ -227,6 +227,25 @@ test('#42: a broken reference cannot produce a reassuring status or invented dea
   assert.equal(card({peak:{current:'light.kitchen'}}).peakTile(),'');
 });
 
+test('#42: distinguish an invalid current reference from a forecast-only setup', () => {
+  const c = card({entities:peakSensors(1,2),peak:{...full,current:'light.invalid'}});
+  assert.doesNotMatch(c.peakTile(),/peak-ok/);
+  assert.match(text(c.peakTile()),/Current interval —/);
+  c.row(full.forecast).state = '11';
+  assert.match(c.peakTile(),/peak-alert/);
+  c.row(full.forecast).state = '2';
+  delete c.config.energy_page.peak.current;
+  assert.match(c.peakTile(),/peak-ok/);
+  assert.doesNotMatch(text(c.peakTile()),/Current interval/);
+});
+
+test('#42: a decimal warning threshold includes its exact boundary', () => {
+  const c = card({entities:peakSensors(0,0.7),peak:{...full,warn_at:0.07}});
+  assert.match(c.peakTile(),/peak-warn/);
+  c.row(full.forecast).state = '0.699';
+  assert.match(c.peakTile(),/peak-ok/);
+});
+
 test('#42: a live HA update defers rebuilding settings while editing a peak field', () => {
   const c = card();
   c.shadowRoot.activeElement = {matches:s=>s === '[data-peak-field]'};
