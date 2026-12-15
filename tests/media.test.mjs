@@ -222,3 +222,27 @@ test('the shared TV dialog exposes only advertised sources and sound modes', asy
   c.tabEdit = 'home';
   assert.equal(c.playerRow(id),undefined);
 });
+
+test('TV commands follow the uniquely paired remote and the selected audio device', async () => {
+  const {c} = card(), id = 'media_player.fire_tv', remote = 'remote.fire_tv', sent = [];
+  c.ui.page = 'media';
+  c._hass.services = {remote:{send_command:{}},webostv:{button:{}}};
+  c._hass.entities[remote] = {entity_id:remote,device_id:'firetv',platform:'androidtv_remote'};
+  c._hass.states[remote] = {entity_id:remote,state:'on',attributes:{}};
+  c.call = async (key,domain,service,data) => { sent.push([domain,service,data]); return true; };
+  await c.playerCommand(id,'tv_remote','up');
+  await c.playerCommand(id,'tv_remote','input');
+  await c.playerCommand(id,'volume_set',36);
+  c._hass.entities['remote.another'] = {entity_id:'remote.another',device_id:'firetv',platform:'roku'};
+  await c.playerCommand(id,'tv_remote','up');
+  c._hass.entities[id].platform = 'webostv';
+  await c.playerCommand(id,'tv_remote','up');
+  c.editEntity(id,o=>{ o.media_audio = id; });
+  await c.playerCommand(id,'volume_set',45);
+  assert.deepEqual(plain(sent),[
+    ['remote','send_command',{entity_id:remote,command:'DPAD_UP'}],
+    ['media_player','volume_set',{entity_id:'media_player.beam',volume_level:.36}],
+    ['webostv','button',{entity_id:id,button:'UP'}],
+    ['media_player','volume_set',{entity_id:id,volume_level:.45}]
+  ]);
+});
