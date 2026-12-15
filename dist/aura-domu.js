@@ -568,7 +568,9 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .mp-group-slider span{min-width:3ch;text-align:end;font-variant-numeric:tabular-nums}
 .mp-group-slider input[type=range]{height:44px}
 .mp-extras .mini{min-height:44px;white-space:normal;overflow-wrap:anywhere}
-.mp-remote button{min-height:44px;white-space:normal;justify-content:center;text-align:center}
+.mp-remote button{min-height:44px;white-space:normal;justify-content:center;text-align:center;overflow-wrap:anywhere}
+.media-player[data-tv] .mp-remote{margin:0 auto 14px}
+.media-player[data-tv][data-compact] .mp-panel:has(.mp-art){grid-template-columns:52px minmax(0,1fr);gap:12px}
 .mp-remote [data-val=up]{grid-column:2;grid-row:1}
 .mp-remote [data-val=back],.mp-remote [data-val=home],.mp-remote [data-val=menu]{grid-row:4}
 .mp-remote [data-val=input]{grid-row:5}
@@ -2295,7 +2297,11 @@ function specialTileTypes() {
       title:T('Multimedia'),defaults:{entity:''},
       available:card=>card.mediaRows().some(m=>!m.hidden),
       render:(draft,pick)=>pick('entity'),
-      picker:field=>field === 'entity' ? {title:T('Odtwarzacz'),accept:r=>r.domain === 'media_player'} : null
+      picker(field,draft,card) {
+        if (field !== 'entity') return null;
+        const eligible = new Set(card.mediaRows().filter(m=>!m.hidden).map(m=>m.row.id));
+        return {title:T('Odtwarzacz'),accept:r=>eligible.has(r.id)};
+      }
     }
   }];
 }
@@ -5587,11 +5593,12 @@ class AuraDomu extends HTMLElement {
     if (sf & MF.next) commands.media_next_track = {};
     if (sf & MF.stop) commands.media_stop = {};
     if (sf & MF.repeat) commands.repeat_set = {repeat:a.repeat === 'all' ? 'one' : a.repeat === 'one' ? 'off' : 'all'};
-    const audio = this.playerAudio(row) || row;
-    if (this.mediaOn(audio) && !this.readOnly(audio.id)) {
-      const volumeFeatures = Number(audio.attrs.supported_features) || 0;
-      if (volumeFeatures & MF.mute) commands.volume_mute = {is_volume_muted:!audio.attrs.is_volume_muted};
-      if (volumeFeatures & MF.volume && Number.isFinite(audio.attrs.volume_level)) commands.volume_set = {};
+    const audio = this.playerAudio(row);
+    const volumeTarget = audio === undefined ? row : audio;
+    if (this.mediaOn(volumeTarget) && !this.readOnly(volumeTarget.id)) {
+      const volumeFeatures = Number(volumeTarget.attrs.supported_features) || 0;
+      if (volumeFeatures & MF.mute) commands.volume_mute = {is_volume_muted:!volumeTarget.attrs.is_volume_muted};
+      if (volumeFeatures & MF.volume && Number.isFinite(volumeTarget.attrs.volume_level)) commands.volume_set = {};
       else if (volumeFeatures & MF.vstep) { commands.volume_down = {}; commands.volume_up = {}; }
     }
     if (sf & MF.seek && mediaPosition(row) != null) commands.media_seek = {};
@@ -5609,7 +5616,7 @@ class AuraDomu extends HTMLElement {
       listOf(this.getModel().rooms.find(r=>r.id === row.room)?.cfg?.media).find(item=>item.entity === row.id)?.volume_entity;
     if (configured === row.id) return;
     const options = this.playerAudioOptions(row);
-    if (configured) return options.find(r=>r.id === configured);
+    if (configured) return options.find(r=>r.id === configured) || null;
     const entries = this._hass?.entities || {}, device = entries[row.id]?.device_id;
     const sameDevice = options.filter(r=>device && entries[r.id]?.device_id === device && this.mediaInfo(r).type === 'soundbar');
     if (sameDevice.length === 1) return sameDevice[0];
@@ -5708,7 +5715,7 @@ class AuraDomu extends HTMLElement {
     const music = entry?.platform === 'music_assistant' && row.attrs.device_class === 'speaker';
     const browse = Boolean((sf & MF.browse) && services.media_player?.browse_media);
     const search = Boolean((sf & MF.search) && services.media_player?.search_media);
-    const queue = Boolean(music && services.music_assistant?.get_queue);
+    const queue = Boolean(music && (sf & MF.playMedia) && services.music_assistant?.get_queue);
     const favourites = music && services.music_assistant?.get_library ? this.playerSupportedEntry(entry) : undefined;
     const writable = !this.readOnly(row.id);
     let favorite;
@@ -5767,7 +5774,7 @@ class AuraDomu extends HTMLElement {
     this.renderPlayer();
     const hass = this._hass;
     const current = () => this.player === p && p.id === id && p.library === library && library.request === request &&
-      this._hass?.connection === hass.connection;
+      this._hass?.connected !== false && this._hass?.connection === hass.connection;
     try {
       const result = await hass.callWS({type:'call_service',domain,service,...(favourites ? {} : {target:{entity_id:id}}),service_data,return_response:true});
       if (!current()) return;
@@ -5777,7 +5784,8 @@ class AuraDomu extends HTMLElement {
         ? (Array.isArray(data.queue_items) ? data.queue_items : [data.current_item,data.next_item]).map(entry=>({title:entry?.name}))
         : favourites ? (Array.isArray(data.items) ? data.items : []).map(entry=>({
           title:entry?.name,media_content_id:entry?.uri,media_content_type:media_type,can_play:typeof entry?.uri === 'string'
-        })) : Array.isArray(data.children) ? data.children : [];
+        })) : mode === 'search' ? (Array.isArray(data.result) ? data.result : [])
+        : Array.isArray(data.children) ? data.children : [];
       Object.assign(library,{path,items:items.filter(entry=>typeof entry?.title === 'string'),title:data.title,
         offset,more:(favourites || queue && Boolean(pagination)) && items.length === 50,shown:100,loaded:true});
     } catch {
@@ -5794,7 +5802,7 @@ class AuraDomu extends HTMLElement {
     const favoriteButton = favorite ? button('favorite','Dodaj utwór do ulubionych') : '';
     if (!library?.mode) return `<div class="mp-library-tools">${browse || search || queue || favourites ? button('open','Biblioteka multimediów') : ''}${favoriteButton}</div>`;
     const tools = `<div class="mp-library-tools">${button('close','Zamknij')}${browse ? button('browse','Biblioteka multimediów') : ''}${queue ? button('queue','Kolejka') : ''}${favourites ? button('favourites','Ulubione') : ''}${favoriteButton}</div>`;
-    const form = search ? `<form class="mp-library-tools"><input data-query type="search" aria-label="${escapeHTML(T('Szukaj multimediów'))}" value="${escapeHTML(library.query)}" maxlength="160"><button class="mini">${escapeHTML(T('Szukaj multimediów'))}</button></form>` : '';
+    const form = search ? `<form class="mp-library-tools"><input data-query type="text" inputmode="search" role="searchbox" aria-label="${escapeHTML(T('Szukaj multimediów'))}" value="${escapeHTML(library.query)}" maxlength="160"><button class="mini">${escapeHTML(T('Szukaj multimediów'))}</button></form>` : '';
     const list = library.items.slice(0,library.shown).map((item,i)=>`<li class="mp-library-item"><span>${escapeHTML(item.title)}</span>
       ${browse && item.can_expand && item.media_content_id && item.media_content_type ? button('expand','Otwórz',i) : ''}
       ${play && item.can_play ? button('play','Graj',i) : ''}${play && enqueue && item.can_play ? button('enqueue','Dodaj do kolejki',i) : ''}</li>`).join('');
@@ -5845,15 +5853,16 @@ class AuraDomu extends HTMLElement {
   renderPlayer() {
     const p = this.player, row = this.playerRow(p.id);
     if (!row) return this.closePlayer();
-    if (p.library?.request && p.library.connection !== this._hass?.connection) p.library = null;
+    if (p.library?.request && (this._hass?.connected === false || p.library.connection !== this._hass?.connection)) p.library = null;
     const {dlg} = p, a = row.attrs, actions = this.playerActions(row), group = this.playerGroup(row);
     const playing = row.state === 'playing', on = this.mediaOn(row), picture = on && safePic(a.entity_picture);
     const type = this.mediaInfo(row).type;
     const app = type === 'tv' && on && a.app_name;
     const title = on && (a.media_title || app);
     const artist = on && [a.media_artist,a.media_album_name,app && app !== title && app].filter(Boolean).join(' · ');
-    const controllable = Object.keys(actions).length > 0;
-    const compact = !on || row.state === 'idle' || !controllable || (!picture && (type === 'tv' || !artist));
+    const remote = this.renderPlayerRemote(row);
+    const controllable = Boolean(remote) || Object.keys(actions).length > 0;
+    const compact = Boolean(remote) || !on || row.state === 'idle' || !controllable || (!picture && (type === 'tv' || !artist));
     const device = icon(MEDIA_GLYPH[type]);
     const audio = this.playerAudio(row);
     const progress = on && mediaPosition(row) != null, vol = this.mediaVol(audio || row);
@@ -5873,18 +5882,17 @@ class AuraDomu extends HTMLElement {
       return `<div class="mp-choice"><span>${escapeHTML(T(title))}</span><button class="pick" data-cmd="player_choice" data-val="${cmd}" aria-label="${escapeHTML(T(title)+' · '+(current || T('Brak')))}" aria-haspopup="dialog">
         ${escapeHTML(current || T('Brak'))}</button></div>`;
     }).join('');
-    const remote = this.renderPlayerRemote(row);
     const extras = this.renderPlayerGroup(group) + this.renderPlayerLibrary(row,p);
     const html = `${picture && !compact && type !== 'tv' ? `<img class="mp-backart" alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}
       <div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
-      <div class="mp-panel">${type !== 'tv' || picture ? `<div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>` : ''}
+      ${remote}<div class="mp-panel">${type !== 'tv' || picture ? `<div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>` : ''}
       <div class="mp-info"><small>${escapeHTML(stl(row.state))}</small>
       ${title ? `<h2>${escapeHTML(title)}</h2>` : ''}${artist ? `<div class="mp-artist">${escapeHTML(artist)}</div>` : ''}
       ${!controllable ? `<div class="mp-artist">${T('Brak dostępnych elementów sterowania')}</div>` : ''}
       ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
       ${audio ? `<small>${escapeHTML(this.labelFor(audio))}</small>` : ''}
-      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${remote}${choices ? `<div class="mp-choices">${choices}</div>` : ''}${type === 'tv' && this.playerAudioOptions(row).length ?
+      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${type === 'tv' && (this.prefs().entities[row.id]?.media_audio || this.playerAudioOptions(row).length) ?
       `<div class="mp-extras"><button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button></div>` : ''}${extras ? `<div class="mp-extras">${extras}</div>` : ''}`;
     const track = JSON.stringify([a.media_content_id,title]);
     const adjusting = p.adjusting?.dataset.cmd;

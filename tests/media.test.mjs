@@ -237,6 +237,9 @@ test('TV commands follow the uniquely paired remote and the selected audio devic
   await c.playerCommand(id,'tv_remote','up');
   c._hass.entities[id].platform = 'webostv';
   await c.playerCommand(id,'tv_remote','up');
+  c.editEntity(id,o=>{ o.media_audio = 'media_player.removed_soundbar'; });
+  assert.equal(c.playerActions(c.playerRow(id)).volume_set,undefined);
+  await c.playerCommand(id,'volume_set',65);
   c.editEntity(id,o=>{ o.media_audio = id; });
   await c.playerCommand(id,'volume_set',45);
   assert.deepEqual(plain(sent),[
@@ -266,6 +269,16 @@ test('the media library uses HA actions and drops replies for a closed dialog', 
   await c.playerLibraryCommand('library_enqueue','0');
   assert.equal(sent.at(-1).data.enqueue,'add');
   c.player.library.query = 'Jazz';
+  const browse = c._hass.callWS;
+  c._hass.callWS = async msg => {
+    sent.push(msg);
+    return {response:{[id]:{result:[{title:'Jazz station',media_content_type:'radio',media_content_id:'jazz',can_play:true}]}}};
+  };
+  await c.playerLibraryCommand('library_search');
+  assert.equal(c.player.library.items[0].title,'Jazz station');
+  assert.equal(sent.at(-1).service,'search_media');
+  c._hass.callWS = browse;
+  await c.playerLibraryCommand('library_open');
   let finish;
   c._hass.callWS = msg => { sent.push(msg); return new Promise(resolve=>{ finish = resolve; }); };
   const old = c.player.library;

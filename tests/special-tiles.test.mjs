@@ -300,7 +300,11 @@ test('media tile uses the shared card, editing state and backup',()=>{
   const entity = 'media_player.lounge_tv';
   const id = 't' + 'c'.repeat(32);
   const instance = {type:'media',options:{entity}};
-  c._hass = makeHass({entities:[{id:entity,state:'playing',attrs:{device_class:'tv',media_title:'News'}}]});
+  const hidden = 'media_player.mobile';
+  c._hass = makeHass({entities:[
+    {id:entity,state:'playing',attrs:{device_class:'tv',media_title:'News'}},
+    {id:hidden,name:'Alexa Mobile',state:'idle',attrs:{device_class:'speaker'}}
+  ]});
   c.invalidate();
   c.gotPrefs('user',prefs({special:{[id]:instance},order:['tile:'+id]}));
   c.renderOwnTab('own1');
@@ -310,6 +314,9 @@ test('media tile uses the shared card, editing state and backup',()=>{
   c.renderOwnTab('own1');
   assert.match(c.body,/data-act="media-open"/);
   assert.equal(c.playerRow(entity).id,entity);
+  const picker = run('specialTileType')('media').editor.picker('entity',{},c);
+  assert.equal(picker.accept(c.row(entity)),true);
+  assert.equal(picker.accept(c.row(hidden)),false);
   const backup = c.backupText();
   const restored = setup().c;
   assert.equal(restored.importPrefs(backup),true);
