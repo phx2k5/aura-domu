@@ -4182,6 +4182,15 @@ class AuraDomu extends HTMLElement {
     return norm(v) || norm(this.config?.screensaver_style) || 'clock';
   }
   saverInfoOn(key) { try { return localStorage.getItem(`aura-domu:saver-${key}`) === 'on'; } catch { return false; } }
+  agendaSession() { return {user:this._hass?.user?.id,connection:this._hass?.connection}; }
+  agendaSessionMatches(session) {
+    return Boolean(session && session.user === this._hass?.user?.id && session.connection === this._hass?.connection);
+  }
+  agendaSourceAvailable(id) {
+    const reg = this._hass?.entities?.[id];
+    return available(this._hass?.states?.[id]) && !reg?.hidden && !reg?.hidden_by && !reg?.disabled_by &&
+      !this.prefs().entities[id]?.hidden;
+  }
   armSaver() {
     clearTimeout(this.saverTimer);
     const ms = this.saverDelay();
@@ -4201,7 +4210,7 @@ class AuraDomu extends HTMLElement {
     if (on) {
       if (this.saverStyle() !== 'black' && this._hass?.connected !== false) {
         if (this.saverInfoOn('calendar')) void this.loadCalendar();
-        if (this.saverInfoOn('bins')) void this.loadBinCalendar();
+        if (this.saverInfoOn('bins') && this.tabVisible('bins')) void this.loadBinCalendar();
       }
       this.drawSaver();
       this.saverClock = setInterval(()=>this.drawSaver(),15000);
@@ -4209,11 +4218,12 @@ class AuraDomu extends HTMLElement {
   }
   saverAgenda() {
     if (this._hass?.connected === false) return '';
-    const showBins = this.saverInfoOn('bins');
-    const binCalendars = showBins ? this.binSource()?.calendars || [] : [];
-    const event = this.saverInfoOn('calendar') && this.calEventsSorted(false)?.find(({cal})=>
-      available(this._hass?.states?.[cal.entity]) && !binCalendars.includes(cal.entity));
+    const showBins = this.saverInfoOn('bins') && this.tabVisible('bins');
     const bin = showBins ? this.binCollections(false,{load:false,availableOnly:true})[0] : null;
+    const binCalendars = bin ? this.binSource()?.calendars || [] : [];
+    const event = this.saverInfoOn('calendar') && this.agendaSessionMatches(this.calSession) && this.calEventsSorted(false)?.find(({cal})=>
+      this.agendaSourceAvailable(cal.entity) && !binCalendars.includes(cal.entity) &&
+      (!cal.collection || this.agendaSessionMatches(this.binCalSession)));
     const day = key => {
       const offset = this.dayDiff(key);
       return offset === 0 ? T('Dziś') : offset === 1 ? T('Jutro') : cap(this.binDate(key,{weekday:'short',day:'numeric',month:'short'}));
@@ -11568,8 +11578,8 @@ class AuraDomu extends HTMLElement {
   dayDiff(k) { const n = s => { const [y,m,d] = s.split('-').map(Number); return Date.UTC(y,m - 1,d) / 864e5; }; return n(k) - n(this.dayKey(Date.now())); }
   async loadBinCalendar() {
     const src = this.binSource();
-    const key = src?.calendars.join(',');
-    if (!src?.calendar || !this._hass?.callApi || this.binBusy || (this.binCal && this.binCalFor === key && Date.now() - this.binCalAt < 30 * 60e3)) return;
+    const key = src?.calendars.join(','), session = this.agendaSession();
+    if (!src?.calendar || !this._hass?.callApi || this.binBusy || (this.binCal && this.binCalFor === key && this.agendaSessionMatches(this.binCalSession) && Date.now() - this.binCalAt < 30 * 60e3)) return;
     this.binBusy = true;
     try {
       const a = new Date(); a.setHours(0,0,0,0);
@@ -11580,7 +11590,8 @@ class AuraDomu extends HTMLElement {
       if (res.every(r=>r === null)) throw new Error('no calendar');
       this.binCal = res.filter(Boolean).flat();
       this.binCalFor = key;
-    } catch { this.binCal = this.binCal || []; }
+      this.binCalSession = session;
+    } catch { this.binCal = this.binCal || []; this.binCalSession = null; }
     this.binCalAt = Date.now();
     this.binBusy = false;
     this.queue();
@@ -11599,13 +11610,13 @@ class AuraDomu extends HTMLElement {
       }
     };
     const s = this.row(src.sensor);
-    if (s && (!availableOnly || available(s))) Object.entries(s.attrs).forEach(([k,v])=>add(k,v));
+    if (s && (!availableOnly || this.agendaSourceAvailable(s.id))) Object.entries(s.attrs).forEach(([k,v])=>add(k,v));
     // przy kilku kalendarzach wpis bez rozpoznanego rodzaju (np. „Odbiór”) bierze nazwę swojego kalendarza (np. „Zielony kosz”)
     const known = t => BIN_KIND.some(([re])=>re.test(t)) || BIN_BY_NAME.some(([re])=>re.test(t));
     const calName = id => String(this.row(id)?.attrs.friendly_name || '').trim();
     const evText = ev => { const t = String(ev.summary || ''); return src.calendars.length > 1 && !t.split(',').some(x=>known(x.trim())) && calName(ev.binCal) ? calName(ev.binCal) : t; };
     if (Array.isArray(this.binCal) && this.binCalFor === src.calendars.join(',')) this.binCal.forEach(ev=>{
-      if (availableOnly && !available(this._hass?.states?.[ev.binCal || src.calendar])) return;
+      if (availableOnly && (!this.agendaSessionMatches(this.binCalSession) || !this.agendaSourceAvailable(ev.binCal || src.calendar))) return;
       const st = ev.start?.date || ev.start?.dateTime;
       if (st) add(String(st).slice(0,10),evText(ev));
     });
@@ -11760,7 +11771,8 @@ class AuraDomu extends HTMLElement {
   calDays() { return Math.min(60,Math.max(1,Number(this.config?.calendar?.days) || 14)); }
   async loadCalendar() {
     const ids = this.calIds(), key = `${ids.map(x=>x.entity).join(',')}|${this.calDays()}`;
-    if (!ids.length || !this._hass?.callApi || this.calBusy || (this.calFor === key && Date.now() - this.calAt < 10 * 60e3)) return;
+    const session = this.agendaSession();
+    if (!ids.length || !this._hass?.callApi || this.calBusy || (this.calFor === key && this.agendaSessionMatches(this.calSession) && Date.now() - this.calAt < 10 * 60e3)) return;
     this.calBusy = true;
     // doba zapasu z obu stron: dni i godziny liczymy potem w strefie czasowej HA, nie przeglądarki
     const a = new Date(Date.now() - 864e5), b = new Date(Date.now() + (this.calDays() + 1) * 864e5);
@@ -11768,6 +11780,7 @@ class AuraDomu extends HTMLElement {
     const res = await Promise.all(ids.map((x,i)=>Promise.resolve(this._hass.callApi('GET',`calendars/${x.entity}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
       .then(list=>(Array.isArray(list) ? list : []).map(ev=>({...ev,cal:x,ci:i}))).catch(()=>{ failed++; return []; })));
     this.calEvents = res.flat(); this.calFailed = failed; this.calFor = key; this.calAt = Date.now(); this.calBusy = false;
+    this.calSession = session;
     this.queue();
   }
   calEventsSorted(load = true) {
@@ -13196,7 +13209,7 @@ class AuraDomu extends HTMLElement {
       <p class="note-line set-label">${T('Wygaszacz ekranu')}</p><div class="modes">${saverBtns}</div>
       <div class="modes">${[['clock','Kula i orbita','spark'],['station','Stacja i pogoda','weather'],['horizon','Horyzont','home'],['oled','Minimalny','clock'],['black','Czarny ekran','moon']].map(([k,l,g])=>`<button class="preset" data-act="saver-style" data-mode="${k}" aria-pressed="${this.saverStyle() === k}">${icon(g)}${T(l)}</button>`).join('')}</div>
       <p class="note-line">${T('Po tym czasie bez dotyku pokazuje się zegar albo czarny ekran. Stuknij, aby wrócić. Dzwonek i alarm też go zamykają.')}</p>
-      ${this.saverStyle() === 'black' ? '' : [['calendar','Kalendarz',this.calIds().length],['bins','Kosze',this.binSource()]].filter(([, ,source])=>source).map(([key,label])=>`<p class="note-line set-label">${T(label)}</p><div class="modes" role="group" aria-label="${escapeHTML(T(label))}">${['on','off'].map(mode=>`<button class="preset" data-act="saver-info" data-key="${key}" data-mode="${mode}" aria-pressed="${this.saverInfoOn(key) === (mode === 'on')}">${T(mode === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>`).join('')}
+      ${this.saverStyle() === 'black' ? '' : [['calendar','Kalendarz',this.calIds().length],['bins','Kosze',this.tabVisible('bins')]].filter(([, ,source])=>source).map(([key,label])=>`<p class="note-line set-label">${T(label)}</p><div class="modes" role="group" aria-label="${escapeHTML(T(label))}">${['on','off'].map(mode=>`<button class="preset" data-act="saver-info" data-key="${key}" data-mode="${mode}" aria-pressed="${this.saverInfoOn(key) === (mode === 'on')}">${T(mode === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>`).join('')}
       <div class="device-actions"><button class="mini" data-act="saver-test">${icon('moon')}${T('Pokaż teraz')}</button></div>`);
     const dash = tile('rooms','Pulpit',`<div class="device-rows">${row('Pokoje',String(rooms.length))}${row('Światła',String(lights))}${row('Urządzenia',String(devices))}</div>
       <p class="note-line">${T(admin ? 'Pokoje i urządzenia zmieniasz w konfiguracji karty (lista „rooms”).' : 'Pulpit może zmieniać tylko administrator.')}</p>

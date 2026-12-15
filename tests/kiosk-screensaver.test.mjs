@@ -371,6 +371,7 @@ test('screen saver agenda is opt-in, uses cached sources and keeps private detai
   c.calFor = `calendar.family|${c.calDays()}`;
   c.calEvents = [{cal:{entity:'calendar.family'},summary:'<Private>',location:'Home address',start:{date:today},end:{date:tomorrow}}];
   c.binCalFor = 'calendar.bins';
+  c.calSession = c.binCalSession = c.agendaSession();
   c.binCal = [{binCal:'calendar.bins',summary:'Green',start:{date:tomorrow}}];
   assert.equal(c.saverAgenda(),'');
   storage.set('aura-domu:saver-calendar','on');
@@ -380,6 +381,12 @@ test('screen saver agenda is opt-in, uses cached sources and keeps private detai
   assert.equal((c.saverAgenda().match(/class="saver-agenda-row"/g) || []).length,2);
   c.calendarDetailsHidden = true;
   assert.doesNotMatch(c.saverAgenda(), /Private|Home address/);
+  c._hass.entities['calendar.family'].hidden_by = 'user';
+  assert.doesNotMatch(c.saverAgenda(), /Kalendarz|Calendar/);
+  delete c._hass.entities['calendar.family'].hidden_by;
+  c._hass.user = {...c._hass.user,id:'different-account'};
+  assert.equal(c.saverAgenda(),'');
+  c._hass.user.id = c.calSession.user;
   c._hass.states['calendar.bins'].state = 'unavailable';
   assert.equal((c.saverAgenda().match(/class="saver-agenda-row"/g) || []).length,1);
   c._hass.connected = false;
@@ -387,7 +394,7 @@ test('screen saver agenda is opt-in, uses cached sources and keeps private detai
 });
 
 test('screen saver requests enabled sources on opening, never for the black style', t => {
-  const {c,storage} = card();
+  const {c,storage} = card({bins:{schedule:[{name:'Paper',dates:['2099-06-06']}]}});
   const el = {hidden:true,dataset:{},innerHTML:''};
   Object.defineProperty(c,'isConnected',{get:()=>true});
   c.$ = sel => sel === '.saver' ? el : null;
