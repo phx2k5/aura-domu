@@ -36,8 +36,10 @@ function pick(c,kind,id,value) {
   c.choosePicked(value);
 }
 
-test('no type selector in production, entity picker remains unchanged',()=>{
+test('only available types appear and the entity picker remains unchanged',()=>{
   const c = setup(null,false);
+  assert.ok(c.pickOptions('tab_add','own1').options.some(([k])=>k==='special:departures'));
+  c.row('sensor.temp').hidden = true;
   assert.ok(c.pickOptions('tab_add','own1').options.every(([k])=>!k.startsWith('special:')));
   pick(c,'tab_add','own1','special:sample');
   assert.ok(!c.editing);
