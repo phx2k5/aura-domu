@@ -362,3 +362,52 @@ test('wygaszacz: ochrona OLED we wszystkich stylach i brak resetu DOM/animacji o
   c.showSaver(false);
   clearTimeout(c.saverTimer); clearInterval(c.saverClock);
 });
+
+test('screen saver agenda is opt-in, uses cached sources and keeps private details out', () => {
+  const {c,storage} = card({bins:{calendar:'calendar.bins'}});
+  c._hass = makeHass({entities:[{id:'calendar.family',state:'off'},{id:'calendar.bins',state:'off'}]});
+  c._hass.callApi = () => { throw Error('A redraw must not request calendar data'); };
+  const today = c.dayKey(Date.now()), tomorrow = c.dayKey(Date.now() + 864e5);
+  c.calFor = `calendar.family|${c.calDays()}`;
+  c.calEvents = [{cal:{entity:'calendar.family'},summary:'<Private>',location:'Home address',start:{date:today},end:{date:tomorrow}}];
+  c.binCalFor = 'calendar.bins';
+  c.binCal = [{binCal:'calendar.bins',summary:'Green',start:{date:tomorrow}}];
+  assert.equal(c.saverAgenda(),'');
+  storage.set('aura-domu:saver-calendar','on');
+  storage.set('aura-domu:saver-bins','on');
+  assert.match(c.saverAgenda(), /&lt;Private&gt;/);
+  assert.doesNotMatch(c.saverAgenda(), /Home address|<Private>/);
+  assert.equal((c.saverAgenda().match(/class="saver-agenda-row"/g) || []).length,2);
+  c.calendarDetailsHidden = true;
+  assert.doesNotMatch(c.saverAgenda(), /Private|Home address/);
+  c._hass.states['calendar.bins'].state = 'unavailable';
+  assert.equal((c.saverAgenda().match(/class="saver-agenda-row"/g) || []).length,1);
+  c._hass.connected = false;
+  assert.equal(c.saverAgenda(),'');
+});
+
+test('screen saver requests enabled sources on opening, never for the black style', t => {
+  const {c,storage} = card();
+  const el = {hidden:true,dataset:{},innerHTML:''};
+  Object.defineProperty(c,'isConnected',{get:()=>true});
+  c.$ = sel => sel === '.saver' ? el : null;
+  const loads = [];
+  c.loadCalendar = () => loads.push('calendar');
+  c.loadBinCalendar = () => loads.push('bins');
+  t.after(() => { clearTimeout(c.saverTimer); clearInterval(c.saverClock); });
+  c.showSaver(true);
+  assert.deepEqual(loads,[]);
+  c.showSaver(false);
+  storage.set('aura-domu:saver-calendar','on');
+  storage.set('aura-domu:saver-bins','on');
+  storage.set('aura-domu:saver-style','black');
+  c.showSaver(true);
+  assert.equal(el.innerHTML,'');
+  assert.deepEqual(loads,[]);
+  c.showSaver(false);
+  storage.set('aura-domu:saver-style','clock');
+  c.showSaver(true);
+  c.drawSaver();
+  c.drawSaver();
+  assert.deepEqual(loads,['calendar','bins']);
+});
