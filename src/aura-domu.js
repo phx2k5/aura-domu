@@ -523,16 +523,37 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .media-chip-state svg{width:11px;height:11px}
 .media-chip[data-playing=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm),0 0 0 1px color-mix(in srgb,var(--hot) 45%,transparent)}
 .media-chip[data-playing=true] svg{color:var(--accent)}
+.media-now{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0}
+.media-now .media-open{min-height:44px;min-width:0;text-align:start}
+.media-now svg,.media-now img{width:26px;height:26px;flex:none;border-radius:6px;object-fit:cover}
+.media-now .media-open span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-backart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px);opacity:.18;z-index:-1;pointer-events:none}
+
 .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .media-card:has(.media-open){cursor:pointer}
 .media-text .media-open{display:flex;align-items:center;gap:6px;text-align:start}
 .media-open svg{width:15px;flex:none;color:var(--accent)}
-.media-player{color:var(--ink);background:var(--base);border:1px solid var(--edge);border-radius:28px;padding:24px;width:min(760px,94vw);max-width:94vw;max-height:94dvh;box-shadow:0 22px 70px #0004;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
+.media-player{isolation:isolate;color:var(--ink);background:var(--base);border:1px solid var(--edge);border-radius:28px;padding:24px;width:min(760px,94vw);max-width:94vw;max-height:94dvh;box-shadow:0 22px 70px #0004;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
 .media-player::backdrop{background:#12192775;backdrop-filter:blur(1.6px)}
 .mp-head,.mp-name,.mp-rail,.mp-keys{display:flex;align-items:center;gap:10px}
 .mp-head{justify-content:space-between;margin-bottom:14px}
 .mp-name{min-width:0;font-size:17px;font-weight:600}
 .mp-name svg{width:21px;flex:none;color:var(--accent)}
+.mp-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
+.mp-choice{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:13px;text-align:start}
+.mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:24rem;margin:14px auto 0}
+.mp-remote button{min-height:44px;white-space:normal}
+.mp-remote [data-val=up]{grid-column:2}
+.mp-remote [data-val=left]{grid-column:1;grid-row:2}
+.mp-remote [data-val=select]{grid-column:2;grid-row:2}
+.mp-remote [data-val=right]{grid-column:3;grid-row:2}
+.mp-remote [data-val=down]{grid-column:2;grid-row:3}
+.mp-library{margin-top:16px;display:grid;gap:8px}
+.mp-library-tools,.mp-library-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mp-library-item > :first-child{flex:1;min-width:8rem;overflow-wrap:anywhere}
+.mp-library [data-query]{flex:1;min-width:8rem;min-height:44px;background:var(--low);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:8px;font:inherit}
+.mp-library .mini{min-height:44px;white-space:normal}
+.mp-choice button{width:100%;min-width:0;min-height:44px;padding:6px;border:1px solid var(--edge);border-radius:12px;background:var(--low);color:var(--ink);font:inherit}
 .mp-panel{display:grid;grid-template-columns:42% minmax(0,1fr);gap:28px;align-items:center}
 .mp-art{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:20px;background:var(--concave);box-shadow:var(--raised-sm);color:var(--muted)}
 .mp-art svg{width:34%}
@@ -1819,6 +1840,13 @@ const EN = {
   'Czujnik wykrył zdarzenie alarmowe':'A sensor detected an alarm event','Zarejestrowano naciśnięcie dzwonka':'The doorbell was pressed','Program dobiegł końca':'The program has finished',
   'Szybkie menu w pokojach':'Quick menu in rooms','Szybkie menu':'Quick menu','Włączone':'On','Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.':'Adds icons to room tiles. Tap an icon or hold the bulb to open the menu.','Słabo':'Dim','Średnio':'Medium','Jasno':'Bright','Do połowy':'Halfway','Cieplej':'Warmer','Chłodniej':'Cooler',
   'Odblokuj':'Unlock','Zablokuj':'Lock','Dodaj czujnik mocy sieci w panelu Energia w Home Assistant, aby zobaczyć bieżące zużycie domu.':'Add a grid power sensor in the Home Assistant Energy dashboard to see your home\'s current consumption.',
+  'Grupa głośników':'Speaker group','Dołącz głośnik':'Join speaker','Głośność grupy':'Group volume','Opuść grupę':'Leave group',
+  'Ulubione':'Favourites','Utwory':'Tracks','Playlisty':'Playlists',
+  'Biblioteka multimediów':'Media library','Szukaj multimediów':'Search media','Kolejka':'Queue',
+  'Dodaj do kolejki':'Add to queue','Dodaj utwór do ulubionych':'Add track to favourites',
+  'Wczytywanie multimediów…':'Loading media…','Nie udało się wczytać multimediów.':'Could not load media.',
+  'Pilot':'Remote control','W górę':'Up','W dół':'Down','W lewo':'Left','W prawo':'Right','Wstecz':'Back','OK':'OK',
+  'Zewnętrzny głośnik':'External speaker','Odtwarzacz':'Player','Tryb dźwięku':'Sound mode',
   'Telewizor':'TV','Soundbar':'Soundbar','Głośnik':'Speaker','Radio':'Radio','Amplituner':'Receiver','Wybrano':'Chosen','Schowane':'Hidden','Rodzaj urządzenia':'Device type','Schowaj w Aura domu':'Hide in Aura domu','Przypnij do Domu':'Pin to Home','Przypięte':'Pinned','Przypięte do Domu: {n} z {m}':'Pinned to Home: {n} of {m}','Nie są pokazywane w Aura domu.':'They aren\'t shown in Aura domu.','schowane ręcznie':'hidden by you','aplikacja w telefonie, nie urządzenie':'a phone app, not a device','integracja, nie urządzenie':'an integration, not a device','niedostępne od ponad doby':'unavailable for more than a day','Nie znalazłem odtwarzaczy w Home Assistant.':'No media players found in Home Assistant.','Graj':'Play','Stop':'Stop','Włącz':'Turn on','Wyłącz':'Turn off','Stuknij':'Tap','Przytrzymaj: menu':'Hold: menu',
   'Otwarcie zaworu {v}%':'Valve {v}% open',
   'Zaryglowane':'Locked',
@@ -2164,7 +2192,7 @@ const prim = v => typeof v === 'boolean' || typeof v === 'number' && Number.isFi
 const PREF_FIELD = {
   central_heat:v=>typeof v === 'boolean',
   hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>typeof v === 'string' && DEVICE_ICONS.some(([g])=>g === v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
-  kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
+  media_audio:v=>typeof v === 'string' && /^media_player\.[a-z0-9_]+$/.test(v),kind:v=>['shade','awning','window','gate','door','damper','other','light','fan','socket','tv','soundbar','speaker','radio','receiver'].includes(v),room:v=>typeof v === 'string' && v.length > 0 && v.length <= 64,
   temperature:v=>typeof v === 'string' && ENTITY_REF.test(v),humidity:v=>typeof v === 'string' && ENTITY_REF.test(v),
   pos:v=>Number.isInteger(v) && v >= 0 && v < 1000,
   // #188: dodatkowe chipy na dodanym kafelku: najwyżej 3, {e: encja, zero: ukryj przy 0, warn: „+” i ciepły kolor powyżej 0}
@@ -2314,7 +2342,7 @@ const personTrackerBatteryValue = (a,strict = false) => {
   return Number.isFinite(v) && raw !== '' ? Math.round(v) : null;
 };
 const PREF_CLEAN = {
-  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp','central_heat','chips']) : undefined,
+  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
@@ -3145,9 +3173,16 @@ const KIOSK_CSS = {
 };
 // multimedia: rodzaje odtwarzaczy (wykrywane albo wybrane ręcznie), funkcje z HA (supported_features) i limit przycisków na Domu
 const MEDIA_KINDS = ['tv','soundbar','speaker','radio','receiver','other'];
+const TV_REMOTE_KEYS = {
+  androidtv_remote:{up:'DPAD_UP',down:'DPAD_DOWN',left:'DPAD_LEFT',right:'DPAD_RIGHT',select:'DPAD_CENTER',back:'BACK',home:'HOME',menu:'MENU'},
+  apple_tv:{up:'up',down:'down',left:'left',right:'right',select:'select',back:'menu',home:'home',menu:'top_menu'},
+  roku:{up:'up',down:'down',left:'left',right:'right',select:'select',back:'back',home:'home'},
+  samsungtv:{up:'KEY_UP',down:'KEY_DOWN',left:'KEY_LEFT',right:'KEY_RIGHT',select:'KEY_ENTER',back:'KEY_RETURN',home:'KEY_HOME',menu:'KEY_MENU',input:'KEY_SOURCE'},
+  webostv:{up:'UP',down:'DOWN',left:'LEFT',right:'RIGHT',select:'ENTER',back:'BACK',home:'HOME',menu:'MENU'}
+};
 const MEDIA_LABEL = {tv:'Telewizor',soundbar:'Soundbar',speaker:'Głośnik',radio:'Radio',receiver:'Amplituner',other:'Inne'};
 const MEDIA_GLYPH = {tv:'tv',soundbar:'soundbar',speaker:'speaker',radio:'radio',receiver:'receiver',other:'mediaOther'};
-const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,stop:4096,play:16384,shuffle:32768,repeat:262144};
+const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,playMedia:512,source:2048,stop:4096,play:16384,shuffle:32768,sound:65536,browse:131072,repeat:262144,group:524288,enqueue:2097152,search:4194304};
 const mediaTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2,'0')}`;
 function mediaPosition(row,now = Date.now(),fallback) {
   const {media_position:p,media_duration:d,media_position_updated_at:at} = row.attrs;
@@ -5048,12 +5083,28 @@ class AuraDomu extends HTMLElement {
       return {title:T('Program'),value:list.includes(sel.state) ? sel.state : '',options:[...(list.includes(sel.state) ? [] : [['',T('Wybierz program')]]),...list.map(o=>[o,this.programLabel(sel,o)])]};
     }
     if (kind === 'lang') return {title:T('Język'),value:this.langPref(),options:[['auto',T('Jak w Home Assistant')],...langCodes().map(k=>[k,langName(k)])]};
+    if (kind === 'player_choice') {
+      const player = this.player, row = player && this.playerRow(player.id);
+      if (!row) return null;
+      const choice = this.playerChoices(row).find(choice=>choice.cmd === id);
+      if (!choice) return null;
+      return {...choice,title:T(choice.title),search:choice.options.length > 10,back:`.media-player [data-val="${CSS.escape(id)}"]`,
+        apply:value=>this.choosePlayerOption(player,id,value)};
+    }
     if (kind === 'media') {
       const row = this.row(id);
       if (row?.domain !== 'media_player') return null;
       const m = this.mediaInfo(row), own = this.prefs().entities[id];
       return {title:T('Rodzaj urządzenia'),value:isObj(own) && own.hidden === true ? 'hide' : m.manual ? m.type : '',
         options:[['',`${T('Automatycznie')} (${T(MEDIA_LABEL[m.auto])})`],...MEDIA_KINDS.map(k=>[k,T(MEDIA_LABEL[k])]),['hide',T('Schowaj w Aura domu')]]};
+    }
+    if (kind === 'media_audio') {
+      const row = this.playerRow(id);
+      if (!row || this.mediaInfo(row).type !== 'tv') return null;
+      const value = this.prefs().entities[id]?.media_audio || '', choices = this.playerAudioOptions(row);
+      const options = [['',T('Automatycznie')],[row.id,this.labelFor(row)],...this.pickerList(choices,r=>r.roomName)];
+      if (value && !options.some(([id])=>id === value)) options.push([value,value]);
+      return {title:T('Zewnętrzny głośnik'),value,options,search:true,back:`.media-open[data-id="${CSS.escape(id)}"]`};
     }
     if (kind === 'chip') {
       const taken = new Set([id,...(this.prefs().entities[id]?.chips || []).map(c=>c.e)]);
@@ -5255,6 +5306,9 @@ class AuraDomu extends HTMLElement {
       });
       if (val === 'hide' && this.mediaPins().includes(pick.id)) this.toggleMediaPin(pick.id);
     }
+    if (pick.kind === 'media_audio' && this.playerRow(pick.id) && (!val || val === pick.id || this.playerAudioOptions(this.playerRow(pick.id)).some(r=>r.id === val))) {
+      this.editEntity(pick.id,o=>{ if (val) o.media_audio = val; else delete o.media_audio; });
+    }
     if (pick.kind === 'devicon') this.editEntity(pick.id,o=>{ if (val) o.icon = val; else delete o.icon; });
     if (pick.kind === 'chip' && val && ENTITY_REF.test(val) && !val.includes('#')) this.editEntity(pick.id,o=>{ const now = Array.isArray(o.chips) ? o.chips.filter(c=>c.e !== val) : []; if (now.length < 3) o.chips = [...now,{e:val}]; });
     if (pick.kind === 'sockpow') this.editEntity(pick.id,o=>{ if (val) o.power = val; else delete o.power; });
@@ -5326,7 +5380,7 @@ class AuraDomu extends HTMLElement {
     if (sf & (MF.pause | MF.play)) void this.mediaCmd(row,'media_play_pause');
   }
   mediaOptions(row) {
-    const sf = Number(row?.attrs.supported_features) || 0, has = bit=>(sf & bit) > 0, open = {key:'open',cap:T('Multimedia'),glyph:'arrow',run:()=>{ this.closeRing(); this.navigate('media'); }};
+    const sf = Number(row?.attrs.supported_features) || 0, has = bit=>(sf & bit) > 0, open = {key:'open',cap:T('Multimedia'),glyph:'arrow',run:()=>{ this.closeRing(); this.openPlayer(row.id); }};
     if (!available(row)) return [];
     if (!this.mediaOn(row)) return [...(has(MF.on) ? [{key:'on',cap:T('Włącz'),glyph:'power',run:()=>this.mediaCmd(row,'turn_on')}] : []),open];
     const playing = row.state === 'playing', list = [];
@@ -5343,7 +5397,13 @@ class AuraDomu extends HTMLElement {
     return this.mediaPins().map(id=>{
       const row = this.row(id), m = this.mediaInfo(row), on = this.mediaOn(row), playing = row.state === 'playing', name = this.labelFor(row);
       const tap = !available(row) ? '' : !on ? T('Włącz') : T(playing ? 'Wstrzymaj' : 'Graj');
-      return `<button class="state-chip media-chip" data-act="media-quick" data-ring="media" data-id="${escapeHTML(id)}" data-playing="${playing}" aria-haspopup="dialog" aria-label="${escapeHTML(`${name}: ${this.stateText(row)}. ${tap ? `${T('Stuknij')}: ${tap}. ` : ''}${T('Przytrzymaj: menu')}`)}" ${this.pending.has(`${id}:media_play_pause`) ? 'disabled' : ''}>${icon(MEDIA_GLYPH[m.type])}${escapeHTML(name)}<span class="media-chip-state">${icon(playing ? 'pause' : on ? 'play' : 'power')}</span></button>`;
+      const chip = `<button class="state-chip media-chip" data-act="media-quick" data-ring="media" data-id="${escapeHTML(id)}" data-playing="${playing}" aria-haspopup="dialog" aria-label="${escapeHTML(`${name}: ${this.stateText(row)}. ${tap ? `${T('Stuknij')}: ${tap}. ` : ''}${T('Przytrzymaj: menu')}`)}" ${this.pending.has(`${id}:media_play_pause`) ? 'disabled' : ''}>${icon(MEDIA_GLYPH[m.type])}${escapeHTML(name)}<span class="media-chip-state">${icon(playing ? 'pause' : on ? 'play' : 'power')}</span></button>`;
+      if (!playing) return chip;
+      const title = row.attrs.media_title || row.attrs.app_name || name;
+      const picture = safePic(row.attrs.entity_picture);
+      const artwork = picture ? `<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : icon(MEDIA_GLYPH[m.type]);
+      return `<span class="media-now"><button class="state-chip media-open" data-act="media-open" data-id="${escapeHTML(id)}" aria-haspopup="dialog">
+        ${artwork}<span>${escapeHTML(title)}</span></button>${chip}</span>`;
     }).join('');
   }
   mediaCard(m,pins) {
@@ -5352,7 +5412,7 @@ class AuraDomu extends HTMLElement {
     const pinned = pins.includes(row.id), name = escapeHTML(this.labelFor(row));
     const controls = on ? `${has(MF.prev) ? b('media_previous_track','Poprzedni','prev') : ''}${has(MF.pause) || has(MF.play) ? b('media_play_pause',playing ? 'Wstrzymaj' : 'Graj',playing ? 'pause' : 'play') : ''}${has(MF.next) ? b('media_next_track','Następny','next') : ''}<span class="media-gap"></span>${has(MF.volume) || has(MF.vstep) ? `${b('volume_down','Ciszej','minus')}${vol != null ? `<span class="media-vol">${vol}%</span>` : ''}${b('volume_up','Głośniej','plus')}` : ''}` : '<span class="media-gap"></span>';
     const power = has(on ? MF.off : MF.on) ? b(on ? 'turn_off' : 'turn_on',on ? 'Wyłącz' : 'Włącz','power') : '';
-    const title = this.tabEdit === 'media' || m.type === 'tv' ? `<span class="entity-name">${name}</span>`
+    const title = this.tabEdit === 'media' ? `<span class="entity-name">${name}</span>`
       : `<button class="entity-name media-open" data-act="media-open" data-id="${id}" aria-haspopup="dialog">${name}${icon('arrow')}</button>`;
     return `<article class="media-card" data-playing="${playing}" data-on="${on}"><div class="media-head"><span class="entity-icon">${icon(MEDIA_GLYPH[m.type])}</span><span class="media-text">${title}<span class="entity-state">${escapeHTML(this.stateText(row))}</span>
       <button class="media-kind" data-act="media-kind" data-id="${id}" aria-haspopup="dialog">${T(m.manual ? 'Wybrano' : 'Wykryto')}: <b>${escapeHTML(T(MEDIA_LABEL[m.type]))}</b></button></span>
@@ -5360,8 +5420,8 @@ class AuraDomu extends HTMLElement {
       <div class="media-ctl">${controls}${power}</div></article>`;
   }
   playerRow(id) {
-    if (this.ui.page !== 'media' || this.tabEdit === 'media') return;
-    return this.mediaRows().find(m=>m.row.id === id && !m.hidden && m.type !== 'tv')?.row;
+    if (this.tabEdit && this.tabEdit === this.ui.page) return;
+    return this.mediaRows().find(m=>m.row.id === id && !m.hidden)?.row;
   }
   openPlayer(id) {
     if (this.player || !this.playerRow(id)) return;
@@ -5369,25 +5429,42 @@ class AuraDomu extends HTMLElement {
     dlg.className = 'media-player';
     dlg.setAttribute('aria-labelledby','mp-name');
     this.root.append(dlg);
-    const player = this.player = {id,dlg,locks:[]};
+    const player = this.player = {id,dlg,locks:[],origin:this.shadowRoot.activeElement,originId:id};
     dlg.onclose = () => { if (this.player === player) this.closePlayer(); };
     dlg.addEventListener('error',ev=>{ if (ev.target.tagName === 'IMG') ev.target.remove(); },true);
     dlg.onclick = ev => {
       ev.stopPropagation();
       const cmd = ev.target.closest('button')?.dataset.cmd;
       if (cmd === 'close') this.closePlayer();
-      else if (cmd) void this.playerCommand(id,cmd);
+      else if (cmd === 'player_choice') this.openPicker('player_choice',ev.target.closest('button').dataset.val);
+      else if (cmd === 'configure_audio') {
+        this.closePlayer();
+        this.openPicker('media_audio',player.id);
+      }
+      else if (cmd === 'group_leave') void this.playerGroupCommand(player.id,cmd);
+      else if (cmd?.startsWith('library_')) void this.playerLibraryCommand(cmd,ev.target.closest('button').dataset.val);
+      else if (cmd) void this.playerCommand(player.id,cmd,ev.target.closest('button').dataset.val);
     };
     dlg.oninput = ev => {
       ev.stopPropagation();
+      if (ev.target.hasAttribute('data-query') && player.library) player.library.query = ev.target.value;
+      if (ev.target.type !== 'range') return;
       this.paintPlayerRange(ev.target,ev.target.valueAsNumber);
       player.adjusting = ev.target;
     };
     dlg.onchange = ev => {
       ev.stopPropagation();
       player.adjusting = null;
-      void this.playerCommand(id,ev.target.dataset.cmd,ev.target.valueAsNumber);
+      if (ev.target.type !== 'range') return;
+      const {cmd,val} = ev.target.dataset;
+      if (cmd === 'group_volume') void this.playerGroupCommand(player.id,cmd,ev.target.valueAsNumber,val);
+      else if (cmd) void this.playerCommand(player.id,cmd,ev.target.valueAsNumber);
       this.queue();
+    };
+    dlg.onsubmit = ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      void this.playerLibraryCommand('library_search');
     };
     dlg.onpointercancel = () => { player.adjusting = null; this.renderPlayer(); };
     this.renderPlayer();
@@ -5403,13 +5480,43 @@ class AuraDomu extends HTMLElement {
     const p = this.player;
     if (!p) return;
     this.player = null;
+    if (this.picking?.kind === 'player_choice') this.closePicker();
     clearInterval(p.timer);
     for (const [el,overflow] of p.locks) el.style.overflowY = overflow;
     p.dlg.close();
     p.dlg.remove();
-    this.$('.media-open[data-id="'+p.id+'"]')?.focus({preventScroll:true});
+    const origin = p.origin?.isConnected ? p.origin : this.$(':is(.media-open,.media-chip)[data-id="'+(p.originId || p.id)+'"]');
+    origin?.focus({preventScroll:true});
   }
   // Polecenia i ich parametry wynikają z bieżącego stanu, również w chwili kliknięcia.
+  playerChoices(row,actions = this.playerActions(row)) {
+    const a = row.attrs, result = [];
+    const players = this.mediaRows().filter(m=>!m.hidden && (m.row.id === row.id || available(m.row)))
+      .map(m=>[m.row.id,this.labelFor(m.row)]);
+    if (players.length > 1) result.push({cmd:'switch_player',title:'Odtwarzacz',options:players,value:row.id});
+    for (const [field,title] of [['source','Źródło'],['sound_mode','Tryb dźwięku']]) {
+      const cmd = 'select_'+field;
+      if (actions[cmd]) result.push({cmd,title,value:a[field],options:[...new Set(strList(a[field+'_list']))].filter(Boolean).map(value=>[value,value])});
+    }
+    const join = this.playerGroup(row)?.join;
+    if (join?.length) result.push({cmd:'group_join',title:'Dołącz głośnik',options:this.pickerList(join,r=>r.roomName),value:''});
+    return result;
+  }
+  choosePlayerOption(player,cmd,value) {
+    if (this.player !== player) return;
+    if (cmd === 'switch_player') {
+      if (!available(this.playerRow(value))) return;
+      player.id = value;
+      player.marker = null;
+      player.html = null;
+      player.library = null;
+      this.renderPlayer();
+    } else if (cmd === 'group_join') {
+      void this.playerGroupCommand(player.id,cmd,value);
+    } else {
+      void this.playerCommand(player.id,cmd,value);
+    }
+  }
   playerActions(row) {
     const commands = {}, a = row.attrs, sf = Number(a.supported_features) || 0;
     if (this._hass?.connected === false || !available(row) || this.readOnly(row.id)) return commands;
@@ -5422,25 +5529,249 @@ class AuraDomu extends HTMLElement {
     if (sf & MF.next) commands.media_next_track = {};
     if (sf & MF.stop) commands.media_stop = {};
     if (sf & MF.repeat) commands.repeat_set = {repeat:a.repeat === 'all' ? 'one' : a.repeat === 'one' ? 'off' : 'all'};
-    if (sf & MF.mute) commands.volume_mute = {is_volume_muted:!a.is_volume_muted};
-    if (sf & MF.volume && Number.isFinite(a.volume_level)) commands.volume_set = {};
-    else if (sf & MF.vstep) { commands.volume_down = {}; commands.volume_up = {}; }
+    const audio = this.playerAudio(row) || row;
+    if (this.mediaOn(audio) && !this.readOnly(audio.id)) {
+      const volumeFeatures = Number(audio.attrs.supported_features) || 0;
+      if (volumeFeatures & MF.mute) commands.volume_mute = {is_volume_muted:!audio.attrs.is_volume_muted};
+      if (volumeFeatures & MF.volume && Number.isFinite(audio.attrs.volume_level)) commands.volume_set = {};
+      else if (volumeFeatures & MF.vstep) { commands.volume_down = {}; commands.volume_up = {}; }
+    }
     if (sf & MF.seek && mediaPosition(row) != null) commands.media_seek = {};
+    if (sf & MF.source && Array.isArray(a.source_list) && a.source_list.some(value=>typeof value === 'string' && value)) commands.select_source = {};
+    if (sf & MF.sound && Array.isArray(a.sound_mode_list) && a.sound_mode_list.some(value=>typeof value === 'string' && value)) commands.select_sound_mode = {};
     return commands;
+  }
+  playerAudioOptions(row) {
+    return this.mediaRows().filter(m=>!m.hidden && m.row.id !== row.id && m.type !== 'tv' &&
+      (Number(m.row.attrs.supported_features) & (MF.volume | MF.vstep | MF.mute))).map(m=>m.row);
+  }
+  playerAudio(row) {
+    if (this.mediaInfo(row).type !== 'tv') return;
+    const configured = this.prefs().entities[row.id]?.media_audio ||
+      listOf(this.getModel().rooms.find(r=>r.id === row.room)?.cfg?.media).find(item=>item.entity === row.id)?.volume_entity;
+    if (configured === row.id) return;
+    const options = this.playerAudioOptions(row);
+    if (configured) return options.find(r=>r.id === configured);
+    const entries = this._hass?.entities || {}, device = entries[row.id]?.device_id;
+    const sameDevice = options.filter(r=>device && entries[r.id]?.device_id === device && this.mediaInfo(r).type === 'soundbar');
+    if (sameDevice.length === 1) return sameDevice[0];
+    if (sameDevice.length || !row.room || row.room === '__unassigned') return;
+    const sameRoom = options.filter(r=>r.room === row.room && this.mediaInfo(r).type === 'soundbar');
+    if (sameRoom.length === 1) return sameRoom[0];
+  }
+  playerRemote(row) {
+    if (this._hass?.connected === false || !this.mediaOn(row) || this.readOnly(row.id) || this.mediaInfo(row).type !== 'tv') return;
+    const {entities = {},states = {},services = {}} = this._hass || {};
+    const tv = entities[row.id];
+    if (tv?.platform === 'webostv' && services.webostv?.button) {
+      return {id:row.id,domain:'webostv',service:'button',field:'button',keys:TV_REMOTE_KEYS.webostv};
+    }
+    if (!tv?.device_id || !services.remote?.send_command) return;
+    const matches = Object.entries(entities).filter(([id,entry])=>id.startsWith('remote.') &&
+      entry?.device_id === tv.device_id && entry.platform !== 'webostv' && Object.hasOwn(TV_REMOTE_KEYS,entry.platform) &&
+      !entry.hidden && !entry.hidden_by && !entry.disabled_by);
+    if (matches.length !== 1) return;
+    const [id,entry] = matches[0];
+    if (!available(states[id]) || states[id].state !== 'on' || this.prefs().entities[id]?.hidden || this.readOnly(id)) return;
+    return {id,domain:'remote',service:'send_command',field:'command',keys:TV_REMOTE_KEYS[entry.platform]};
+  }
+  renderPlayerRemote(row) {
+    const remote = this.playerRemote(row);
+    if (!remote) return '';
+    const keys = [
+      ['up','W górę','↑'],['left','W lewo','←'],['select','OK'],['right','W prawo','→'],
+      ['down','W dół','↓'],['back','Wstecz'],['home','Dom'],['menu','Menu'],['input','Źródło']
+    ];
+    return `<div class="mp-remote" role="group" aria-label="${escapeHTML(T('Pilot'))}">${keys.filter(([key])=>remote.keys[key]).map(([key,label,glyph])=>`
+      <button class="mini" data-cmd="tv_remote" data-val="${key}" aria-label="${escapeHTML(T(label))}">${glyph || escapeHTML(T(label))}</button>`).join('')}</div>`;
+  }
+  playerGroup(row) {
+    const {services = {},entities = {},devices = {}} = this._hass || {};
+    const sf = Number(row.attrs.supported_features) || 0;
+    if (this._hass?.connected === false || !this.mediaOn(row) || this.readOnly(row.id) || !(sf & MF.group) || !Array.isArray(row.attrs.group_members)) return;
+    const listed = [...new Set([row.id,...strList(row.attrs.group_members).filter(id=>id.startsWith('media_player.'))])];
+    const volumes = listed.map(id=>this.playerRow(id)).filter(r=>this.mediaOn(r) && !this.readOnly(r.id) &&
+      (Number(r.attrs.supported_features) & MF.volume) && Number.isFinite(r.attrs.volume_level));
+    const leader = row.attrs.group_members[0] || row.id;
+    const entry = entities[row.id];
+    const entryIds = e=>e?.config_entry_id ? [e.config_entry_id] : strList(devices[e?.device_id]?.config_entries);
+    const sourceEntries = entryIds(entry);
+    const join = leader === row.id && services.media_player?.join && entry?.platform && sourceEntries.length
+      ? this.mediaRows().filter(m=>{
+        const target = entities[m.row.id];
+        return !m.hidden && this.mediaOn(m.row) && !this.readOnly(m.row.id) && !listed.includes(m.row.id) &&
+          target?.platform === entry.platform && entryIds(target).some(id=>sourceEntries.includes(id)) &&
+          (Number(m.row.attrs.supported_features) & MF.group) && Array.isArray(m.row.attrs.group_members) && m.row.attrs.group_members.length <= 1;
+      }).map(m=>m.row) : [];
+    return {volumes:listed.length > 1 ? volumes : [],average:listed.length > 1 && volumes.length === listed.length,
+      leave:listed.length > 1 && Boolean(services.media_player?.unjoin),join};
+  }
+  async playerGroupCommand(id,cmd,value,member) {
+    const row = this.playerRow(id), group = row && this.playerGroup(row);
+    if (!group || this.pending.has(id+':group')) return;
+    const error = 'Odtwarzacz nie przyjął polecenia.';
+    if (cmd === 'group_join' && group.join.some(r=>r.id === value)) {
+      await this.call(id+':group','media_player','join',{entity_id:id,group_members:[value]},error);
+    } else if (cmd === 'group_leave' && group.leave) {
+      await this.call(id+':group','media_player','unjoin',{entity_id:id},error);
+    } else if (cmd === 'group_volume' && Number.isFinite(value)) {
+      const members = member === 'all' && group.average ? group.volumes : group.volumes.filter(r=>r.id === member);
+      if (!members.length || members.some(r=>this.pending.has(r.id+':volume_set'))) return;
+      const levels = members.map(r=>Math.min(1,Math.max(0,r.attrs.volume_level)));
+      const average = levels.reduce((sum,level)=>sum+level,0)/levels.length;
+      const delta = Math.min(1-Math.max(...levels),Math.max(-Math.min(...levels),value/100-average));
+      this.pending.add(id+':group');
+      try {
+        await Promise.all(members.map((r,i)=>this.call(r.id+':volume_set','media_player','volume_set',
+          {entity_id:r.id,volume_level:Math.min(1,Math.max(0,levels[i]+delta))},error)));
+      } finally { this.pending.delete(id+':group'); this.queue(); }
+    }
+  }
+  renderPlayerGroup(group) {
+    if (!group || !group.leave && !group.volumes.length) return '';
+    const volume = (id,label) => `<label class="mp-choice">${escapeHTML(label)}<input type="range" min="0" max="100" step="1" data-cmd="group_volume" data-val="${escapeHTML(id)}"><span></span></label>`;
+    return `<section class="mp-library" aria-label="${escapeHTML(T('Grupa głośników'))}">
+      ${group.average ? volume('all',T('Głośność grupy')) : ''}
+      ${group.volumes.map(r=>volume(r.id,this.labelFor(r))).join('')}
+      ${group.leave ? `<button class="mini" data-cmd="group_leave">${escapeHTML(T('Opuść grupę'))}</button>` : ''}</section>`;
+  }
+  playerSupportedEntry(entity) {
+    if (entity?.config_entry_id) return entity.config_entry_id;
+    const entries = strList(this._hass?.devices?.[entity?.device_id]?.config_entries);
+    if (entries.length === 1) return entries[0];
+  }
+  playerLibraryFeatures(row) {
+    if (!available(row) || this._hass?.connected === false) return {};
+    const {services = {},entities = {}} = this._hass || {}, entry = entities[row.id];
+    const sf = Number(row.attrs.supported_features) || 0;
+    const music = entry?.platform === 'music_assistant' && row.attrs.device_class === 'speaker';
+    const browse = Boolean((sf & MF.browse) && services.media_player?.browse_media);
+    const search = Boolean((sf & MF.search) && services.media_player?.search_media);
+    const queue = Boolean(music && services.music_assistant?.get_queue);
+    const favourites = music && services.music_assistant?.get_library ? this.playerSupportedEntry(entry) : undefined;
+    const writable = !this.readOnly(row.id);
+    let favorite;
+    if (music && entry.device_id && writable && services.button?.press && row.state === 'playing') {
+      const buttons = Object.entries(entities).filter(([id,e])=>id.startsWith('button.') && e?.device_id === entry.device_id &&
+        e.platform === 'music_assistant' && e.translation_key === 'favorite_now_playing' && !e.hidden && !e.disabled_by && !e.hidden_by &&
+        this._hass.states?.[id] && this._hass.states[id].state !== 'unavailable' && !this.readOnly(id) && !this.prefs().entities[id]?.hidden);
+      if (buttons.length === 1) favorite = buttons[0][0];
+    }
+    return {browse,search,queue,favorite,favourites,play:writable && Boolean(sf & MF.playMedia),enqueue:writable && Boolean(sf & MF.enqueue)};
+  }
+  async playerLibraryCommand(cmd,value) {
+    const p = this.player, row = p && this.playerRow(p.id);
+    if (!row) return;
+    const features = this.playerLibraryFeatures(row);
+    const library = p.library ||= {path:[],query:'',mode:'',shown:100,items:[]};
+    const item = library.items[Number(value)];
+    const id = row.id;
+    if (cmd === 'library_close') { p.library = null; return this.renderPlayer(); }
+    if (cmd === 'library_open') {
+      if (features.browse) cmd = 'library_browse';
+      else if (features.favourites) cmd = 'library_favourites';
+      else if (features.queue && !features.search) cmd = 'library_queue';
+      else { library.mode = 'search'; return this.renderPlayer(); }
+    }
+    if (cmd === 'library_more') { library.shown += 100; return this.renderPlayer(); }
+    if (cmd === 'library_favorite') {
+      if (features.favorite && !this.pending.has(features.favorite)) await this.call(features.favorite,'button','press',{entity_id:features.favorite},'Odtwarzacz nie przyjął polecenia.');
+      return;
+    }
+    if (cmd === 'library_play' || cmd === 'library_enqueue') {
+      const enqueue = cmd === 'library_enqueue';
+      if (!features.play || enqueue && !features.enqueue || !item?.can_play || !item.media_content_id || !item.media_content_type ||
+          this.pending.has(id+':play_media')) return;
+      const {media_content_id,media_content_type} = item;
+      await this.call(id+':play_media','media_player','play_media',
+        {entity_id:id,media_content_id,media_content_type,...(enqueue ? {enqueue:'add'} : {})},'Odtwarzacz nie przyjął polecenia.');
+      return;
+    }
+    const query = library.query.trim();
+    const mode = cmd === 'library_search' ? 'search' : cmd.startsWith('library_queue') ? 'queue'
+      : cmd.startsWith('library_favourites') ? 'favourites' : 'browse';
+    if (!features[mode] || mode === 'search' && !query || cmd === 'library_expand' && !item?.can_expand) return;
+    const path = cmd === 'library_expand' ? [...library.path,item] : cmd === 'library_back' ? library.path.slice(0,-1) : [];
+    const node = path.at(-1), offset = cmd.endsWith('_next') ? library.offset + 50 : 0;
+    const queue = mode === 'queue', favourites = mode === 'favourites';
+    const domain = queue || favourites ? 'music_assistant' : 'media_player';
+    const service = queue ? 'get_queue' : favourites ? 'get_library' : mode+'_media';
+    const pagination = this._hass?.services?.music_assistant?.get_queue?.fields?.limit;
+    const media_type = ['track','playlist','radio'].includes(value) ? value : cmd.endsWith('_next') ? library.mediaType : 'track';
+    const service_data = mode === 'search' ? {search_query:query} : queue ? (pagination ? {limit:50,offset} : {})
+      : favourites ? {config_entry_id:features.favourites,media_type,favorite:true,limit:50,offset}
+      : node ? {media_content_id:node.media_content_id,media_content_type:node.media_content_type} : {};
+    const request = {};
+    Object.assign(library,{mode,request,error:false,mediaType:media_type,connection:this._hass?.connection});
+    this.renderPlayer();
+    const hass = this._hass;
+    const current = () => this.player === p && p.id === id && p.library === library && library.request === request &&
+      this._hass?.connection === hass.connection;
+    try {
+      const result = await hass.callWS({type:'call_service',domain,service,...(favourites ? {} : {target:{entity_id:id}}),service_data,return_response:true});
+      if (!current()) return;
+      const response = result?.response, data = response?.[id] ?? response;
+      if (!isObj(data)) throw new Error('Invalid media response');
+      const items = queue
+        ? (Array.isArray(data.queue_items) ? data.queue_items : [data.current_item,data.next_item]).map(entry=>({title:entry?.name}))
+        : favourites ? (Array.isArray(data.items) ? data.items : []).map(entry=>({
+          title:entry?.name,media_content_id:entry?.uri,media_content_type:media_type,can_play:typeof entry?.uri === 'string'
+        })) : Array.isArray(data.children) ? data.children : [];
+      Object.assign(library,{path,items:items.filter(entry=>typeof entry?.title === 'string'),title:data.title,
+        offset,more:(favourites || queue && Boolean(pagination)) && items.length === 50,shown:100,loaded:true});
+    } catch {
+      if (current()) Object.assign(library,{error:true,items:[],path:[],title:''});
+    } finally {
+      if (current()) { library.request = null; this.renderPlayer(); }
+    }
+  }
+  renderPlayerLibrary(row,p) {
+    const features = this.playerLibraryFeatures(row);
+    const {browse,search,queue,favorite,favourites,play,enqueue} = features, library = p.library;
+    const button = (cmd,label,val) => `<button class="mini" type="button" data-cmd="library_${cmd}"${val == null ? '' : ' data-val="'+val+'"'}>${escapeHTML(T(label))}</button>`;
+    if (!browse && !search && !queue && !favorite && !favourites) return '';
+    const favoriteButton = favorite ? button('favorite','Dodaj utwór do ulubionych') : '';
+    if (!library?.mode) return `<div class="mp-library-tools">${browse || search || queue || favourites ? button('open','Biblioteka multimediów') : ''}${favoriteButton}</div>`;
+    const tools = `<div class="mp-library-tools">${button('close','Zamknij')}${browse ? button('browse','Biblioteka multimediów') : ''}${queue ? button('queue','Kolejka') : ''}${favourites ? button('favourites','Ulubione') : ''}${favoriteButton}</div>`;
+    const form = search ? `<form class="mp-library-tools"><input data-query type="search" aria-label="${escapeHTML(T('Szukaj multimediów'))}" value="${escapeHTML(library.query)}" maxlength="160"><button class="mini">${escapeHTML(T('Szukaj multimediów'))}</button></form>` : '';
+    const list = library.items.slice(0,library.shown).map((item,i)=>`<li class="mp-library-item"><span>${escapeHTML(item.title)}</span>
+      ${browse && item.can_expand && item.media_content_id && item.media_content_type ? button('expand','Otwórz',i) : ''}
+      ${play && item.can_play ? button('play','Graj',i) : ''}${play && enqueue && item.can_play ? button('enqueue','Dodaj do kolejki',i) : ''}</li>`).join('');
+    const filters = library.mode === 'favourites' ? `<div class="mp-library-tools">${[['track','Utwory'],['playlist','Playlisty'],['radio','Radio']].map(([value,label])=>
+      `<button class="mini" type="button" data-cmd="library_favourites" data-val="${value}" aria-pressed="${library.mediaType === value}">${escapeHTML(T(label))}</button>`).join('')}</div>` : '';
+    const content = library.request ? T('Wczytywanie multimediów…') : library.error ? T('Nie udało się wczytać multimediów.') :
+      (list ? `<ul>${list}</ul>` : library.loaded ? T('Brak danych') : '');
+    return `<section class="mp-library">${tools}${form}${filters}${!library.request && library.path.length ? button('back','Wstecz') : ''}
+      ${library.title && !library.request ? `<strong>${escapeHTML(library.title)}</strong>` : ''}
+      <div aria-live="polite">${content}</div>
+      ${!library.request && library.items.length > library.shown ? button('more','Więcej') : ''}
+      ${!library.request && library.more ? button(library.mode+'_next','Dalej') : ''}</section>`;
   }
   async playerCommand(id,cmd,value) {
     const row = this.playerRow(id), key = id+':'+cmd;
     if (!row || this.pending.has(key)) return;
     const commands = this.playerActions(row);
-    if (!Object.hasOwn(commands,cmd)) return;
-    const data = commands[cmd];
+    let domain = 'media_player', service = cmd, target = id, data = commands[cmd];
+    if (cmd === 'tv_remote') {
+      const remote = this.playerRemote(row);
+      if (!remote || !Object.hasOwn(remote.keys,value)) return;
+      ({id:target,domain,service} = remote);
+      data = {[remote.field]:remote.keys[value]};
+    } else if (!Object.hasOwn(commands,cmd)) return;
+    if (cmd.startsWith('volume_')) target = this.playerAudio(row)?.id || id;
+    if (cmd === 'select_source' || cmd === 'select_sound_mode') {
+      const field = cmd === 'select_source' ? 'source' : 'sound_mode';
+      if (!strList(row.attrs[field+'_list']).includes(value)) return;
+      data[field] = value;
+    }
     if (cmd === 'media_seek' || cmd === 'volume_set') {
       if (!Number.isFinite(value)) return;
       if (cmd === 'media_seek') data.seek_position = Math.min(row.attrs.media_duration,Math.max(0,value));
       else data.volume_level = Math.min(1,Math.max(0,value / 100));
     }
-    const ok = await this.call(key,'media_player',cmd,{entity_id:id,...data},'Odtwarzacz nie przyjął polecenia.');
-    if (this.player?.id === id) this.player.dlg.querySelector('[role=status]').textContent = ok ? '' : T('Odtwarzacz nie przyjął polecenia.');
+    const p = this.player;
+    const ok = await this.call(key,domain,service,{entity_id:target,...data},'Odtwarzacz nie przyjął polecenia.');
+    if (p && this.player === p && p.id === id) p.dlg.querySelector('[role=status]').textContent = ok ? '' : T('Odtwarzacz nie przyjął polecenia.');
   }
   paintPlayerRange(input,value) {
     if (!input) return;
@@ -5453,44 +5784,77 @@ class AuraDomu extends HTMLElement {
   renderPlayer() {
     const p = this.player, row = this.playerRow(p.id);
     if (!row) return this.closePlayer();
-    const {dlg} = p, a = row.attrs, actions = this.playerActions(row);
+    if (p.library?.request && p.library.connection !== this._hass?.connection) p.library = null;
+    const {dlg} = p, a = row.attrs, actions = this.playerActions(row), group = this.playerGroup(row);
     const playing = row.state === 'playing', on = this.mediaOn(row), picture = on && safePic(a.entity_picture);
-    const title = on && a.media_title, artist = on && [a.media_artist,a.media_album_name].filter(Boolean).join(' · ');
+    const type = this.mediaInfo(row).type;
+    const app = type === 'tv' && on && a.app_name;
+    const title = on && (a.media_title || app);
+    const artist = on && [a.media_artist,a.media_album_name,app && app !== title && app].filter(Boolean).join(' · ');
     const controllable = Object.keys(actions).length > 0;
     const compact = !on || row.state === 'idle' || !controllable || (!picture && !artist);
-    const device = icon(MEDIA_GLYPH[this.mediaInfo(row).type]);
-    const progress = on && mediaPosition(row) != null, vol = this.mediaVol(row);
+    const device = icon(MEDIA_GLYPH[type]);
+    const audio = this.playerAudio(row);
+    const progress = on && mediaPosition(row) != null, vol = this.mediaVol(audio || row);
+    const muted = (audio || row).attrs.is_volume_muted;
     const button = (cmd,label,glyph,pressed,extra='') => {
       if (cmd !== 'close' && !actions[cmd]) return '';
       const name = escapeHTML(T(label)), main = ['media_play','media_pause','turn_on'].includes(cmd);
       return `<button class="round${main ? ' mp-main' : ''}" title="${name}" aria-label="${name}" data-cmd="${cmd}"${pressed == null ? '' : ' aria-pressed="'+pressed+'"'}${extra}>${icon(glyph)}</button>`;
     };
     const repeat = a.repeat === 'one' ? 'Powtarzaj utwór' : a.repeat === 'all' ? 'Powtarzaj wszystko' : 'Powtarzanie wyłączone';
-    const mute = button('volume_mute',a.is_volume_muted ? 'Włącz dźwięk' : 'Wycisz',a.is_volume_muted ? 'silent' : 'sound',!!a.is_volume_muted);
+    const mute = button('volume_mute',muted ? 'Włącz dźwięk' : 'Wycisz',muted ? 'silent' : 'sound',!!muted);
     const range = (cmd,label,max) => `<input type="range" min="0" max="${max}" step="1" data-cmd="${cmd}" title="${T(label)}" aria-label="${T(label)}" ${actions[cmd] ? '' : 'disabled'}>`;
     const volume = actions.volume_set ? range('volume_set','Głośność',100)+'<span></span>'
       : actions.volume_up ? button('volume_down','Ciszej','minus')+(vol == null ? '' : vol+'%')+button('volume_up','Głośniej','plus') : '';
-    const html = `<div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
+    const choices = this.playerChoices(row,actions).map(({cmd,title,options,value})=>{
+      const current = options.find(([v])=>v === value)?.[1];
+      return `<div class="mp-choice"><span>${escapeHTML(T(title))}</span><button class="pick" data-cmd="player_choice" data-val="${cmd}" aria-label="${escapeHTML(T(title)+' · '+(current || T('Brak')))}" aria-haspopup="dialog">
+        ${escapeHTML(current || T('Brak'))}</button></div>`;
+    }).join('');
+    const html = `${picture && !compact ? `<img class="mp-backart" alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}
+      <div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
       <div class="mp-panel"><div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>
       <div class="mp-info"><small>${escapeHTML(stl(row.state))}</small>
       ${title ? `<h2>${escapeHTML(title)}</h2>` : ''}${artist ? `<div class="mp-artist">${escapeHTML(artist)}</div>` : ''}
       ${!controllable ? `<div class="mp-artist">${T('Brak dostępnych elementów sterowania')}</div>` : ''}
       ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
-      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>`;
+      ${audio ? `<small>${escapeHTML(this.labelFor(audio))}</small>` : ''}
+      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${this.renderPlayerRemote(row)}${type === 'tv' && this.playerAudioOptions(row).length ?
+      `<button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button>` : ''}${this.renderPlayerGroup(group)}${this.renderPlayerLibrary(row,p)}`;
     const track = JSON.stringify([a.media_content_id,title]);
     const adjusting = p.adjusting?.dataset.cmd;
     const cancelSeek = adjusting === 'media_seek' && p.track !== track;
-    if (p.html !== html || cancelSeek) {
-      if (adjusting && actions[adjusting] && !cancelSeek && p.features === a.supported_features) return;
-      const focus = this.shadowRoot.activeElement?.dataset.cmd;
+    const members = group?.volumes.map(r=>r.id).join(',') || '';
+    const cancelVolume = adjusting === 'volume_set' && p.audio !== audio?.id ||
+      adjusting === 'group_volume' && (p.members !== members || !group);
+    if (p.html !== html || cancelSeek || cancelVolume) {
+      if (adjusting && (actions[adjusting] || adjusting === 'group_volume' && group?.volumes.length) && !cancelSeek && !cancelVolume && p.features === a.supported_features) return;
+      const active = this.shadowRoot.activeElement, focus = active?.dataset;
+      const searchSelection = active?.hasAttribute('data-query') ? [active.selectionStart,active.selectionEnd] : null;
       p.html = html;
       p.adjusting = null;
       dlg.toggleAttribute('data-compact',compact);
       dlg.innerHTML = html;
-      if (focus) (dlg.querySelector('[data-cmd="'+focus+'"]') || dlg.querySelector('.mp-main') || dlg.querySelector('button')).focus({preventScroll:true});
+      if (searchSelection) {
+        const input = dlg.querySelector('[data-query]');
+        input?.focus({preventScroll:true});
+        input?.setSelectionRange(...searchSelection);
+      } else if (focus?.cmd) {
+        const selector = '[data-cmd="'+CSS.escape(focus.cmd)+'"]' + (focus.val ? '[data-val="'+CSS.escape(focus.val)+'"]' : '');
+        (dlg.querySelector(selector) || dlg.querySelector('.mp-main') || dlg.querySelector('button'))?.focus({preventScroll:true});
+      }
     }
     p.track = track;
+    p.audio = audio?.id;
+    p.members = members;
+    const groupLevels = new Map((group?.volumes || []).map(r=>[r.id,this.mediaVol(r)]));
+    if (group?.average) groupLevels.set('all',Math.round([...groupLevels.values()].reduce((sum,level)=>sum+level,0)/groupLevels.size));
+    for (const [member,level] of groupLevels) {
+      const input = dlg.querySelector('[data-cmd=group_volume][data-val="'+member+'"]');
+      if (p.adjusting !== input) this.paintPlayerRange(input,level);
+    }
     p.features = a.supported_features;
     if (p.adjusting?.dataset.cmd !== 'volume_set') this.paintPlayerRange(dlg.querySelector('[data-cmd=volume_set]'),vol);
     // Bez znacznika czasu licz od ostatniej zmiany pozycji, utworu lub stanu.
@@ -8713,7 +9077,7 @@ class AuraDomu extends HTMLElement {
     if (own.length) return own.map(entity=>({...(yaml.find(y=>y.entity === entity) || {}),entity}));
     if (yaml.length) return yaml;
     const R = this._hass?.entities || {}, S = this._hass?.states || {};
-    return Object.values(R).filter(e=>PET_PLATFORMS.includes(e?.platform) && !e.disabled_by && !e.hidden_by && S[e.entity_id]
+    return Object.values(R).filter(e=>PET_PLATFORMS.includes(e?.platform) && !e.hidden && !e.disabled_by && !e.hidden_by && S[e.entity_id]
       && (e.entity_id.startsWith('device_tracker.') || e.entity_id.startsWith('binary_sensor.') && S[e.entity_id].attributes?.device_class === 'presence'))
       .map(e=>e.entity_id).sort().map(entity=>({entity}));
   }
