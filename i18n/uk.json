@@ -52,6 +52,10 @@
     "rzeczy": "пункти"
   },
   "strings": {
+    "Grupa głośników": "Група динаміків",
+    "Dołącz głośnik": "Додати динамік",
+    "Głośność grupy": "Гучність групи",
+    "Opuść grupę": "Вийти з групи",
     "Biblioteka multimediów": "Медіатека",
     "Szukaj multimediów": "Пошук медіа",
     "Kolejka": "Черга відтворення",

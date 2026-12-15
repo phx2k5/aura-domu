@@ -48,6 +48,10 @@
     "Slovakia": "Slowakije"
   },
   "strings": {
+    "Grupa głośników": "Luidsprekergroep",
+    "Dołącz głośnik": "Luidspreker toevoegen",
+    "Głośność grupy": "Groepsvolume",
+    "Opuść grupę": "Groep verlaten",
     "Biblioteka multimediów": "Mediabibliotheek",
     "Szukaj multimediów": "Media zoeken",
     "Kolejka": "Wachtrij",

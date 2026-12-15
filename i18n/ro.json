@@ -49,6 +49,10 @@
     "Slovakia": "Slovacia"
   },
   "strings": {
+    "Grupa głośników": "Grup de difuzoare",
+    "Dołącz głośnik": "Adaugă un difuzor",
+    "Głośność grupy": "Volumul grupului",
+    "Opuść grupę": "Părăsește grupul",
     "Biblioteka multimediów": "Bibliotecă media",
     "Szukaj multimediów": "Caută conținut media",
     "Kolejka": "Coadă de redare",

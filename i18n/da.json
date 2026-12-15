@@ -48,6 +48,10 @@
     "Slovakia": "Slovakiet"
   },
   "strings": {
+    "Grupa głośników": "Højttalergruppe",
+    "Dołącz głośnik": "Tilføj højttaler",
+    "Głośność grupy": "Gruppens lydstyrke",
+    "Opuść grupę": "Forlad gruppen",
     "Biblioteka multimediów": "Mediebibliotek",
     "Szukaj multimediów": "Søg efter medier",
     "Kolejka": "Kø",

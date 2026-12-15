@@ -52,6 +52,10 @@
     "rzeczy": "položky"
   },
   "strings": {
+    "Grupa głośników": "Skupina reproduktorů",
+    "Dołącz głośnik": "Připojit reproduktor",
+    "Głośność grupy": "Hlasitost skupiny",
+    "Opuść grupę": "Opustit skupinu",
     "Biblioteka multimediów": "Knihovna médií",
     "Szukaj multimediów": "Hledat média",
     "Kolejka": "Fronta",

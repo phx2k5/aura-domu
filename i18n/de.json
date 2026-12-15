@@ -48,6 +48,10 @@
     "Slovakia": "Slowakei"
   },
   "strings": {
+    "Grupa głośników": "Lautsprechergruppe",
+    "Dołącz głośnik": "Lautsprecher hinzufügen",
+    "Głośność grupy": "Gruppenlautstärke",
+    "Opuść grupę": "Gruppe verlassen",
     "Biblioteka multimediów": "Medienbibliothek",
     "Szukaj multimediów": "Medien suchen",
     "Kolejka": "Warteschlange",

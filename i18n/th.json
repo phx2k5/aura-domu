@@ -48,6 +48,10 @@
     "Slovakia": "สโลวะเกีย"
   },
   "strings": {
+    "Grupa głośników": "กลุ่มลำโพง",
+    "Dołącz głośnik": "เพิ่มลำโพงเข้ากลุ่ม",
+    "Głośność grupy": "ระดับเสียงของกลุ่ม",
+    "Opuść grupę": "ออกจากกลุ่ม",
     "Biblioteka multimediów": "คลังสื่อ",
     "Szukaj multimediów": "ค้นหาสื่อ",
     "Kolejka": "คิวเล่น",

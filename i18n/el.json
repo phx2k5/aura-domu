@@ -48,6 +48,10 @@
     "Slovakia": "Σλοβακία"
   },
   "strings": {
+    "Grupa głośników": "Ομάδα ηχείων",
+    "Dołącz głośnik": "Προσθήκη ηχείου",
+    "Głośność grupy": "Ένταση ομάδας",
+    "Opuść grupę": "Αποχώρηση από την ομάδα",
     "Biblioteka multimediów": "Βιβλιοθήκη πολυμέσων",
     "Szukaj multimediów": "Αναζήτηση πολυμέσων",
     "Kolejka": "Ουρά αναπαραγωγής",

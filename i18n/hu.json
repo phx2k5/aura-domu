@@ -48,6 +48,10 @@
     "Slovakia": "Szlovákia"
   },
   "strings": {
+    "Grupa głośników": "Hangszórócsoport",
+    "Dołącz głośnik": "Hangszóró hozzáadása",
+    "Głośność grupy": "Csoport hangereje",
+    "Opuść grupę": "Kilépés a csoportból",
     "Biblioteka multimediów": "Médiatár",
     "Szukaj multimediów": "Média keresése",
     "Kolejka": "Lejátszási sor",

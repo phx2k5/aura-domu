@@ -13,6 +13,10 @@
     "NV"
   ],
   "strings": {
+    "Grupa głośników": "Högtalargrupp",
+    "Dołącz głośnik": "Lägg till högtalare",
+    "Głośność grupy": "Gruppvolym",
+    "Opuść grupę": "Lämna gruppen",
     "Biblioteka multimediów": "Mediebibliotek",
     "Szukaj multimediów": "Sök efter medier",
     "Kolejka": "Spelkö",

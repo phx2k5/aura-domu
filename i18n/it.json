@@ -48,6 +48,10 @@
     "Slovakia": "Slovacchia"
   },
   "strings": {
+    "Grupa głośników": "Gruppo di altoparlanti",
+    "Dołącz głośnik": "Aggiungi altoparlante",
+    "Głośność grupy": "Volume del gruppo",
+    "Opuść grupę": "Esci dal gruppo",
     "Biblioteka multimediów": "Raccolta multimediale",
     "Szukaj multimediów": "Cerca contenuti",
     "Kolejka": "Coda di riproduzione",

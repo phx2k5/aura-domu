@@ -48,6 +48,10 @@
     "Slovakia": "Slovaquie"
   },
   "strings": {
+    "Grupa głośników": "Groupe d’enceintes",
+    "Dołącz głośnik": "Ajouter une enceinte",
+    "Głośność grupy": "Volume du groupe",
+    "Opuść grupę": "Quitter le groupe",
     "Biblioteka multimediów": "Médiathèque",
     "Szukaj multimediów": "Rechercher un média",
     "Kolejka": "File d’attente",
