@@ -316,3 +316,38 @@ test('an edit that would exceed the UTF-8 backup limit cannot overwrite the acco
   assert.equal(c.editSpecialTile('own1','add',null,{instance:sample('家'.repeat(120))}).reason,'size');
   assert.equal(c.backupText(),before);
 });
+
+test('media tile uses the shared card, editing state and backup',()=>{
+  const {c,run} = setup();
+  const entity = 'media_player.lounge_tv';
+  const id = 't' + 'c'.repeat(32);
+  const instance = {type:'media',options:{entity}};
+  const hidden = 'media_player.mobile';
+  c._hass = makeHass({entities:[
+    {id:entity,name:'Lounge TV',state:'playing',attrs:{device_class:'tv',media_title:'News'}},
+    {id:hidden,name:'Alexa Mobile',state:'idle',attrs:{device_class:'speaker'}}
+  ]});
+  c.invalidate();
+  c.gotPrefs('user',prefs({special:{[id]:instance},order:['tile:'+id]}));
+  c.renderOwnTab('own1');
+  assert.match(c.body,/News/);
+  assert.doesNotMatch(c.body,/data-act="media-open"/);
+  assert.equal(c.specialTileItem('own1',id,instance).label,'Lounge TV');
+  assert.equal(c.specialTileItem('own1',id,{type:'media',options:{entity:'media_player.missing'}}).label,'media_player.missing');
+  c.editTabTile('own1','hide','tile:'+id);
+  c.renderOwnTab('own1');
+  assert.match(c.body, /data-act="tab-tile-show"[^>]+>\+ Lounge TV<\/button>/);
+  c.editTabTile('own1','show','tile:'+id);
+  c.tabEdit = null;
+  c.renderOwnTab('own1');
+  assert.match(c.body,/data-act="media-open"/);
+  assert.equal(c.playerRow(entity).id,entity);
+  const picker = run('specialTileType')('media').editor.picker('entity',{},c);
+  assert.equal(picker.accept(c.row(entity)),true);
+  assert.equal(picker.accept(c.row(hidden)),false);
+  const backup = c.backupText();
+  const restored = setup().c;
+  assert.equal(restored.importPrefs(backup),true);
+  assert.deepEqual(plain(restored.tabCustom('own1').special[id]),instance);
+  assert.equal(run('cleanSpecialTile')({type:'media',options:{entity:'sensor.bad'}}),null);
+});
