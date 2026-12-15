@@ -318,3 +318,85 @@ test('Music Assistant favourites use the known server and play its returned URI'
   await c.playerLibraryCommand('library_play','0');
   assert.equal(sent[1].data.media_content_id,'library://radio/3');
 });
+
+test('media library stays scoped to the current HA session and permissions', async t => {
+  for (const change of ['user', 'connection', 'reconnect', 'readonly', 'capability', 'unavailable']) {
+    await t.test(change, async () => {
+      const {c} = card(), id = 'media_player.beam';
+      c.ui.page = 'media';
+      c.startPrefs = c.loadEnergyPrefs = () => {};
+      c._hass.user = {id:'a'};
+      c._hass.connection = {};
+      c._hass.states[id].attributes.supported_features |= 131072 | 4194304 | 512 | 2097152;
+      c._hass.services = {media_player:{browse_media:{},search_media:{}}};
+      const items = [{title:'Station',media_content_type:'radio',media_content_id:'station',can_play:true}];
+      const response = {response:{children:items,result:items}};
+      c._hass.callWS = async () => response;
+      c.renderPlayer = () => {};
+      c.closePlayer = () => { c.player = null; };
+      c.player = {id};
+      await c.playerLibraryCommand('library_open');
+      c.player.library.query = 'Station';
+      await c.playerLibraryCommand('library_search');
+      assert.equal(c.player.library.items[0].title,'Station');
+      const hass = c._hass;
+      if (change === 'user') c.hass = {...hass,user:{id:'b'}};
+      if (change === 'connection') c.hass = {...hass,connection:{}};
+      if (change === 'reconnect') {
+        c.hass = {...hass,connected:false};
+        c.hass = {...hass,connected:true};
+      }
+      if (change === 'readonly') c.readOnly = entity => entity === id;
+      if (change === 'capability') c.hass = {...hass,services:{media_player:{browse_media:{}}}};
+      if (change === 'unavailable') c.hass = {...hass,states:{...hass.states,[id]:{...hass.states[id],state:'unavailable'}}};
+      c.call = async () => { assert.fail('A discarded library item cannot play or enqueue'); };
+      for (const action of ['library_play','library_enqueue']) await c.playerLibraryCommand(action,'0');
+      assert.equal(c.player,null);
+    });
+  }
+});
+
+test('media library ignores late success and failure after an HA session changes', async t => {
+  for (const reject of [false,true]) await t.test(reject ? 'failure' : 'success',async () => {
+    const {c} = card(), id = 'media_player.beam';
+    c.ui.page = 'media';
+    c.startPrefs = c.loadEnergyPrefs = () => {};
+    c._hass.user = {id:'a'};
+    c._hass.connection = {};
+    c._hass.states[id].attributes.supported_features |= 131072;
+    c._hass.services = {media_player:{browse_media:{}}};
+    let settle;
+    c._hass.callWS = () => new Promise((resolve,fail)=>{ settle = reject ? fail : resolve; });
+    c.renderPlayer = () => {};
+    c.closePlayer = () => { c.player = null; };
+    c.player = {id};
+    const request = c.playerLibraryCommand('library_open');
+    const old = c.player.library;
+    const result = {response:{children:[{title:'Current station'}]}};
+    c.hass = {...c._hass,user:{id:'b'},connection:{},callWS:async()=>result};
+    c.player = {id};
+    await c.playerLibraryCommand('library_open');
+    settle(reject ? new Error('Request expired') : {response:{children:[{title:'Old station'}]}});
+    await request;
+    assert.equal(old.items.length,0);
+    assert.equal(old.error,false);
+    assert.equal(c.player.library.items[0].title,'Current station');
+    await c.playerLibraryCommand('library_close');
+    assert.equal(c.player.library,null);
+  });
+});
+
+test('media library closes when Home Assistant denies a request', async () => {
+  const {c} = card(), id = 'media_player.beam';
+  c.ui.page = 'media';
+  c.row(id).attrs.supported_features |= 131072;
+  c._hass.services = {media_player:{browse_media:{}}};
+  c.renderPlayer = () => {};
+  c.closePlayer = () => { c.player = null; };
+  c.player = {id};
+  c._hass.callWS = async () => ({response:{children:[{title:'Station'}]}});
+  await c.playerLibraryCommand('library_open');
+  c._hass.callWS = async () => { throw {code:'unauthorized'}; };
+  await c.playerLibraryCommand('library_browse');
+  assert.equal(c.player,null);
+});
