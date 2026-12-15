@@ -16,7 +16,7 @@ export function loadCard() {
   class FakeElement { attachShadow() { this.shadowRoot = {innerHTML:'', querySelector:()=>null, querySelectorAll:()=>[]}; return this.shadowRoot; } get isConnected() { return false; } }
   const sandbox = {
     console: {info(){}, log: console.log, warn: console.warn, error: console.error},
-    Intl, TextEncoder, Date, Math, JSON, Number, String, Array, Object, Set, Map, RegExp, Promise, Symbol, Error,
+    Intl, URL, TextEncoder, Date, Math, JSON, Number, String, Array, Object, Set, Map, RegExp, Promise, Symbol, Error,
     setTimeout, clearTimeout, setInterval, clearInterval, structuredClone,
     requestAnimationFrame: fn => setTimeout(fn, 0), cancelAnimationFrame: clearTimeout,
     HTMLElement: FakeElement,

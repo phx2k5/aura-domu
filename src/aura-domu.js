@@ -504,6 +504,27 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .pick svg{width:16px;height:16px;flex:none;color:var(--accent)}
 .pick.need{outline:2px solid var(--accent);outline-offset:1px}
 .pick-dialog{border:1px solid var(--edge);border-radius:26px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:0;width:min(370px,calc(100vw / var(--aura-zoom,1) - 30px));max-height:calc(100vh / var(--aura-zoom,1) - 40px);overflow:hidden;box-sizing:border-box}
+.parcel-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.parcel-row{min-width:0;display:flex;align-items:center;gap:8px;min-height:72px;border-radius:18px;padding:10px 12px 10px 16px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm);position:relative;--pc:var(--muted)}
+.parcel-main{display:flex;align-items:center;gap:13px;flex:1;min-width:0;color:inherit;text-decoration:none;border-radius:12px}
+a.parcel-main{cursor:pointer}
+a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.parcel-main > div{flex:1;min-width:0}
+.parcel-row b{display:block;font-weight:550;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.parcel-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.parcel-status{overflow-wrap:anywhere;display:block;font-size:12px;margin-top:3px;color:var(--pc);font-weight:500}
+.parcel-row .when{flex:none;max-width:42%;overflow-wrap:anywhere;text-align:right;font-size:12.5px;color:var(--ink);font-weight:500}
+.parcel-ico{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--pc) 14%,transparent);color:var(--pc)}
+.parcel-ico svg{width:19px;height:19px}
+.parcel-row[data-status="out_for_delivery"],.parcel-row[data-status="at_pickup_point"]{--pc:var(--accent);background:linear-gradient(90deg,var(--wash),transparent 60%),var(--convex)}
+.parcel-row[data-status="problem"]{--pc:var(--bad);background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 9%,transparent),transparent 60%),var(--convex)}
+.parcel-row[data-status="returning"]{--pc:var(--warn);background:linear-gradient(90deg,color-mix(in srgb,var(--warn) 9%,transparent),transparent 60%),var(--convex)}
+.parcel-row[data-status="delivered"]{--pc:var(--good);opacity:.8}
+@media(max-width:950px){.parcel-rows{grid-template-columns:minmax(0,1fr)}}
+.parcel-tile .card-body > .value{font-size:22px}
+.parcel-group{min-width:0;margin-top:16px}.parcel-group h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:600;color:var(--muted)}.parcel-group h3 svg{width:15px;height:15px}
+.parcel-group .block-count{margin-left:2px;padding:1px 7px;border-radius:99px;background:var(--wash)}
+.parcel-tile .parcel-group{align-self:stretch;width:100%}
 .special-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .special-form .pick span,.special-error{overflow-wrap:anywhere;white-space:normal}
 .pick-dialog[open]{display:flex;flex-direction:column;animation:rise .25s ease both}
@@ -1538,6 +1559,7 @@ const glyphs = {
   settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15l1.6 1.2-2 3.5-1.9-.8a7 7 0 0 1-1.6.9L15.2 22h-4l-.3-2.2a7 7 0 0 1-1.6-.9l-1.9.8-2-3.5L7 15a7 7 0 0 1 0-1.9L5.4 12l2-3.5 1.9.8a7 7 0 0 1 1.6-.9L11.2 6h4l.3 2.2a7 7 0 0 1 1.6.9l1.9-.8 2 3.5-1.6 1.2a7 7 0 0 1 0 2z',
   fire:'M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 0-3 0-5 0-7z',
   flag:'M5 21V3.5 M5 4h14v9H5 M5 4h3.5v3H5zM12 4h3.5v3H12zM8.5 7H12v3H8.5zM15.5 7H19v3h-3.5zM5 10h3.5v3H5zM12 10h3.5v3H12z', trophy:'M8 4h8v5a4 4 0 0 1-8 0z M8 6H5a3 3 0 0 0 3 4 M16 6h3a3 3 0 0 1-3 4 M12 13v4 M8 21h8 M9 17h6v4H9z',
+  parcel:'M4 7.6 12 3.6l8 4v8.8l-8 4-8-4z M4 7.6l8 4 8-4 M12 11.6v8.8 M8 5.6l8 4v3',
   bin:'M6.6 8h10.8l-1 11.9a1.8 1.8 0 0 1-1.8 1.6H9.4a1.8 1.8 0 0 1-1.8-1.6z M4.6 8h14.8 M9.6 8V5.6c0-.7.5-1.2 1.2-1.2h2.4c.7 0 1.2.5 1.2 1.2V8 M10.4 11.4v6.4M13.6 11.4v6.4',
   rain:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M8 16l-1 4m5-4-1 4m5-4-1 4', snow:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M8 17.5h.01M12 19.5h.01M16 17.5h.01M10 21.5h.01M14 21.5h.01',
   storm:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M12 14l-2 4h4l-2 4', fog:'M4 8h16M3 12h18M5 16h14M7 20h10', wind:'M3 8h11a3 3 0 1 0-3-3 M3 12h16a3 3 0 1 1-3 3 M3 16h8',
@@ -1606,6 +1628,7 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Brak paczek':'No parcels','Do odbioru':'Ready for pickup','Do odbioru: {n}':'Ready for pickup: {n}','Doręczona':'Delivered','Doręczone':'Delivered','Doręczone: {n}':'Delivered: {n}','Dziś w doręczeniu':'Out for delivery today','Dziś w doręczeniu: {n}':'Out for delivery today: {n}','Nadana':'Registered','Najbliższa dostawa: {w}':'Next delivery: {w}','Paczka':'Parcel','Paczki':'Parcels','Problem z przesyłką':'Problem','Status nieznany':'Unknown status','W doręczeniu':'Out for delivery','W drodze':'On the way','W drodze: {n}':'On the way: {n}','Wraca do nadawcy':'Returning to sender','Wymaga uwagi':'Needs attention','Wymaga uwagi: {n}':'Needs attention: {n}','wczoraj':'yesterday','{d} do {t}':'{d} until {t}','{d} od {t}':'{d} from {t}','Śledź przesyłkę: {n}':'Track parcel: {n}',
   'Kafelek lub zakładka zmieniły się. Otwórz edytor ponownie.':'The tile or tab has changed. Reopen the editor.',
   'Sprawdź ustawienia kafelka i spróbuj ponownie.':'Check the tile settings and try again.',
   'Limit: 30 kafelków na zakładkę.':'You can add up to 30 tiles per tab.',
@@ -2220,7 +2243,31 @@ const securityActionIcon = v => typeof v === 'string' && v.length <= 140 && (OWN
 // #217: a type ships with both its options cleaner and renderer. Until then its data is inert.
 const specialId = id => typeof id === 'string' && /^t[0-9a-f]{32}$/.test(id);
 // Only complete built-in types with an editor are offered by the Add tile picker.
-function specialTileTypes() { return []; }
+// Parcel detection, grouping and presentation adapted from deku-m/aura-domu (fcbce49, d3f2a29).
+const PARCEL_STATUS = ['problem','returning','out_for_delivery','at_pickup_point','in_transit','registered','unknown','delivered'];
+const PARCEL_LABEL = {problem:'Problem z przesyłką',returning:'Wraca do nadawcy',out_for_delivery:'W doręczeniu',at_pickup_point:'Do odbioru',in_transit:'W drodze',registered:'Nadana',unknown:'Status nieznany',delivered:'Doręczona'};
+const PARCEL_GROUPS = [['attention','Wymaga uwagi','bell',['problem','returning']],['today','Dziś w doręczeniu','parcel',['out_for_delivery']],['pickup','Do odbioru','pin',['at_pickup_point']],['way','W drodze','parcel',['in_transit','registered','unknown']]];
+// rola czujnika z rejestru: Parcel Aggregator `incoming`, przewoźnicy `incoming_parcels` (końcówka `_parcels` odcinana)
+const PARCEL_ROLE = {incoming:'in',awaiting_pickup:'in',en_route_to_pickup_point:'in',delivered:'done',outgoing:'out',outgoing_delivered:'outdone'};
+const PARCEL_ROLE_ID = /_(incoming|delivered|outgoing|outgoing_delivered|awaiting_pickup|en_route_to_pickup_point)(?:_parcels)?$/;
+function specialTileTypes() {
+  return [{
+    type:'parcels',
+    clean(o) {
+      if (Object.keys(o).some(k=>k !== 'entities') || !Array.isArray(o.entities) || o.entities.length > 10 ||
+          !o.entities.every(id=>typeof id === 'string' && /^sensor\.[a-z0-9_]+$/.test(id))) return null;
+      return {entities:[...new Set(o.entities)]};
+    },
+    label:()=>T('Paczki'),
+    render({entities},ctx) { return {wide:true,html:this.parcelTile(entities,ctx.editing)}; },
+    editor:{
+      title:T('Paczki'),defaults:{entities:[]},
+      available:card=>card.getModel().rows.some(r=>card.parcelSource(r)),
+      render:(draft,pick)=>pick('entities'),
+      picker:(field,draft,card)=>field === 'entities' ? {title:T('Czujniki'),accept:row=>card.parcelSource(row),max:10,empty:T('Automatycznie')} : null
+    }
+  }];
+}
 function specialTileType(type) {
   return specialTileTypes().find(def=>def.type === type);
 }
@@ -3853,6 +3900,100 @@ class AuraDomu extends HTMLElement {
     const sg = this.tabStackItems('home',[{key:'home:rooms',label:T('Pokoje'),html}],{editing});
     return {html:sg.html,hidden:sg.hidden};
   }
+  parcelRole(id) {
+    const k = String(this._hass?.entities?.[id]?.translation_key || '').replace(/_parcels$/,'');
+    if (k) return Object.hasOwn(PARCEL_ROLE,k) ? PARCEL_ROLE[k] : '';
+    const m = PARCEL_ROLE_ID.exec(id);
+    return m ? PARCEL_ROLE[m[1]] : '';
+  }
+  parcelSource(row) {
+    const st = row && this._hass?.states?.[row.id];
+    return row?.domain === 'sensor' && !row.hidden && available(st) && Array.isArray(st.attributes?.parcels);
+  }
+  parcelSources() {
+    const registry = this._hass?.entities || {};
+    const incoming = this.getModel().rows.filter(r=>this.parcelSource(r) && this.parcelRole(r.id) === 'in').map(r=>r.id).sort();
+    const agg = incoming.filter(id=>registry[id]?.platform === 'parcel_aggregator' || !registry[id] && id.startsWith('sensor.parcel_aggregator_'));
+    return agg.length ? agg : incoming;
+  }
+  parcelsFrom(ids,dir) {
+    const out = new Map();
+    for (const id of ids) for (const p of this._hass?.states?.[id]?.attributes?.parcels || []) {
+      if (!isObj(p) || ['carrier','barcode','sender','receiver','contents','raw_status','planned_from','planned_to','delivered_at','pickup_point'].some(k=>p[k] != null && typeof p[k] === 'object')) continue;
+      const status = PARCEL_STATUS.includes(p.status) ? p.status : 'unknown';
+      const key = p.barcode ? JSON.stringify([p.carrier || '',p.barcode]) : `#${id}#${out.size}`;
+      if (!out.has(key)) out.set(key,{...p,status,src:id,dir,key});
+    }
+    return [...out.values()];
+  }
+  // od najważniejszego statusu, potem wg planowanej dostawy; doręczone od najnowszej
+  parcelSort(list) {
+    const at = v => { const n = Date.parse(v || ''); return Number.isFinite(n) ? n : Infinity; };
+    const done = p => { const n = Date.parse(p.delivered_at || ''); return Number.isFinite(n) ? n : -Infinity; };
+    return list.sort((a,b)=>PARCEL_STATUS.indexOf(a.status) - PARCEL_STATUS.indexOf(b.status) || (a.status === 'delivered' ? done(b) - done(a) : at(a.planned_from || a.planned_to) - at(b.planned_from || b.planned_to)) || String(a.carrier || '').localeCompare(String(b.carrier || '')));
+  }
+  parcelsOf(ids) {
+    const byDir = d => ids.filter(id=>['out','outdone'].includes(this.parcelRole(id)) === (d === 'out'));
+    const list = [...this.parcelsFrom(byDir('in'),'in'),...this.parcelsFrom(byDir('out'),'out')]
+      .map(p=>['done','outdone'].includes(this.parcelRole(p.src)) ? {...p,status:'delivered'} : p);
+    return this.parcelSort(list);
+  }
+  // planowane okno dostawy: „dziś 14:00–16:00”, „jutro od 9:00”, „pt 12 gru”; bez daty pusty tekst
+  parcelDay(t,past = false) {
+    const n = this.dayDiff(this.dayKey(t));
+    return n === 0 ? T('dziś') : !past && n === 1 ? T('jutro') : past && n === -1 ? T('wczoraj') : new Intl.DateTimeFormat(loc(),{weekday:'short',day:'numeric',month:'short',timeZone:this._hass?.config?.time_zone}).format(t);
+  }
+  parcelWindow(p) {
+    const from = Date.parse(p.planned_from || ''), to = Date.parse(p.planned_to || ''), base = Number.isFinite(from) ? from : to;
+    if (!Number.isFinite(base)) return '';
+    const day = this.parcelDay(base);
+    if (Number.isFinite(from) && Number.isFinite(to) && to > from) return `${day} ${this.time(from)}–${this.time(to)}`;
+    if (Number.isFinite(from)) return T('{d} od {t}',{d:day,t:this.time(from)});
+    return T('{d} do {t}',{d:day,t:this.time(to)});
+  }
+  parcelDelivered(p) { const n = Date.parse(p.delivered_at || ''); return Number.isFinite(n) ? `${this.parcelDay(n,true)} ${this.time(n)}` : ''; }
+  parcelTitle(p) { return String(p.contents || (p.dir === 'out' ? p.receiver : p.sender) || p.carrier || T('Paczka')).trim(); }
+  // wiersz paczki; stuknięcie otwiera stronę śledzenia przewoźnika (tylko adresy http(s), cały tekst escapowany)
+  parcelRow(p,editing) {
+    const title = this.parcelTitle(p), when = p.status === 'delivered' ? this.parcelDelivered(p) : this.parcelWindow(p);
+    const who = p.dir === 'out' ? p.receiver : p.sender;
+    const sub = [p.carrier && p.carrier !== title ? p.carrier : '',who && who !== title ? who : '',p.barcode].filter(Boolean).join(' · ');
+    const place = p.status === 'at_pickup_point' || p.pickup && p.status !== 'delivered' ? String(p.pickup_point || '') : '';
+    const side = place || when;
+    const raw = p.raw_status && fold(p.raw_status) !== fold(T(PARCEL_LABEL[p.status])) ? p.raw_status : '';
+    const inner = `<span class="parcel-ico">${icon(p.status === 'at_pickup_point' ? 'pin' : p.status === 'delivered' ? 'check' : 'parcel')}</span><div><b>${escapeHTML(title)}</b>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}<span class="parcel-status">${escapeHTML(T(PARCEL_LABEL[p.status]))}${raw ? ` · ${escapeHTML(raw)}` : ''}</span></div>${side ? `<span class="when">${escapeHTML(side)}</span>` : ''}`;
+    let url = '';
+    if (!editing && typeof p.url === 'string' && /^https?:\/\//i.test(p.url)) {
+      try { const link = new URL(p.url); if (!link.username && !link.password) url = link.href; } catch {}
+    }
+    const label = T('Śledź przesyłkę: {n}',{n:title});
+    const main = url ? `<a class="parcel-main" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(label)}" title="${escapeHTML(label)}">${inner}</a>` : `<div class="parcel-main">${inner}</div>`;
+    return `<div class="parcel-row" data-status="${p.status}">${main}</div>`;
+  }
+  // grupy jak na liście: wymaga uwagi, dziś w doręczeniu, do odbioru, w drodze, doręczone (ostatnie)
+  parcelGroups(list,{done = 4,editing} = {}) {
+    const all = [...PARCEL_GROUPS,['delivered','Doręczone','check',['delivered']]];
+    return all.map(([key,title,glyph,statuses])=>{
+      let its = list.filter(p=>statuses.includes(p.status));
+      if (key === 'delivered') its = its.slice(0,done);
+      return its.length ? `<div class="parcel-group" data-group="${key}"><h3>${icon(glyph)}${escapeHTML(T(title))}<span class="block-count">${its.length}</span></h3><div class="parcel-rows">${its.map(p=>this.parcelRow(p,editing)).join('')}</div></div>` : '';
+    }).join('');
+  }
+  // najważniejsza informacja: problem, dziś w doręczeniu, do odbioru, w drodze
+  parcelSummary(list) {
+    const count = s => list.filter(p=>s.includes(p.status)).length, open = list.filter(p=>p.status !== 'delivered');
+    const bad = count(['problem','returning']), today = count(['out_for_delivery']), pickup = count(['at_pickup_point']), next = open.find(p=>this.parcelWindow(p));
+    const value = bad ? T('Wymaga uwagi: {n}',{n:bad}) : today ? T('Dziś w doręczeniu: {n}',{n:today}) : pickup ? T('Do odbioru: {n}',{n:pickup}) : open.length ? T('W drodze: {n}',{n:open.length}) : list.length ? T('Doręczone: {n}',{n:list.length}) : T('Brak paczek');
+    return {value,note:next ? T('Najbliższa dostawa: {w}',{w:this.parcelWindow(next)}) : '',active:Boolean(bad || today || pickup)};
+  }
+  parcelTile(entities,editing) {
+    const ids = entities.length ? entities : this.parcelSources();
+    const sources = ids.filter(id=>this.parcelSource(this.row(id)));
+    const list = this.parcelsOf(sources), sum = this.parcelSummary(list);
+    const body = list.length ? this.parcelGroups(list,{editing,done:sources.every(id=>['done','outdone'].includes(this.parcelRole(id))) ? 8 : 4}) : '';
+    const note = sources.length < ids.length ? T('Niedostępne') : sum.note;
+    return `<article class="tile wide-tile parcel-tile${sum.active ? ' active' : ''}"><span class="label">${icon('parcel')}${escapeHTML(T('Paczki'))}</span><div class="card-body"><span class="value">${escapeHTML(sources.length ? sum.value : T('Niedostępne'))}</span>${sources.length && note ? `<small>${escapeHTML(note)}</small>` : ''}${body}</div></article>`;
+  }
   renderSpecialTile(instance,ctx) {
     return specialTileType(instance.type)?.render.call(this,instance.options,ctx);
   }
@@ -5169,7 +5310,7 @@ class AuraDomu extends HTMLElement {
         .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500);
       const opts = this.pickerList(rows,r=>[r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : '',r.id].filter(Boolean).join(' · '));
       if (OWN_TABS.includes(id) && this.ui.page === id && this.ownTabs()[id]) {
-        const types = specialTileTypes().filter(def=>def.editor);
+        const types = specialTileTypes().filter(def=>def.editor && (!def.editor.available || def.editor.available(this)));
         opts.unshift(...types.map(def=>['special:' + def.type,def.editor.title]));
       }
       return {title:T('Dodaj kafelek'),value:'',search:true,options:opts};
@@ -5739,7 +5880,7 @@ class AuraDomu extends HTMLElement {
   }
   specialPickerOptions(type,field,draft) {
     const editor = specialTileType(type)?.editor;
-    const spec = editor?.picker?.(field,draft);
+    const spec = editor?.picker?.(field,draft,this);
     if (!spec || !/^[a-z][a-z0-9_]*$/.test(field) || !Object.hasOwn(draft,field)) return null;
     const rows = this.getModel().rows.filter(r=>!r.hidden && spec.accept(r));
     const options = this.pickerList(rows,r=>r.id);
@@ -5753,7 +5894,7 @@ class AuraDomu extends HTMLElement {
     if (Array.isArray(draft[field])) {
       const known = new Set(options.map(([v])=>v));
       for (const id of draft[field]) if (!known.has(id)) options.push([id,id]);
-      return {...common,multi:true,selected:draft[field],max:spec.max,save:update};
+      return {...common,multi:true,empty:spec.empty,selected:draft[field],max:spec.max,save:update};
     }
     options.unshift(['',T('Brak')]);
     return {...common,value:draft[field],apply:update};
@@ -5764,7 +5905,7 @@ class AuraDomu extends HTMLElement {
       const p = this.specialPickerOptions(type,field,draft);
       if (!p) return '';
       const value = p.multi ? p.selected.join(', ') : p.options.find(([id])=>id === p.value)?.[1] || p.value;
-      return `<button type="button" class="pick" data-act="pick" data-pick="special" data-id="${field}" aria-haspopup="dialog"><span>${escapeHTML(p.title)} · ${escapeHTML(value || T('Brak'))}</span></button>`;
+      return `<button type="button" class="pick" data-act="pick" data-pick="special" data-id="${field}" aria-haspopup="dialog"><span>${escapeHTML(p.title)} · ${escapeHTML(value || p.empty || T('Brak'))}</span></button>`;
     });
   }
   saveSpecialTile(ed) {
