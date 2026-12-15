@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.56
+// Aura domu — karta Home Assistanta · v0.19.57
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.56 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.57 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -1830,7 +1830,7 @@ const EN = {
   'Pokaż tylko słabe':'Show only low',
   'Wszystkie baterie są naładowane.':'All batteries are fine.',
   'Sekcje ochrony':'Security sections',
-  'Kolejność sekcji':'Section order','Przywróć kolejność sekcji':'Reset section order','Kolejność jest zapisana na koncie HA, a widoczność sekcji na tym urządzeniu.':'Section order is saved to your HA account. Visibility is saved on this device.',
+  'Kolejność sekcji':'Section order','Przywróć kolejność sekcji':'Reset section order','Przywróć układ kafelków':'Reset tile layout','Kolejność jest zapisana na koncie HA, a widoczność sekcji na tym urządzeniu.':'Section order is saved to your HA account. Visibility is saved on this device.',
   'Kamery na żywo':'Live cameras',
   'Obraz na żywo zużywa więcej danych. Działa tylko, gdy ta zakładka jest otwarta.':'Live video uses more data. It only runs while this tab is open.',
   'Ukryj sekcję: {n}':'Hide section: {n}',
@@ -2195,6 +2195,7 @@ const OWN_HERO_TEXT_MAX = 80;
 const OWN_GROUPS = [['lights','Światła','light'],['switches','Przełączniki','power'],['fans','Wentylatory','fan'],['covers','Rolety i bramy','blinds'],['climate','','thermo'],['media','Multimedia','film'],['scenes','Sceny i skrypty','play'],['sensors','Czujniki','sensor'],['cameras','Kamery','shield'],['other','Inne','device']];
 const TAB_CUSTOM_KEYS = ['home','rooms','climate','covers','heating','media','weather','calendar','energy','security','persons','bins','f1','football',...OWN_TABS];
 const SECTION_TABS = ['rooms','climate','covers','media','security'];
+const MAX_SECTION_KEYS = 120;
 const tabKeyOk = k => TAB_CUSTOM_KEYS.includes(k) || /^room:[^\u0000-\u001f]{1,64}$/.test(k);
 // one own tab: name, icon, picture on top and its tiles. Fields this version does not know are kept (small values only),
 // so a newer Aura can add settings without an older one dropping them
@@ -2340,7 +2341,7 @@ const PREF_CLEAN = {
     : id === 'bins_today_until' ? (v === 'all' || typeof v === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? v : undefined)
     : id === 'bin_kinds' ? cleanBinKinds(v)
     : id === 'bin_hidden' ? (Array.isArray(v) && v.length ? [...new Set(v.filter(x=>typeof x === 'string' && x.trim() && x.length <= 512))].slice(0,120) : undefined)
-    : id.startsWith('sections_') && SECTION_TABS.includes(id.slice(9)) ? (Array.isArray(v) && v.length && v.length <= 120 && v.every(k=>typeof k === 'string' && k.length && k.length <= 160 && !/[\u0000-\u001f]/.test(k)) ? [...new Set(v)] : undefined)
+    : id.startsWith('sections_') && SECTION_TABS.includes(id.slice(9)) ? (Array.isArray(v) && v.length && v.length <= MAX_SECTION_KEYS && v.every(k=>typeof k === 'string' && k.length && k.length <= 160 && !/[\u0000-\u001f]/.test(k)) ? [...new Set(v)] : undefined)
     : id === 'tab_tiles' ? cleanTabTiles(v)
     : id === 'own_tabs' ? cleanOwnTabs(v)
     : id === 'tab_names' ? (isObj(v) && Object.entries(v).every(([k,n])=>Object.hasOwn(tabNames,k) && typeof n === 'string' && n.trim() && n.length <= 24) ? v : undefined)
@@ -3309,7 +3310,7 @@ const screenOptions = {
   theme:['auto','light','dark'], lang:langCodes(), nav:['top','side','bottom'], 'nav-style':['standard','icons'], anim:['on','idle','off'],
   header:HEADER_MODES, scale:SCALES.map(String), 'home-cols':HOME_COLS, clock:['12','24'],
   roommenu:['on','off'], kiosk:['on','off'], saver:['off',...SAVER_TIMES.map(String)], 'saver-style':[...SAVER_STYLES,'aura'],
-  sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'],
+  sechero:Object.keys(heroSizes), camlive:['on','off'], 'calendar-details-hidden':['true','false'], 'calendar-view':['list','month'],
   ...Object.fromEntries(resizableHeroTabs.map(k=>['hero-size:'+k,Object.keys(heroSizes)])),
 };
 const screenList = (v,ok) => Array.isArray(v) && v.every(ok) && new Set(v).size === v.length;
@@ -3718,6 +3719,19 @@ class AuraDomu extends HTMLElement {
   sectionKeys(tab,keys) {
     const saved = this.uiPrefs()[`sections_${tab}`];
     if (!saved) return keys;
+    if ((tab === 'rooms' || tab === 'covers') && !Array.isArray(this.config?.rooms) && saved.some(k=>k.startsWith('floor:'))) {
+      const byName = this.floorIdsByName(), explicit = new Set(saved);
+      const stableKey = k => {
+        const id = k.startsWith('floor:') && byName.get(k.slice(6));
+        return id ? `floor-id:${id}` : k;
+      };
+      const order = saved.flatMap(k=>{
+        const key = stableKey(k);
+        return key !== k && explicit.has(key) ? [] : [key];
+      });
+      const known = new Set(keys.map(stableKey));
+      return [...new Set([...order.filter(k=>known.has(k)),...known])];
+    }
     const known = new Set(keys);
     return [...new Set([...saved.filter(k=>known.has(k)),...keys])];
   }
@@ -3729,7 +3743,13 @@ class AuraDomu extends HTMLElement {
     if (i < 0 || j < 0 || j >= keys.length) return;
     const order = [...keys];
     [order[i],order[j]] = [order[j],order[i]];
-    this.setPrefs(q=>{ q.ui[id] = order; });
+    this.setPrefs(q=>{
+      const saved = [...new Set(this.sectionKeys(tab,[...(q.ui[id] || []),...keys]))];
+      if (saved.length > MAX_SECTION_KEYS) return;
+      const visible = new Set(keys);
+      let next = 0;
+      q.ui[id] = saved.map(k=>visible.has(k) ? order[next++] : k);
+    });
   }
   sectionArrows(prefix,key,label,i,length) {
     const btn = (act,text,sign,off)=>`<button class="round" data-act="${prefix}-${act}" data-val="${escapeHTML(key)}" aria-label="${escapeHTML(T(text,{n:label}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
@@ -4031,7 +4051,7 @@ class AuraDomu extends HTMLElement {
     const tc = this.tabCustom(tab), hasCustom = Boolean(tc.order.length || tc.hide.length || tc.show.length || tc.add.length || tc.noarea || tc.noforecast);
     const fcBtn = tab === 'home' && this.config?.home_forecast !== false ? `<button class="mini" data-act="tab-forecast" data-val="home" aria-pressed="${this.homeForecastOn()}">${icon('weather')}${escapeHTML(T('Prognoza na 5 dni'))}</button>` : '';
     return `<div class="edit-tools"><p class="edit-hint">${escapeHTML(T('Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.'))}</p>
-      <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${OWN_TABS.includes(tab) && tc.sep.length < 20 ? `<button class="mini" data-act="own-sep-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj nagłówek'))}</button>` : ''}${fcBtn}${this.sectionReset(tab)}${tc.add.length && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-area" data-val="${escapeHTML(tab)}" aria-pressed="${!tc.noarea}">${icon('rooms')}${escapeHTML(T(tc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${(tc.special || hasCustom && !OWN_TABS.includes(tab)) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}<button class="mini" data-act="tab-edit" data-val="${escapeHTML(tab)}">${escapeHTML(T('Zakończ'))}</button></div>
+      <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${OWN_TABS.includes(tab) && tc.sep.length < 20 ? `<button class="mini" data-act="own-sep-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj nagłówek'))}</button>` : ''}${fcBtn}${this.sectionReset(tab)}${tc.add.length && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-area" data-val="${escapeHTML(tab)}" aria-pressed="${!tc.noarea}">${icon('rooms')}${escapeHTML(T(tc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${(tc.special || hasCustom && !OWN_TABS.includes(tab)) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(tab === 'home' ? T('Przywróć układ kafelków') : T('Przywróć domyślne'))}</button>` : ''}<button class="mini" data-act="tab-edit" data-val="${escapeHTML(tab)}">${escapeHTML(T('Zakończ'))}</button></div>
       ${hiddenItems.length ? `<p class="note-line">${escapeHTML(T('Ukryte kafelki'))}</p><div class="device-actions">${hiddenItems.map(it=>`<button class="mini" data-act="tab-tile-show" data-tab="${escapeHTML(tab)}" data-val="${escapeHTML(it.key)}">+ ${escapeHTML(it.label)}</button>`).join('')}</div>` : ''}</div>`;
   }
   wrapEditableTile(tab,item,index,total,groupKeys,{vertical = false,moveTo = false} = {}) {
@@ -6121,7 +6141,7 @@ class AuraDomu extends HTMLElement {
   }
   roomEditTools(room,hiddenVirtual = []) {
     const cfg = room.cfg || {}, E = this.prefs().entities, tabKey = `room:${room.id}`, tc = this.tabCustom(tabKey);
-    const hasCustom = Boolean(tc.order.length || tc.add.length);
+    const hasCustom = Boolean(tc.order.length || tc.add.length || tc.hide.length);
     const sensor = (kind,label,glyph) => { const ref = String(cfg[kind] || ''), r = this.row(ref.split('#')[0]); return `<button class="mini" data-act="edit-room-sensor" data-kind="${kind}">${icon(glyph)}<span>${escapeHTML(T(label))}: ${escapeHTML(r ? this.labelFor(r) : '—')}${ref ? `<small>${escapeHTML(ref)}</small>` : ''}</span></button>`; };
     const listed = new Set(this.hiddenByRoom?.get(String(room.id)) || []);
     const hidden = this.getModel().rows.filter(r=>r.hidden && (listed.has(r.id) || String(E[r.id]?.room ?? r.room) === String(room.id)));
@@ -7475,27 +7495,48 @@ class AuraDomu extends HTMLElement {
     return {lights,on,text:status.join(' · ') || (room.cfg ? T(silent ? 'Brak odczytu' : 'Gotowy na pierwsze urządzenie') : plN(room.rows.length,'encja','encje','encji'))};
   }
 
-  // piętra: z obszarów HA (Ustawienia → Obszary → piętra) albo `floor:` w konfiguracji pokoju
+  floorIdsByName() {
+    const byName = new Map();
+    for (const [id,floor] of Object.entries(this._hass?.floors || {})) {
+      if (floor?.name) byName.set(floor.name,byName.has(floor.name) ? null : id);
+    }
+    return byName;
+  }
+
+  roomFloorGroups(rooms) {
+    const floors = this._hass?.floors || {}, areas = this._hass?.areas || {};
+    const byName = this.floorIdsByName(), groups = new Map();
+    const auto = !Array.isArray(this.config?.rooms);
+    for (const room of rooms) {
+      const name = room.cfg?.floor ? String(room.cfg.floor) : '';
+      const id = auto && name ? areas[room.id]?.floor_id : null;
+      const floor = id ? floors[id] : floors[byName.get(name)];
+      const key = id && floor?.name ? `floor-id:${id}` : `floor:${name}`;
+      if (!groups.has(key)) {
+        const label = name ? this.displayText(name) : T('Pozostałe');
+        groups.set(key,{key,name,label:id && byName.get(name) === null ? `${label} · ${id}` : label,level:Number(floor?.level ?? 99),rooms:[]});
+      }
+      groups.get(key).rooms.push(room);
+    }
+    return [...groups.values()].sort((a,b)=>(a.name === '') - (b.name === '') || a.level - b.level);
+  }
+
   floorGroups(rooms) {
-    const editing = this.tabEdit === 'rooms', named = rooms.filter(r=>r.id !== '__unassigned');
-    const groups = new Map();
-    for (const room of named) { const f = room.cfg?.floor ? String(room.cfg.floor) : ''; if (!groups.has(f)) groups.set(f,[]); groups.get(f).push(room); }
+    const editing = this.tabEdit === 'rooms';
+    const groups = this.roomFloorGroups(rooms.filter(r=>r.id !== '__unassigned'));
     const item = room => ({key:`room:${room.id}`,label:this.displayText(room.name),html:this.roomTile(room)});
-    if (groups.size < 2) {
+    if (groups.length < 2) {
       const g = this.tabGridItems('rooms',rooms.map(item),'rooms',{includeAdd:true,editing});
       return {html:g.html || (!rooms.length ? `<p class="empty">${T('Brak pomieszczeń. Dodaj listę „rooms” w konfiguracji karty.')}</p>` : ''),hidden:g.hidden};
     }
-    const levels = Object.fromEntries(Object.values(this._hass?.floors || {}).map(f=>[f.name,Number(f.level ?? 0)]));
-    const order = [...groups.keys()].sort((a,b)=>(a === '') - (b === '') || (levels[a] ?? 99) - (levels[b] ?? 99));
     const hidden = [];
-    const blocks = order.map(f=>{
-      const list = groups.get(f), lights = list.flatMap(r=>this.roomLights(r)), on = lights.filter(r=>r.state === 'on').length;
+    const blocks = groups.map(({key,label,rooms:list})=>{
+      const lights = list.flatMap(r=>this.roomLights(r)), on = lights.filter(r=>r.state === 'on').length;
       const temps = list.map(r=>this.roomTemp(r)).filter(Number.isFinite);
       const sum = [lights.length && (on ? T('{n} wł.',{n:on}) : T('Zgaszone')),temps.length && (Math.min(...temps) === Math.max(...temps) ? format(temps[0],this.tempUnit()) : `${format(Math.min(...temps))}–${format(Math.max(...temps),this.tempUnit())}`)].filter(Boolean).join(' · ');
       const g = this.tabGridItems('rooms',list.map(item),'rooms',{editing});
       hidden.push(...g.hidden);
-      const label = f ? this.displayText(f) : T('Pozostałe');
-      return {key:`floor:${f}`,label,html:this.block(label,'home',g.html,sum ? `<span class="floor-sum">${escapeHTML(sum)}</span>` : '')};
+      return {key,label,html:this.block(label,'home',g.html,sum ? `<span class="floor-sum">${escapeHTML(sum)}</span>` : '')};
     });
     blocks.push({key:'extra',label:'Dodatkowe kafelki',html:this.tabExtraBlock('rooms',editing)});
     return {html:this.tabSections('rooms',blocks),hidden};
@@ -8808,26 +8849,24 @@ class AuraDomu extends HTMLElement {
     this.renderPageScene('covers','Pozycja',cs ? cap(this.shadesText(cs.list)) : T('Brak odczytu'),'',[
       ['blinds',cs ? plN(cs.list.length,'roleta','rolety','rolet') : '']
     ],Boolean(cs?.list.some(row=>row.state === 'open' || row.state === 'opening')));
-    const editing = this.tabEdit === 'covers', levels = Object.fromEntries(Object.values(this._hass?.floors || {}).map(f=>[f.name,Number(f.level ?? 0)]));
-    const rooms = this.getModel().rooms.filter(r=>listOf(r.cfg?.covers).some(i=>shades.has(i.entity)))
-      .sort((x,y)=>(levels[x.cfg?.floor] ?? 99) - (levels[y.cfg?.floor] ?? 99));
+    const editing = this.tabEdit === 'covers', hidden = [];
+    const rooms = this.getModel().rooms.filter(r=>listOf(r.cfg?.covers).some(i=>shades.has(i.entity)));
+    const groups = this.roomFloorGroups(rooms);
     // jedna siatka na piętro (bez pustych miejsc przy pokoju z jedną roletą), pokój podpisany na kafelku
-    const floors = [...new Set(rooms.map(r=>r.cfg?.floor ? String(r.cfg.floor) : ''))], hidden = [];
     const tileItems = list => list.flatMap(r=>listOf(r.cfg.covers).filter(i=>shades.has(i.entity)).map(i=>{
       const row = this.row(i.entity);
       return {key:`cov:${i.entity}`,label:i.name ? this.displayText(i.name) : row ? this.labelFor(row) : i.entity,html:this.blindTile(i,this.displayText(r.name))};
     }).filter(x=>x.html));
     let body = '';
-    if (floors.length <= 1 && !floors[0]) {
+    if (groups.length <= 1 && !groups[0]?.name) {
       const g = this.tabGridItems('covers',tileItems(rooms),'cards blind-cards',{includeAdd:true,editing});
       hidden.push(...g.hidden);
       body = g.html;
     } else {
-      const blocks = floors.map(f=>{
-        const g = this.tabGridItems('covers',tileItems(rooms.filter(r=>(r.cfg?.floor ? String(r.cfg.floor) : '') === f)),'cards blind-cards',{editing});
+      const blocks = groups.map(({key,label,rooms:list})=>{
+        const g = this.tabGridItems('covers',tileItems(list),'cards blind-cards',{editing});
         hidden.push(...g.hidden);
-        const label = f ? this.displayText(f) : T('Pozostałe');
-        return {key:`floor:${f}`,label,html:this.block(label,'blinds',g.html)};
+        return {key,label,html:this.block(label,'blinds',g.html)};
       });
       blocks.push({key:'extra',label:'Dodatkowe kafelki',html:this.tabExtraBlock('covers',editing)});
       body = this.tabSections('covers',blocks);
@@ -10630,7 +10669,7 @@ class AuraDomu extends HTMLElement {
         <p class="note-line">${T('Obrazek na górze')}</p><div class="modes">${[['large','Duży','sun'],['small','Mały','more'],['hidden','Ukryty','power']].map(([k,l,g])=>`<button class="preset" data-act="sec-hero" data-mode="${k}" aria-pressed="${heroSize === k}">${icon(g)}${T(l)}</button>`).join('')}</div>
         <p class="note-line">${T('Kamery na żywo')}</p><div class="modes">${['off','on'].map(k=>`<button class="preset" data-act="cam-live" data-mode="${k}" aria-pressed="${live === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
         <p class="note-line">${T('Obraz na żywo zużywa więcej danych. Działa tylko, gdy ta zakładka jest otwarta.')}</p>
-        <div class="device-actions"><button class="mini" data-act="tab-add" data-val="security" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${this.securityActionAddButton()}${sc.add.some(id=>!actions[id]) ? `<button class="mini" data-act="tab-area" data-val="security" aria-pressed="${!sc.noarea}">${icon('rooms')}${escapeHTML(T(sc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${hasSecAdd ? `<button class="mini" data-act="tab-reset" data-val="security">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}<button class="mini" data-act="sec-edit">${escapeHTML(T('Zakończ'))}</button></div><!--sec-hidden--></div></article>` : '';
+        <div class="device-actions"><button class="mini" data-act="tab-add" data-val="security" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${this.securityActionAddButton()}${sc.add.some(id=>!actions[id]) ? `<button class="mini" data-act="tab-area" data-val="security" aria-pressed="${!sc.noarea}">${icon('rooms')}${escapeHTML(T(sc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${hasSecAdd ? `<button class="mini" data-act="tab-reset" data-val="security">${icon('arrow')}${escapeHTML(T('Przywróć układ kafelków'))}</button>` : ''}<button class="mini" data-act="sec-edit">${escapeHTML(T('Zakończ'))}</button></div><!--sec-hidden--></div></article>` : '';
     const parts = {};
     const people = this.peopleRows(), athome = people.filter(r=>this.atHome(r)).length;
     let body = tools;
@@ -13882,7 +13921,7 @@ class AuraDomu extends HTMLElement {
   }
   refreshScreen() {
     try { const t = localStorage.getItem('aura-domu:theme'); this.themeMode = screenOptions.theme.includes(t) ? t : 'auto'; } catch {}
-    this.pageHeroSizes = this.calendarDetailsHidden = this.energyCostData = undefined;
+    this.pageHeroSizes = this.calendarDetailsHidden = this.calViewMode = this.energyCostData = undefined;
     this.navOpen = false;
     this.revealedTab = null;
     this.applyLang();
@@ -14066,18 +14105,20 @@ class AuraDomu extends HTMLElement {
     if (this.navOpen && !ev.target.closest?.('.nav')) { ev.preventDefault(); ev.stopPropagation(); this.navOpen = false; this.queue(); return; }
     // tryb „Dostosuj” w pokoju: stuknięcie w urządzenie otwiera ustawienia Aura zamiast go przełączać
     // cel ustalamy tak samo jak dalej (także przycisk trafiony w trakcie animacji wejścia), dopiero potem blokujemy
+    let virtualEdit = false;
     if (this.editMode && this.ui.page === 'room') {
       const btn = ev.target.closest?.('button') || this.hitDuringEnter(ev);
       const hit = (btn?.dataset?.id ? btn : null) || ev.target.closest?.('[data-id]');
       const body = this.$('#room-body');
-      const tool = ['edit','edit-room-sensor','tab-add','tab-reset'].includes((btn || hit)?.dataset.act) || btn?.closest?.('.tile-edit-bar');
+      virtualEdit = btn?.dataset.act === 'virtual-edit';
+      const tool = virtualEdit || ['edit','edit-room-sensor','tab-add','tab-reset','tab-tile-show','virtual-new'].includes((btn || hit)?.dataset.act) || btn?.closest?.('.tile-edit-bar');
       if (!tool && hit && body.contains(hit)) { ev.preventDefault(); ev.stopPropagation(); this.openEditor({type:'entity',id:hit.dataset.id}); return; }
       if (!tool && btn && body.contains(btn)) { ev.preventDefault(); ev.stopPropagation(); return; }
     }
     const customEditing = Boolean(this.tabEdit && this.ui.page === this.tabEdit || this.secEdit && this.ui.page === 'security' || this.editMode && this.ui.page === 'room');
     if (customEditing) {
       const slot = ev.target.closest?.('.tile-edit-item');
-      if (slot && !ev.target.closest?.('.tile-edit-bar')) { ev.preventDefault(); ev.stopPropagation(); return; }
+      if (slot && !virtualEdit && !ev.target.closest?.('.tile-edit-bar')) { ev.preventDefault(); ev.stopPropagation(); return; }
     }
     const heroSum = ev.target.closest?.('summary[data-act="hero-tools"]');
     if (heroSum?.dataset?.act === 'hero-tools') {
@@ -14669,7 +14710,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.56 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.57 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

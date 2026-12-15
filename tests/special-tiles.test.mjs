@@ -139,6 +139,7 @@ test('group placement, visibility, escaping, removal and reset preserve entity a
   assert.doesNotMatch(c.backupText(),new RegExp(a.id));
   assert.deepEqual(plain(c.tabCustom('own1').special[opaque]),future);
   assert.deepEqual(plain(c.tabCustom('own1').add),['sensor.temp']);
+  assert.match(c.tabEditTools('own1'), /data-act="tab-reset" data-val="own1">[^]*?Przywróć domyślne<\/button>/);
   c.editTabTile('own1','reset');
   assert.ok(c.tabCustom('own1').special);
   c.editTabTile('own1','reset');
