@@ -3371,6 +3371,7 @@ class AuraDomu extends HTMLElement {
     // rejestry, obszary, użytkownik: pełna przebudowa; same stany: aktualizacja wierszy w miejscu (bez przeliczania pokoi)
     if (old?.areas !== hass.areas || old?.devices !== hass.devices || old?.entities !== hass.entities || old?.floors !== hass.floors || old?.user?.id !== hass.user?.id) this.invalidate();
     else if (old?.states !== hass.states && !this.refreshStates(old?.states || {},hass.states || {})) this.invalidate();
+    if (this.player?.library && !this.playerLibraryCurrent(this.player,this.playerRow(this.player.id))) this.closePlayer();
     this.queue();
   }
 
@@ -5281,6 +5282,7 @@ class AuraDomu extends HTMLElement {
     dlg.addEventListener('error',ev=>{ if (ev.target.tagName === 'IMG') ev.target.remove(); },true);
     dlg.onclick = ev => {
       ev.stopPropagation();
+      if (this.player !== player || !dlg.contains(ev.target)) return;
       const cmd = ev.target.closest('button')?.dataset.cmd;
       if (cmd === 'close') this.closePlayer();
       else if (cmd === 'player_choice') this.openPicker('player_choice',ev.target.closest('button').dataset.val);
@@ -5309,7 +5311,7 @@ class AuraDomu extends HTMLElement {
     dlg.onsubmit = ev => {
       ev.preventDefault();
       ev.stopPropagation();
-      void this.playerLibraryCommand('library_search');
+      if (this.player === player && dlg.contains(ev.target)) void this.playerLibraryCommand('library_search');
     };
     dlg.onpointercancel = () => { player.adjusting = null; this.renderPlayer(); };
     this.renderPlayer();
@@ -5444,11 +5446,30 @@ class AuraDomu extends HTMLElement {
     }
     return {browse,search,queue,favorite,play:writable && Boolean(sf & MF.playMedia),enqueue:writable && Boolean(sf & MF.enqueue)};
   }
+  playerLibraryCurrent(player,row,features = this.playerLibraryFeatures(row)) {
+    const {user,connection,readonly,permissions} = player.library;
+    const hass = this._hass;
+    return available(row) && hass?.connected !== false && user === hass?.user?.id &&
+      connection === hass?.connection && readonly === this.readOnly(row.id) &&
+      Object.entries(permissions).every(([key,value])=>features[key] === value);
+  }
   async playerLibraryCommand(cmd,value) {
     const p = this.player, row = p && this.playerRow(p.id);
-    if (!row) return;
+    if (!p) return;
     const features = this.playerLibraryFeatures(row);
-    const library = p.library ||= {path:[],query:'',mode:'',shown:100,items:[]};
+    if (p.library && !this.playerLibraryCurrent(p,row,features)) return this.closePlayer();
+    if (!row) return;
+    if (cmd === 'library_favorite') {
+      if (features.favorite && !this.pending.has(features.favorite)) await this.call(features.favorite,'button','press',{entity_id:features.favorite},'Odtwarzacz nie przyjął polecenia.');
+      return;
+    }
+    if (!p.library) {
+      if (cmd !== 'library_open' || !(features.browse || features.search || features.queue)) return;
+      const {favorite,...permissions} = features;
+      p.library = {path:[],query:'',mode:'',shown:100,items:[],permissions,
+        user:this._hass?.user?.id,connection:this._hass?.connection,readonly:this.readOnly(row.id)};
+    }
+    const library = p.library;
     const item = library.items[Number(value)];
     const id = row.id;
     if (cmd === 'library_close') { p.library = null; return this.renderPlayer(); }
@@ -5458,10 +5479,6 @@ class AuraDomu extends HTMLElement {
       else { library.mode = 'search'; return this.renderPlayer(); }
     }
     if (cmd === 'library_more') { library.shown += 100; return this.renderPlayer(); }
-    if (cmd === 'library_favorite') {
-      if (features.favorite && !this.pending.has(features.favorite)) await this.call(features.favorite,'button','press',{entity_id:features.favorite},'Odtwarzacz nie przyjął polecenia.');
-      return;
-    }
     if (cmd === 'library_play' || cmd === 'library_enqueue') {
       const enqueue = cmd === 'library_enqueue';
       if (!features.play || enqueue && !features.enqueue || !item?.can_play || !item.media_content_id || !item.media_content_type ||
@@ -5482,11 +5499,11 @@ class AuraDomu extends HTMLElement {
     const service_data = mode === 'search' ? {search_query:query} : mode === 'queue' ? (pagination ? {limit:50,offset} : {})
       : node ? {media_content_id:node.media_content_id,media_content_type:node.media_content_type} : {};
     const request = {};
-    Object.assign(library,{mode,request,error:false,connection:this._hass?.connection});
+    Object.assign(library,{mode,request,error:false});
     this.renderPlayer();
     const hass = this._hass;
     const current = () => this.player === p && p.id === id && p.library === library && library.request === request &&
-      this._hass?.connection === hass.connection;
+      this.playerLibraryCurrent(p,this.playerRow(id));
     try {
       const result = await hass.callWS({type:'call_service',domain,service,target:{entity_id:id},service_data,return_response:true});
       if (!current()) return;
@@ -5497,8 +5514,12 @@ class AuraDomu extends HTMLElement {
         : Array.isArray(data.children) ? data.children : [];
       Object.assign(library,{path,items:items.filter(entry=>typeof entry?.title === 'string'),title:data.title,
         offset,more:mode === 'queue' && Boolean(pagination) && items.length === 50,shown:100,loaded:true});
-    } catch {
-      if (current()) Object.assign(library,{error:true,items:[],path:[],title:''});
+    } catch (error) {
+      if (current()) {
+        const code = String(error?.error?.code ?? error?.code ?? error?.status ?? '').toLowerCase();
+        if (['unauthorized','forbidden','permission_denied','access_denied','401','403'].includes(code)) this.closePlayer();
+        else Object.assign(library,{error:true,items:[],path:[],title:''});
+      }
     } finally {
       if (current()) { library.request = null; this.renderPlayer(); }
     }
@@ -5560,7 +5581,7 @@ class AuraDomu extends HTMLElement {
   renderPlayer() {
     const p = this.player, row = this.playerRow(p.id);
     if (!row) return this.closePlayer();
-    if (p.library?.request && p.library.connection !== this._hass?.connection) p.library = null;
+    if (p.library && !this.playerLibraryCurrent(p,row)) return this.closePlayer();
     const {dlg} = p, a = row.attrs, actions = this.playerActions(row);
     const playing = row.state === 'playing', on = this.mediaOn(row), picture = on && safePic(a.entity_picture);
     const type = this.mediaInfo(row).type;
