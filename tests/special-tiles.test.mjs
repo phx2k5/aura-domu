@@ -146,6 +146,27 @@ test('group placement, visibility, escaping, removal and reset preserve entity a
   assert.equal(c.ownTabs().own1.tiles,undefined);
 });
 
+test('specialised tile reset and Home layout reset stay scoped to their tabs', t=>{
+  const c = fixture({special:{[id]:sample()}});
+  c._hass.locale.language = 'en';
+  c.applyLang();
+  t.after(()=>clearTimeout(c.prefsTimer));
+  c.setPrefs(q=>{
+    q.ui.tab_tiles = {home:{show:['lights']}};
+    q.ui.sections_security = ['windows','locks'];
+  });
+  assert.match(c.tabEditTools('home'), /data-act="tab-reset" data-val="home">[^]*?Reset tile layout<\/button>/);
+
+  c.editTabTile('home','reset');
+  assert.equal(c.uiPrefs().tab_tiles,undefined);
+  assert.deepEqual(plain(c.tabCustom('own1').special[id]),sample());
+  c.editTabTile('own1','reset');
+  assert.deepEqual(plain(c.tabCustom('own1').special[id]),sample());
+  c.editTabTile('own1','reset');
+  assert.equal(c.ownTabs().own1.tiles,undefined);
+  assert.deepEqual(plain(c.uiPrefs().sections_security),['windows','locks']);
+});
+
 test('typed layout appends a separately sortable group and counts only visible instances',()=>{
   const c = fixture({special:{[id]:sample()}});
   let hero;
