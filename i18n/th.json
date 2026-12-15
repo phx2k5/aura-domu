@@ -48,6 +48,13 @@
     "Slovakia": "สโลวะเกีย"
   },
   "strings": {
+    "Biblioteka multimediów": "คลังสื่อ",
+    "Szukaj multimediów": "ค้นหาสื่อ",
+    "Kolejka": "คิวเล่น",
+    "Dodaj do kolejki": "เพิ่มลงในคิว",
+    "Dodaj utwór do ulubionych": "เพิ่มเพลงลงในรายการโปรด",
+    "Wczytywanie multimediów…": "กำลังโหลดสื่อ…",
+    "Nie udało się wczytać multimediów.": "โหลดสื่อไม่สำเร็จ",
     "Pilot": "รีโมตคอนโทรล",
     "W górę": "ขึ้น",
     "W dół": "ลง",

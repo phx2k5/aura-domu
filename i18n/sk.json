@@ -52,6 +52,13 @@
     "rzeczy": "veci"
   },
   "strings": {
+    "Biblioteka multimediów": "Knižnica médií",
+    "Szukaj multimediów": "Vyhľadať médiá",
+    "Kolejka": "Front prehrávania",
+    "Dodaj do kolejki": "Pridať do frontu",
+    "Dodaj utwór do ulubionych": "Pridať skladbu medzi obľúbené",
+    "Wczytywanie multimediów…": "Načítavajú sa médiá…",
+    "Nie udało się wczytać multimediów.": "Médiá sa nepodarilo načítať.",
     "Pilot": "Diaľkové ovládanie",
     "W górę": "Hore",
     "W dół": "Dole",

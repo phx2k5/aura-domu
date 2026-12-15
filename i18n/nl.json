@@ -48,6 +48,13 @@
     "Slovakia": "Slowakije"
   },
   "strings": {
+    "Biblioteka multimediów": "Mediabibliotheek",
+    "Szukaj multimediów": "Media zoeken",
+    "Kolejka": "Wachtrij",
+    "Dodaj do kolejki": "Toevoegen aan wachtrij",
+    "Dodaj utwór do ulubionych": "Nummer aan favorieten toevoegen",
+    "Wczytywanie multimediów…": "Media laden…",
+    "Nie udało się wczytać multimediów.": "Media laden mislukt.",
     "Pilot": "Afstandsbediening",
     "W górę": "Omhoog",
     "W dół": "Omlaag",

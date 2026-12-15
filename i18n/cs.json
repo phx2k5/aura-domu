@@ -52,6 +52,13 @@
     "rzeczy": "položky"
   },
   "strings": {
+    "Biblioteka multimediów": "Knihovna médií",
+    "Szukaj multimediów": "Hledat média",
+    "Kolejka": "Fronta",
+    "Dodaj do kolejki": "Přidat do fronty",
+    "Dodaj utwór do ulubionych": "Přidat skladbu k oblíbeným",
+    "Wczytywanie multimediów…": "Načítání médií…",
+    "Nie udało się wczytać multimediów.": "Média se nepodařilo načíst.",
     "Pilot": "Dálkové ovládání",
     "W górę": "Nahoru",
     "W dół": "Dolů",

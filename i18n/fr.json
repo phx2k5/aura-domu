@@ -48,6 +48,13 @@
     "Slovakia": "Slovaquie"
   },
   "strings": {
+    "Biblioteka multimediów": "Médiathèque",
+    "Szukaj multimediów": "Rechercher un média",
+    "Kolejka": "File d’attente",
+    "Dodaj do kolejki": "Ajouter à la file d’attente",
+    "Dodaj utwór do ulubionych": "Ajouter le titre aux favoris",
+    "Wczytywanie multimediów…": "Chargement des médias…",
+    "Nie udało się wczytać multimediów.": "Impossible de charger les médias.",
     "Pilot": "Télécommande",
     "W górę": "Haut",
     "W dół": "Bas",

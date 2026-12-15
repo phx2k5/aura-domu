@@ -546,6 +546,11 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .mp-remote [data-val=select]{grid-column:2;grid-row:2}
 .mp-remote [data-val=right]{grid-column:3;grid-row:2}
 .mp-remote [data-val=down]{grid-column:2;grid-row:3}
+.mp-library{margin-top:16px;display:grid;gap:8px}
+.mp-library-tools,.mp-library-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mp-library-item > :first-child{flex:1;min-width:8rem;overflow-wrap:anywhere}
+.mp-library [data-query]{flex:1;min-width:8rem;min-height:44px;background:var(--low);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:8px;font:inherit}
+.mp-library .mini{min-height:44px;white-space:normal}
 .mp-choice button{width:100%;min-width:0;min-height:44px;padding:6px;border:1px solid var(--edge);border-radius:12px;background:var(--low);color:var(--ink);font:inherit}
 .mp-panel{display:grid;grid-template-columns:42% minmax(0,1fr);gap:28px;align-items:center}
 .mp-art{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:20px;background:var(--concave);box-shadow:var(--raised-sm);color:var(--muted)}
@@ -1828,6 +1833,9 @@ const EN = {
   'Czujnik wykrył zdarzenie alarmowe':'A sensor detected an alarm event','Zarejestrowano naciśnięcie dzwonka':'The doorbell was pressed','Program dobiegł końca':'The program has finished',
   'Szybkie menu w pokojach':'Quick menu in rooms','Szybkie menu':'Quick menu','Włączone':'On','Dodaje ikony na kafelkach pokoi. Stuknij ikonę albo przytrzymaj żarówkę, aby otworzyć menu.':'Adds icons to room tiles. Tap an icon or hold the bulb to open the menu.','Słabo':'Dim','Średnio':'Medium','Jasno':'Bright','Do połowy':'Halfway','Cieplej':'Warmer','Chłodniej':'Cooler',
   'Odblokuj':'Unlock','Zablokuj':'Lock','Dodaj czujnik mocy sieci w panelu Energia w Home Assistant, aby zobaczyć bieżące zużycie domu.':'Add a grid power sensor in the Home Assistant Energy dashboard to see your home\'s current consumption.',
+  'Biblioteka multimediów':'Media library','Szukaj multimediów':'Search media','Kolejka':'Queue',
+  'Dodaj do kolejki':'Add to queue','Dodaj utwór do ulubionych':'Add track to favourites',
+  'Wczytywanie multimediów…':'Loading media…','Nie udało się wczytać multimediów.':'Could not load media.',
   'Pilot':'Remote control','W górę':'Up','W dół':'Down','W lewo':'Left','W prawo':'Right','Wstecz':'Back','OK':'OK',
   'Zewnętrzny głośnik':'External speaker','Odtwarzacz':'Player','Tryb dźwięku':'Sound mode',
   'Telewizor':'TV','Soundbar':'Soundbar','Głośnik':'Speaker','Radio':'Radio','Amplituner':'Receiver','Wybrano':'Chosen','Schowane':'Hidden','Rodzaj urządzenia':'Device type','Schowaj w Aura domu':'Hide in Aura domu','Przypnij do Domu':'Pin to Home','Przypięte':'Pinned','Przypięte do Domu: {n} z {m}':'Pinned to Home: {n} of {m}','Nie są pokazywane w Aura domu.':'They aren\'t shown in Aura domu.','schowane ręcznie':'hidden by you','aplikacja w telefonie, nie urządzenie':'a phone app, not a device','integracja, nie urządzenie':'an integration, not a device','niedostępne od ponad doby':'unavailable for more than a day','Nie znalazłem odtwarzaczy w Home Assistant.':'No media players found in Home Assistant.','Graj':'Play','Stop':'Stop','Włącz':'Turn on','Wyłącz':'Turn off','Stuknij':'Tap','Przytrzymaj: menu':'Hold: menu',
@@ -3119,7 +3127,7 @@ const TV_REMOTE_KEYS = {
 };
 const MEDIA_LABEL = {tv:'Telewizor',soundbar:'Soundbar',speaker:'Głośnik',radio:'Radio',receiver:'Amplituner',other:'Inne'};
 const MEDIA_GLYPH = {tv:'tv',soundbar:'soundbar',speaker:'speaker',radio:'radio',receiver:'receiver',other:'mediaOther'};
-const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,source:2048,stop:4096,play:16384,shuffle:32768,sound:65536,repeat:262144};
+const MF = {pause:1,seek:2,volume:4,mute:8,prev:16,next:32,on:128,off:256,vstep:1024,playMedia:512,source:2048,stop:4096,play:16384,shuffle:32768,sound:65536,browse:131072,repeat:262144,enqueue:2097152,search:4194304};
 const mediaTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2,'0')}`;
 function mediaPosition(row,now = Date.now(),fallback) {
   const {media_position:p,media_duration:d,media_position_updated_at:at} = row.attrs;
@@ -5260,10 +5268,12 @@ class AuraDomu extends HTMLElement {
         this.closePlayer();
         this.openPicker('media_audio',player.id);
       }
+      else if (cmd?.startsWith('library_')) void this.playerLibraryCommand(cmd,ev.target.closest('button').dataset.val);
       else if (cmd) void this.playerCommand(player.id,cmd,ev.target.closest('button').dataset.val);
     };
     dlg.oninput = ev => {
       ev.stopPropagation();
+      if (ev.target.hasAttribute('data-query') && player.library) player.library.query = ev.target.value;
       if (ev.target.type !== 'range') return;
       this.paintPlayerRange(ev.target,ev.target.valueAsNumber);
       player.adjusting = ev.target;
@@ -5275,6 +5285,11 @@ class AuraDomu extends HTMLElement {
       const cmd = ev.target.dataset.cmd;
       if (cmd) void this.playerCommand(player.id,cmd,ev.target.valueAsNumber);
       this.queue();
+    };
+    dlg.onsubmit = ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      void this.playerLibraryCommand('library_search');
     };
     dlg.onpointercancel = () => { player.adjusting = null; this.renderPlayer(); };
     this.renderPlayer();
@@ -5317,6 +5332,7 @@ class AuraDomu extends HTMLElement {
       player.id = value;
       player.marker = null;
       player.html = null;
+      player.library = null;
       this.renderPlayer();
     } else {
       void this.playerCommand(player.id,cmd,value);
@@ -5390,6 +5406,103 @@ class AuraDomu extends HTMLElement {
     return `<div class="mp-remote" role="group" aria-label="${escapeHTML(T('Pilot'))}">${keys.filter(([key])=>remote.keys[key]).map(([key,label,glyph])=>`
       <button class="mini" data-cmd="tv_remote" data-val="${key}" aria-label="${escapeHTML(T(label))}">${glyph || escapeHTML(T(label))}</button>`).join('')}</div>`;
   }
+  playerLibraryFeatures(row) {
+    if (!available(row) || this._hass?.connected === false) return {};
+    const {services = {},entities = {}} = this._hass || {}, entry = entities[row.id];
+    const sf = Number(row.attrs.supported_features) || 0;
+    const music = entry?.platform === 'music_assistant' && row.attrs.device_class === 'speaker';
+    const browse = Boolean((sf & MF.browse) && services.media_player?.browse_media);
+    const search = Boolean((sf & MF.search) && services.media_player?.search_media);
+    const queue = Boolean(music && services.music_assistant?.get_queue);
+    const writable = !this.readOnly(row.id);
+    let favorite;
+    if (music && entry.device_id && writable && services.button?.press && row.state === 'playing') {
+      const buttons = Object.entries(entities).filter(([id,e])=>id.startsWith('button.') && e?.device_id === entry.device_id &&
+        e.platform === 'music_assistant' && e.translation_key === 'favorite_now_playing' && !e.hidden && !e.disabled_by && !e.hidden_by &&
+        this._hass.states?.[id] && this._hass.states[id].state !== 'unavailable' && !this.readOnly(id) && !this.prefs().entities[id]?.hidden);
+      if (buttons.length === 1) favorite = buttons[0][0];
+    }
+    return {browse,search,queue,favorite,play:writable && Boolean(sf & MF.playMedia),enqueue:writable && Boolean(sf & MF.enqueue)};
+  }
+  async playerLibraryCommand(cmd,value) {
+    const p = this.player, row = p && this.playerRow(p.id);
+    if (!row) return;
+    const features = this.playerLibraryFeatures(row);
+    const library = p.library ||= {path:[],query:'',mode:'',shown:100,items:[]};
+    const item = library.items[Number(value)];
+    const id = row.id;
+    if (cmd === 'library_close') { p.library = null; return this.renderPlayer(); }
+    if (cmd === 'library_open') {
+      if (features.browse) cmd = 'library_browse';
+      else if (features.queue && !features.search) cmd = 'library_queue';
+      else { library.mode = 'search'; return this.renderPlayer(); }
+    }
+    if (cmd === 'library_more') { library.shown += 100; return this.renderPlayer(); }
+    if (cmd === 'library_favorite') {
+      if (features.favorite && !this.pending.has(features.favorite)) await this.call(features.favorite,'button','press',{entity_id:features.favorite},'Odtwarzacz nie przyjął polecenia.');
+      return;
+    }
+    if (cmd === 'library_play' || cmd === 'library_enqueue') {
+      const enqueue = cmd === 'library_enqueue';
+      if (!features.play || enqueue && !features.enqueue || !item?.can_play || !item.media_content_id || !item.media_content_type ||
+          this.pending.has(id+':play_media')) return;
+      const {media_content_id,media_content_type} = item;
+      await this.call(id+':play_media','media_player','play_media',
+        {entity_id:id,media_content_id,media_content_type,...(enqueue ? {enqueue:'add'} : {})},'Odtwarzacz nie przyjął polecenia.');
+      return;
+    }
+    const query = library.query.trim();
+    const mode = cmd === 'library_search' ? 'search' : cmd.startsWith('library_queue') ? 'queue' : 'browse';
+    if (!features[mode] || mode === 'search' && !query || cmd === 'library_expand' && !item?.can_expand) return;
+    const path = cmd === 'library_expand' ? [...library.path,item] : cmd === 'library_back' ? library.path.slice(0,-1) : [];
+    const node = path.at(-1), offset = cmd === 'library_queue_next' ? library.offset + 50 : 0;
+    const domain = mode === 'queue' ? 'music_assistant' : 'media_player';
+    const service = mode === 'queue' ? 'get_queue' : mode+'_media';
+    const pagination = this._hass?.services?.music_assistant?.get_queue?.fields?.limit;
+    const service_data = mode === 'search' ? {search_query:query} : mode === 'queue' ? (pagination ? {limit:50,offset} : {})
+      : node ? {media_content_id:node.media_content_id,media_content_type:node.media_content_type} : {};
+    const request = {};
+    Object.assign(library,{mode,request,error:false,connection:this._hass?.connection});
+    this.renderPlayer();
+    const hass = this._hass;
+    const current = () => this.player === p && p.id === id && p.library === library && library.request === request &&
+      this._hass?.connection === hass.connection;
+    try {
+      const result = await hass.callWS({type:'call_service',domain,service,target:{entity_id:id},service_data,return_response:true});
+      if (!current()) return;
+      const response = result?.response, data = response?.[id] ?? response;
+      if (!isObj(data)) throw new Error('Invalid media response');
+      const items = mode === 'queue'
+        ? (Array.isArray(data.queue_items) ? data.queue_items : [data.current_item,data.next_item]).map(entry=>({title:entry?.name}))
+        : Array.isArray(data.children) ? data.children : [];
+      Object.assign(library,{path,items:items.filter(entry=>typeof entry?.title === 'string'),title:data.title,
+        offset,more:mode === 'queue' && Boolean(pagination) && items.length === 50,shown:100,loaded:true});
+    } catch {
+      if (current()) Object.assign(library,{error:true,items:[],path:[],title:''});
+    } finally {
+      if (current()) { library.request = null; this.renderPlayer(); }
+    }
+  }
+  renderPlayerLibrary(row,p) {
+    const features = this.playerLibraryFeatures(row);
+    const {browse,search,queue,favorite,play,enqueue} = features, library = p.library;
+    const button = (cmd,label,val) => `<button class="mini" type="button" data-cmd="library_${cmd}"${val == null ? '' : ' data-val="'+val+'"'}>${escapeHTML(T(label))}</button>`;
+    if (!browse && !search && !queue && !favorite) return '';
+    const favoriteButton = favorite ? button('favorite','Dodaj utwór do ulubionych') : '';
+    if (!library?.mode) return `<div class="mp-library-tools">${browse || search || queue ? button('open','Biblioteka multimediów') : ''}${favoriteButton}</div>`;
+    const tools = `<div class="mp-library-tools">${button('close','Zamknij')}${browse ? button('browse','Biblioteka multimediów') : ''}${queue ? button('queue','Kolejka') : ''}${favoriteButton}</div>`;
+    const form = search ? `<form class="mp-library-tools"><input data-query type="search" aria-label="${escapeHTML(T('Szukaj multimediów'))}" value="${escapeHTML(library.query)}" maxlength="160"><button class="mini">${escapeHTML(T('Szukaj multimediów'))}</button></form>` : '';
+    const list = library.items.slice(0,library.shown).map((item,i)=>`<li class="mp-library-item"><span>${escapeHTML(item.title)}</span>
+      ${browse && item.can_expand && item.media_content_id && item.media_content_type ? button('expand','Otwórz',i) : ''}
+      ${play && item.can_play ? button('play','Graj',i) : ''}${play && enqueue && item.can_play ? button('enqueue','Dodaj do kolejki',i) : ''}</li>`).join('');
+    const content = library.request ? T('Wczytywanie multimediów…') : library.error ? T('Nie udało się wczytać multimediów.') :
+      (list ? `<ul>${list}</ul>` : library.loaded ? T('Brak danych') : '');
+    return `<section class="mp-library">${tools}${form}${!library.request && library.path.length ? button('back','Wstecz') : ''}
+      ${library.title && !library.request ? `<strong>${escapeHTML(library.title)}</strong>` : ''}
+      <div aria-live="polite">${content}</div>
+      ${!library.request && library.items.length > library.shown ? button('more','Więcej') : ''}
+      ${!library.request && library.more ? button('queue_next','Dalej') : ''}</section>`;
+  }
   async playerCommand(id,cmd,value) {
     const row = this.playerRow(id), key = id+':'+cmd;
     if (!row || this.pending.has(key)) return;
@@ -5427,6 +5540,7 @@ class AuraDomu extends HTMLElement {
   renderPlayer() {
     const p = this.player, row = this.playerRow(p.id);
     if (!row) return this.closePlayer();
+    if (p.library?.request && p.library.connection !== this._hass?.connection) p.library = null;
     const {dlg} = p, a = row.attrs, actions = this.playerActions(row);
     const playing = row.state === 'playing', on = this.mediaOn(row), picture = on && safePic(a.entity_picture);
     const type = this.mediaInfo(row).type;
@@ -5464,19 +5578,24 @@ class AuraDomu extends HTMLElement {
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
       ${audio ? `<small>${escapeHTML(this.labelFor(audio))}</small>` : ''}
       ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${this.renderPlayerRemote(row)}${type === 'tv' && this.playerAudioOptions(row).length ?
-      `<button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button>` : ''}`;
+      `<button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button>` : ''}${this.renderPlayerLibrary(row,p)}`;
     const track = JSON.stringify([a.media_content_id,title]);
     const adjusting = p.adjusting?.dataset.cmd;
     const cancelSeek = adjusting === 'media_seek' && p.track !== track;
     const cancelVolume = adjusting === 'volume_set' && p.audio !== audio?.id;
     if (p.html !== html || cancelSeek || cancelVolume) {
       if (adjusting && actions[adjusting] && !cancelSeek && !cancelVolume && p.features === a.supported_features) return;
-      const focus = this.shadowRoot.activeElement?.dataset;
+      const active = this.shadowRoot.activeElement, focus = active?.dataset;
+      const searchSelection = active?.hasAttribute('data-query') ? [active.selectionStart,active.selectionEnd] : null;
       p.html = html;
       p.adjusting = null;
       dlg.toggleAttribute('data-compact',compact);
       dlg.innerHTML = html;
-      if (focus?.cmd) {
+      if (searchSelection) {
+        const input = dlg.querySelector('[data-query]');
+        input?.focus({preventScroll:true});
+        input?.setSelectionRange(...searchSelection);
+      } else if (focus?.cmd) {
         const selector = '[data-cmd="'+CSS.escape(focus.cmd)+'"]' + (focus.val ? '[data-val="'+CSS.escape(focus.val)+'"]' : '');
         (dlg.querySelector(selector) || dlg.querySelector('.mp-main') || dlg.querySelector('button'))?.focus({preventScroll:true});
       }

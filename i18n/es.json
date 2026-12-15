@@ -48,6 +48,13 @@
     "Slovakia": "Eslovaquia"
   },
   "strings": {
+    "Biblioteka multimediów": "Biblioteca multimedia",
+    "Szukaj multimediów": "Buscar contenido",
+    "Kolejka": "Cola de reproducción",
+    "Dodaj do kolejki": "Añadir a la cola",
+    "Dodaj utwór do ulubionych": "Añadir canción a favoritos",
+    "Wczytywanie multimediów…": "Cargando contenido…",
+    "Nie udało się wczytać multimediów.": "No se pudo cargar el contenido.",
     "Pilot": "Mando a distancia",
     "W górę": "Arriba",
     "W dół": "Abajo",

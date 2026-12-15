@@ -246,3 +246,33 @@ test('TV commands follow the uniquely paired remote and the selected audio devic
     ['media_player','volume_set',{entity_id:id,volume_level:.45}]
   ]);
 });
+
+test('the media library uses HA actions and drops replies for a closed dialog', async () => {
+  const {c} = card(), id = 'media_player.beam', sent = [];
+  c.ui.page = 'media';
+  c.player = {id,dlg:{}};
+  c.renderPlayer = () => {};
+  c.row(id).attrs.supported_features |= 131072 | 4194304 | 512 | 2097152;
+  c._hass.services = {media_player:{browse_media:{},search_media:{}}};
+  c._hass.callWS = async msg => {
+    sent.push(msg);
+    return {response:{[id]:{title:'Radio',children:[{title:'Jazz',media_content_type:'radio',media_content_id:'jazz',can_play:true}]}}};
+  };
+  await c.playerLibraryCommand('library_open');
+  assert.equal(c.player.library.items[0].title,'Jazz');
+  assert.equal(sent[0].service,'browse_media');
+  assert.equal(sent[0].target.entity_id,id);
+  c.call = async (key,domain,service,data) => { sent.push({domain,service,data}); return true; };
+  await c.playerLibraryCommand('library_enqueue','0');
+  assert.equal(sent.at(-1).data.enqueue,'add');
+  c.player.library.query = 'Jazz';
+  let finish;
+  c._hass.callWS = msg => { sent.push(msg); return new Promise(resolve=>{ finish = resolve; }); };
+  const old = c.player.library;
+  const search = c.playerLibraryCommand('library_search');
+  assert.equal(sent.at(-1).service_data.search_query,'Jazz');
+  c.player = null;
+  finish({response:{title:'Late',children:[]}});
+  await search;
+  assert.equal(old.title,'Radio');
+});

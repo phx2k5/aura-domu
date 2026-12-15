@@ -48,6 +48,13 @@
     "Slovakia": "Σλοβακία"
   },
   "strings": {
+    "Biblioteka multimediów": "Βιβλιοθήκη πολυμέσων",
+    "Szukaj multimediów": "Αναζήτηση πολυμέσων",
+    "Kolejka": "Ουρά αναπαραγωγής",
+    "Dodaj do kolejki": "Προσθήκη στην ουρά",
+    "Dodaj utwór do ulubionych": "Προσθήκη κομματιού στα αγαπημένα",
+    "Wczytywanie multimediów…": "Φόρτωση πολυμέσων…",
+    "Nie udało się wczytać multimediów.": "Δεν ήταν δυνατή η φόρτωση πολυμέσων.",
     "Pilot": "Τηλεχειριστήριο",
     "W górę": "Πάνω",
     "W dół": "Κάτω",

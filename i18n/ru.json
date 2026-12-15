@@ -51,6 +51,13 @@
     "rzeczy": "пункта"
   },
   "strings": {
+    "Biblioteka multimediów": "Медиатека",
+    "Szukaj multimediów": "Поиск медиа",
+    "Kolejka": "Очередь воспроизведения",
+    "Dodaj do kolejki": "Добавить в очередь",
+    "Dodaj utwór do ulubionych": "Добавить трек в избранное",
+    "Wczytywanie multimediów…": "Загрузка медиа…",
+    "Nie udało się wczytać multimediów.": "Не удалось загрузить медиа.",
     "Pilot": "Пульт ДУ",
     "W górę": "Вверх",
     "W dół": "Вниз",

@@ -48,6 +48,13 @@
     "Slovakia": "Szlovákia"
   },
   "strings": {
+    "Biblioteka multimediów": "Médiatár",
+    "Szukaj multimediów": "Média keresése",
+    "Kolejka": "Lejátszási sor",
+    "Dodaj do kolejki": "Hozzáadás a sorhoz",
+    "Dodaj utwór do ulubionych": "Dal hozzáadása a kedvencekhez",
+    "Wczytywanie multimediów…": "Média betöltése…",
+    "Nie udało się wczytać multimediów.": "Nem sikerült betölteni a médiát.",
     "Pilot": "Távirányító",
     "W górę": "Fel",
     "W dół": "Le",

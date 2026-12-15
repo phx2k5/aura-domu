@@ -13,6 +13,13 @@
     "NV"
   ],
   "strings": {
+    "Biblioteka multimediów": "Mediebibliotek",
+    "Szukaj multimediów": "Sök efter medier",
+    "Kolejka": "Spelkö",
+    "Dodaj do kolejki": "Lägg till i kön",
+    "Dodaj utwór do ulubionych": "Lägg till låten i favoriter",
+    "Wczytywanie multimediów…": "Läser in medier…",
+    "Nie udało się wczytać multimediów.": "Det gick inte att läsa in medier.",
     "Pilot": "Fjärrkontroll",
     "W górę": "Upp",
     "W dół": "Ned",

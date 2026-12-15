@@ -48,6 +48,13 @@
     "Slovakia": "Slovakiet"
   },
   "strings": {
+    "Biblioteka multimediów": "Mediebibliotek",
+    "Szukaj multimediów": "Søg efter medier",
+    "Kolejka": "Kø",
+    "Dodaj do kolejki": "Føj til kø",
+    "Dodaj utwór do ulubionych": "Føj nummer til favoritter",
+    "Wczytywanie multimediów…": "Indlæser medier…",
+    "Nie udało się wczytać multimediów.": "Medierne kunne ikke indlæses.",
     "Pilot": "Fjernbetjening",
     "W górę": "Op",
     "W dół": "Ned",
