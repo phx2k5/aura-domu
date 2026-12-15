@@ -81,3 +81,35 @@ test('only bin calendars picked under Calendars: the other calendars are used, t
   assert.equal(only.tabVisible('calendar'), false);
   assert.equal(only.tabVisible('bins'), true);
 });
+
+test('opted-in bin calendars appear once in the list and month without changing the Bins section', async () => {
+  const {c,out} = setup({config:{bins:{calendar:'calendar.abfall'}}});
+  const calls = [];
+  c._hass.callApi = async (method,path) => {
+    calls.push(path.split('?')[0]);
+    return path.startsWith('calendars/calendar.abfall?') ? [{summary:'Recycling',start:{date:'2099-06-06'},end:{date:'2099-06-07'}}] : [];
+  };
+  c.setPrefs(q=>{ q.ui.calendars = ['calendar.abfall','calendar.family','calendar.abfall']; q.ui.bins_in_events = true; });
+  await c.loadCalendar();
+  assert.deepEqual(calls,['calendars/calendar.family','calendars/calendar.abfall']);
+  assert.equal(c.calEventsSorted().filter(event=>event.summary === 'Recycling').length,1);
+  calls.length = 0;
+  await c.loadCalendarMonth('2099-06');
+  assert.deepEqual(calls,['calendars/calendar.family','calendars/calendar.abfall']);
+  assert.equal(c.calMonthDays('2099-06').by.get('2099-06-06').filter(event=>event.summary === 'Recycling').length,1);
+  assert.equal(c.calMonthDays('2099-06').by.get('2099-06-07').length,0);
+  c.renderCalendarBins();
+  assert.match(out['#calendar-bins'],/Restmüll/);
+  c.setPrefs(q=>{ q.ui.bins_in_events = false; });
+  assert.deepEqual(Array.from(c.calIds(),item=>item.entity),['calendar.family']);
+});
+
+test('a configured waste calendar can supply a calendar on its own and unavailable sources stay excluded', () => {
+  const {c} = setup({family:false});
+  c.setPrefs(q=>{ q.ui.bins_in_events = true; });
+  assert.equal(c.tabVisible('calendar'),true);
+  assert.deepEqual(Array.from(c.calIds(),item=>item.entity),['calendar.abfall']);
+  c._hass.states['calendar.abfall'].state = 'unavailable';
+  c.invalidate();
+  assert.equal(c.calIds().length,0);
+});
