@@ -29,12 +29,12 @@ const AURA_CSS = `
 .settings-layout [data-settings-section]{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;scroll-margin-block-start:calc(var(--header-height,0px) + 80px)}
 .settings-sec-head{display:flex;align-items:center;gap:9px;font-weight:500;font-size:21px;letter-spacing:-.04em;margin:4px 0 -2px}
 .settings-fold-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
-.settings-sum{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:3px;padding:14px 16px;border-radius:22px;background:var(--convex);box-shadow:var(--raised-sm);color:var(--ink);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
-.settings-sum::-webkit-details-marker{display:none}
+:is(.settings-sum,.mp-group-summary){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:3px;padding:14px 16px;border-radius:22px;background:var(--convex);box-shadow:var(--raised-sm);color:var(--ink);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+:is(.settings-sum,.mp-group-summary)::-webkit-details-marker{display:none}
 .settings-sum .settings-sec-head{margin:0;grid-column:1}
-.settings-sum::after{content:"";grid-column:2;grid-row:1 / span 2;width:9px;height:9px;margin-inline-end:4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
-.settings-fold[open]>.settings-sum::after{transform:rotate(-135deg) translate(-2px,-2px)}
-.settings-sum:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:is(.settings-sum,.mp-group-summary)::after{content:"";grid-column:2;grid-row:1 / span 2;width:9px;height:9px;margin-inline-end:4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.settings-fold[open]>.settings-sum::after,.mp-group[open]>.mp-group-summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+:is(.settings-sum,.mp-group-summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .settings-state{grid-column:1;color:var(--muted);font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline-start:29px}
 .settings-sec-head svg{width:20px;height:20px;color:var(--accent)}
 #security [data-sec]{scroll-margin-block-start:calc(var(--header-height,0px) + 80px)}
@@ -523,10 +523,15 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .media-chip-state svg{width:11px;height:11px}
 .media-chip[data-playing=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm),0 0 0 1px color-mix(in srgb,var(--hot) 45%,transparent)}
 .media-chip[data-playing=true] svg{color:var(--accent)}
-.media-now{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0}
-.media-now .media-open{min-height:44px;min-width:0;text-align:start}
-.media-now svg,.media-now img{width:26px;height:26px;flex:none;border-radius:6px;object-fit:cover}
+.media-now{max-width:100%;min-width:0;padding:0;gap:0;overflow:hidden}
+.media-now :is(.media-open,.media-chip){display:flex;align-items:center;min-height:44px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--ink)}
+.media-now .media-open{min-width:0;padding:0 10px 0 6px;gap:7px;text-align:start}
+.media-now .media-open :is(svg,img){width:27px;height:27px;flex:none;border-radius:6px;object-fit:cover}
 .media-now .media-open span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-now .media-chip{flex:none;min-width:44px;justify-content:center;padding:0 9px;border-inline-start:1px solid var(--edge)}
+.media-now .media-chip-state{margin:0}
+.media-now .media-chip-state svg{width:16px;height:16px}
+.media-now button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .mp-backart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px);opacity:.18;z-index:-1;pointer-events:none}
 
 .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
@@ -537,13 +542,36 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .media-player::backdrop{background:#12192775;backdrop-filter:blur(1.6px)}
 .mp-head,.mp-name,.mp-rail,.mp-keys{display:flex;align-items:center;gap:10px}
 .mp-head{justify-content:space-between;margin-bottom:14px}
+.mp-head [data-cmd=close]{width:44px;height:44px}
 .mp-name{min-width:0;font-size:17px;font-weight:600}
 .mp-name svg{width:21px;flex:none;color:var(--accent)}
 .mp-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
 .mp-choice{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:13px;text-align:start}
-.mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:24rem;margin:14px auto 0}
-.mp-remote button{min-height:44px;white-space:normal}
-.mp-remote [data-val=up]{grid-column:2}
+.mp-remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:19rem;margin:12px auto 0}
+.mp-remote button[data-val=input]{grid-column:1 / -1}
+.media-player[data-tv] .mp-panel{grid-template-columns:minmax(0,1fr);gap:10px}
+.media-player[data-tv] .mp-panel:has(.mp-art){grid-template-columns:64px minmax(0,1fr)}
+.media-player[data-tv] .mp-art{width:64px;margin:0}
+.media-player[data-tv] .mp-info{text-align:start}
+.media-player[data-tv] .mp-keys{justify-content:flex-start;margin-top:8px}
+.media-player[data-tv] .mp-keys .mp-main{width:44px;height:44px}
+.media-player[data-tv] .mp-rail{margin-top:5px}
+.mp-extras{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.mp-extras>section{flex-basis:100%}
+.mp-group{min-width:0;max-width:100%}
+.mp-group[open]{flex-basis:100%}
+.mp-group-summary{min-height:44px;padding:8px 12px;border-radius:14px;font-size:13px}
+.mp-group-controls{display:grid;gap:3px;margin-top:5px}
+.mp-group-volume{grid-template-columns:minmax(0,1fr) minmax(84px,1fr);align-items:center;gap:10px}
+.mp-group-volume>span{overflow-wrap:anywhere}
+.mp-group-slider{display:flex;align-items:center;gap:8px;min-width:0}
+.mp-group-slider span{min-width:3ch;text-align:end;font-variant-numeric:tabular-nums}
+.mp-group-slider input[type=range]{height:44px}
+.mp-extras .mini{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.mp-remote button{min-height:44px;white-space:normal;justify-content:center;text-align:center}
+.mp-remote [data-val=up]{grid-column:2;grid-row:1}
+.mp-remote [data-val=back],.mp-remote [data-val=home],.mp-remote [data-val=menu]{grid-row:4}
+.mp-remote [data-val=input]{grid-row:5}
 .mp-remote [data-val=left]{grid-column:1;grid-row:2}
 .mp-remote [data-val=select]{grid-column:2;grid-row:2}
 .mp-remote [data-val=right]{grid-column:3;grid-row:2}
@@ -563,14 +591,14 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .mp-info small{font-size:13px}
 .mp-info small:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--hot);margin-inline-end:7px;vertical-align:middle}
 .mp-rail{margin-top:14px;font-size:13px;font-variant-numeric:tabular-nums}
-.mp-rail input{min-width:0;flex:1;margin:0;width:100%;accent-color:var(--accent);cursor:pointer;height:26px}
-.mp-rail input::-webkit-slider-container{background:transparent}
-@supports selector(input::-webkit-slider-thumb){.mp-rail input{appearance:none;background:transparent}}
-.mp-rail input:disabled{cursor:default}
-.mp-rail input::-webkit-slider-runnable-track{border-radius:8px;height:6px;background:linear-gradient(to right,var(--accent) var(--fill),var(--low) var(--fill));box-shadow:var(--sunken-sm)}
-.mp-rail input::-webkit-slider-thumb{appearance:none;background:var(--accent);width:13px;height:13px;border-radius:50%;margin-top:-3.5px}
-.mp-rail input::-moz-range-track{height:6px;background:var(--low);box-shadow:var(--sunken-sm)}
-.mp-rail input::-moz-range-progress,.mp-rail input::-moz-range-thumb{background:var(--accent)}
+:is(.mp-rail,.mp-choice) input{min-width:0;flex:1;margin:0;width:100%;accent-color:var(--accent);cursor:pointer;height:26px}
+:is(.mp-rail,.mp-choice) input::-webkit-slider-container{background:transparent}
+@supports selector(input::-webkit-slider-thumb){:is(.mp-rail,.mp-choice) input{appearance:none;background:transparent}}
+:is(.mp-rail,.mp-choice) input:disabled{cursor:default}
+:is(.mp-rail,.mp-choice) input::-webkit-slider-runnable-track{border-radius:8px;height:6px;background:linear-gradient(to right,var(--accent) var(--fill),var(--low) var(--fill));box-shadow:var(--sunken-sm)}
+:is(.mp-rail,.mp-choice) input::-webkit-slider-thumb{appearance:none;background:var(--accent);width:13px;height:13px;border-radius:50%;margin-top:-3.5px}
+:is(.mp-rail,.mp-choice) input::-moz-range-track{height:6px;background:var(--low);box-shadow:var(--sunken-sm)}
+:is(.mp-rail,.mp-choice) input::-moz-range-progress,:is(.mp-rail,.mp-choice) input::-moz-range-thumb{background:var(--accent)}
 .mp-keys{justify-content:center;flex-wrap:wrap;margin-top:16px}
 .mp-keys:empty{display:none}
 .media-player .round{flex:none;width:38px;height:38px;position:relative}
@@ -583,7 +611,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .media-player [aria-pressed=true]{color:var(--accent);background:var(--concave);box-shadow:var(--sunken-sm),0 0 0 1px var(--accent)}
 .media-player [data-one]::after{content:'1';position:absolute;right:-3px;bottom:-3px;font-size:11px;line-height:16px;width:16px;border-radius:50%;background:var(--ink);color:var(--base)}
 .media-player[data-compact]{width:min(440px,93vw);padding:18px}
-.media-player[data-compact] .mp-panel{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.media-player[data-compact]:not([data-tv]) .mp-panel{grid-template-columns:52px minmax(0,1fr);gap:16px}
 .media-player[data-compact] .mp-art{width:52px;border-radius:16px}
 .media-player[data-compact] .mp-info{text-align:start}
 .media-player[data-compact] h2{font-size:20px}
@@ -600,19 +628,21 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .media-card{display:grid;gap:10px;min-width:0;padding:14px 14px 12px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm)}
 .media-card[data-playing=true]{background:linear-gradient(90deg,var(--wash),transparent 70%),var(--convex)}
 .media-card[data-playing=true] .entity-icon{color:var(--accent)}
-.media-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;min-width:0}
-.media-text{flex:1 1 150px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
+.media-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:flex-start;gap:8px;min-width:0}
+.media-head:has(.media-pin){grid-template-columns:auto minmax(0,1fr) auto}
+.media-text{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
 .media-text .entity-name{max-width:100%;overflow-wrap:anywhere}
 .media-text .entity-state{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .media-kind{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px;padding:3px 9px;border-radius:999px;font-size:11px;color:var(--muted);background:var(--concave);box-shadow:var(--sunken-sm)}
 .media-kind b{font-weight:500;color:var(--ink)}
-.media-pin{flex:none;margin-left:auto}
+.media-pin{width:40px;height:40px;display:grid;place-items:center;padding:0}
 .media-pin[aria-pressed=true]{color:var(--accent);background:var(--concave);border-color:transparent;box-shadow:var(--sunken-sm)}
-.media-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.media-ctl .round{width:38px;height:38px}
+.media-ctl,.media-ctl-group{display:flex;align-items:center;gap:4px}
+.media-ctl{flex-wrap:wrap;justify-content:space-between}
+.media-ctl-group:not(:first-child):last-child{margin-inline-start:auto}
+.media-ctl .round{width:36px;height:44px}
 .media-ctl .round svg{width:16px;height:16px}
-.media-gap{flex:1}
-.media-vol{min-width:38px;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.media-vol{min-width:28px;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .media-hidden{display:grid;gap:8px}
 .media-hidden-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--concave);box-shadow:var(--sunken-sm);color:var(--muted);font-size:13px}
 .media-hidden-row svg{width:16px;height:16px;flex:none}
@@ -5417,12 +5447,12 @@ class AuraDomu extends HTMLElement {
     return this.mediaPins().map(id=>{
       const row = this.row(id), m = this.mediaInfo(row), on = this.mediaOn(row), playing = row.state === 'playing', name = this.labelFor(row);
       const tap = !available(row) ? '' : !on ? T('Włącz') : T(playing ? 'Wstrzymaj' : 'Graj');
-      const chip = `<button class="state-chip media-chip" data-act="media-quick" data-ring="media" data-id="${escapeHTML(id)}" data-playing="${playing}" aria-haspopup="dialog" aria-label="${escapeHTML(`${name}: ${this.stateText(row)}. ${tap ? `${T('Stuknij')}: ${tap}. ` : ''}${T('Przytrzymaj: menu')}`)}" ${this.pending.has(`${id}:media_play_pause`) ? 'disabled' : ''}>${icon(MEDIA_GLYPH[m.type])}${escapeHTML(name)}<span class="media-chip-state">${icon(playing ? 'pause' : on ? 'play' : 'power')}</span></button>`;
+      const chip = `<button class="state-chip media-chip" data-act="media-quick" data-ring="media" data-id="${escapeHTML(id)}" data-playing="${playing}" aria-haspopup="dialog" aria-label="${escapeHTML(`${name}: ${this.stateText(row)}. ${tap ? `${T('Stuknij')}: ${tap}. ` : ''}${T('Przytrzymaj: menu')}`)}" ${this.pending.has(`${id}:media_play_pause`) ? 'disabled' : ''}>${playing ? '' : icon(MEDIA_GLYPH[m.type])+escapeHTML(name)}<span class="media-chip-state">${icon(playing ? 'pause' : on ? 'play' : 'power')}</span></button>`;
       if (!playing) return chip;
       const title = row.attrs.media_title || row.attrs.app_name || name;
       const picture = safePic(row.attrs.entity_picture);
       const artwork = picture ? `<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : icon(MEDIA_GLYPH[m.type]);
-      return `<span class="media-now"><button class="state-chip media-open" data-act="media-open" data-id="${escapeHTML(id)}" aria-haspopup="dialog">
+      return `<span class="state-chip media-now"><button class="media-open" data-act="media-open" data-id="${escapeHTML(id)}" aria-haspopup="dialog">
         ${artwork}<span>${escapeHTML(title)}</span></button>${chip}</span>`;
     }).join('');
   }
@@ -5430,14 +5460,22 @@ class AuraDomu extends HTMLElement {
     const row = m.row, id = escapeHTML(row.id), sf = Number(row.attrs.supported_features) || 0, has = bit=>(sf & bit) > 0, on = this.mediaOn(row), playing = row.state === 'playing', vol = this.mediaVol(row);
     const b = (cmd,label,glyph) => `<button class="round" data-act="media" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${this.pending.has(`${row.id}:${cmd}`) || !available(row) ? 'disabled' : ''}>${icon(glyph)}</button>`;
     const pinned = pins.includes(row.id), name = escapeHTML(this.labelFor(row));
-    const controls = on ? `${has(MF.prev) ? b('media_previous_track','Poprzedni','prev') : ''}${has(MF.pause) || has(MF.play) ? b('media_play_pause',playing ? 'Wstrzymaj' : 'Graj',playing ? 'pause' : 'play') : ''}${has(MF.next) ? b('media_next_track','Następny','next') : ''}<span class="media-gap"></span>${has(MF.volume) || has(MF.vstep) ? `${b('volume_down','Ciszej','minus')}${vol != null ? `<span class="media-vol">${vol}%</span>` : ''}${b('volume_up','Głośniej','plus')}` : ''}` : '<span class="media-gap"></span>';
+    const playback = on ? [
+      has(MF.prev) && b('media_previous_track','Poprzedni','prev'),
+      has(MF.pause) || has(MF.play) ? b('media_play_pause',playing ? 'Wstrzymaj' : 'Graj',playing ? 'pause' : 'play') : '',
+      has(MF.next) && b('media_next_track','Następny','next')
+    ].filter(Boolean).join('') : '';
+    const volume = on && (has(MF.volume) || has(MF.vstep)) ?
+      `${b('volume_down','Ciszej','minus')}${vol != null ? `<span class="media-vol">${vol}%</span>` : ''}${b('volume_up','Głośniej','plus')}` : '';
     const power = has(on ? MF.off : MF.on) ? b(on ? 'turn_off' : 'turn_on',on ? 'Wyłącz' : 'Włącz','power') : '';
+    const controls = `${playback ? `<div class="media-ctl-group">${playback}</div>` : ''}${volume || power ? `<div class="media-ctl-group">${volume}${power}</div>` : ''}`;
+    const pinLabel = escapeHTML(T(pinned ? 'Przypięte' : 'Przypnij do Domu'));
     const title = editing ? `<span class="entity-name">${name}</span>`
       : `<button class="entity-name media-open" data-act="media-open" data-id="${id}" aria-haspopup="dialog">${name}${icon('arrow')}</button>`;
     return `<article class="media-card" data-playing="${playing}" data-on="${on}"><div class="media-head"><span class="entity-icon">${icon(MEDIA_GLYPH[m.type])}</span><span class="media-text">${title}<span class="entity-state">${escapeHTML(this.stateText(row))}</span>
       ${manage ? `<button class="media-kind" data-act="media-kind" data-id="${id}" aria-haspopup="dialog">${T(m.manual ? 'Wybrano' : 'Wykryto')}: <b>${escapeHTML(T(MEDIA_LABEL[m.type]))}</b></button>` : ''}</span>
-      ${manage ? `<button class="mini media-pin" data-act="media-pin" data-id="${id}" aria-pressed="${pinned}" ${!pinned && pins.length >= MEDIA_PINS ? 'disabled' : ''}>${icon('pin')}${T(pinned ? 'Przypięte' : 'Przypnij do Domu')}</button>` : ''}</div>
-      ${manage || !editing ? `<div class="media-ctl">${controls}${power}</div>` : ''}</article>`;
+      ${manage ? `<button class="mini media-pin" data-act="media-pin" data-id="${id}" aria-pressed="${pinned}" aria-label="${pinLabel}" title="${pinLabel}" ${!pinned && pins.length >= MEDIA_PINS ? 'disabled' : ''}>${icon('pin')}</button>` : ''}</div>
+      ${manage || !editing ? `<div class="media-ctl">${controls}</div>` : ''}</article>`;
   }
   playerRow(id) {
     if (this.tabEdit && this.tabEdit === this.ui.page) return;
@@ -5649,11 +5687,14 @@ class AuraDomu extends HTMLElement {
   }
   renderPlayerGroup(group) {
     if (!group || !group.leave && !group.volumes.length) return '';
-    const volume = (id,label) => `<label class="mp-choice">${escapeHTML(label)}<input type="range" min="0" max="100" step="1" data-cmd="group_volume" data-val="${escapeHTML(id)}"><span></span></label>`;
-    return `<section class="mp-library" aria-label="${escapeHTML(T('Grupa głośników'))}">
-      ${group.average ? volume('all',T('Głośność grupy')) : ''}
-      ${group.volumes.map(r=>volume(r.id,this.labelFor(r))).join('')}
-      ${group.leave ? `<button class="mini" data-cmd="group_leave">${escapeHTML(T('Opuść grupę'))}</button>` : ''}</section>`;
+    const volume = (id,label) => `<label class="mp-choice mp-group-volume"><span>${escapeHTML(label)}</span><span class="mp-group-slider">
+      <input type="range" min="0" max="100" step="1" data-cmd="group_volume" data-val="${escapeHTML(id)}" aria-label="${escapeHTML(label)}"><span></span></span></label>`;
+    return `<details class="mp-group"><summary class="mp-group-summary" data-cmd="group_summary">${escapeHTML(T('Grupa głośników'))}</summary>
+      <div class="mp-group-controls">
+        ${group.average ? volume('all',T('Głośność grupy')) : ''}
+        ${group.volumes.map(r=>volume(r.id,this.labelFor(r))).join('')}
+        ${group.leave ? `<button class="mini" data-cmd="group_leave">${escapeHTML(T('Opuść grupę'))}</button>` : ''}
+      </div></details>`;
   }
   playerSupportedEntry(entity) {
     if (entity?.config_entry_id) return entity.config_entry_id;
@@ -5812,7 +5853,7 @@ class AuraDomu extends HTMLElement {
     const title = on && (a.media_title || app);
     const artist = on && [a.media_artist,a.media_album_name,app && app !== title && app].filter(Boolean).join(' · ');
     const controllable = Object.keys(actions).length > 0;
-    const compact = !on || row.state === 'idle' || !controllable || (!picture && !artist);
+    const compact = !on || row.state === 'idle' || !controllable || (!picture && (type === 'tv' || !artist));
     const device = icon(MEDIA_GLYPH[type]);
     const audio = this.playerAudio(row);
     const progress = on && mediaPosition(row) != null, vol = this.mediaVol(audio || row);
@@ -5832,17 +5873,19 @@ class AuraDomu extends HTMLElement {
       return `<div class="mp-choice"><span>${escapeHTML(T(title))}</span><button class="pick" data-cmd="player_choice" data-val="${cmd}" aria-label="${escapeHTML(T(title)+' · '+(current || T('Brak')))}" aria-haspopup="dialog">
         ${escapeHTML(current || T('Brak'))}</button></div>`;
     }).join('');
-    const html = `${picture && !compact ? `<img class="mp-backart" alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}
+    const remote = this.renderPlayerRemote(row);
+    const extras = this.renderPlayerGroup(group) + this.renderPlayerLibrary(row,p);
+    const html = `${picture && !compact && type !== 'tv' ? `<img class="mp-backart" alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}
       <div class="mp-head"><div class="mp-name" id="mp-name">${device}${escapeHTML(this.labelFor(row))}</div>${button('close','Zamknij','cross')}</div>
-      <div class="mp-panel"><div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>
+      <div class="mp-panel">${type !== 'tv' || picture ? `<div class="mp-art">${device}${picture ? `<img alt="" referrerpolicy="no-referrer" src="${escapeHTML(picture)}">` : ''}</div>` : ''}
       <div class="mp-info"><small>${escapeHTML(stl(row.state))}</small>
       ${title ? `<h2>${escapeHTML(title)}</h2>` : ''}${artist ? `<div class="mp-artist">${escapeHTML(artist)}</div>` : ''}
       ${!controllable ? `<div class="mp-artist">${T('Brak dostępnych elementów sterowania')}</div>` : ''}
       ${progress ? `<div class="mp-rail"><span></span>${range('media_seek','Pozycja',a.media_duration)}<span>${mediaTime(a.media_duration)}</span></div>` : ''}
       <div class="mp-keys">${button('shuffle_set','Odtwarzanie losowe','shuffle',!!a.shuffle)}${button('media_previous_track','Poprzedni','prev')}${button('media_play','Graj','play')}${button('media_pause','Wstrzymaj','pause')}${button('turn_on','Włącz','power')}${button('media_next_track','Następny','next')}${button('media_stop','Stop','stop')}${button('repeat_set',repeat,'repeat',a.repeat === 'one' || a.repeat === 'all',a.repeat === 'one' ? ' data-one' : '')}</div>
       ${audio ? `<small>${escapeHTML(this.labelFor(audio))}</small>` : ''}
-      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${choices ? `<div class="mp-choices">${choices}</div>` : ''}${this.renderPlayerRemote(row)}${type === 'tv' && this.playerAudioOptions(row).length ?
-      `<button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button>` : ''}${this.renderPlayerGroup(group)}${this.renderPlayerLibrary(row,p)}`;
+      ${volume || mute ? `<div class="mp-rail">${mute}${volume}</div>` : ''}<div role="status"></div></div></div>${remote}${choices ? `<div class="mp-choices">${choices}</div>` : ''}${type === 'tv' && this.playerAudioOptions(row).length ?
+      `<div class="mp-extras"><button class="mini" data-cmd="configure_audio">${escapeHTML(T('Zewnętrzny głośnik'))}</button></div>` : ''}${extras ? `<div class="mp-extras">${extras}</div>` : ''}`;
     const track = JSON.stringify([a.media_content_id,title]);
     const adjusting = p.adjusting?.dataset.cmd;
     const cancelSeek = adjusting === 'media_seek' && p.track !== track;
@@ -5855,8 +5898,12 @@ class AuraDomu extends HTMLElement {
       const searchSelection = active?.hasAttribute('data-query') ? [active.selectionStart,active.selectionEnd] : null;
       p.html = html;
       p.adjusting = null;
+      const groupOpen = p.row?.id === row.id && dlg.querySelector('.mp-group')?.open;
       dlg.toggleAttribute('data-compact',compact);
+      dlg.toggleAttribute('data-tv',type === 'tv');
       dlg.innerHTML = html;
+      const groupDetails = dlg.querySelector('.mp-group');
+      if (groupDetails && groupOpen) groupDetails.open = true;
       if (searchSelection) {
         const input = dlg.querySelector('[data-query]');
         input?.focus({preventScroll:true});
