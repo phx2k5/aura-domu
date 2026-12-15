@@ -627,6 +627,12 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
   .mp-keys .round{width:38px;height:38px}
   .mp-keys .mp-main{width:50px;height:50px}
 }
+@media (orientation:landscape) and (max-width:760px) and (max-height:460px){
+  .media-player:not([data-tv]):not([data-compact]) .mp-panel{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:12px}
+  .media-player:not([data-tv]):not([data-compact]) .mp-art{width:min(100%,36dvh);margin:auto}
+  .media-player:not([data-tv]) .mp-info{text-align:start}
+  .media-player:not([data-tv]) :is(.mp-rail,.mp-keys){margin-top:8px}
+}
 .media-card{display:grid;gap:10px;min-width:0;padding:14px 14px 12px;border-radius:22px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-sm)}
 .media-card[data-playing=true]{background:linear-gradient(90deg,var(--wash),transparent 70%),var(--convex)}
 .media-card[data-playing=true] .entity-icon{color:var(--accent)}
