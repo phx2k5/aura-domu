@@ -11532,6 +11532,12 @@ class AuraDomu extends HTMLElement {
   }
   binTodayDone() { const cut = this.binTodayUntil(); return cut != null && this.minuteOfDay() >= cut; }
   dayDiff(k) { const n = s => { const [y,m,d] = s.split('-').map(Number); return Date.UTC(y,m - 1,d) / 864e5; }; return n(k) - n(this.dayKey(Date.now())); }
+  binEventLabels(event,src) {
+    const labels = String(event.summary || '').split(',').map(text=>text.trim()).filter(Boolean);
+    const name = String(this.row(event.binCal)?.attrs.friendly_name || '').trim();
+    const known = labels.some(text=>BIN_KIND.some(([re])=>re.test(text)) || BIN_BY_NAME.some(([re])=>re.test(text)));
+    return src.calendars.length > 1 && name && !known ? [name] : labels;
+  }
   async loadBinCalendar() {
     const src = this.binSource();
     const key = src?.calendars.join(',');
@@ -11566,11 +11572,7 @@ class AuraDomu extends HTMLElement {
     };
     const s = this.row(src.sensor);
     if (s) Object.entries(s.attrs).forEach(([k,v])=>add(k,v));
-    // przy kilku kalendarzach wpis bez rozpoznanego rodzaju (np. „Odbiór”) bierze nazwę swojego kalendarza (np. „Zielony kosz”)
-    const known = t => BIN_KIND.some(([re])=>re.test(t)) || BIN_BY_NAME.some(([re])=>re.test(t));
-    const calName = id => String(this.row(id)?.attrs.friendly_name || '').trim();
-    const evText = ev => { const t = String(ev.summary || ''); return src.calendars.length > 1 && !t.split(',').some(x=>known(x.trim())) && calName(ev.binCal) ? calName(ev.binCal) : t; };
-    if (Array.isArray(this.binCal) && this.binCalFor === src.calendars.join(',')) this.binCal.forEach(ev=>{ const st = ev.start?.date || ev.start?.dateTime; if (st) add(String(st).slice(0,10),evText(ev)); });
+    if (Array.isArray(this.binCal) && this.binCalFor === src.calendars.join(',')) this.binCal.forEach(ev=>{ const st = ev.start?.date || ev.start?.dateTime; if (st) add(String(st).slice(0,10),this.binEventLabels(ev,src).join(',')); });
     // własny harmonogram (bins.schedule): kolor, rodzaj, pierwszy odbiór i co ile dni, albo lista dat
     src.manual.forEach((item,i)=>{
       const source = String(item.name || item.type || item.color || item.colour || '').trim();
@@ -11714,22 +11716,41 @@ class AuraDomu extends HTMLElement {
     const bins = new Set(this.binSource()?.calendars || []);
     const visible = id => id.startsWith('calendar.') && available(S[id]) && !R[id]?.hidden && !R[id]?.hidden_by && !R[id]?.disabled_by;
     const withBins = entries => this.uiPrefs().bins_in_events === true
-      ? [...entries,...[...bins].filter(visible).map(entity=>own.find(item=>item.entity === entity) || {entity})] : entries;
+      ? [...entries,...[...bins].filter(visible).map(entity=>({...own.find(item=>item.entity === entity),entity,collection:true}))] : entries;
     // when only bin calendars were picked, the other calendars are taken automatically, as without a choice
-    const left = own.filter(x=>S[x.entity] && !bins.has(x.entity));
+    const left = [...new Map(own.filter(x=>S[x.entity] && !bins.has(x.entity)).map(x=>[x.entity,x])).values()];
     if (left.length || own.length && !own.some(x=>bins.has(x.entity))) return withBins(left);
     // tryb automatyczny pomija kalendarze niedostępne (np. przywrócone po restarcie integracji) — HA odpowiada dla nich błędem
     return withBins(Object.keys(S).filter(id=>visible(id) && !bins.has(id) && R[id]?.platform !== 'waste_collection_schedule' && !/waste_collection_schedule/.test(id)).sort().map(entity=>({entity})));
   }
   calDays() { return Math.min(60,Math.max(1,Number(this.config?.calendar?.days) || 14)); }
+  calCollectionEvents() {
+    if (this.uiPrefs().bins_in_events !== true) return [];
+    const src = this.binSource(), ids = this.calIds();
+    if (!src || this.binCalFor !== src.calendars.join(',')) return [];
+    const hidden = new Set(this.uiPrefs().bin_hidden), seen = new Set(), events = [];
+    for (const ev of this.binCal || []) {
+      const ci = ids.findIndex(id=>id.collection && id.entity === ev.binCal);
+      if (ci < 0) continue;
+      const labels = this.binEventLabels(ev,src), visible = labels.filter(label=>!hidden.has(label));
+      if (!visible.length) continue;
+      const start = ev.start?.dateTime || ev.start?.date, end = ev.end?.dateTime || ev.end?.date || start;
+      const key = JSON.stringify([start,end,[...new Set(visible.map(label=>this.binKind(label).key))].sort()]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      events.push({...ev,summary:visible.length === labels.length && ev.summary ? ev.summary : visible.join(', '),cal:ids[ci],ci});
+    }
+    return events;
+  }
   async loadCalendar() {
     const ids = this.calIds(), key = `${ids.map(x=>x.entity).join(',')}|${this.calDays()}`;
+    if (ids.some(x=>x.collection)) void this.loadBinCalendar();
     if (!ids.length || !this._hass?.callApi || this.calBusy || (this.calFor === key && Date.now() - this.calAt < 10 * 60e3)) return;
     this.calBusy = true;
     // doba zapasu z obu stron: dni i godziny liczymy potem w strefie czasowej HA, nie przeglądarki
     const a = new Date(Date.now() - 864e5), b = new Date(Date.now() + (this.calDays() + 1) * 864e5);
     let failed = 0;
-    const res = await Promise.all(ids.map((x,i)=>Promise.resolve(this._hass.callApi('GET',`calendars/${x.entity}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
+    const res = await Promise.all(ids.map((x,i)=>x.collection ? [] : Promise.resolve(this._hass.callApi('GET',`calendars/${x.entity}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
       .then(list=>(Array.isArray(list) ? list : []).map(ev=>({...ev,cal:x,ci:i}))).catch(()=>{ failed++; return []; })));
     this.calEvents = res.flat(); this.calFailed = failed; this.calFor = key; this.calAt = Date.now(); this.calBusy = false;
     this.queue();
@@ -11739,8 +11760,8 @@ class AuraDomu extends HTMLElement {
     if (this.calFor !== `${this.calIds().map(x=>x.entity).join(',')}|${this.calDays()}`) return null;
     const today = this.dayKey(Date.now()), now = Date.now();
     // słowa z Ustawień: wydarzenia z nimi w nazwie są ukryte (wielkość liter i polskie znaki bez znaczenia)
-    const hide = String(this.uiPrefs().cal_hide || '').split(',').map(w=>fold(w)).filter(w=>w.length >= 2);
-    return (this.calEvents || []).map(ev=>{
+    const hide = this.calHideWords();
+    return (this.calEvents || []).concat(this.calCollectionEvents()).map(ev=>{
       const allDay = Boolean(ev.start?.date && !ev.start?.dateTime);
       // #193: k0 is the real start day; k moves to today only for the list. An all-day event that ended yesterday
       // (end is exclusive, so end = today) must not pass as a one-day event of today
@@ -11815,6 +11836,7 @@ class AuraDomu extends HTMLElement {
   // own request for the visible grid (one per calendar), kept 10 minutes, at most 3 months in memory
   async loadCalendarMonth(ym) {
     const ids = this.calIds(), key = this.calMonthCacheKey(ym);
+    if (ids.some(x=>x.collection)) void this.loadBinCalendar();
     this.calMonths ||= new Map();
     this.calMonthBusy ||= new Set();
     const have = this.calMonths.get(key);
@@ -11824,7 +11846,7 @@ class AuraDomu extends HTMLElement {
     // a day of margin on both sides: days are counted later in the HA time zone
     const a = utc(grid[0],-1), b = utc(grid.at(-1),2);
     let failed = 0;
-    const res = await Promise.all(ids.map((x,i)=>Promise.resolve(this._hass.callApi('GET',`calendars/${x.entity}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
+    const res = await Promise.all(ids.map((x,i)=>x.collection ? [] : Promise.resolve(this._hass.callApi('GET',`calendars/${x.entity}?start=${encodeURIComponent(a.toISOString())}&end=${encodeURIComponent(b.toISOString())}`))
       .then(list=>(Array.isArray(list) ? list : []).map(ev=>({...ev,cal:x,ci:i}))).catch(()=>{ failed++; return []; })));
     this.calMonthBusy.delete(key);
     this.calMonths.delete(key);
@@ -11839,7 +11861,7 @@ class AuraDomu extends HTMLElement {
     if (!got) return null;
     const grid = this.calGrid(ym), from = grid[0], to = grid.at(-1), by = new Map(grid.map(k=>[k,[]])), hide = this.calHideWords();
     const step = (k,n) => { const [y,m,d] = k.split('-').map(Number); return new Date(Date.UTC(y,m - 1,d + n)).toISOString().slice(0,10); };
-    for (const ev of got.events) {
+    for (const ev of [...got.events,...this.calCollectionEvents()]) {
       if (hide.some(w=>fold(ev.summary || '').includes(w))) continue;
       const allDay = Boolean(ev.start?.date && !ev.start?.dateTime);
       let k0, k1, t = null, te = null;
