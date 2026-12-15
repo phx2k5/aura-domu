@@ -51,6 +51,15 @@
     "rzeczy": "пункта"
   },
   "strings": {
+    "Odjazdy": "Отправления",
+    "Nazwa połączenia": "Название маршрута",
+    "Najbliższe odjazdy": "Ближайшие отправления",
+    "Opóźnienie": "Задержка",
+    "Wyjdź o": "Выйти в",
+    "Czas podróży": "Время в пути",
+    "Przesiadki": "Пересадки",
+    "Czujnik zakłóceń": "Датчик сбоев движения",
+    "Zakłócenie w podróży": "Сбой движения",
     "Akcje": "Действия",
     "Dodaj akcję": "Добавить действие",
     "Pytaj przed uruchomieniem": "Подтверждать перед запуском",

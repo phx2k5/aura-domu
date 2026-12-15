@@ -49,6 +49,15 @@
     "Slovakia": "Slovacia"
   },
   "strings": {
+    "Odjazdy": "Plecări",
+    "Nazwa połączenia": "Numele legăturii",
+    "Najbliższe odjazdy": "Următoarele plecări",
+    "Opóźnienie": "Întârziere",
+    "Wyjdź o": "Pleacă la",
+    "Czas podróży": "Durata călătoriei",
+    "Przesiadki": "Schimbări",
+    "Czujnik zakłóceń": "Senzor de perturbări",
+    "Zakłócenie w podróży": "Circulație perturbată",
     "Akcje": "Acțiuni",
     "Dodaj akcję": "Adaugă o acțiune",
     "Pytaj przed uruchomieniem": "Confirmă înainte de executare",

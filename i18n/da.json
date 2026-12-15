@@ -48,6 +48,15 @@
     "Slovakia": "Slovakiet"
   },
   "strings": {
+    "Odjazdy": "Afgange",
+    "Nazwa połączenia": "Forbindelsens navn",
+    "Najbliższe odjazdy": "Næste afgange",
+    "Opóźnienie": "Forsinkelse",
+    "Wyjdź o": "Gå kl.",
+    "Czas podróży": "Rejsetid",
+    "Przesiadki": "Skift",
+    "Czujnik zakłóceń": "Sensor for driftsforstyrrelser",
+    "Zakłócenie w podróży": "Driftsforstyrrelse",
     "Akcje": "Handlinger",
     "Dodaj akcję": "Tilføj handling",
     "Pytaj przed uruchomieniem": "Bekræft før udførelse",

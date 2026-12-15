@@ -48,6 +48,15 @@
     "Slovakia": "Slovaquie"
   },
   "strings": {
+    "Odjazdy": "Départs",
+    "Nazwa połączenia": "Nom du trajet",
+    "Najbliższe odjazdy": "Prochains départs",
+    "Opóźnienie": "Retard",
+    "Wyjdź o": "Partir à",
+    "Czas podróży": "Durée du trajet",
+    "Przesiadki": "Correspondances",
+    "Czujnik zakłóceń": "Capteur de perturbations",
+    "Zakłócenie w podróży": "Trafic perturbé",
     "Akcje": "Actions",
     "Dodaj akcję": "Ajouter une action",
     "Pytaj przed uruchomieniem": "Confirmer avant l’exécution",

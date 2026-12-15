@@ -48,6 +48,15 @@
     "Slovakia": "Slowakije"
   },
   "strings": {
+    "Odjazdy": "Vertrektijden",
+    "Nazwa połączenia": "Naam van de verbinding",
+    "Najbliższe odjazdy": "Volgende vertrekken",
+    "Opóźnienie": "Vertraging",
+    "Wyjdź o": "Vertrek om",
+    "Czas podróży": "Reistijd",
+    "Przesiadki": "Overstappen",
+    "Czujnik zakłóceń": "Storingssensor",
+    "Zakłócenie w podróży": "Storing in de dienstregeling",
     "Akcje": "Acties",
     "Dodaj akcję": "Actie toevoegen",
     "Pytaj przed uruchomieniem": "Bevestigen vóór uitvoering",

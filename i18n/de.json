@@ -48,6 +48,15 @@
     "Slovakia": "Slowakei"
   },
   "strings": {
+    "Odjazdy": "Abfahrten",
+    "Nazwa połączenia": "Name der Verbindung",
+    "Najbliższe odjazdy": "Nächste Abfahrten",
+    "Opóźnienie": "Verspätung",
+    "Wyjdź o": "Losgehen um",
+    "Czas podróży": "Fahrzeit",
+    "Przesiadki": "Umstiege",
+    "Czujnik zakłóceń": "Störungssensor",
+    "Zakłócenie w podróży": "Betriebsstörung",
     "Akcje": "Aktionen",
     "Dodaj akcję": "Aktion hinzufügen",
     "Pytaj przed uruchomieniem": "Vor dem Ausführen bestätigen",

@@ -52,6 +52,15 @@
     "rzeczy": "пункти"
   },
   "strings": {
+    "Odjazdy": "Відправлення",
+    "Nazwa połączenia": "Назва маршруту",
+    "Najbliższe odjazdy": "Найближчі відправлення",
+    "Opóźnienie": "Затримка",
+    "Wyjdź o": "Вийти о",
+    "Czas podróży": "Час у дорозі",
+    "Przesiadki": "Пересадки",
+    "Czujnik zakłóceń": "Датчик збоїв руху",
+    "Zakłócenie w podróży": "Збій руху",
     "Pokaż ten rodzaj odpadów": "Показувати цей вид відходів",
     "Głośność": "Гучність",
     "Włącz dźwięk": "Увімкнути звук",

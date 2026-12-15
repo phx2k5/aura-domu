@@ -48,6 +48,15 @@
     "Slovakia": "Szlovákia"
   },
   "strings": {
+    "Odjazdy": "Indulások",
+    "Nazwa połączenia": "Járat neve",
+    "Najbliższe odjazdy": "Következő indulások",
+    "Opóźnienie": "Késés",
+    "Wyjdź o": "Elindulás időpontja",
+    "Czas podróży": "Menetidő",
+    "Przesiadki": "Átszállások",
+    "Czujnik zakłóceń": "Forgalmi zavar érzékelője",
+    "Zakłócenie w podróży": "Forgalmi zavar",
     "Akcje": "Műveletek",
     "Dodaj akcję": "Művelet hozzáadása",
     "Pytaj przed uruchomieniem": "Megerősítés végrehajtás előtt",

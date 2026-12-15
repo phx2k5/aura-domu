@@ -52,6 +52,15 @@
     "rzeczy": "veci"
   },
   "strings": {
+    "Odjazdy": "Odchody",
+    "Nazwa połączenia": "Názov spojenia",
+    "Najbliższe odjazdy": "Najbližšie odchody",
+    "Opóźnienie": "Meškanie",
+    "Wyjdź o": "Čas odchodu z domu",
+    "Czas podróży": "Čas cesty",
+    "Przesiadki": "Prestupy",
+    "Czujnik zakłóceń": "Snímač výluk",
+    "Zakłócenie w podróży": "Narušenie premávky",
     "Akcje": "Akcie",
     "Dodaj akcję": "Pridať akciu",
     "Pytaj przed uruchomieniem": "Potvrdiť pred spustením",

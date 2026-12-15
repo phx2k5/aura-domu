@@ -48,6 +48,15 @@
     "Slovakia": "Eslováquia"
   },
   "strings": {
+    "Odjazdy": "Partidas",
+    "Nazwa połączenia": "Nome da ligação",
+    "Najbliższe odjazdy": "Próximas partidas",
+    "Opóźnienie": "Atraso",
+    "Wyjdź o": "Sair às",
+    "Czas podróży": "Duração da viagem",
+    "Przesiadki": "Transbordos",
+    "Czujnik zakłóceń": "Sensor de perturbações",
+    "Zakłócenie w podróży": "Perturbação no serviço",
     "Akcje": "Ações",
     "Dodaj akcję": "Adicionar ação",
     "Pytaj przed uruchomieniem": "Confirmar antes de executar",

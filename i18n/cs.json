@@ -52,6 +52,15 @@
     "rzeczy": "položky"
   },
   "strings": {
+    "Odjazdy": "Odjezdy",
+    "Nazwa połączenia": "Název spojení",
+    "Najbliższe odjazdy": "Nejbližší odjezdy",
+    "Opóźnienie": "Zpoždění",
+    "Wyjdź o": "Čas odchodu",
+    "Czas podróży": "Doba jízdy",
+    "Przesiadki": "Přestupy",
+    "Czujnik zakłóceń": "Senzor výluk",
+    "Zakłócenie w podróży": "Narušení provozu",
     "Akcje": "Akce",
     "Dodaj akcję": "Přidat akci",
     "Pytaj przed uruchomieniem": "Potvrdit před spuštěním",

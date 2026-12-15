@@ -21,6 +21,15 @@
     "NW"
   ],
   "strings": {
+    "Odjazdy": "Departures",
+    "Nazwa połączenia": "Connection name",
+    "Najbliższe odjazdy": "Next departures",
+    "Opóźnienie": "Delay",
+    "Wyjdź o": "Leave at",
+    "Czas podróży": "Travel time",
+    "Przesiadki": "Changes",
+    "Czujnik zakłóceń": "Disruption sensor",
+    "Zakłócenie w podróży": "Service disruption",
     "Wirtualne urządzenie": "Virtual device",
     "Wirtualne urządzenia": "Virtual devices",
     "Dodaj wirtualne urządzenie": "Add virtual device",

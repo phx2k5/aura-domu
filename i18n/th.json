@@ -48,6 +48,15 @@
     "Slovakia": "สโลวะเกีย"
   },
   "strings": {
+    "Odjazdy": "เวลาออกเดินทาง",
+    "Nazwa połączenia": "ชื่อเส้นทาง",
+    "Najbliższe odjazdy": "เที่ยวถัดไป",
+    "Opóźnienie": "ล่าช้า",
+    "Wyjdź o": "ออกจากบ้านเวลา",
+    "Czas podróży": "เวลาเดินทาง",
+    "Przesiadki": "จำนวนครั้งที่เปลี่ยนรถ",
+    "Czujnik zakłóceń": "เซ็นเซอร์แจ้งเหตุขัดข้อง",
+    "Zakłócenie w podróży": "การเดินรถขัดข้อง",
     "Akcje": "การทำงาน",
     "Dodaj akcję": "เพิ่มการทำงาน",
     "Pytaj przed uruchomieniem": "ยืนยันก่อนเริ่มทำงาน",

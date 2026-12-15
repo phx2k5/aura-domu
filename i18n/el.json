@@ -48,6 +48,15 @@
     "Slovakia": "Σλοβακία"
   },
   "strings": {
+    "Odjazdy": "Αναχωρήσεις",
+    "Nazwa połączenia": "Όνομα διαδρομής",
+    "Najbliższe odjazdy": "Επόμενες αναχωρήσεις",
+    "Opóźnienie": "Καθυστέρηση",
+    "Wyjdź o": "Ώρα εξόδου",
+    "Czas podróży": "Διάρκεια διαδρομής",
+    "Przesiadki": "Μετεπιβιβάσεις",
+    "Czujnik zakłóceń": "Αισθητήρας διαταραχών",
+    "Zakłócenie w podróży": "Διαταραχή δρομολογίων",
     "Akcje": "Ενέργειες",
     "Dodaj akcję": "Προσθήκη ενέργειας",
     "Pytaj przed uruchomieniem": "Επιβεβαίωση πριν από την εκτέλεση",

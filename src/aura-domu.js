@@ -504,6 +504,9 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .pick svg{width:16px;height:16px;flex:none;color:var(--accent)}
 .pick.need{outline:2px solid var(--accent);outline-offset:1px}
 .pick-dialog{border:1px solid var(--edge);border-radius:26px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:0;width:min(370px,calc(100vw / var(--aura-zoom,1) - 30px));max-height:calc(100vh / var(--aura-zoom,1) - 40px);overflow:hidden;box-sizing:border-box}
+.transport-card :is(.label,.value,.state-chip),.transport-card small{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.transport-card .label svg{flex:none}
+.transport-card .state-chip.hot{color:var(--warn)}
 .special-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .special-form .pick span,.special-error{overflow-wrap:anywhere;white-space:normal}
 .pick-dialog[open]{display:flex;flex-direction:column;animation:rise .25s ease both}
@@ -1538,6 +1541,7 @@ const glyphs = {
   settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15l1.6 1.2-2 3.5-1.9-.8a7 7 0 0 1-1.6.9L15.2 22h-4l-.3-2.2a7 7 0 0 1-1.6-.9l-1.9.8-2-3.5L7 15a7 7 0 0 1 0-1.9L5.4 12l2-3.5 1.9.8a7 7 0 0 1 1.6-.9L11.2 6h4l.3 2.2a7 7 0 0 1 1.6.9l1.9-.8 2 3.5-1.6 1.2a7 7 0 0 1 0 2z',
   fire:'M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 0-3 0-5 0-7z',
   flag:'M5 21V3.5 M5 4h14v9H5 M5 4h3.5v3H5zM12 4h3.5v3H12zM8.5 7H12v3H8.5zM15.5 7H19v3h-3.5zM5 10h3.5v3H5zM12 10h3.5v3H12z', trophy:'M8 4h8v5a4 4 0 0 1-8 0z M8 6H5a3 3 0 0 0 3 4 M16 6h3a3 3 0 0 1-3 4 M12 13v4 M8 21h8 M9 17h6v4H9z',
+  transport:'M6 4h12q2 0 2 2v10q0 2-2 2H6q-2 0-2-2V6q0-2 2-2z M4 11h16 M9 15h.01 M15 15h.01 M7 18v2 M17 18v2',
   bin:'M6.6 8h10.8l-1 11.9a1.8 1.8 0 0 1-1.8 1.6H9.4a1.8 1.8 0 0 1-1.8-1.6z M4.6 8h14.8 M9.6 8V5.6c0-.7.5-1.2 1.2-1.2h2.4c.7 0 1.2.5 1.2 1.2V8 M10.4 11.4v6.4M13.6 11.4v6.4',
   rain:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M8 16l-1 4m5-4-1 4m5-4-1 4', snow:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M8 17.5h.01M12 19.5h.01M16 17.5h.01M10 21.5h.01M14 21.5h.01',
   storm:'M5 13a4 4 0 1 1 1-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z M12 14l-2 4h4l-2 4', fog:'M4 8h16M3 12h18M5 16h14M7 20h10', wind:'M3 8h11a3 3 0 1 0-3-3 M3 12h16a3 3 0 1 1-3 3 M3 16h8',
@@ -1606,6 +1610,7 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Odjazdy':'Departures','Nazwa połączenia':'Connection name','Najbliższe odjazdy':'Next departures','Opóźnienie':'Delay','Wyjdź o':'Leave at','Czas podróży':'Travel time','Przesiadki':'Changes','Czujnik zakłóceń':'Disruption sensor','Zakłócenie w podróży':'Service disruption',
   'Kafelek lub zakładka zmieniły się. Otwórz edytor ponownie.':'The tile or tab has changed. Reopen the editor.',
   'Sprawdź ustawienia kafelka i spróbuj ponownie.':'Check the tile settings and try again.',
   'Limit: 30 kafelków na zakładkę.':'You can add up to 30 tiles per tab.',
@@ -2220,7 +2225,41 @@ const securityActionIcon = v => typeof v === 'string' && v.length <= 140 && (OWN
 // #217: a type ships with both its options cleaner and renderer. Until then its data is inert.
 const specialId = id => typeof id === 'string' && /^t[0-9a-f]{32}$/.test(id);
 // Only complete built-in types with an editor are offered by the Add tile picker.
-function specialTileTypes() { return []; }
+// Departure readings and ordering adapted from Shaurya-XD's #195 (d263b0d).
+const TRANSPORT_FIELDS = {departure:'Najbliższe odjazdy',delay:'Opóźnienie',leave_at:'Wyjdź o',travel_time:'Czas podróży',changes:'Przesiadki',disruption:'Czujnik zakłóceń'};
+const DEPARTURE_LIMIT = 6;
+const transportDomain = key => key === 'disruption' ? 'binary_sensor' : 'sensor';
+function specialTileTypes() {
+  const title = T('Odjazdy');
+  const defaults = {name:'',departure:[],delay:'',leave_at:'',travel_time:'',changes:'',disruption:''};
+  return [{
+    type:'departures',
+    clean(o) {
+      if (Object.keys(o).some(k=>!Object.hasOwn(defaults,k)) || !Array.isArray(o.departure) ||
+          !o.departure.length || o.departure.length > DEPARTURE_LIMIT) return null;
+      const out = {...defaults,...o};
+      if (typeof out.name !== 'string' || out.name.length > 120) return null;
+      out.name = out.name.trim();
+      for (const key of Object.keys(TRANSPORT_FIELDS)) {
+        const ids = key === 'departure' ? out.departure : out[key] === '' ? [] : [out[key]];
+        if (ids.some(id=>typeof id !== 'string' || !ENTITY_REF.test(id) || id.includes('#') || !id.startsWith(transportDomain(key) + '.'))) return null;
+      }
+      out.departure = [...new Set(out.departure)];
+      return out;
+    },
+    label:o=>o.name || title,
+    render(o) { return {html:this.departureTile(o)}; },
+    editor:{
+      title,defaults,
+      available:card=>card.getModel().rows.some(r=>r.domain === 'sensor' && !r.hidden),
+      render:(draft,pick)=>`<label class="note-line">${escapeHTML(T('Nazwa połączenia'))}<input class="ed-input" name="name" maxlength="120" value="${escapeHTML(draft.name)}"></label>` +
+        Object.keys(TRANSPORT_FIELDS).map(pick).join(''),
+      picker:field=>Object.hasOwn(TRANSPORT_FIELDS,field) ? {
+        title:T(TRANSPORT_FIELDS[field]),max:DEPARTURE_LIMIT,accept:r=>r.domain === transportDomain(field)
+      } : null
+    }
+  }];
+}
 function specialTileType(type) {
   return specialTileTypes().find(def=>def.type === type);
 }
@@ -3853,6 +3892,39 @@ class AuraDomu extends HTMLElement {
     const sg = this.tabStackItems('home',[{key:'home:rooms',label:T('Pokoje'),html}],{editing});
     return {html:sg.html,hidden:sg.hidden};
   }
+  departureTile(c) {
+    const timeAt = row => row && (row.attrs.device_class === 'timestamp' || /^\d{4}-\d{2}-\d{2}[T ]/.test(row.state)) ? Date.parse(row.state) : NaN;
+    const reading = (row,at) => {
+      if (!available(row) || !String(row.state ?? '').trim()) return '';
+      return Number.isFinite(at) ? this.when(at) : this.stateText(row);
+    };
+    const visible = id => {
+      const row = this.row(id);
+      return row && !row.hidden && this._hass?.states?.[id] ? row : null;
+    };
+    const name = c.name || T('Odjazdy');
+    const departures = c.departure.map(id=>{
+      const row = visible(id), at = timeAt(row);
+      return {at,text:reading(row,at)};
+    }).filter(d=>d.text);
+    if (departures.every(d=>Number.isFinite(d.at))) departures.sort((a,b)=>a.at - b.at);
+    const [next,...later] = departures.map(d=>d.text);
+    const delay = visible(c.delay);
+    const n = available(delay) && String(delay.state ?? '').trim() ? Number(delay.state) : NaN;
+    const pills = [
+      [n > 0 ? ' hot' : '',Number.isFinite(n) && n !== 0 ? `${n > 0 ? '+' : ''}${format(n,delay.attrs.unit_of_measurement)}` : ''],
+      ...['leave_at','travel_time','changes'].map(key=>{
+        const row = visible(c[key]), value = reading(row,key === 'leave_at' ? timeAt(row) : NaN);
+        return ['',value && `${T(TRANSPORT_FIELDS[key])} · ${value}`];
+      }),
+    ].filter(([,value])=>value).map(([cls,value])=>`<span class="state-chip${cls}">${escapeHTML(value)}</span>`).join('');
+    const disruption = visible(c.disruption)?.state === 'on';
+    return `<article class="tile transport-card"><h2 class="label">${icon('transport')}${escapeHTML(name)}</h2><div class="card-body">
+      ${disruption ? `<div class="chips"><span class="state-chip hot">${icon('bell')}${T('Zakłócenie w podróży')}</span></div>` : ''}
+      <small>${T('Najbliższe odjazdy')}</small><strong class="value">${escapeHTML(next || '—')}</strong>
+      ${later.length ? `<small>${escapeHTML(later.join(' · '))}</small>` : ''}
+      ${pills ? `<div class="chips tile-chips">${pills}</div>` : ''}</div></article>`;
+  }
   renderSpecialTile(instance,ctx) {
     return specialTileType(instance.type)?.render.call(this,instance.options,ctx);
   }
@@ -5169,7 +5241,7 @@ class AuraDomu extends HTMLElement {
         .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500);
       const opts = this.pickerList(rows,r=>[r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : '',r.id].filter(Boolean).join(' · '));
       if (OWN_TABS.includes(id) && this.ui.page === id && this.ownTabs()[id]) {
-        const types = specialTileTypes().filter(def=>def.editor);
+        const types = specialTileTypes().filter(def=>def.editor && (!def.editor.available || def.editor.available(this)));
         opts.unshift(...types.map(def=>['special:' + def.type,def.editor.title]));
       }
       return {title:T('Dodaj kafelek'),value:'',search:true,options:opts};
