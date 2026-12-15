@@ -13,6 +13,9 @@
     "NV"
   ],
   "strings": {
+    "Ulubione": "Favoriter",
+    "Utwory": "Låtar",
+    "Playlisty": "Spellistor",
     "Grupa głośników": "Högtalargrupp",
     "Dołącz głośnik": "Lägg till högtalare",
     "Głośność grupy": "Gruppvolym",

@@ -48,6 +48,9 @@
     "Slovakia": "Slovakiet"
   },
   "strings": {
+    "Ulubione": "Favoritter",
+    "Utwory": "Numre",
+    "Playlisty": "Afspilningslister",
     "Grupa głośników": "Højttalergruppe",
     "Dołącz głośnik": "Tilføj højttaler",
     "Głośność grupy": "Gruppens lydstyrke",

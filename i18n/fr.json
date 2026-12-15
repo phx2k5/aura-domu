@@ -48,6 +48,9 @@
     "Slovakia": "Slovaquie"
   },
   "strings": {
+    "Ulubione": "Favoris",
+    "Utwory": "Titres",
+    "Playlisty": "Listes de lecture",
     "Grupa głośników": "Groupe d’enceintes",
     "Dołącz głośnik": "Ajouter une enceinte",
     "Głośność grupy": "Volume du groupe",

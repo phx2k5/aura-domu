@@ -48,6 +48,9 @@
     "Slovakia": "สโลวะเกีย"
   },
   "strings": {
+    "Ulubione": "รายการโปรด",
+    "Utwory": "เพลง",
+    "Playlisty": "เพลย์ลิสต์",
     "Grupa głośników": "กลุ่มลำโพง",
     "Dołącz głośnik": "เพิ่มลำโพงเข้ากลุ่ม",
     "Głośność grupy": "ระดับเสียงของกลุ่ม",

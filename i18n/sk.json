@@ -52,6 +52,9 @@
     "rzeczy": "veci"
   },
   "strings": {
+    "Ulubione": "Obľúbené",
+    "Utwory": "Skladby",
+    "Playlisty": "Zoznamy skladieb",
     "Grupa głośników": "Skupina reproduktorov",
     "Dołącz głośnik": "Pripojiť reproduktor",
     "Głośność grupy": "Hlasitosť skupiny",

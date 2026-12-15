@@ -52,6 +52,9 @@
     "rzeczy": "пункти"
   },
   "strings": {
+    "Ulubione": "Обране",
+    "Utwory": "Треки",
+    "Playlisty": "Списки відтворення",
     "Grupa głośników": "Група динаміків",
     "Dołącz głośnik": "Додати динамік",
     "Głośność grupy": "Гучність групи",

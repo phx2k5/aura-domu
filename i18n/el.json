@@ -48,6 +48,9 @@
     "Slovakia": "Σλοβακία"
   },
   "strings": {
+    "Ulubione": "Αγαπημένα",
+    "Utwory": "Κομμάτια",
+    "Playlisty": "Λίστες αναπαραγωγής",
     "Grupa głośników": "Ομάδα ηχείων",
     "Dołącz głośnik": "Προσθήκη ηχείου",
     "Głośność grupy": "Ένταση ομάδας",

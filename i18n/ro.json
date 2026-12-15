@@ -49,6 +49,9 @@
     "Slovakia": "Slovacia"
   },
   "strings": {
+    "Ulubione": "Favorite",
+    "Utwory": "Piese",
+    "Playlisty": "Liste de redare",
     "Grupa głośników": "Grup de difuzoare",
     "Dołącz głośnik": "Adaugă un difuzor",
     "Głośność grupy": "Volumul grupului",

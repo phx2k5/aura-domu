@@ -48,6 +48,9 @@
     "Slovakia": "Eslováquia"
   },
   "strings": {
+    "Ulubione": "Favoritos",
+    "Utwory": "Faixas",
+    "Playlisty": "Listas de reprodução",
     "Grupa głośników": "Grupo de altifalantes",
     "Dołącz głośnik": "Adicionar altifalante",
     "Głośność grupy": "Volume do grupo",

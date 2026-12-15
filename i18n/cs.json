@@ -52,6 +52,9 @@
     "rzeczy": "položky"
   },
   "strings": {
+    "Ulubione": "Oblíbené",
+    "Utwory": "Skladby",
+    "Playlisty": "Seznamy skladeb",
     "Grupa głośników": "Skupina reproduktorů",
     "Dołącz głośnik": "Připojit reproduktor",
     "Głośność grupy": "Hlasitost skupiny",

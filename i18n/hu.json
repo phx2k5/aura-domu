@@ -48,6 +48,9 @@
     "Slovakia": "Szlovákia"
   },
   "strings": {
+    "Ulubione": "Kedvencek",
+    "Utwory": "Dalok",
+    "Playlisty": "Lejátszási listák",
     "Grupa głośników": "Hangszórócsoport",
     "Dołącz głośnik": "Hangszóró hozzáadása",
     "Głośność grupy": "Csoport hangereje",
