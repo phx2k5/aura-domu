@@ -316,3 +316,34 @@ test('an edit that would exceed the UTF-8 backup limit cannot overwrite the acco
   assert.equal(c.editSpecialTile('own1','add',null,{instance:sample('家'.repeat(120))}).reason,'size');
   assert.equal(c.backupText(),before);
 });
+
+test('parcel and departure tiles share one registry, tab layout and account backup', () => {
+  const tiles = {
+    ['t'+'1'.repeat(32)]:{type:'parcels',options:{entities:['sensor.parcels']}},
+    ['t'+'2'.repeat(32)]:{type:'departures',options:{departure:['sensor.departure']}}
+  };
+  const keys = Object.keys(tiles).map(id=>'tile:'+id);
+  const {c,run} = setup({special:tiles,sep:[{id:'s1',name:'Arrivals'}],order:['sep:s1',...keys]});
+  c._hass = makeHass({entities:[
+    {id:'sensor.parcels',state:'1',attrs:{parcels:[{contents:'Demo parcel',status:'in_transit'}]}},
+    {id:'sensor.departure',state:'20:13'},
+    {id:'light.lamp',state:'on'}
+  ]});
+  c.invalidate();
+  assert.deepEqual(plain(run('specialTileTypes().map(type => type.type)')),['parcels','departures']);
+  const picker = plain(c.pickOptions('tab_add','own1').options).map(([key])=>key);
+  for (const key of ['special:parcels','special:departures','light.lamp']) assert.ok(picker.includes(key));
+  c.renderOwnTab('own1');
+  assert.match(c.body,/Demo parcel/);
+  assert.match(c.body,/20:13/);
+  assert.deepEqual(plain(c.ownLayout('own1').at(-1).keys),keys);
+  c.editTabTile('own1','hide',keys[0]);
+  c.renderOwnTab('own1');
+  assert.doesNotMatch(c.body,/Demo parcel/);
+  assert.match(c.body,/20:13/);
+  c.editTabTile('own1','show',keys[0]);
+  const restored = setup().c;
+  assert.equal(restored.importPrefs(c.backupText()),true);
+  assert.deepEqual(plain(restored.tabCustom('own1').special),plain(c.tabCustom('own1').special));
+  assert.deepEqual(plain(restored.ownLayout('own1').at(-1).keys),keys);
+});
