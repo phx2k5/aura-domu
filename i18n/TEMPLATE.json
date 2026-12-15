@@ -1214,6 +1214,7 @@
     "Sekcje ochrony": "Security sections",
     "Kolejność sekcji": "Section order",
     "Przywróć kolejność sekcji": "Reset section order",
+    "Przywróć układ kafelków": "Reset tile layout",
     "Kolejność jest zapisana na koncie HA, a widoczność sekcji na tym urządzeniu.": "Section order is saved to your HA account. Visibility is saved on this device.",
     "Kamery na żywo": "Live cameras",
     "Obraz na żywo zużywa więcej danych. Działa tylko, gdy ta zakładka jest otwarta.": "Live video uses more data. It only runs while this tab is open.",
