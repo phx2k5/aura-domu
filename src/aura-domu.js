@@ -504,6 +504,8 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .pick svg{width:16px;height:16px;flex:none;color:var(--accent)}
 .pick.need{outline:2px solid var(--accent);outline-offset:1px}
 .pick-dialog{border:1px solid var(--edge);border-radius:26px;background:var(--convex);box-shadow:var(--raised);color:var(--ink);padding:0;width:min(370px,calc(100vw / var(--aura-zoom,1) - 30px));max-height:calc(100vh / var(--aura-zoom,1) - 40px);overflow:hidden;box-sizing:border-box}
+.special-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.special-form .pick span,.special-error{overflow-wrap:anywhere;white-space:normal}
 .pick-dialog[open]{display:flex;flex-direction:column;animation:rise .25s ease both}
 .pick-dialog::backdrop{background:#16192470}
 .pick-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 12px 22px}
@@ -1604,6 +1606,8 @@ const signalScenes = `
 /* ---------- język: polski (teksty w kodzie) albo angielski (słownik EN, klucz = polski tekst) ---------- */
 let LANG = 'pl';
 const EN = {
+  'Kafelek lub zakładka zmieniły się. Otwórz edytor ponownie.':'The tile or tab has changed. Reopen the editor.',
+  'Sprawdź ustawienia kafelka i spróbuj ponownie.':'Check the tile settings and try again.',
   'Limit: 30 kafelków na zakładkę.':'You can add up to 30 tiles per tab.',
   'Stuknij ponownie, aby usunąć wszystkie kafelki i grupy z tej zakładki.':'Tap again to delete all tiles and groups from this tab.',
   'Nieprawidłowe kafelki zostaną pominięte. Stuknij ponownie, aby wczytać kopię.':'Invalid tiles will be skipped. Tap again to restore the backup.',
@@ -2215,8 +2219,10 @@ const securityActionId = id => typeof id === 'string' && /^(?:button|input_butto
 const securityActionIcon = v => typeof v === 'string' && v.length <= 140 && (OWN_ICON_MDI.test(v) || DEVICE_ICONS.some(([g])=>g === v));
 // #217: a type ships with both its options cleaner and renderer. Until then its data is inert.
 const specialId = id => typeof id === 'string' && /^t[0-9a-f]{32}$/.test(id);
+// Only complete built-in types with an editor are offered by the Add tile picker.
+function specialTileTypes() { return []; }
 function specialTileType(type) {
-  return null;
+  return specialTileTypes().find(def=>def.type === type);
 }
 const cleanSpecialTile = raw => {
   if (!isObj(raw) || typeof raw.type !== 'string' || !/^[a-z][a-z0-9_-]{0,47}$/.test(raw.type) ||
@@ -3855,7 +3861,7 @@ class AuraDomu extends HTMLElement {
     if (!specialId(id) || !OWN_TABS.includes(tab) || !def) return null;
     const item = this.renderSpecialTile(instance,{tab,id,editing:this.tabEdit === tab});
     if (!item) return null;
-    return {key:'tile:' + id,label:def.label(instance.options),html:item.html,wide:item.wide === true,special:true};
+    return {key:'tile:' + id,editable:!!def.editor,label:def.label(instance.options),html:item.html,wide:item.wide === true,special:true};
   }
   editSpecialTile(tab,op,id,payload = {}) {
     const fail = reason=>({ok:false,reason});
@@ -4045,6 +4051,7 @@ class AuraDomu extends HTMLElement {
       ${arrows}${item.action ? `<button class="mini" data-act="sec-action-edit" data-id="${escapeHTML(item.key.slice(4))}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Edytuj'))}</button>` : item.custom && item.key.startsWith('ent:') ? `
       <button class="mini" data-act="edit" data-id="${escapeHTML(item.key.slice(4))}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Chipy: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Chipy'))}</button>` : ''}${moveTo ? `
       <button class="mini" data-act="own-sep-moveto" data-tab="${t}" data-val="${k}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Przenieś: {n}',{n:item.label}))}">${escapeHTML(T('Przenieś do…'))}</button>` : ''}
+      ${item.special && item.editable ? `<button class="mini" data-act="special-edit" data-tab="${t}" data-val="${k}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.label}))}">${escapeHTML(T('Edytuj'))}</button>` : ''}
       ${item.special ? `<button class="mini" data-act="special-remove" data-tab="${t}" data-val="${k}" aria-label="${escapeHTML(T('Usuń: {n}',{n:item.label}))}">${escapeHTML(T('Usuń'))}</button>` : ''}
       <button class="mini" data-act="tab-tile-hide" data-tab="${t}" data-val="${k}" aria-label="${escapeHTML(T(item.custom ? 'Usuń: {n}' : 'Ukryj: {n}',{n:item.label}))}">${escapeHTML(T(item.custom ? 'Usuń' : 'Ukryj'))}</button></div></div>`;
   }
@@ -4517,7 +4524,7 @@ class AuraDomu extends HTMLElement {
     this.saverKey = null;
     if (this.saverOn) { this.saverOn = false; clearInterval(this.saverClock); this.armSaver(); }
     // Enter w polu kreatora drużyn: jak „Dalej”, bez wysyłania formularza (to przeładowałoby stronę)
-    this.root.addEventListener('submit', ev => { if (ev.target.closest?.('.pin-form')) { ev.preventDefault(); void this.alarmSend(); return; } if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]') || this.$('[data-act=ed-ownsep-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
+    this.root.addEventListener('submit', ev => { if (ev.target.matches?.('.special-form') && this.editing?.type === 'special') { ev.preventDefault(); this.editorAction('ed-special-save'); return; } if (ev.target.closest?.('.pin-form')) { ev.preventDefault(); void this.alarmSend(); return; } if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]') || this.$('[data-act=ed-ownsep-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
     // górny pasek na komputerze: kółko myszy przewija zakładki w poziomie, strzałki pokazują się, gdy coś jest schowane
     // nasłuch na całej karcie (pasek bywa budowany od nowa po zmianie zakładek)
     this.root.addEventListener('wheel', ev => {
@@ -4543,7 +4550,13 @@ class AuraDomu extends HTMLElement {
       if (ev.repeat && ['Enter',' '].includes(ev.key) && ev.target.matches?.('[data-act="sec-action-run"]')) ev.preventDefault();
     });
     this.root.addEventListener('keydown', ev => { if (ev.key === 'Escape' && this.navOpen) { this.navOpen = false; this.queue(); requestAnimationFrame(()=>this.$('.nav-more')?.focus({preventScroll:true})); } });
-    this.root.addEventListener('input', ev => { if (ev.target.matches('.own-icon-search')) { this.filterOwnIcons(); return; } if (ev.target.matches('.cover-pos')) ev.target.style.setProperty('--pos',ev.target.value); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); } else if (ev.target.matches('.set-search')) { this.setQuery = ev.target.value; this.applySettingsSearch(); }
+    this.root.addEventListener('input', ev => {
+      if (this.editing?.type === 'special' && ev.target.closest('.special-form')) {
+        const {name,value} = ev.target, draft = this.editing.draft;
+        if (Object.hasOwn(draft,name) && typeof draft[name] === 'string') draft[name] = value;
+        return;
+      }
+      if (ev.target.matches('.own-icon-search')) { this.filterOwnIcons(); return; } if (ev.target.matches('.cover-pos')) ev.target.style.setProperty('--pos',ev.target.value); if (ev.target.matches('.dev-search')) { this.devQuery = ev.target.value; this.renderDevList(); } else if (ev.target.matches('.set-search')) { this.setQuery = ev.target.value; this.applySettingsSearch(); }
       if (ev.target.matches('.virtual-fields input') && this.editing?.type === 'virtual-device') {
         this.captureVirtualDraft();
         this.renderVirtualPreview();
@@ -5015,6 +5028,11 @@ class AuraDomu extends HTMLElement {
   calendarOptions(rows) { return this.pickerList(rows); }
   // {title, value, options:[[wartość, nazwa]]}; nazwy kodujemy dopiero przy wyświetlaniu
   pickOptions(kind,id) {
+    if (kind === 'special') {
+      const ed = this.editing;
+      return ed?.type === 'special' && ed.account === this.localKey() && this.tabEdit === ed.tab && this.ui.page === ed.tab
+        ? this.specialPickerOptions(ed.kind,id,ed.draft) : null;
+    }
     if (kind === 'virtual-device') return this.virtualPickOptions(id);
     if (kind === 'person-device') {
       const p = this.personCards().find(p=>p.row.id === id);
@@ -5150,6 +5168,10 @@ class AuraDomu extends HTMLElement {
       const rows = this.getModel().rows.filter(r=>!r.hidden && !taken.has(r.id))
         .sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b))).slice(0,1500);
       const opts = this.pickerList(rows,r=>[r.roomName && r.roomName !== T('Bez pokoju') ? this.displayText(r.roomName) : '',r.id].filter(Boolean).join(' · '));
+      if (OWN_TABS.includes(id) && this.ui.page === id && this.ownTabs()[id]) {
+        const types = specialTileTypes().filter(def=>def.editor);
+        opts.unshift(...types.map(def=>['special:' + def.type,def.editor.title]));
+      }
       return {title:T('Dodaj kafelek'),value:'',search:true,options:opts};
     }
     const row = kind === 'room' ? this.row(id) : null;
@@ -5199,7 +5221,7 @@ class AuraDomu extends HTMLElement {
   }
   choosePicked(val,button) {
     const pick = this.picking, p = pick && this.pickOptions(pick.kind,pick.id);
-    if (pick?.selected && p.options.some(([value])=>value === val)) {
+    if (pick?.selected && p?.options.some(([value])=>value === val)) {
       if (pick.selected.has(val)) pick.selected.delete(val);
       else if (pick.selected.size < (p.max ?? ENERGY_KEYS[pick.id]?.max ?? 10)) pick.selected.add(val);
       else this.toast(T(p.save ? 'Najwyżej {n} pozycji.' : 'Najwyżej {n} czujników.',{n:p.max ?? ENERGY_KEYS[pick.id]?.max ?? 10}));
@@ -5243,6 +5265,7 @@ class AuraDomu extends HTMLElement {
     if (pick.kind === 'price') this.setPrefs(p=>{ if (val) p.energy.price_chart = val; else delete p.energy.price_chart; });
     if (pick.kind === 'peak' && Object.hasOwn(PEAK_KEYS,pick.id)) this.setPrefs(p=>{ if (val) p.energy[`peak_${pick.id}`] = val; else delete p.energy[`peak_${pick.id}`]; });
     if (pick.kind === 'energy' && val) this.setPrefs(p=>{ p.energy[pick.id] = [...strList(p.energy[pick.id]).filter(x=>x !== val),val].slice(0,ENERGY_KEYS[pick.id].max); });
+    if (pick.kind === 'tab_add' && val.startsWith('special:')) return this.openSpecialTileEditor(pick.id,null,val.slice(8));
     if (pick.kind === 'tab_add' && val) this.editTabTile(pick.id,'add',val);
     if (pick.kind === 'security_action' && val) {
       this.editTabTile('security','action',val);
@@ -5703,6 +5726,63 @@ class AuraDomu extends HTMLElement {
     this.press.btn.classList.remove('holding');
     this.press = null;
   }
+  openSpecialTileEditor(tab,id,type) {
+    if (!OWN_TABS.includes(tab) || !this.ownTabs()[tab] || this.ui.page !== tab || this.editing) return;
+    const tc = this.tabCustom(tab), expected = id && specialId(id) && tc.special?.[id];
+    if (id && (!expected || !this.canMoveSpecial(tab,'tile:' + id))) return;
+    if (!id && this.tabEdit !== tab && tc.add.length) return;
+    const kind = expected ? expected.type : type, editor = specialTileType(kind)?.editor;
+    if (!editor) return;
+    this.tabEdit = tab;
+    const draft = structuredClone(expected ? expected.options : editor.defaults);
+    this.openEditor({type:'special',tab,id,kind,draft,expected:expected && structuredClone(expected),account:this.localKey()});
+  }
+  specialPickerOptions(type,field,draft) {
+    const editor = specialTileType(type)?.editor;
+    const spec = editor?.picker?.(field,draft);
+    if (!spec || !/^[a-z][a-z0-9_]*$/.test(field) || !Object.hasOwn(draft,field)) return null;
+    const rows = this.getModel().rows.filter(r=>!r.hidden && spec.accept(r));
+    const options = this.pickerList(rows,r=>r.id);
+    const back = `.aura-dialog [data-pick="special"][data-id="${field}"]`;
+    const update = value=>{
+      if (this.editing?.draft !== draft) return;
+      draft[field] = value;
+      this.renderEditor();
+    };
+    const common = {title:spec.title,options,back,search:true};
+    if (Array.isArray(draft[field])) {
+      const known = new Set(options.map(([v])=>v));
+      for (const id of draft[field]) if (!known.has(id)) options.push([id,id]);
+      return {...common,multi:true,selected:draft[field],max:spec.max,save:update};
+    }
+    options.unshift(['',T('Brak')]);
+    return {...common,value:draft[field],apply:update};
+  }
+  renderSpecialOptions(type,draft) {
+    const editor = specialTileType(type).editor;
+    return editor.render(draft,field=>{
+      const p = this.specialPickerOptions(type,field,draft);
+      if (!p) return '';
+      const value = p.multi ? p.selected.join(', ') : p.options.find(([id])=>id === p.value)?.[1] || p.value;
+      return `<button type="button" class="pick" data-act="pick" data-pick="special" data-id="${field}" aria-haspopup="dialog"><span>${escapeHTML(p.title)} · ${escapeHTML(value || T('Brak'))}</span></button>`;
+    });
+  }
+  saveSpecialTile(ed) {
+    const valid = ed.account === this.localKey() && this.ui.page === ed.tab && this.tabEdit === ed.tab;
+    const instance = {type:ed.kind,options:ed.draft};
+    const result = valid ? this.editSpecialTile(ed.tab,ed.id ? 'update' : 'add',ed.id,{instance,expected:ed.expected}) : {reason:'context'};
+    if (result.ok) {
+      this.$('.aura-dialog').close();
+      this.toast(T('Zapisano'));
+      return;
+    }
+    const reason = result.reason;
+    ed.error = ['context','missing','conflict'].includes(reason) ? T('Kafelek lub zakładka zmieniły się. Otwórz edytor ponownie.')
+      : reason === 'limit' ? T('Limit: 30 kafelków na zakładkę.') : reason === 'size' ? T('Kopia ustawień jest za duża.')
+      : T('Sprawdź ustawienia kafelka i spróbuj ponownie.');
+    this.renderEditor();
+    this.$('.special-error')?.focus();
+  }
   openEditor(what) {
     this.editing = what;
     if (what?.type === 'batteries') this.batDlgAll = Boolean(what.all);
@@ -5713,6 +5793,7 @@ class AuraDomu extends HTMLElement {
   }
   editorAction(act,val) {
     const ed = this.editing, id = ed.id;
+    if (ed.type === 'special') { if (act === 'ed-special-save') this.saveSpecialTile(ed); return; }
     if (ed.type === 'virtual-device' || ed.type === 'virtual-backup') { void this.virtualEditorAction(act,val); return; }
     if (ed.type === 'alarmpad') { this.alarmPadAction(act,val); return; }
     if (ed.type === 'securityAction') {
@@ -5869,6 +5950,14 @@ class AuraDomu extends HTMLElement {
     if (!ed || !dlg) return;
     const btn = (act,label,val = '',pressed = null,glyph = '') => `<button class="preset" data-act="${act}" data-val="${escapeHTML(val)}"${pressed == null ? '' : ` aria-pressed="${pressed}"`}>${glyph ? icon(glyph) : ''}${escapeHTML(label)}</button>`;
     const foot = extra => `<div class="ed-actions">${extra}<button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`;
+    if (ed.type === 'special') {
+      const editor = specialTileType(ed.kind).editor;
+      this.setHTML('.aura-dialog',`<h2>${escapeHTML(editor.title)}</h2>
+        <form class="special-form">${this.renderSpecialOptions(ed.kind,ed.draft)}<button type="submit" hidden></button></form>
+        ${ed.error ? `<p class="special-error" role="alert" tabindex="-1">${escapeHTML(ed.error)}</p>` : ''}
+        ${foot(`<button class="mini" data-act="ed-special-save">${escapeHTML(T('Zapisz'))}</button>`)}`);
+      return;
+    }
     if (ed.type === 'virtual-device' || ed.type === 'virtual-backup') { this.renderVirtualEditor(ed,foot); return; }
     if (ed.type === 'teamtracker') { this.setHTML('.aura-dialog',this.ttDialog()); return; }
     if (ed.type === 'todo') { this.setHTML('.aura-dialog',this.todoDialog()); return; }
@@ -7951,7 +8040,7 @@ class AuraDomu extends HTMLElement {
     if (page === 'f1') this.renderF1();
     if (page === 'football') this.renderFootball();
     if (this.editing?.type === 'virtual-device') this.renderVirtualPreview();
-    else if (this.editing && this.editing.type !== 'virtual-backup') this.renderEditor();
+    else if (this.editing && !['virtual-backup','special'].includes(this.editing.type)) this.renderEditor();
     if (this.saverOn) this.drawSaver();
     this.shadowRoot.querySelectorAll('[data-act="covers"]').forEach(b=>b.classList.toggle('arm',this.lockArm === `covers:${b.dataset.cmd}`));
     // dopasuj piktogramy synchronicznie przed namalowaniem klatki i przed animacją wejścia,
@@ -14139,6 +14228,7 @@ class AuraDomu extends HTMLElement {
       return;
     }
     if (act === 'tab-reset' && tabKeyOk(button.dataset.val)) { this.editTabTile(button.dataset.val,'reset'); return; }
+    if (act === 'special-edit' && button.dataset.val?.startsWith('tile:')) { this.openSpecialTileEditor(button.dataset.tab,button.dataset.val.slice(5)); return; }
     if (act === 'special-remove' && button.dataset.val?.startsWith('tile:')) {
       this.editSpecialTile(button.dataset.tab,'remove',button.dataset.val.slice(5));
       return;
