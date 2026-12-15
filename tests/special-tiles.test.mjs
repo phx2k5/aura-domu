@@ -294,3 +294,25 @@ test('an edit that would exceed the UTF-8 backup limit cannot overwrite the acco
   assert.equal(c.editSpecialTile('own1','add',null,{instance:sample('家'.repeat(120))}).reason,'size');
   assert.equal(c.backupText(),before);
 });
+
+test('media tile uses the shared card, editing state and backup',()=>{
+  const {c,run} = setup();
+  const entity = 'media_player.lounge_tv';
+  const id = 't' + 'c'.repeat(32);
+  const instance = {type:'media',options:{entity}};
+  c._hass = makeHass({entities:[{id:entity,state:'playing',attrs:{device_class:'tv',media_title:'News'}}]});
+  c.invalidate();
+  c.gotPrefs('user',prefs({special:{[id]:instance},order:['tile:'+id]}));
+  c.renderOwnTab('own1');
+  assert.match(c.body,/News/);
+  assert.doesNotMatch(c.body,/data-act="media-open"/);
+  c.tabEdit = null;
+  c.renderOwnTab('own1');
+  assert.match(c.body,/data-act="media-open"/);
+  assert.equal(c.playerRow(entity).id,entity);
+  const backup = c.backupText();
+  const restored = setup().c;
+  assert.equal(restored.importPrefs(backup),true);
+  assert.deepEqual(plain(restored.tabCustom('own1').special[id]),instance);
+  assert.equal(run('cleanSpecialTile')({type:'media',options:{entity:'sensor.bad'}}),null);
+});
