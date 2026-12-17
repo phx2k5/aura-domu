@@ -27,7 +27,7 @@ test('Tesla: bateria (nie 12 V), moc ładowania, zasięg i stan; telefon nie jes
   assert.equal(list.length, 1);
   assert.equal(list[0].soc, 'sensor.model_y_battery_level');
   const st = c.evState(list[0]);
-  assert.deepEqual(plain(st), {name:'Model Y', charger:false, soc:64, power:7200, range:'310 km', charging:true, plugged:true});
+  assert.deepEqual(plain(st), {name:'Model Y', card:true, charger:false, soc:64, power:7200, range:'310 km', charging:true, plugged:true});
 });
 
 test('auto bez czujnika mocy + ładowarka (Easee): osobne kafle, bez zgadywania, że ładowarka ładuje to auto', () => {
@@ -56,7 +56,7 @@ test('sama ładowarka bez auta w HA: kafel ładowarki z mocą', () => {
 
 test('ręczna lista `energy_page.ev` i wyłączenie `ev: false`', () => {
   const manual = cardWith(tesla(), {energy_page:{ev:[{name:'Moje auto', soc:'sensor.model_y_battery_level'}]}});
-  assert.deepEqual(plain(manual.evList()), [{name:'Moje auto', soc:'sensor.model_y_battery_level', power:null, range:null, charging:null}]);
+  assert.deepEqual(plain(manual.evList()), [{name:'Moje auto', soc:'sensor.model_y_battery_level', power:null, range:null, charging:null, card:false}]);
   const off = cardWith(tesla(), {energy_page:{ev:false}});
   assert.deepEqual(plain(off.evList()), []);
 });

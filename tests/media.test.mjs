@@ -50,6 +50,60 @@ function card({config = {}, own = {}, storage = {}} = {}) {
 }
 const kinds = c => Object.fromEntries(c.mediaRows().map(m => [m.row.id, `${m.type}${m.hidden ? ' (hidden)' : ''}`]));
 
+test('odtwarzacz: postęp, pauza, granice i brak czasu dla radia', () => {
+  const {run} = loadCard();
+  const pos = run('(state,attrs)=>mediaPosition({state,attrs},10000,8000)');
+  const attrs = {media_duration:100,media_position:6,media_position_updated_at:new Date(5000).toISOString()};
+  assert.equal(pos('playing',attrs),11);
+  assert.equal(pos('paused',attrs),6);
+  assert.equal(pos('playing',{...attrs,media_position:99}),100);
+  assert.equal(pos('playing',{...attrs,media_position_updated_at:null}),8);
+  assert.equal(pos('playing',{...attrs,media_position_updated_at:new Date(12000).toISOString()}),6);
+  for (const media_duration of [0,null,undefined,Infinity,-5]) assert.equal(pos('playing',{...attrs,media_duration}),null);
+  for (const media_position of [null,undefined,NaN,-1]) assert.equal(pos('playing',{...attrs,media_position}),null);
+});
+
+test('odtwarzacz: tylko obsługiwane akcje, niezależne play/pause, radio i tryb podglądu', () => {
+  const {c} = card(), id = 'media_player.beam';
+  const actions = (state,supported_features,attrs={})=>Object.keys(c.playerActions({id,state,attrs:{supported_features,...attrs}}));
+  assert.deepEqual(actions('playing',16384),[]);
+  assert.deepEqual(actions('paused',1),[]);
+  assert.deepEqual(actions('paused',16384),['media_play']);
+  assert.deepEqual(actions('playing',1),['media_pause']);
+  assert.deepEqual(actions('playing',2|4|1024),['volume_down','volume_up']);
+  assert.deepEqual(actions('playing',32768),['shuffle_set']);
+  assert.deepEqual(actions('playing',262144),['repeat_set']);
+  assert.deepEqual(actions('unavailable',FULL),[]);
+  assert.deepEqual(actions('off',FULL),['turn_on']);
+  c.editEntity(id,o=>{ o.readonly = true; });
+  assert.deepEqual(actions('playing',FULL),[]);
+});
+
+test('odtwarzacz: parametry HA, sprawdzenie uprawnień przy wysłaniu, w tym telewizor', async () => {
+  const {c} = card(), id = 'media_player.beam', sent = [];
+  c.ui.page = 'media';
+  const row = c.playerRow(id);
+  assert.equal(c.playerRow('media_player.fire_tv').id,'media_player.fire_tv');
+  assert.equal(c.playerRow('media_player.this_device'),undefined);
+  c._hass.callService = async (domain,service,data)=>sent.push([domain,service,data]);
+  Object.assign(row.attrs,{supported_features:2|4|8|32768|262144,media_duration:190,media_position:0,shuffle:true,is_volume_muted:false});
+  await c.playerCommand(id,'volume_set',36);
+  await c.playerCommand(id,'media_seek',250);
+  await c.playerCommand(id,'volume_mute');
+  await c.playerCommand(id,'shuffle_set');
+  for (const mode of ['off','all','one']) {
+    row.attrs.repeat = mode;
+    await c.playerCommand(id,'repeat_set');
+  }
+  await c.playerCommand(id,'media_seek',NaN);
+  row.attrs.supported_features = 0;
+  await c.playerCommand(id,'volume_set',80);
+  assert.deepEqual(plain(sent),[
+    ['volume_set',{volume_level:.36}],['media_seek',{seek_position:190}],['volume_mute',{is_volume_muted:true}],
+    ['shuffle_set',{shuffle:false}],['repeat_set',{repeat:'all'}],['repeat_set',{repeat:'one'}],['repeat_set',{repeat:'off'}]
+  ].map(([cmd,data])=>['media_player',cmd,{entity_id:id,...data}]));
+});
+
 test('rodzaj z modelu i nazwy, a nie tylko z typu HA; głośnik kamery nie jest multimediami', () => {
   assert.deepEqual(kinds(card().c), {
     'media_player.fire_tv':'tv', 'media_player.beam':'soundbar', 'media_player.kitchen_echo':'speaker', 'media_player.kitchen_radio':'radio',
@@ -106,12 +160,12 @@ test('okrągłe menu: przyciski zależne od urządzenia, zawsze „Multimedia”
   assert.deepEqual(plain(keys('media_player.fire_tv')), ['pp', 'vd', 'vu', 'nx', 'pv', 'open']);
   assert.deepEqual(plain(keys('media_player.kitchen_radio')), ['on', 'open']);
   c._hass.states['media_player.kitchen_radio'].state = 'playing'; c.invalidate();
-  assert.deepEqual(plain(keys('media_player.kitchen_radio')), ['pp', 'vd', 'vu', 'st', 'off', 'open']);
+  assert.deepEqual(plain(keys('media_player.kitchen_radio')), ['pp', 'st', 'off', 'open']);
   assert.deepEqual(plain(keys('media_player.old_nest')), []);
   c.ring = {kind:'media', id:'media_player.fire_tv', ready:true};
   c.ringRun('vu');
   assert.deepEqual(plain(sent.at(-1)), ['media_player', 'volume_up']);
-  assert.deepEqual(plain(c.ringState('media', c.row('media_player.fire_tv'))), {title:'media_player.fire_tv', text:'Playing · 35%'});
+  assert.deepEqual(plain(c.ringState('media', c.row('media_player.fire_tv'))), {title:'media_player.fire_tv', text:'Playing · 20%'});
   // pokoje dalej mają tylko swoje rodzaje menu
   c.config.room_menu = true;
   assert.doesNotMatch(c.roomTiles(c.getModel().rooms), /data-ring="media"/);
@@ -134,8 +188,130 @@ test('zakładka: pokoje, przypinanie, rodzaj, schowane i zakładka tylko z widoc
   const out = text(html['#media-body']);
   assert.match(out, /Kitchen .*Living room/);
   assert.match(out, /Detected: TV/);
-  for (const re of [/this_device · a phone app, not a device/, /f1_sensor_system · an integration, not a device/, /old_nest · unavailable for more than a day/]) assert.match(out.slice(out.indexOf('Hidden')), re);
+  // #244: w zwykłym widoku nie ma bloku schowanych, jest tylko w Dostosuj (⚙)
+  assert.doesNotMatch(out, /Hidden: 3|They are not shown|Show list/);
+  c.mediaHidOpen = true; c.renderMedia();
+  assert.doesNotMatch(text(html['#media-body']), /They are not shown|this_device · a phone app/);
+  c.mediaHidOpen = false; c.tabEdit = 'media'; c.renderMedia();
+  // #26: schowane są domyślnie zwinięte (sama liczba), lista po rozwinięciu
+  const edit = text(html['#media-body']);
+  assert.match(edit, /Hidden: 3. They are not shown/);
+  assert.match(edit, /Show list \(3\)/);
+  assert.doesNotMatch(edit, /this_device · a phone app/);
+  c.mediaHidOpen = true; c.renderMedia();
+  const open = text(html['#media-body']);
+  assert.match(html['#media-body'], /data-act="media-show" data-id="media_player.this_device"/);
+  for (const re of [/this_device · a phone app, not a device/, /f1_sensor_system · an integration, not a device/, /old_nest · unavailable for more than a day/]) assert.match(open.slice(open.indexOf('Hidden')), re);
   assert.doesNotMatch(out, /g6_ptz/);
   const none = card({own:Object.fromEntries(entities.filter(e => e.id.startsWith('media_player.')).map(e => [e.id, {hidden:true}]))}).c;
   assert.equal(none.tabAvailable('media'), false);
+});
+
+test('the shared TV dialog exposes only advertised sources and sound modes', async () => {
+  const {c} = card(), id = 'media_player.fire_tv', sent = [];
+  c.ui.page = 'home';
+  const row = c.playerRow(id);
+  Object.assign(row.attrs,{supported_features:2048 | 65536,source_list:['HDMI & TV','Netflix'],source:'Netflix',
+    sound_mode_list:['Cinema'],sound_mode:'Cinema',app_name:'Netflix'});
+  c.call = async (key,domain,service,data) => { sent.push([domain,service,data]); return true; };
+  await c.playerCommand(id,'select_source','HDMI & TV');
+  await c.playerCommand(id,'select_sound_mode','Cinema');
+  await c.playerCommand(id,'select_source','not supplied by HA');
+  assert.deepEqual(plain(sent),[
+    ['media_player','select_source',{entity_id:id,source:'HDMI & TV'}],
+    ['media_player','select_sound_mode',{entity_id:id,sound_mode:'Cinema'}]
+  ]);
+  const dlg = {toggleAttribute(){},querySelector(){return null;}};
+  c.player = {id,dlg};
+  c.renderPlayer();
+  assert.ok(c.playerChoices(row).find(choice=>choice.cmd === 'select_source').options.some(([value])=>value === 'HDMI & TV'));
+  assert.match(dlg.innerHTML,/Netflix/);
+  assert.match(dlg.innerHTML,/data-val="switch_player"/);
+  c.tabEdit = 'home';
+  assert.equal(c.playerRow(id),undefined);
+});
+
+test('TV commands follow the uniquely paired remote and the selected audio device', async () => {
+  const {c} = card(), id = 'media_player.fire_tv', remote = 'remote.fire_tv', sent = [];
+  c.ui.page = 'media';
+  c._hass.services = {remote:{send_command:{}},webostv:{button:{}}};
+  c._hass.entities[remote] = {entity_id:remote,device_id:'firetv',platform:'androidtv_remote'};
+  c._hass.states[remote] = {entity_id:remote,state:'on',attributes:{}};
+  c.call = async (key,domain,service,data) => { sent.push([domain,service,data]); return true; };
+  await c.playerCommand(id,'tv_remote','up');
+  await c.playerCommand(id,'tv_remote','input');
+  await c.playerCommand(id,'volume_set',36);
+  c._hass.entities['remote.another'] = {entity_id:'remote.another',device_id:'firetv',platform:'roku'};
+  await c.playerCommand(id,'tv_remote','up');
+  c._hass.entities[id].platform = 'webostv';
+  await c.playerCommand(id,'tv_remote','up');
+  c.editEntity(id,o=>{ o.media_audio = id; });
+  await c.playerCommand(id,'volume_set',45);
+  assert.deepEqual(plain(sent),[
+    ['remote','send_command',{entity_id:remote,command:'DPAD_UP'}],
+    ['media_player','volume_set',{entity_id:'media_player.beam',volume_level:.36}],
+    ['webostv','button',{entity_id:id,button:'UP'}],
+    ['media_player','volume_set',{entity_id:id,volume_level:.45}]
+  ]);
+});
+
+test('media shortcuts route volume to the selected audio device and honor current permissions', async () => {
+  const tv = 'media_player.fire_tv', soundbar = 'media_player.beam';
+  const {c} = card({own:{[tv]:{media_audio:soundbar}}, config:{media_pins:[tv]}});
+  const calls = [];
+  c._hass.callService = async (...args) => { calls.push(plain(args)); };
+  const row = () => c.row(tv);
+  const controls = () => c.mediaCard(c.mediaInfo(row()),[]);
+  assert.match(controls(), /class="media-vol">20%/);
+  assert.match(c.ringState('media',row()).text, /20%$/);
+
+  const up = c.mediaOptions(row()).find(option=>option.key === 'vu');
+  await up.run();
+  await c.mediaCmd(tv,'volume_down');
+  assert.deepEqual(calls, [
+    ['media_player','volume_up',{entity_id:soundbar}],
+    ['media_player','volume_down',{entity_id:soundbar}],
+  ]);
+
+  c.editEntity(soundbar, options=>{ options.readonly = true; });
+  assert.doesNotMatch(controls(), /data-cmd="volume_(up|down)"/);
+  assert.equal(c.mediaOptions(row()).some(option=>option.key === 'vu'),false);
+  await up.run();
+
+  c.editEntity(tv, options=>{ options.media_audio = 'media_player.missing'; });
+  assert.doesNotMatch(controls(), /data-cmd="volume_(up|down)"/);
+  await c.mediaCmd(tv,'volume_up');
+
+  c.editEntity(tv, options=>{ options.media_audio = tv; options.readonly = true; });
+  assert.match(c.mediaChips(), /data-act="media-open"/);
+  assert.doesNotMatch(c.mediaChips(), /data-act="media-quick"/);
+  assert.deepEqual(plain(c.mediaOptions(row()).map(option=>option.key)),['open']);
+  c.mediaQuick(tv);
+
+  c.editEntity(tv, options=>{ delete options.readonly; });
+  c._hass.connected = false;
+  c.mediaQuick(tv);
+  await c.mediaCmd(tv,'volume_up');
+  assert.equal(calls.length,2);
+});
+
+test('group volume preserves speaker balance at limits and excludes inaccessible groups', async () => {
+  const {c} = card(), id = 'media_player.beam', other = 'media_player.kitchen_echo', sent = [];
+  c.ui.page = 'media';
+  c._hass.services = {media_player:{join:{},unjoin:{}}};
+  c._hass.entities[id].platform = c._hass.entities[other].platform = 'sonos';
+  c._hass.entities[id].config_entry_id = c._hass.entities[other].config_entry_id = 'sonos-entry';
+  for (const entity of [id,other]) Object.assign(c.playerRow(entity).attrs,{supported_features:524288|4,group_members:[]});
+  c.call = async (key,domain,service,data) => { sent.push({service,data}); return true; };
+  await c.playerGroupCommand(id,'group_join',other);
+  assert.deepEqual(plain(sent[0]),{service:'join',data:{entity_id:id,group_members:[other]}});
+  const group = [id,other];
+  Object.assign(c.playerRow(id).attrs,{group_members:group,volume_level:.2});
+  Object.assign(c.playerRow(other).attrs,{group_members:group,volume_level:.8});
+  await c.playerGroupCommand(id,'group_volume',95,'all');
+  assert.deepEqual(sent.slice(1).map(x=>[x.data.entity_id,Math.round(100*x.data.volume_level)]),[[id,40],[other,100]]);
+  c.editEntity(other,o=>{ o.readonly = true; });
+  await c.playerGroupCommand(id,'group_volume',20,'all');
+  assert.equal(sent.length,3);
+  assert.equal(c.playerGroup(c.playerRow(id)).leave,true);
 });

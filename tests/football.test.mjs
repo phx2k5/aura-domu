@@ -33,8 +33,8 @@ test('przed meczem: monochromatyczne tarcze Aury ze skrótem, „Dzisiaj/Jutro�
   assert.match(body, /<small>(Dzisiaj|Jutro)<\/small><b class="fb-big">/);
   assert.match(body, /data-k="s"/);
   assert.match(body, /class="f1-cd fb-cd"/);
-  assert.match(body, /class="fb-scene"/);
-  assert.doesNotMatch(body, /<img/);
+  assert.match(body, /data-scene-img="football"/);
+  assert.doesNotMatch(body, /<img(?! class="wx-scene)/);
 });
 
 test('na żywo: wynik, minuta i pulsujące światła; bez spoilerów wynik jest ukryty', () => {
@@ -42,7 +42,7 @@ test('na żywo: wynik, minuta i pulsujące światła; bez spoilerów wynik jest 
   c.renderFootball();
   assert.match(html['#football-body'], /fb-big">2 – 1</);
   assert.match(html['#football-body'], /67&#39;/);
-  assert.match(html['#football-body'], /fb-scene live/);
+  assert.match(html['#football-body'], /data-scene-img="football"/);
   assert.match(c.footballChip(), /Na żywo · NCL – HBR 2:1 · 67'/);
   storage.set('aura-domu:football', JSON.stringify({spoil:true}));
   c.renderFootball();
@@ -58,7 +58,7 @@ test('mecz na wyjeździe: gospodarz po lewej', () => {
 
 test('forma z historii HA: ostatnie wyniki bez powtórzeń, W/R/P', async () => {
   const {c, html} = card([team('PRE')]);
-  const at = d => new Date(Date.now() - d * 864e5).toISOString();
+  const now = Date.now(), at = d => new Date(now - d * 864e5).toISOString();
   const a = (d, ts, os) => ({...team('POST').attrs, date:at(d), team_score:String(ts), opponent_score:String(os)});
   c._hass.callWS = async () => ({'sensor.team_tracker_ncl':[{s:'POST', a:a(3, 2, 1)}, {s:'POST', a:a(3, 2, 1)}, {s:'PRE', a:a(1, 0, 0)}, {s:'POST', a:a(10, 1, 1)}, {s:'POST', a:a(17, 0, 2)}]});
   await c.loadFootballHistory('sensor.team_tracker_ncl');
@@ -85,7 +85,7 @@ test('tabela i terminarz z innej encji; bez nich podpowiedź', () => {
   assert.match(body, /Kingsbridge<\/span><span class="fb-where" title="u siebie"/);
   assert.match(body, /Ashford<\/span><span class="fb-where" title="na wyjeździe"/);
   assert.match(body, /Kolejny mecz/);
-  assert.doesNotMatch(body, /Old/);
+  assert.doesNotMatch(body.replace(/src="data:[^"]*"/g,''), /Old/);
   const bare = card([team('PRE')]);
   bare.c.renderFootball();
   assert.match(bare.html['#football-body'], /Soccer Live/);
@@ -111,7 +111,7 @@ test('kafelek na Domu jest do włączenia, domyślnie wyłączony', () => {
 test('herby: domyślnie tarcze Aury; logo z integracji tylko po wybraniu w Ustawieniach', () => {
   const {c, html, storage} = card([team('PRE', {team_logo:'https://a.espncdn.com/i/teamlogos/soccer/500/1.png'})]);
   c.renderFootball();
-  assert.doesNotMatch(html['#football-body'], /<img/);
+  assert.doesNotMatch(html['#football-body'], /<img(?! class="wx-scene)/);
   storage.set('aura-domu:football', JSON.stringify({crest:'logo'}));
   c.renderFootball();
   assert.match(html['#football-body'], /<img class="fb-logo" src="https:\/\/a\.espncdn\.com/);

@@ -2,6 +2,7 @@
 // domu, sekcje Ochrony (kolejność, ukrycie, kamery na żywo, tylko słabe baterie), kolejność pokoi, wybór czujników energii.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {cardWith, loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
@@ -38,12 +39,12 @@ test('kocioł z czujnikiem mocy (Shelly 1PM): grzeje dopiero od progu, domyślni
   assert.equal(c.heatOnState('sensor','3',{unit_of_measurement:'%'}), true);
 });
 
-test('Dom: kafelek Ochrona pokazuje „Zaryglowane”, gdy alarm rozbrojony, a zamki i bramy zamknięte', () => {
+test('Dom: kafelek Ochrona pokazuje stan alarmu i ostrzega o odryglowanym zamku', () => {
   const ents = lock => [{id:'alarm_control_panel.home', state:'disarmed'}, {id:'lock.front', state:lock}, {id:'cover.garage', state:'closed', attrs:{device_class:'garage'}}];
   const tile = lock => { const c = cardWith(makeHass({entities:ents(lock)}), {security_page:{alarm:'alarm_control_panel.home', locks:['lock.front','cover.garage']}}); return c.overview(c.getModel().rows, c.getModel().rooms); };
-  assert.match(tile('locked'), /<span class="value">Zaryglowane<\/span>/);
-  assert.match(tile('locked'), /Alarm: rozbrojony/);
-  assert.match(tile('unlocked'), /<span class="value">Rozbrojony<\/span>/);
+  assert.match(tile('locked'), /<span class="value">Rozbrojony<\/span>/);
+  assert.match(tile('unlocked'), /<span class="value">Odryglowane<\/span>/);
+  assert.match(tile('unlocked'), /Alarm: Rozbrojony/);
 });
 
 test('stan domu: słabe baterie i czujniki bez odczytu (bez telefonów)', () => {
@@ -58,7 +59,7 @@ test('stan domu: słabe baterie i czujniki bez odczytu (bez telefonów)', () => 
 });
 
 function security(extra = {}) {
-  const {AuraDomu, storage} = loadCard();
+  const {AuraDomu, storage, run} = loadCard();
   const c = new AuraDomu();
   c._hass = makeHass({entities:[{id:'person.a', state:'home'}, {id:'camera.front', state:'idle', attrs:{entity_picture:'/api/camera_proxy/camera.front?token=abc'}},
     pct('sensor.b1', 9), pct('sensor.b2', 90), pct('sensor.b3', 95)]});
@@ -66,15 +67,24 @@ function security(extra = {}) {
   c.applyLang();
   const html = {};
   c.setHTML = (sel, v) => { html[sel] = v; };
-  return {c, html, storage};
+  return {c, html, storage, run};
 }
 
-test('Ochrona: kamery przed domownikami, sekcje można przesuwać i ukrywać na tym urządzeniu', () => {
+test('Ochrona: kamery przed domownikami, domownicy domyślnie ukryci przy widocznej zakładce Osoby, sekcje można przesuwać i włączać', () => {
   const {c, html} = security();
   c.renderSecurity();
   assert.match(html['#security-cams'], /Kamery/);
-  assert.match(html['#security-rest'], /Domownicy/);
+  // gdy zakładka Osoby jest widoczna, sekcja Domownicy na dole Ochrony jest domyślnie ukryta
+  assert.doesNotMatch(html['#security-rest'], /Domownicy/);
   assert.doesNotMatch(html['#security-body'], /Domownicy/);
+  // kliknięcie chipa W domu przenosi do zakładki Osoby
+  let navigated = '';
+  c.navigate = p => { navigated = p; };
+  c.secJump('people');
+  assert.equal(navigated, 'persons');
+  // ręczne włączenie przywraca sekcję Domownicy w Ochronie (i zapamiętuje wybór)
+  c.editSec('sec-toggle', 'people'); c.renderSecurity();
+  assert.match(html['#security-rest'], /Domownicy/);
   c.editSec('sec-toggle', 'people'); c.renderSecurity();
   assert.doesNotMatch(html['#security-rest'], /Domownicy/);
   c.editSec('sec-down', 'cameras'); c.editSec('sec-down', 'cameras'); c.renderSecurity();
@@ -83,9 +93,14 @@ test('Ochrona: kamery przed domownikami, sekcje można przesuwać i ukrywać na 
   assert.equal(html['#security-cams'], '', 'ukryte kamery: pusto, bez obrazu');
   c.secEdit = true; c.renderSecurity();
   assert.match(html['#security-body'], /data-act="sec-toggle" data-val="people" aria-pressed="false"/);
+  // gdy zakładka Osoby jest ukryta (persons: false), sekcja Domownicy w Ochronie jest domyślnie widoczna
+  const d = security();
+  d.c.config.persons = false;
+  d.c.renderSecurity();
+  assert.match(d.html['#security-rest'], /Domownicy/);
 });
 
-test('Ochrona: baterie domyślnie tylko słabe, „Pokaż wszystkie” rozwija listę', () => {
+test('Ochrona: baterie tylko gdy słabe lub bez odczytu, „Pokaż wszystkie” rozwija listę, bez pustego pudełka gdy naładowane', () => {
   const {c, html} = security();
   c.renderSecurity();
   const all = Object.values(html).join('');
@@ -94,6 +109,10 @@ test('Ochrona: baterie domyślnie tylko słabe, „Pokaż wszystkie” rozwija l
   assert.match(all, /Pokaż wszystkie \(3\)/);
   c.batAll = true; c.renderSecurity();
   assert.match(Object.values(html).join(''), /data-id="sensor\.b3"/);
+  // gdy wszystkie baterie czujników są pełne, sekcja Baterie czujników nie pojawia się w Ochronie
+  const full = security({batteries:['sensor.b2','sensor.b3']});
+  full.c.renderSecurity();
+  assert.doesNotMatch(Object.values(full.html).join(''), /Baterie czujników|Wszystkie baterie są naładowane/);
 });
 
 test('kamery na żywo: strumień z HA tylko po włączeniu, ze stałym adresem', () => {
@@ -102,7 +121,46 @@ test('kamery na żywo: strumień z HA tylko po włączeniu, ze stałym adresem',
   assert.match(html['#security-cams'], /camera_proxy\/camera\.front\?token=abc&amp;t=\d+/);
   storage.set('aura-domu:camlive', 'on');
   c.renderSecurity();
-  assert.match(html['#security-cams'], /camera_proxy_stream\/camera\.front\?token=abc"/);
+  assert.match(html['#security-cams'], /camera_proxy_stream\/camera\.front\?token=abc&quot;/);
+  assert.match(html['#security-cams'], /<iframe sandbox="allow-same-origin" tabindex="-1" aria-hidden="true"/);
+  const live = html['#security-cams'];
+  c.renderSecurity();
+  assert.equal(html['#security-cams'], live);
+  storage.set('aura-domu:camlive', 'off');
+  c.renderSecurity();
+  assert.doesNotMatch(html['#security-cams'], /iframe|camera_proxy_stream/);
+});
+
+test('kamery na żywo: wygaszacz i ukryta karta blokują ponowne otwarcie strumienia', () => {
+  const {c, html, storage, run} = security();
+  storage.set('aura-domu:camlive', 'on');
+  c.saverOn = true;
+  c.renderSecurity();
+  assert.doesNotMatch(html['#security-cams'], /iframe|camera_proxy_stream/);
+  c.saverOn = false;
+  run('document.hidden = true');
+  c.renderSecurity();
+  assert.doesNotMatch(html['#security-cams'], /iframe|camera_proxy_stream/);
+  run('document.hidden = false');
+  c.renderSecurity();
+  assert.match(html['#security-cams'], /camera_proxy_stream/);
+});
+
+test('kamery na żywo: zamknięcie usuwa wszystkie ramki i pozwala odtworzyć ten sam widok', () => {
+  const {c, html, storage} = security();
+  storage.set('aura-domu:camlive', 'on');
+  c.renderSecurity();
+  c.signatures['#security-cams'] = html['#security-cams'];
+  let removed = 0;
+  c.$ = sel => sel === '#security-cams' && {
+    querySelectorAll: selector => selector === 'iframe' ? [1,2].map(()=>({remove(){ removed++; }})) : []
+  };
+  c.stopLiveCameras();
+  c.stopLiveCameras();
+  assert.equal(removed, 2);
+  assert.equal(c.signatures['#security-cams'], undefined);
+  const src = fs.readFileSync('src/aura-domu.js', 'utf8');
+  assert.match(src, /\.cam:not\(:has\(img,iframe\)\) \.cam-label,\.cam:not\(:has\(img,iframe\)\) \.cam-label small/);
 });
 
 test('kolejność pokoi z Ustawień: przesunięcie zapisuje pozycje, reszta zostaje w swojej kolejności', () => {
@@ -185,10 +243,8 @@ test('Ochrona: rysunek domu na górze pokazuje okna, drzwi i domowników; wielko
   c.renderSecurity();
   const body = html['#security-body'];
   assert.match(body, /class="weather-hero sec-hero" data-size="large" data-bad="false" data-warn="true"/);
-  assert.equal((body.match(/class="sw open"/g) || []).length, 1);
-  assert.match(body, /class="sdoor unlocked" data-jump="locks"/);
-  assert.match(body, /class="sgarage closed"/);
-  assert.equal((body.match(/class="sperson"/g) || []).length, 1);
+  // rysunek Ochrony to od 0.19.7 ilustracja (obrazek), stan pokazują liczby i chipy obok
+  assert.match(body, /data-scene-img="security"/);
   assert.match(body, /data-act="sec-jump" data-val="windows"/);
   assert.match(html['#security-rest'] + body, /<section class="block" data-sec="windows">/);
   storage.set('aura-domu:sechero', 'small'); c.renderSecurity();

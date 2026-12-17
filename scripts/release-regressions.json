@@ -49,6 +49,12 @@
     "0.19.2 12/24 h clock, light switches by device model": [
       "clock-lights-0192.test.mjs"
     ],
+    "0.19.3 Danish, readable dates, device icons, Football tile drawing, People tab": [
+      "details-0193.test.mjs",
+      "persons.test.mjs",
+      "rooms-reset-0193.test.mjs",
+      "i18n.test.mjs"
+    ],
     "0.18.3 house temperature modes, Climate tile without thermostat, Dutch": [
       "house-temp.test.mjs",
       "i18n.test.mjs",
@@ -84,6 +90,397 @@
       "energy-costs-0181.test.mjs",
       "i18n.test.mjs",
       "picker.test.mjs"
+    ],
+    "0.19.4 Thai, low battery chip, Energy tile sensor, add football teams": [
+      "battery-chip.test.mjs",
+      "sport-energy-0194.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.5 PV retired source #25, hidden media #26, no tilt #15, -0, generic names, tab names": [
+      "fixes-0195.test.mjs",
+      "media.test.mjs",
+      "i18n.test.mjs",
+      "appliances.test.mjs"
+    ],
+    "0.19.6 shopping lists (todo) on Home": [
+      "shopping-0196.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.7 car card on the Energy tab (#30)": [
+      "ev-card-0197.test.mjs",
+      "ev.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.11 Slovak #33, doors and windows heading #32": [
+      "doors-heading-01911.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.12 confirm before switching #34": [
+      "confirm-toggle-01912.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.13 fans section, Other category visible": [
+      "fans-other-01913.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.14 PRs #46 #48 #50 #59 #60": [
+      "persons.test.mjs",
+      "weather-chip-44.test.mjs",
+      "cover-slider.test.mjs",
+      "settings-file.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.15 PRs #52 #55": [
+      "sun-tile.test.mjs",
+      "calendar-home.test.mjs",
+      "tablet.test.mjs"
+    ],
+    "0.19.16 PRs #61 #65 #66": [
+      "heating-rooms.test.mjs",
+      "security-state.test.mjs",
+      "house-temp.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.17 PRs #47 #49 #56, Settings tiles at the bottom": [
+      "bin-names.test.mjs",
+      "heating-no-gas-pump.test.mjs",
+      "rate-currency.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.18 PRs #54 #64, security jumps #67": [
+      "bins-multi-calendar.test.mjs",
+      "settings-0189.test.mjs",
+      "security-jump-67.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.19 Russian #45, Home comfort tab name": [
+      "i18n.test.mjs",
+      "picker.test.mjs",
+      "fixes-0195.test.mjs"
+    ],
+    "0.19.20 Portuguese #8, blind position buttons #37": [
+      "cover-presets-37.test.mjs",
+      "i18n.test.mjs",
+      "picker.test.mjs"
+    ],
+    "0.19.21 PRs #73 #76 #77 #80 #81": [
+      "cover-slider.test.mjs",
+      "settings-toggle-order.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.22 PRs #51 #71 #72": [
+      "i18n.test.mjs"
+    ],
+    "0.19.23 PR #74": [
+      "notices.test.mjs",
+      "notices-sources.test.mjs",
+      "notices-updates.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.24 Settings sections": [
+      "settings-sections.test.mjs",
+      "settings-toggle-order.test.mjs",
+      "settings-file.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.25 PRs #62 #75 #86, tab customisation, blind artwork, whole-home batteries, mobile Sport and notice fixes": [
+      "pv-forecast.test.mjs",
+      "sport-teams.test.mjs",
+      "press-keeps-button-84.test.mjs",
+      "tab-customise.test.mjs",
+      "battery-chip.test.mjs",
+      "notices.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.26 PRs #53 #58, Security people & sensor batteries cleanup": [
+      "pets.test.mjs",
+      "pollen.test.mjs",
+      "tester-notes.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.27 PRs #95 #96 #97 #102 #104 #105 #107, Home Climate tile": [
+      "binary-batteries.test.mjs",
+      "category-names.test.mjs",
+      "home-reports.test.mjs",
+      "home-security-card.test.mjs",
+      "sensor-temp-units.test.mjs",
+      "small-fixes.test.mjs",
+      "zone-presence.test.mjs",
+      "picker.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.28 PRs #82 #90 #101 #108, unified tab customisation": [
+      "heat-pump.test.mjs",
+      "heat-pump-detect.test.mjs",
+      "heating-tiles-hide.test.mjs",
+      "boiler-control.test.mjs",
+      "split-power-multi-alarm.test.mjs",
+      "tab-customise.test.mjs",
+      "picker.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.29 PR #91 own tabs": [
+      "own-tabs-79.test.mjs",
+      "tab-customise.test.mjs",
+      "picker.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.30 PR #57 wall tablet, #94 readability fixes, Home columns": [
+      "kiosk-screensaver.test.mjs",
+      "readability-94.test.mjs",
+      "home-columns.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.31 PRs #112 #113 #114 #115 #116 #117 #121 #122, automatic sunrise/sunset theme": [
+      "auto-theme.test.mjs",
+      "humidifier-controls-109.test.mjs",
+      "room-valves-89.test.mjs",
+      "wrapper-thermostats-93.test.mjs",
+      "sensor-icons-94.test.mjs",
+      "sport-art-83.test.mjs",
+      "nav-labels.test.mjs",
+      "football.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.32 PR #123 music player dialog, Home 5-day weather forecast and 4 screensaver styles": [
+      "media.test.mjs",
+      "home-forecast.test.mjs",
+      "kiosk-screensaver.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.33 PRs #137 #138 numbered generic names and distinct calendar picker names": [
+      "entity-names.test.mjs",
+      "calendar-picker-names.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.34 PR #142 distinct entity names across Settings pickers": [
+      "settings-picker-names.test.mjs",
+      "calendar-picker-names.test.mjs",
+      "entity-names.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.35 PRs #144 #129 #132 #133, Home stage notices, forecast toggle and appliance notice duration": [
+      "lock-open-layout-141.test.mjs",
+      "kiosk-screensaver.test.mjs",
+      "home-forecast.test.mjs",
+      "notices-updates.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.36 PRs #130 #143 entity cache invalidation and Energy dashboard water": [
+      "entity-cache.test.mjs",
+      "energy-water-125.test.mjs",
+      "home-reports.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.37 PRs #134 #128 preference subscription lifecycle and live camera stream cleanup": [
+      "prefs.test.mjs",
+      "tester-notes.test.mjs",
+      "kiosk-screensaver.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.38 PR #146 lock tile container-query action layout": [
+      "lock-open-layout-141.test.mjs",
+      "tester-notes.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.39 stage forecast emerge, tile pictograms and PR #148 energy EV battery label": [
+      "home-forecast.test.mjs",
+      "tile-art-fit.test.mjs",
+      "energy.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.40 issues #149 #147 #124 #93 stage chips, orb hue, Home battery bar, thermostat presets": [
+      "home-and-presets-01940.test.mjs",
+      "home-forecast.test.mjs",
+      "energy-home-0184.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.41 PRs #151–#157 media sliders & refresh, todo cache, notice retry, timer & forecast cleanup, event detection": [
+      "media-range.test.mjs",
+      "media-enter.test.mjs",
+      "todo-refresh.test.mjs",
+      "notice-retry.test.mjs",
+      "resize-cleanup.test.mjs",
+      "forecast-cleanup.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.42 auto-detect Soccer Live & Football Hub, PR #158 multi-tariff grid power, PR #160 per-tab section order": [
+      "sport-integrations.test.mjs",
+      "energy.test.mjs",
+      "audit.test.mjs",
+      "prefs.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.43 PRs #163 #168 #170 #171 #172 #173 #174 heat pump art, Dutch i18n, room customise, battery names, central heating, Climate fans, bin visibility": [
+      "heat-pump-art.test.mjs",
+      "tab-customise.test.mjs",
+      "binary-batteries.test.mjs",
+      "central-heating.test.mjs",
+      "climate-fans.test.mjs",
+      "bin-visibility.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.44 #175 synchronous tile artwork fit, PR #162 README presentation": [
+      "tile-art-fit.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.45 PR #182 #179 #185 #184, #93 VT presets, #183 Ostrom prices, #94 small fixes": [
+      "hidden-rooms-navigation.test.mjs",
+      "room-glyph-176.test.mjs",
+      "home-and-presets-01940.test.mjs",
+      "price-chart.test.mjs",
+      "issue-94-small.test.mjs",
+      "tab-customise.test.mjs",
+      "home-forecast.test.mjs",
+      "screen-backup.test.mjs",
+      "demo-localization.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.46 #94 last motion from history and motion to camera, #183 price tile low/high/average, PR #187 icon-only menu": [
+      "motion-history-94.test.mjs",
+      "readability-94.test.mjs",
+      "price-tile-183.test.mjs",
+      "price-chart.test.mjs",
+      "screen-backup.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.47 #15 alarm panel with PIN keypad, #188 chips on added tiles": [
+      "alarm-panel-15.test.mjs",
+      "home-tile-chips-188.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.48 #191 own headers on custom tabs, #192 hide Rooms on Home, #193 all-day event from yesterday, #194 own banner picture in dark theme": [
+      "own-tab-headers-191.test.mjs",
+      "tab-customise.test.mjs",
+      "hidden-rooms-navigation.test.mjs",
+      "calendar-allday-193.test.mjs",
+      "own-tab-picture-194.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.49 #196 device tile names, #197 camera order in Customise, #198 Ukrainian, #199 clear all notices": [
+      "room-valves-89.test.mjs",
+      "tab-customise.test.mjs",
+      "picker.test.mjs",
+      "notices-clear-199.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.50 #200 Now heading and cog stay when all tiles are hidden": [
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.51 #207 Settings scroll, #201 Home orb, #209 custom tab header text, #210 person device, #213 Security actions, #202 weather source and rain unit": [
+      "settings-scroll-position.test.mjs",
+      "home-stage-grid.test.mjs",
+      "own-tab-hero-text-206.test.mjs",
+      "persons.test.mjs",
+      "security-actions-205.test.mjs",
+      "weather-source-202.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.52 #211 Calendar month view and Home month card, #214 virtual devices in auto mode": [
+      "calendar-month-211.test.mjs",
+      "virtual-devices-166.test.mjs",
+      "tab-customise.test.mjs",
+      "tablet.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.53 #42 power peak tile on Energy (#215, #216)": [
+      "energy-peak-42.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.54 #219 appliance detection fixes": [
+      "appliances-219.test.mjs",
+      "appliances.test.mjs"
+    ],
+    "0.19.54 #40 own consumers in the energy flow and extra readings on device tiles": [
+      "energy-flow-devices-40.test.mjs",
+      "tab-customise.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.55 Settings: collapsible sections, split tiles, calmer hover": [
+      "settings-folds.test.mjs",
+      "settings-sections.test.mjs",
+      "category-names.test.mjs",
+      "tile-tilt-settings.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.56 #189 device stopped notice": [
+      "notices-stopped-189.test.mjs",
+      "notices-sources.test.mjs",
+      "notices-clear-199.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.57 #221 virtual devices in room Customise, section and floor order, calendar view backup, reset label": [
+      "virtual-devices-166.test.mjs",
+      "section-positions.test.mjs",
+      "floor-section-keys.test.mjs",
+      "screen-backup.test.mjs",
+      "customise-reset-labels.test.mjs",
+      "i18n.test.mjs"
+    ],
+    "0.19.58 #236 air quality: InPost Air detected, European index understood": [
+      "air-quality-236.test.mjs"
+    ],
+    "0.19.59 settings save stays with its HA account; #240 chips on own tabs": [
+      "prefs-account-switch.test.mjs",
+      "own-tab-chips-240.test.mjs",
+      "prefs.test.mjs"
+    ],
+    "0.19.60 shared media player and TV controls (#111), collections in Calendar (#239), screen saver agenda (#234), Security status (#238), specialised tile compatibility base (#217)": [
+      "media.test.mjs",
+      "bins-in-calendar.test.mjs",
+      "kiosk-screensaver.test.mjs",
+      "screen-backup.test.mjs",
+      "security-state.test.mjs",
+      "security-readings.test.mjs",
+      "doors-heading-01911.test.mjs",
+      "special-tiles.test.mjs",
+      "special-editor.test.mjs",
+      "special-tile-safety.test.mjs",
+      "parcels.test.mjs",
+      "departures.test.mjs",
+      "prefs-account-switch.test.mjs"
+    ],
+    "0.19.61 match card drawing for every sport; dark pitch drawing in the dark theme": [
+      "sport-scenes.test.mjs",
+      "football-dark-scene.test.mjs",
+      "sport-art-83.test.mjs",
+      "football.test.mjs"
+    ],
+    "0.19.62 media buttons in one row; hidden header hides dark picture; hidden players only in Customise": [
+      "media-header-244-246.test.mjs",
+      "media.test.mjs",
+      "tab-customise.test.mjs"
+    ],
+    "0.19.63 shared dashboard configuration; Parcels and Departures tiles on custom tabs; Clear tab": [
+      "shared-dashboard.test.mjs",
+      "special-tile-safety.test.mjs",
+      "special-tiles.test.mjs"
+    ],
+    "0.19.64 TV remote within reach on short screens; media cards on custom tabs": [
+      "media.test.mjs",
+      "special-tiles.test.mjs"
+    ],
+    "0.19.65 house orbit logo; speaker groups; Home camera tiles; room tile groups; player scroll fix; Orb greeting with notices": [
+      "home-camera-223.test.mjs",
+      "home-stage-grid.test.mjs",
+      "media-scroll-cleanup.test.mjs",
+      "media.test.mjs",
+      "room-tile-grouping.test.mjs"
+    ],
+    "0.19.66 setup diagnostics in Settings": [
+      "settings-folds.test.mjs",
+      "settings-sections.test.mjs",
+      "setup-diagnostics.test.mjs"
+    ],
+    "0.19.67 section spacing on Sport and custom tabs": [
+      "section-spacing-274.test.mjs"
     ]
   },
   "translationKeys": [
@@ -103,6 +500,139 @@
     "Wybrane czujniki mocy",
     "Prognoza niedostępna w Home Assistant.",
     "Temperatura domu",
-    "Średnia wybranych"
+    "Średnia wybranych",
+    "Centrala alarmowa",
+    "Rozbrój",
+    "Wpisz kod",
+    "Kod nie jest nigdzie zapisywany.",
+    "Chipy",
+    "Dodaj chip",
+    "Dodaj nagłówek",
+    "Przenieś do…",
+    "Bez nagłówka",
+    "Własny obrazek w ciemnym motywie",
+    "Wtopiony w tło",
+    "Bez zmian",
+    "Wyczyść wszystkie",
+    "Wyczyszczono komunikaty: {n}",
+    "Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.",
+    "Tekst nagłówka",
+    "Preferowane urządzenie",
+    "Dodaj akcję",
+    "Źródło pogody",
+    "Lista",
+    "Kalendarz: miesiąc",
+    "Poprzedni miesiąc",
+    "Następny miesiąc",
+    "Brak wydarzeń tego dnia",
+    "Widok kalendarza",
+    "Wirtualne urządzenia",
+    "Dodaj wirtualne urządzenie",
+    "Szczyt mocy",
+    "Limit mocy (kW)",
+    "Encja limitu mocy",
+    "Koniec okresu",
+    "Długość okresu (min)",
+    "Próg ostrzeżenia (%)",
+    "Odbiorniki na diagramie",
+    "Czujniki mocy urządzeń, np. grzałki PV, jako osobne gałęzie domu. Na diagramie mieszczą się 4, kolejne są tylko kafelkami.",
+    "Menu i ekran Domu",
+    "Wygaszacz i animacje",
+    "Urządzenie przestało pracować",
+    "Nie pracuje",
+    "Nie pracują",
+    "Urządzenia, które mają stale pracować",
+    "Czas postoju: {n}",
+    "Przywróć układ kafelków",
+    "Wyczyść zakładkę",
+    "Brak paczek",
+    "Do odbioru",
+    "Do odbioru: {n}",
+    "Doręczona",
+    "Doręczone",
+    "Doręczone: {n}",
+    "Dziś w doręczeniu",
+    "Dziś w doręczeniu: {n}",
+    "Nadana",
+    "Najbliższa dostawa: {w}",
+    "Paczka",
+    "Paczki",
+    "Problem z przesyłką",
+    "Status nieznany",
+    "W doręczeniu",
+    "W drodze",
+    "W drodze: {n}",
+    "Wraca do nadawcy",
+    "Wymaga uwagi",
+    "Wymaga uwagi: {n}",
+    "wczoraj",
+    "{d} do {t}",
+    "{d} od {t}",
+    "Śledź przesyłkę: {n}",
+    "Odjazdy",
+    "Nazwa połączenia",
+    "Najbliższe odjazdy",
+    "Opóźnienie",
+    "Wyjdź o",
+    "Czas podróży",
+    "Przesiadki",
+    "Czujnik zakłóceń",
+    "Zakłócenie w podróży",
+    "Kafelek lub zakładka zmieniły się. Otwórz edytor ponownie.",
+    "Sprawdź ustawienia kafelka i spróbuj ponownie.",
+    "Limit: 30 kafelków na zakładkę.",
+    "Stuknij ponownie, aby usunąć wszystkie kafelki i grupy z tej zakładki.",
+    "Nieprawidłowe kafelki zostaną pominięte. Stuknij ponownie, aby wczytać kopię.",
+    "Wczytanie zmieni zapisane kafelki specjalne. Stuknij ponownie, aby potwierdzić.",
+    "Pilot",
+    "W górę",
+    "W dół",
+    "W lewo",
+    "W prawo",
+    "Wstecz",
+    "OK",
+    "Zewnętrzny głośnik",
+    "Odtwarzacz",
+    "Tryb dźwięku",
+    "Odbiory odpadów wśród wydarzeń",
+    "Wspólna konfiguracja pulpitu",
+    "Ustawia administrator pulpitu",
+    "Podgląd tylko w tej sesji. Użyj zwykłych ustawień.",
+    "Zapisane metadane mogą odczytać wszystkie konta HA. Edytuj w jednej sesji administratora.",
+    "Włącz dla tego pulpitu",
+    "Przejmij ustawienia osobiste",
+    "Wspólny zapis jest niedostępny.",
+    "Pulpit zmienił się w innej sesji. Wczytaj bieżące ustawienia.",
+    "Nie udało się potwierdzić zapisu. Wczytaj bieżące ustawienia.",
+    "Odrzuć szkic i wczytaj bieżące",
+    "Kopia wspólnego pulpitu",
+    "Źródło: {source} · Cel: {target}",
+    "Wczytaj do szkicu",
+    "Zapis zastąpi wspólną konfigurację celu i pozostawi ją wyłączoną.",
+    "Nieobsługiwana lub uszkodzona kopia wspólnego pulpitu.",
+    "Nie udało się zapisać pliku.",
+    "Anuluj",
+    "Grupa głośników",
+    "Dołącz głośnik",
+    "Głośność grupy",
+    "Opuść grupę",
+    "Diagnostyka konfiguracji",
+    "Wyniki na podstawie danych widocznych dla tego konta.",
+    "Szukaj w diagnozie…",
+    "Obszary w Home Assistant",
+    "Pokoje bez wykrytych encji",
+    "Przypisz do pokoju obsługiwaną i widoczną encję.",
+    "Encje bez pokoju",
+    "Sprawdź obszar encji lub urządzenia w HA i przypisanie w Aurze.",
+    "Ukryta w Aurze",
+    "Ukryta lub wyłączona w Home Assistant",
+    "Sprawdź widoczność tylko wtedy, gdy chcesz wyświetlić encję.",
+    "Bez automatycznego kafelka pokoju",
+    "Ta encja może być używana w innej sekcji lub na własnej zakładce.",
+    "Sprawdź urządzenie lub integrację w Home Assistant.",
+    "Skonfigurowane źródła",
+    "Sprawdź dostęp do encji, jej stan i wybrane źródło w ustawieniach.",
+    "Encja niewidoczna dla tego konta",
+    "Niepasujący typ lub jednostka"
   ]
 }
