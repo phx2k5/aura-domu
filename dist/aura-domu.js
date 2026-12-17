@@ -3502,6 +3502,7 @@ function gpsOf(a) {
   const lat = num(a?.latitude), lon = num(a?.longitude);
   return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? {lat,lon} : null;
 }
+const POP_MAP_MAX_LAT = 85.0511; // Web Mercator raster tiles do not cover the poles
 function pageScene(key) {
   return `<div class="weather-hero illustrated-hero page-scene sizeable-hero" data-scene="${key}">
     <div class="wx-copy" id="${key}-scene-copy"></div>
@@ -10344,24 +10345,30 @@ class AuraDomu extends HTMLElement {
   // przeglądarka pyta tylko HA, a HA pobiera je z OpenStreetMap i trzyma w pamięci), znacznik ze zdjęciem, krąg dokładności GPS
   // i strefy HA w zasięgu. `map_tiles` w YAML wskazuje inny serwer kafelków ({z}/{x}/{y}); w ciemnym motywie kafelki są odwrócone
   popMap(lat,lon,{acc = 0,pic = '',initial = '',tone = 'good'} = {}) {
+    if (Math.abs(lat) > POP_MAP_MAX_LAT) return '';
     const own = typeof this.config?.map_tiles === 'string' && /^(https?:\/\/|\.?\/)[^\s"'<>]*\{z\}[^\s"'<>]*\{x\}[^\s"'<>]*\{y\}/.test(this.config.map_tiles) ? this.config.map_tiles : '';
     const token = own ? '' : this.popMapToken();
     // false: ten HA nie ma map_tiles; 0: chwilowy błąd (sieć, uprawnienia), kolejna próba za ok. 30 s
     if (!own && token === false) return `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Mapa wymaga Home Assistant 2026.9 lub nowszego.'))}</p>`;
     if (!own && token === 0) return `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Mapa jest chwilowo niedostępna.'))}</p>`;
     const z = 15, n = 2 ** z, rad = Math.PI / 180;
-    const xf = (lon + 180) / 360 * n, yf = (1 - Math.log(Math.tan(lat * rad) + 1 / Math.cos(lat * rad)) / Math.PI) / 2 * n;
+    const tileX = lng => (lng + 180) / 360 * n;
+    const tileY = phi => (1 - Math.asinh(Math.tan(phi * rad)) / Math.PI) / 2 * n;
+    const xf = tileX(lon), yf = tileY(lat);
     const tx = Math.floor(xf), ty = Math.floor(yf), fx = (xf - tx) * 256, fy = (yf - ty) * 256;
     const tpl = own || (token ? `/api/map_tiles/raster/{z}/{x}/{y}.png?token=${encodeURIComponent(token)}` : '');
     const tiles = [];
     if (tpl) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-      const url = tpl.replace('{z}',z).replace('{x}',((tx + dx) % n + n) % n).replace('{y}',ty + dy);
+      const y = ty + dy;
+      if (y < 0 || y >= n) continue;
+      const url = tpl.replace('{z}',z).replace('{x}',((tx + dx) % n + n) % n).replace('{y}',y);
       tiles.push(`<img src="${escapeHTML(url)}" alt="" loading="lazy" style="left:${(dx + 1) * 256}px;top:${(dy + 1) * 256}px" onerror="this.style.visibility='hidden'">`);
     }
     const mpp = 156543.03392 * Math.cos(lat * rad) / n, px = m => Math.max(0,m / mpp);
     const zones = this.popZones().map(z=>{
-      const zx = (z.lon + 180) / 360 * n, zy = (1 - Math.log(Math.tan(z.lat * rad) + 1 / Math.cos(z.lat * rad)) / Math.PI) / 2 * n;
-      const ox = (zx - xf) * 256, oy = (zy - yf) * 256, rr = px(z.r);
+      if (Math.abs(z.lat) > POP_MAP_MAX_LAT) return '';
+      const offsetX = (tileX(z.lon) - xf + 1.5 * n) % n - n / 2;
+      const ox = offsetX * 256, oy = (tileY(z.lat) - yf) * 256, rr = px(z.r);
       if (Math.abs(ox) - rr > 400 || Math.abs(oy) - rr > 300) return '';
       return `<i class="pm-zone${z.id === 'zone.home' ? ' home' : ''}" style="--x:${ox.toFixed(1)}px;--y:${oy.toFixed(1)}px;--r:${Math.max(6,rr).toFixed(1)}px"></i>`;
     }).join('');
@@ -10413,7 +10420,7 @@ class AuraDomu extends HTMLElement {
     return {
       head:`<span class="pop-ico person-ava" data-tone="${tone}">${pic ? `<img src="${escapeHTML(pic)}" alt="" onerror="this.remove()">` : escapeHTML(initial)}</span><div><h2>${escapeHTML(name)}</h2></div>`,
       state:this.popState(row.domain === 'person' ? this.personWhere(row) : this.stateText(row),tone),
-      visual:!geo ? `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Brak położenia z GPS.'))}</p>` : this.popMapAllowed(row.id) ? this.popMap(lat,lon,{acc,pic,initial,tone})
+      visual:!geo ? `<p class="note-line pop-nomap">${icon('pin')}${escapeHTML(T('Brak położenia z GPS.'))}</p>` : Math.abs(lat) > POP_MAP_MAX_LAT ? '' : this.popMapAllowed(row.id) ? this.popMap(lat,lon,{acc,pic,initial,tone})
         : `<div class="pop-map pop-map-off"><button class="mini" data-act="pop-map" data-id="${escapeHTML(row.id)}">${icon('pin')}${escapeHTML(T('Pokaż mapę'))}</button><small>${escapeHTML(T('Mapa ładuje się przez Home Assistant z OpenStreetMap.'))}</small></div>`,
       info:this.popRows([
         ad && (ad.city || ad.street) && [T('Adres'),[ad.street,ad.city].filter(Boolean).join(', ')],
@@ -10794,9 +10801,12 @@ class AuraDomu extends HTMLElement {
     if (Array.isArray(zones)) return zones.includes('zone.home');
     const S = this._hass?.states || {}, home = S['zone.home']?.attributes;
     const zone = Object.values(S).find(z=>z.entity_id?.startsWith('zone.') && (z.entity_id === `zone.${row.state}` || z.attributes?.friendly_name === row.state))?.attributes;
-    if (!home || !zone || zone === home) return false;
-    const n = x => Number(x), [la1,lo1,r1,la2,lo2,r2] = [home.latitude,home.longitude,home.radius,zone.latitude,zone.longitude,zone.radius].map(n);
-    if (![la1,lo1,r1,la2,lo2,r2].every(Number.isFinite)) return false;
+    if (zone === home) return false;
+    const homeGPS = gpsOf(home), zoneGPS = gpsOf(zone);
+    if (!homeGPS || !zoneGPS) return false;
+    const {lat:la1,lon:lo1} = homeGPS, {lat:la2,lon:lo2} = zoneGPS;
+    const r1 = Number(home.radius), r2 = Number(zone.radius);
+    if (!Number.isFinite(r1) || !Number.isFinite(r2)) return false;
     const rad = Math.PI / 180, a = Math.sin((la2 - la1) * rad / 2) ** 2 + Math.cos(la1 * rad) * Math.cos(la2 * rad) * Math.sin((lo2 - lo1) * rad / 2) ** 2;
     return 2 * 6371000 * Math.asin(Math.min(1,Math.sqrt(a))) + r2 <= r1;
   }
@@ -10937,8 +10947,8 @@ class AuraDomu extends HTMLElement {
       lines.push(`<button class="person-line" data-act="details" data-id="${escapeHTML(bat.id)}" data-warn="${level === 'low'}" title="${escapeHTML(bat.id)}">${icon('battery')}<span class="pl-txt"><b>${escapeHTML(T('Bateria lokalizatora'))} · ${escapeHTML(format(pct,'%'))}</b>${level === 'low' ? `<small>${escapeHTML(T('Naładuj albo wymień baterię'))}</small>` : ''}<span class="person-bar" data-level="${level}"><i style="width:${pct}%"></i></span></span></button>`);
     }
     // mapa: okno HA lokalizatora (albo osoby) pokazuje, gdzie jest zwierzę
-    const gps = this.row(p.tracker) || row;
-    if (gpsOf(gps.attrs)) {
+    const gps = this.row(p.tracker) || row, coords = gpsOf(gps.attrs);
+    if (coords && Math.abs(coords.lat) <= POP_MAP_MAX_LAT) {
       lines.push(`<button class="person-line" data-act="details" data-id="${escapeHTML(gps.id)}" title="${escapeHTML(gps.id)}">${icon('pin')}<span class="pl-txt"><b>${escapeHTML(T('Pokaż na mapie'))}</b><small>${escapeHTML(this.petWhere(p))}</small></span></button>`);
     }
     return `<article class="tile person-card pet-card${home ? ' active' : ''}" data-away="${!home}"><span class="label">${icon('paw')}${escapeHTML([this.petWhere(p),since].filter(Boolean).join(' '))}</span><div class="card-body">${head}${lines.length ? `<div class="person-lines">${lines.join('')}</div>` : ''}</div></article>`;
@@ -14557,8 +14567,10 @@ class AuraDomu extends HTMLElement {
   }
   // Open-Meteo: zapytanie z przeglądarki, raz na godzinę; współrzędne zaokrąglone do ok. 1 km
   pollenWeb() {
-    const c = this._hass?.config || {}, lat = Number(c.latitude), lon = Number(c.longitude);
-    if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < 27 || lat > 72 || lon < -32 || lon > 45) return {outside:true};
+    const coords = gpsOf(this._hass?.config);
+    if (!coords) return {outside:true};
+    const {lat,lon} = coords;
+    if (lat < 27 || lat > 72 || lon < -32 || lon > 45) return {outside:true};
     const at = `${lat.toFixed(2)},${lon.toFixed(2)}`, now = Date.now(), P = this._pollenWeb;
     if (P && P.at === at && (P.loading || now - P.time < (P.data ? 36e5 : 9e5))) return P;
     const get = this._fetch || (typeof fetch === 'function' ? fetch : null);

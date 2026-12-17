@@ -8,6 +8,8 @@
 - EN: **Virtual devices (#218):** in a room, virtual devices share the grid with regular devices. Unavailable rows can be hidden, and rows with a switch, button or select get their own controls. A button with confirmation turned on works only after a second tap.
 - PL: **Nieużyte przyciski i sceny:** przycisk albo scena, których nikt jeszcze nie użył (stan „nieznany” w HA), nie są już pokazane jako niedostępne i działają.
 - EN: **Never-used buttons and scenes:** a button or scene that has never been used (state "unknown" in HA) is no longer shown as unavailable and works.
+- PL: **Mapa GPS:** podgląd mapy pomija pozycje i strefy poza zasięgiem kafelków w pobliżu biegunów. Obliczenia obecności i pyłków pomijają nieprawidłowe współrzędne.
+- EN: **GPS map:** the preview skips locations and zones beyond the tile coverage near the poles. Presence and pollen calculations ignore invalid coordinates.
 - PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
 - EN: Thank you all for your suggestions, translations and reports!
 

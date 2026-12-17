@@ -214,3 +214,16 @@ test('no pollen today: the hint is inside the tile, not next to it', () => {
   assert.doesNotMatch(busy,/solo|pollen-hint/);
   assert.match(busy,/air-rows/);
 });
+
+test('Open-Meteo: missing or invalid longitude never causes a request', async () => {
+  for (const [lat,lon] of [[52.003,undefined],[52.003,null],[null,null],['',''],[52.003,'  '],
+    [91,10],[52,181],['abc',5],[true,5],[52.003,true],[52.003,false],[52.003,'abc']]) {
+    const c = card([], {}, {lat,lon});
+    if (lon === undefined) delete c._hass.config.longitude;
+    let calls = 0;
+    c._fetch = async () => { calls++; return {ok:false}; };
+    assert.equal(c.pollenWeb().outside,true,String(lon));
+    await Promise.resolve();
+    assert.equal(calls,0,String(lon));
+  }
+});

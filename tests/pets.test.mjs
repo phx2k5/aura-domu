@@ -111,3 +111,12 @@ test('Haustiere: Einstellungen bieten Tracker, Personen und Anwesenheit zur Ausw
   assert.ok(!ids.includes('binary_sensor.katzenklappe_connectivity'));
   assert.ok(!ids.includes('sensor.minka_tracker_battery_level'));
 });
+
+test('Haustiere: Kartenzeile bleibt bei 0/0 und entfällt bei fehlendem GPS und außerhalb der Kachelabdeckung', () => {
+  for (const [latitude,longitude,link] of [[0,0,true],[52.003,null,false],[-90,180,false]]) {
+    const h = home();
+    Object.assign(h.states['device_tracker.minka_tracker'].attributes,{latitude,longitude});
+    const body = render(cardWith(h))['#persons-body'];
+    assert.equal(body.includes('Auf der Karte zeigen'),link);
+  }
+});

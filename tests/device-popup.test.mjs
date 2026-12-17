@@ -449,23 +449,73 @@ test('review 2: sensor history memory starts over for another user or a new HA c
   assert.equal(c.popHistMemo()['sensor.t'], undefined, 'new connection');
 });
 
-test('review 3: person map only for real coordinates (null, empty, out of range = no GPS; 0,0 and edges stay valid)', () => {
+const mapConfig = {person_map:'auto', map_tiles:'https://tiles.example/{z}/{x}/{y}.png'};
+const mapTiles = html => [...html.matchAll(/src="https:\/\/tiles\.example\/([^/]+)\/([^/]+)\/([^/"]+)\.png"/g)]
+  .map(([,z,x,y])=>[Number(z),Number(x),Number(y)]);
+
+function assertValidMapTiles(html,count) {
+  const tiles = mapTiles(html);
+  assert.equal(tiles.length,count);
+  for (const [z,x,y] of tiles) {
+    assert.equal(z,15);
+    assert.ok([x,y].every(index=>Number.isInteger(index) && index >= 0 && index < 2 ** z),JSON.stringify({z,x,y}));
+  }
+}
+
+test('invalid GPS readings show no map and are omitted from map zones', () => {
   const cases = [
-    [{latitude:null, longitude:null}, false],
-    [{latitude:'', longitude:''}, false],
-    [{latitude:91, longitude:10}, false],
-    [{latitude:52, longitude:181}, false],
-    [{latitude:'abc', longitude:5}, false],
-    [{latitude:true, longitude:5}, false],
-    [{latitude:0, longitude:0}, true],
-    [{latitude:-90, longitude:180}, true],
-    [{latitude:'52.003', longitude:'5.004'}, true],
+    {},
+    {latitude:null, longitude:null},
+    {latitude:'', longitude:''},
+    {latitude:91, longitude:10},
+    {latitude:52, longitude:181},
+    {latitude:'abc', longitude:5},
+    {latitude:true, longitude:5},
+    {latitude:52, longitude:false},
   ];
-  for (const [attrs, ok] of cases) {
-    const {c, html} = card([{id:'person.anna', name:'Anna', state:'not_home', attrs}], {person_map:'auto', map_tiles:'https://tiles.example/{z}/{x}/{y}.png'});
+  for (const attrs of cases) {
+    const {c, html} = card([
+      {id:'person.anna', name:'Anna', state:'not_home', attrs},
+      {id:'zone.invalid', state:'0', attrs:{...attrs,radius:100}},
+    ], mapConfig);
     c.details('person.anna');
-    const out = html['.aura-dialog'];
-    assert.equal(/tiles\.example/.test(out), ok, JSON.stringify(attrs));
-    if (!ok) assert.match(text(out), /No GPS location/, JSON.stringify(attrs));
+    assertValidMapTiles(html['.aura-dialog'],0);
+    assert.match(text(html['.aura-dialog']),/No GPS location/,JSON.stringify(attrs));
+    assert.deepEqual([...c.popZones()],[],JSON.stringify(attrs));
+  }
+});
+
+test('person popups generate nine in-range tiles for ordinary coordinates, including zero and the date line', () => {
+  for (const [latitude,longitude] of [['52.003','5.004'],[0,0],[0,180],[0,-180]]) {
+    const {c,html} = card([{id:'person.anna',name:'Anna',state:'not_home',attrs:{latitude,longitude}}],mapConfig);
+    c.details('person.anna');
+    assertValidMapTiles(html['.aura-dialog'],9);
+    assert.doesNotMatch(text(html['.aura-dialog']),/No GPS location/);
+  }
+});
+
+test('polar GPS stays valid but the embedded map and map button are omitted', () => {
+  for (const [latitude,longitude] of [[-90,180],[90,-180]]) {
+    for (const person_map of ['auto','click']) {
+      const {c,html} = card([{id:'person.anna',name:'Anna',state:'not_home',attrs:{latitude,longitude}}],{...mapConfig,person_map});
+      c.details('person.anna');
+      const out = html['.aura-dialog'];
+      assertValidMapTiles(out,0);
+      assert.doesNotMatch(out,/class="pop-map|No GPS location|Infinity|NaN/);
+      assert.match(out,/openstreetmap\.org/);
+    }
+  }
+});
+
+test('maps skip out-of-range tile rows and polar zones and wrap zones across the date line', () => {
+  for (const latitude of [-85.0511,85.0511]) {
+    const {c} = card([
+      {id:'zone.home',state:'0',attrs:{latitude,longitude:-180,radius:100}},
+      {id:'zone.polar',state:'0',attrs:{latitude:Math.sign(latitude)*90,longitude:180,radius:100}},
+    ],mapConfig);
+    const out = c.popMap(latitude,180);
+    assertValidMapTiles(out,6);
+    assert.deepEqual([...out.matchAll(/class="(pm-zone[^"]*)"/g)].map(([,cls])=>cls),['pm-zone home']);
+    assert.doesNotMatch(out,/Infinity|NaN/);
   }
 });

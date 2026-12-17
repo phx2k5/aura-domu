@@ -43,3 +43,16 @@ test('Presence: in_zones wins over geometry, a zone only touching Home is away',
   assert.equal(card.atHome(card.row('person.anna')), false);
   assert.equal(card.atHome(card.row('person.ben')), false);
 });
+
+test('Presence: missing or invalid zone coordinates cannot place a person at home', () => {
+  const invalid = [[null,null],['',''],[true,5],[52,false],[91,10],[52,181],['abc',5]];
+  for (const [latitude,longitude] of invalid) {
+    const hass = makeHass({entities:[
+      {id:'zone.home',state:'0',attrs:{latitude,longitude,radius:100}},
+      {id:'zone.nearby',state:'0',attrs:{latitude,longitude,radius:10}},
+      person('person.anna','nearby'),
+    ]});
+    const card = cardWith(hass,{language:'en'});
+    assert.equal(card.atHome(card.row('person.anna')),false,JSON.stringify([latitude,longitude]));
+  }
+});
