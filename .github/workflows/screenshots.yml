@@ -5,6 +5,12 @@ on:
   workflow_dispatch:
   release:
     types: [published]
+  # A change to the screenshot scripts rebuilds the pictures right away, so nobody has to start it by hand.
+  push:
+    branches: [main]
+    paths:
+      - scripts/feature-shots.mjs
+      - scripts/screenshots.mjs
 
 permissions:
   contents: write
@@ -15,6 +21,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  release-languages:
+    name: Verify published language assets
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify language manifest and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          release_dir="$RUNNER_TEMP/aura-release-languages"
+          gh release download --repo "$GITHUB_REPOSITORY" --dir "$release_dir" \
+            --pattern 'languages.json' --pattern 'language-*.json' -- "$RELEASE_TAG"
+          node scripts/check-release.mjs --assets "$release_dir"
+
   screenshots:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -32,6 +61,11 @@ jobs:
           python3 -m http.server 8788 --bind 127.0.0.1 >/dev/null 2>&1 &
           curl --retry 10 --retry-connrefused --retry-delay 1 -sf http://127.0.0.1:8788/demo/ >/dev/null
           node scripts/screenshots.mjs "$(command -v google-chrome)"
+          node scripts/feature-shots.mjs --check
+          # Pictures of recent features for the website cards (clicks through the demo).
+          # Not fatal: without a picture the website card shows text only.
+          npm install --no-save --no-audit --no-fund playwright-core \
+            && node scripts/feature-shots.mjs "$(command -v google-chrome)" || echo "Feature screenshots skipped."
           python3 scripts/to-webp.py
       - uses: actions/upload-artifact@v4
         with:

@@ -1,5 +1,69 @@
 # Changelog
 
+## 0.19.73
+
+- PL: **Nowy przepływ energii:** diagram na zakładce Energia jest teraz rysunkiem w stylu Aury. Dom z ciepłą poświatą stoi w środku, a słońce, sieć, magazyn i samochód krążą wokół niego na orbicie. Kropki płyną w prawdziwym kierunku, magazyn pokazuje poziom naładowania, a własne odbiorniki stoją w rzędzie pod domem. Działa w jasnym i ciemnym motywie; przy ograniczonych animacjach kropki znikają.
+- EN: **New energy flow:** the diagram on the Energy tab is now a drawing in the Aura style. The house with a warm glow sits in the middle, and the sun, grid, battery and car sit around it on an orbit. Dots move in the real direction, the battery shows its charge level, and your own consumers stand in a row under the house. It works in light and dark themes; with reduced motion the dots are hidden.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.72
+
+- PL: **Mapa osoby od razu (#301):** w Ustawienia → Osoby można wybrać, czy mapa w okienku osoby pokazuje się od razu, czy dopiero po „Pokaż mapę”. Domyślnie, ze względu na prywatność, po stuknięciu.
+- EN: **Person map right away (#301):** in Settings → People you can choose whether the map in the person popup shows right away or only after “Show map”. By default, for privacy, it waits for the tap.
+- PL: **Średni koszt prądu przy spóźnionych danych (#296):** w ustawieniach kosztów energii średni koszt dzienny można liczyć „do wczoraj”, gdy dane od operatora (np. eLicznik) przychodzą z opóźnieniem. Można też wskazać własny czujnik średniego kosztu.
+- EN: **Average electricity cost with late data (#296):** in the energy cost settings the average daily cost can be counted “up to yesterday” when your grid operator's data (e.g. eLicznik) arrive late. You can also pick your own average-cost sensor.
+- PL: **Stacje jakości powietrza (#291):** przy źródle widać nazwę stacji, np. „GIOŚ · Zdzieszowice”. W Ustawienia → Pogoda można wybrać stację główną i drugą stację, pokazaną obok w osobnym bloku do porównania.
+- EN: **Air quality stations (#291):** the station name now shows next to the source, e.g. “GIOŚ · Zdzieszowice”. In Settings → Weather you can choose the main station and a second one, shown in its own block for comparison.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.71
+
+- PL: **Szybszy start (#294):** obrazki nagłówków zakładek i języki inne niż polski i angielski są osobnymi plikami, wczytywanymi dopiero wtedy, gdy są potrzebne. Plik karty jest ponad dwa razy mniejszy. Marketplace (dawniej HACS) instaluje te pliki sam. Przy instalacji ręcznej skopiuj z wydania obrazki `header-*.webp` do `/config/www/img/` oraz `languages.json` i pliki `language-*.json` (szczegóły w README); bez nich karta działa z grafiką zastępczą i po polsku albo angielsku.
+- EN: **Faster start (#294):** tab header pictures and languages other than Polish and English are separate files that load only when needed. The card file is more than twice as small. Marketplace (formerly HACS) installs these files for you. For a manual install, copy the `header-*.webp` pictures to `/config/www/img/` and `languages.json` with the `language-*.json` files from the release (see the README); without them the card works with placeholder pictures and in Polish or English.
+- PL: **Języki w Ustawieniach:** w Ustawienia → Wygląd można zarządzać językami: zainstalować kolejny albo usunąć go z tej przeglądarki.
+- EN: **Languages in Settings:** in Settings → Appearance you can manage languages: install another one or remove it from this browser.
+- PL: **Mniej odświeżeń (#295):** zmiany z Home Assistant, których nie wywołał użytkownik, są zbierane i rysowane razem co pół sekundy. Przyciski dalej reagują od razu, a tablety mają dużo mniej pracy.
+- EN: **Fewer redraws (#295):** Home Assistant updates that you did not trigger are collected and drawn together every half second. Buttons still react at once, and wall tablets have much less work.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.70
+
+- PL: **Okienka w stylu Aury (#243):** stuknięcie w kafelek otwiera okienko Aury zamiast okna Home Assistant: zamki (drzwi z kłódką, odblokowanie dopiero po drugim stuknięciu), bramy, bramy garażowe i rolety z rysunkiem, kamery z podglądem na żywo, osoby z mapą (po „Pokaż mapę”), światła, przełączniki i czujniki z wykresem z 24 godzin. „Szczegóły w Home Assistant” w każdym okienku otwiera okno HA, a `popups: false` w YAML wraca do okien HA wszędzie. Termostaty, odtwarzacze, odkurzacze i alarmy zostają w oknie HA.
+- EN: **Aura-style popups (#243):** tapping a tile opens an Aura popup instead of the Home Assistant dialog: locks (a front door with a padlock, unlock only after a second tap), gates, garage doors and blinds with a drawing, cameras with a live view, people with a map (after "Show map"), lights, switches and sensors with a 24-hour chart. "Details in Home Assistant" in every popup opens the HA dialog, and `popups: false` in YAML switches back to the HA dialog everywhere. Thermostats, media players, vacuums and alarm panels keep the HA dialog.
+- PL: **Wirtualne urządzenia (#218):** w pokoju wirtualne urządzenia stoją w tej samej siatce co zwykłe. Niedostępne wiersze można ukryć, a wiersze z przełącznikiem, przyciskiem albo wyborem mają własne przyciski. Przycisk z włączonym potwierdzeniem działa dopiero po drugim stuknięciu.
+- EN: **Virtual devices (#218):** in a room, virtual devices share the grid with regular devices. Unavailable rows can be hidden, and rows with a switch, button or select get their own controls. A button with confirmation turned on works only after a second tap.
+- PL: **Nieużyte przyciski i sceny:** przycisk albo scena, których nikt jeszcze nie użył (stan „nieznany” w HA), nie są już pokazane jako niedostępne i działają.
+- EN: **Never-used buttons and scenes:** a button or scene that has never been used (state "unknown" in HA) is no longer shown as unavailable and works.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.69
+
+- PL: **Pogoda na Domu (#222):** w Ustawienia → Pogoda można włączyć wilgotność i wiatr obok pogody na ekranie Domu. Dni prognozy na zakładce Pogoda można rozwinąć i zobaczyć szczegóły (opady, odczuwalna temperatura, wiatr, porywy i inne), a stuknięcie dnia w prognozie na Domu otwiera go na zakładce Pogoda.
+- EN: **Weather on Home (#222):** in Settings → Weather you can show humidity and wind next to the weather on the Home screen. Forecast days on the Weather tab can be expanded to show details (precipitation, feels like, wind, gusts and more), and tapping a day in the Home forecast opens it on the Weather tab.
+- PL: **Obrazek u góry w Ustawieniach (#293):** rozmiar „Duży” na zakładce Ustawienia jest teraz taki sam jak na innych zakładkach.
+- EN: **Picture at top in Settings (#293):** the "Large" size on the Settings tab now matches the other tabs.
+- PL: **Szybsza karta (#286):** formaty dat, godzin i liczb są tworzone raz i używane ponownie, więc karta mniej pracuje przy każdej zmianie w Home Assistant.
+- EN: **Faster card (#286):** date, time and number formats are created once and reused, so the card does less work on every Home Assistant update.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.68
+
+- PL: **Biblioteka multimediów (#36, #111):** w odtwarzaczu jest przycisk „Biblioteka multimediów”. Można przeglądać i przeszukiwać multimedia z Home Assistant i odtwarzać je na wybranym urządzeniu, a jeśli odtwarzacz to obsługuje, także dodać do kolejki. Z Music Assistant widać też ulubione i kolejkę.
+- EN: **Media library (#36, #111):** the player has a "Media library" button. You can browse and search Home Assistant media and play it on the selected device, and add it to the queue when the player supports it. With Music Assistant you also see favourites and the queue.
+- PL: **Grupa głośników:** suwaki grupy są domyślnie zwinięte, więc nie spychają zwykłych przycisków w dół. Przycisk „Zewnętrzny głośnik” zostaje, gdy zapisany głośnik TV zniknął, i ma odstęp od reszty okna (#283).
+- EN: **Speaker group:** the group sliders start collapsed, so they no longer push the regular controls down. The "External speaker" button stays when a saved TV speaker is gone, and it has a gap from the rest of the window (#283).
+- PL: **Szybszy ekran Domu (#284):** karty ukryte w trybie Dostosuj nie są już przygotowywane przy każdej zmianie w Home Assistant.
+- EN: **Faster Home screen (#284):** cards hidden in Customise are no longer built on every Home Assistant update.
+- PL: **Preferowane urządzenie (#281):** wybór urządzenia domownika jest teraz w Ustawienia → Osoby zamiast na kafelku osoby.
+- EN: **Preferred device (#281):** the choice of a household member's device is now in Settings → People instead of on the person tile.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.67
 
 - PL: **Odstępy między sekcjami (#274):** na zakładce Sport kafelki pod główną kartą meczu mają znów odstęp, a na własnej zakładce różne rodzaje kafelków w jednej sekcji (np. alarm, kamery, paczki) nie stykają się już ze sobą.
