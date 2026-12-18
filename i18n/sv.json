@@ -1236,6 +1236,7 @@
     "Ukryj: {n}": "Dölj: {n}",
     "Piętro": "Våning",
     "Pokoje i piętra": "Rum och våningar",
+    "Pokaż obecność w pokojach": "Visa närvaro i rum",
     "Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.": "Ställ in rumsordningen och dölj rum eller hela våningar som du inte behöver. Sparas på ditt HA-konto.",
     "Ukryj żarówki z grup świateł": "Dölj lampor som ingår i ljusgrupper",
     "Grupa zostaje, znikają jej pojedyncze żarówki.": "Gruppen visas fortfarande, men de enskilda lamporna döljs.",
@@ -1731,7 +1732,8 @@
     "Stacja jakości powietrza": "Luftkvalitetsstation",
     "Druga stacja powietrza": "Andra luftkvalitetsstation",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatiskt: stationen med flest fungerande sensorer.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ett eget block på fliken Väder, t.ex. för att jämföra med en sensor i närheten."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Ett eget block på fliken Väder, t.ex. för att jämföra med en sensor i närheten.",
+    "Tylko obecność": "Endast närvaro"
   },
   "countries": {
     "Australia": "Australien",

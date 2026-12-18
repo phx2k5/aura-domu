@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.73
+// Aura domu — karta Home Assistanta · v0.19.74
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.73 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.74 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -367,6 +367,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .dial .mid span{font-size:11.5px;color:var(--muted)}
 .round{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:18px;line-height:1;color:var(--ink);flex:none}
 .spark{width:100%;height:56px;overflow:visible}
+[data-home-energy-part]{display:contents}
 .price-chart{padding:20px 22px 18px;display:block}.pv-bar{width:100%;height:6px;border-radius:6px;margin:10px 0 2px;background:color-mix(in srgb,var(--muted) 18%,transparent);overflow:hidden}.pv-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--hot) 70%,transparent),var(--hot))}.price-chart>*{width:100%;box-sizing:border-box}
 .price-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .price-top .label{margin:0}
@@ -424,6 +425,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .room.active .value{color:var(--accent)}
 .room-hit{position:absolute;inset:0;border-radius:inherit;z-index:0}
 .room .label{max-width:calc(100% - 54px)}
+.room .room-presence{display:flex;width:max-content;margin-bottom:4px;padding:3px 6px}
 .bulb{position:absolute;top:9px;right:9px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--muted);background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);transition:color .25s,box-shadow .25s,background .25s}
 .bulb svg{width:19px;height:19px}
 .bulb:hover{color:var(--accent)}
@@ -488,7 +490,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .entity-name,.entity-state{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .entity-name{font-weight:550;font-size:13px}
 .entity-state{color:var(--muted);font-size:12px;margin-top:3px}
-.security-action .entity-name{white-space:normal;overflow-wrap:anywhere}
+:is(.security-action,.security-sensor-named) .entity-name{white-space:normal;overflow-wrap:anywhere}
 .security-action .entity-icon ha-icon{--mdc-icon-size:17px}
 .security-action .entity-extra .mini{min-height:44px;white-space:normal}
 .toggle{display:grid;place-items:center;width:41px;height:41px;margin-right:12px;flex:none;border-radius:50%;color:var(--muted)}
@@ -2156,7 +2158,7 @@ const EN = {
   'Pokaż: {n}':'Show: {n}',
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
-  'Pokoje i piętra':'Rooms and floors',
+  'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Tylko obecność':'Presence only',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
   'Ukryj żarówki z grup świateł':'Hide bulbs that belong to light groups',
   'Grupa zostaje, znikają jej pojedyncze żarówki.':'The group stays, its single bulbs are hidden.',
@@ -2798,7 +2800,7 @@ const PREF_CLEAN = {
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity','weather_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
-    : id === 'bins_in_events' ? (typeof v === 'boolean' ? v : undefined)
+    : ['bins_in_events','room_presence','room_presence_motion'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'heat_pump' ? (['on','off'].includes(v) ? v : undefined)
     : id.startsWith('heat_pump_') ? (HP_KEYS.includes(id.slice(10)) && typeof v === 'string' && (v === 'none' || ENTITY_REF.test(v) && !v.includes('#')) ? v : undefined)
     : id.startsWith('person_device:') ? (/^person_device:person\.[a-z0-9_]{1,255}$/.test(id) && personDeviceIdOk(v) ? v : undefined)
@@ -2943,6 +2945,10 @@ const RATE_UNITS = Object.freeze({
 });
 const rateUnitsOf = code => typeof code === 'string' && Object.hasOwn(RATE_UNITS,code) ? RATE_UNITS[code] : null;
 const collator = new Intl.Collator('pl',{numeric:true,sensitivity:'base'});
+const setText = (node,value) => {
+  const text = String(value ?? '');
+  if (node.textContent !== text) node.textContent = text;
+};
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
 const icon = key => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="${glyphs[key] || glyphs.device}"/></svg>`;
 function drawing(key,room=false) {
@@ -4324,7 +4330,7 @@ class AuraDomu extends HTMLElement {
     this.onResize ||= () => {
       const nav = this.$('.nav');
       if (nav.clientWidth !== this.navWidth) this.revealTab();
-      clearTimeout(this.topTimer); this.topTimer = setTimeout(()=>{ this.observeTop(); this.fitHome(true); this.placeRing(); this.fitArt(); },250);
+      clearTimeout(this.topTimer); this.topTimer = setTimeout(()=>{ this.observeTop(); this.fitHome(true); this.placeRing(); this.fitArt(true); },250);
     };
     window.addEventListener('resize',this.onResize);
     this.onPointerEnd ||= ev => { this.dragging = false; this.pressEnd(ev); };
@@ -4365,7 +4371,11 @@ class AuraDomu extends HTMLElement {
     this.navLabels?.disconnect();
     this.closePlayer();
     cancelAnimationFrame(this.artFrame); this.artFrame = null;
-    this.artWatch?.disconnect(); this.artWatch = null; this.artFit = null; this.artObserved = null;
+    this.artWatch?.disconnect(); this.artWatch = null;
+    this.artMutations?.disconnect(); this.artMutations = null;
+    document.fonts?.removeEventListener?.('loadingdone',this.artFonts);
+    this.artFonts = null;
+    this.artFit = this.artTiles = this.artDirty = null;
     this.stopPrefs();
     this.stopSharedDashboardPrefs();
     window.removeEventListener('location-changed',this.onSharedDashboardLocation);
@@ -5234,26 +5244,95 @@ class AuraDomu extends HTMLElement {
   }
   // Rysunek (tile-art) w rogu kafelka nie może leżeć pod przyciskami, chipami ani tekstem.
   // Gdy brakuje miejsca (wąski kafelek, długie teksty, kilka chipów), rysunek maleje, a w ostateczności znika.
-  fitArt() {
-    if (!this.root || !this.isConnected || !this.shadowRoot?.querySelectorAll) return;
-    this.artFit ||= new WeakMap();
-    const arts = [...this.shadowRoot.querySelectorAll('.tile > .tile-art')];
-    if (globalThis.ResizeObserver) {
-      this.artWatch ||= new ResizeObserver(()=>{ cancelAnimationFrame(this.artFrame); this.artFrame = requestAnimationFrame(()=>this.fitArt()); });
-      this.artObserved ||= new Set();
-      const live = new Set(arts.map(a=>a.parentElement).filter(Boolean));
-      for (const old of this.artObserved) if (!live.has(old)) { this.artWatch.unobserve(old); this.artObserved.delete(old); }
-      for (const tile of live) if (!this.artObserved.has(tile)) { this.artWatch.observe(tile); this.artObserved.add(tile); }
+  queueArtFit() {
+    if (this.artFrame != null) return;
+    this.artFrame = requestAnimationFrame(()=>{ this.artFrame = null; this.fitArt(); });
+  }
+
+  invalidateArtChanges(records) {
+    for (const record of records) {
+      const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+      if (record.type === 'attributes' && target?.getAttribute(record.attributeName) === record.oldValue) continue;
+      if (record.type === 'childList' && [...record.addedNodes,...record.removedNodes].some(node=>node.nodeType === 1)) this.artTreeChanged = true;
+      const art = this.artTiles.get(target?.closest('.tile'));
+      if (art && !art.contains(target)) {
+        this.artFit.delete(art);
+        this.artDirty.add(art);
+      }
     }
-    if (!arts.length) return;
+  }
+
+  fitArt(force = false) {
+    if (!this.root || !this.isConnected || !this.shadowRoot?.querySelectorAll) return;
+    if (!this.artTiles) {
+      this.artTiles = new Map();
+      this.artFit = new WeakMap();
+      this.artDirty = new Set();
+      this.artTreeChanged = true;
+      if (globalThis.ResizeObserver) this.artWatch = new ResizeObserver((entries,observer)=>{
+        if (observer !== this.artWatch) return;
+        for (const {target} of entries) {
+          const art = this.artTiles.get(target);
+          if (art) this.artDirty.add(art);
+        }
+        if (this.artDirty.size) this.queueArtFit();
+      });
+      if (globalThis.MutationObserver) {
+        this.artMutations = new MutationObserver((records,observer)=>{
+          if (observer !== this.artMutations) return;
+          this.invalidateArtChanges(records);
+          if (this.artTreeChanged || this.artDirty.size) this.queueArtFit();
+        });
+        this.artMutations.observe(this.shadowRoot,{subtree:true,childList:true,characterData:true,attributes:true,attributeOldValue:true,attributeFilter:['class','hidden','open']});
+      }
+      if (document.fonts) {
+        const refresh = this.artFonts = () => { if (this.artFonts === refresh) this.fitArt(true); };
+        document.fonts.ready?.then(refresh);
+        document.fonts.addEventListener?.('loadingdone',refresh);
+      }
+    }
+    if (this.artMutations) this.invalidateArtChanges(this.artMutations.takeRecords());
+    const {nav,theme,header,homeCols} = this.root.dataset || {};
+    const layout = [this.ui.page,this.ui.area,this.lang,this.zoomNow,nav,theme,header,homeCols].join('|');
+    force ||= layout !== this.artLayout;
+    this.artLayout = layout;
+    if (this.artTreeChanged || !this.artMutations) {
+      const live = new Map([...this.shadowRoot.querySelectorAll('.tile > .tile-art')].map(art=>[art.parentElement,art]));
+      for (const [tile,art] of this.artTiles) if (!live.has(tile)) {
+        this.artWatch?.unobserve(tile);
+        this.artDirty.delete(art);
+      }
+      for (const [tile,art] of live) if (this.artTiles.get(tile) !== art) {
+        if (!this.artTiles.has(tile)) this.artWatch?.observe(tile);
+        this.artDirty.delete(this.artTiles.get(tile));
+        this.artDirty.add(art);
+      }
+      this.artTiles = live;
+      this.artTreeChanged = false;
+    }
+    if (force) this.artFit = new WeakMap();
+    if (force || !this.artWatch || !this.artMutations) for (const art of this.artTiles.values()) this.artDirty.add(art);
+    if (!this.artDirty.size) return;
+
+    const pending = [];
+    for (const art of this.artDirty) {
+      const tile = art.parentElement;
+      if (this.artTiles.get(tile) !== art || !tile.offsetParent) continue;
+      const key = `${tile.clientWidth}x${tile.clientHeight}|${tile.className}|${tile.textContent}`;
+      if (this.artFit.get(art) !== key) pending.push({art,tile,key});
+    }
+    this.artDirty.clear();
+    if (!pending.length) return;
+
+    // Group geometry reads and fitting writes across the dirty tiles to avoid a layout per tile and scale.
+    for (const {art} of pending) {
+      art.removeAttribute('data-fit');
+      art.style.removeProperty('--art-k');
+    }
     const box = rects => rects.reduce((a,c)=>c.width || c.height ? {l:Math.min(a.l,c.left),t:Math.min(a.t,c.top),r:Math.max(a.r,c.right),b:Math.max(a.b,c.bottom)} : a,{l:1e9,t:1e9,r:-1e9,b:-1e9});
     const range = document.createRange?.();
-    for (const art of arts) {
-      const tile = art.parentElement;
-      if (!tile?.offsetParent) continue;
-      const key = `${tile.clientWidth}x${tile.clientHeight}|${tile.className}|${tile.textContent}`;
-      if (this.artFit.get(art) === key) continue;
-      art.removeAttribute('data-fit'); art.style.removeProperty('--art-k');
+    for (const entry of pending) {
+      const {art,tile,key} = entry;
       // treść kafelka: przyciski i chipy całym polem, tekst tylko tam, gdzie naprawdę stoją litery
       const parts = [];
       const ctl = 'button,.mini,.tag,.state-chip,input,select,a[href]';
@@ -5267,18 +5346,23 @@ class AuraDomu extends HTMLElement {
           for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { range.selectNodeContents(n); parts.push(...range.getClientRects()); }
         }
       }
-      const drawn = () => box([...art.querySelectorAll('path:not(.architect),line,rect,circle,ellipse,polyline,polygon')].map(c=>c.getBoundingClientRect()));
-      const hits = () => { const d = drawn(), m = 3; return parts.some(r=>r.width && r.height && r.left < d.r + m && r.right > d.l - m && r.top < d.b + m && r.bottom > d.t - m); };
-      let fit = false;
-      for (const k of [1,.85,.7,.55]) {
-        if (k < 1) art.style.setProperty('--art-k',String(k));
-        if (!hits()) { fit = true; break; }
-      }
-      if (!fit) { art.style.removeProperty('--art-k'); art.setAttribute('data-fit','off'); }
+      entry.parts = parts;
+      entry.shapes = [...art.querySelectorAll('path:not(.architect),line,rect,circle,ellipse,polyline,polygon')];
       this.artFit.set(art,key);
     }
-    // po wczytaniu czcionki teksty mają inną szerokość: liczymy jeszcze raz
-    if (!this.artFonts && document.fonts) { this.artFonts = true; const again = ()=>{ this.artFit = null; this.fitArt(); }; document.fonts.ready?.then(again); document.fonts.addEventListener?.('loadingdone',again); }
+    let overlaps = pending;
+    for (const scale of [1,.85,.7,.55]) {
+      if (scale < 1) for (const {art} of overlaps) art.style.setProperty('--art-k',String(scale));
+      overlaps = overlaps.filter(({parts,shapes})=>{
+        const d = box(shapes.map(shape=>shape.getBoundingClientRect())), m = 3;
+        return parts.some(r=>r.width && r.height && r.left < d.r + m && r.right > d.l - m && r.top < d.b + m && r.bottom > d.t - m);
+      });
+      if (!overlaps.length) break;
+    }
+    for (const {art} of overlaps) {
+      art.style.removeProperty('--art-k');
+      art.setAttribute('data-fit','off');
+    }
   }
   // Wysokość górnej części Domu. Liczona z wysokości pozostałych elementów (nie z niej samej), więc układ nie skacze.
   // Najpierw próbujemy zmieścić wszystkie karty „Teraz”, potem chociaż pierwszy rząd. `force` = zmierz mimo braku zmian.
@@ -5397,7 +5481,7 @@ class AuraDomu extends HTMLElement {
       this.kioskMain = document.querySelector('home-assistant')?.shadowRoot?.querySelector('home-assistant-main') || null;
       this.kioskMain?.addEventListener('hass-toggle-menu',this.onKioskMenu,true);
     }
-    if (this.root && this.isConnected) { this.observeTop(); this.fitHome(true); this.fitArt(); }
+    if (this.root && this.isConnected) { this.observeTop(); this.fitHome(true); this.fitArt(true); }
   }
   // wygaszacz: wybór tego urządzenia, potem `screensaver` (sekundy) z YAML; domyślnie wyłączony
   saverPref() { try { const v = localStorage.getItem('aura-domu:saver'); return v === 'off' || SAVER_TIMES.includes(Number(v)) ? v : null; } catch { return null; } }
@@ -5896,8 +5980,8 @@ class AuraDomu extends HTMLElement {
     for (const [el,top] of scrollBoxes) if (Math.abs(el.scrollTop - top) > 1) el.scrollTop = top;
   }
 
-  setHTML(selector, value) {
-    if (this.signatures[selector] === value) return;
+  setHTML(selector, value, signature = value) {
+    if (this.signatures[selector] === signature) return;
     const container = this.$(selector);
     const focus = this.shadowRoot.activeElement;
     // nie przerywaj przeciągania suwaka jasności
@@ -5909,7 +5993,7 @@ class AuraDomu extends HTMLElement {
     const act = inside && !key && focus.dataset.act, val = act && focus.dataset.val;
     const scrollBoxes = this.captureScrollPositions();
     if (this.litTile && container.contains(this.litTile)) this.resetTileLight();
-    this.signatures[selector] = value;
+    this.signatures[selector] = signature;
     if (selector === '.overview' && this.homeCameraTiles?.size) this.updateCameraOverview(container,value);
     else container.innerHTML = value;
     let restored = null;
@@ -5950,8 +6034,8 @@ class AuraDomu extends HTMLElement {
         if (node.textContent !== left) node.textContent = left;
       }
     }
-    this.$('.clock').textContent = dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now);
-    if (!this.ui.event) this.$('.date').textContent = dtf(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now);
+    setText(this.$('.clock'),dtf(loc(),{hour:'2-digit',minute:'2-digit',hour12:this.hour12() ?? false,timeZone}).format(now));
+    if (!this.ui.event) setText(this.$('.date'),dtf(loc(),{weekday:'long',day:'numeric',month:'long',timeZone}).format(now));
   }
 
   hour() { return Number(dtf('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:this._hass?.config?.time_zone}).format(new Date())); }
@@ -6167,10 +6251,37 @@ class AuraDomu extends HTMLElement {
   }
   /* ---------- okienko wyboru z listy (język, pokój) zamiast listy przeglądarki ---------- */
   pickButton(kind,cls,id = '') {
-    const p = this.pickOptions(kind,id);
+    const p = kind === 'peak' ? this.peakPickOptions(id,true) : this.pickOptions(kind,id);
     if (!p) return '';
     const now = p.options.find(([v])=>v === p.value) || p.options[0];
     return `<button class="pick ${cls}" data-act="pick" data-pick="${kind}"${id ? ` data-id="${escapeHTML(id)}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(`${p.title}: ${now[1]}`)}"><span>${escapeHTML(now[1])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+  }
+  peakPickOptions(id,selectedOnly = false) {
+    if (!Object.hasOwn(PEAK_KEYS,id)) return null;
+    const energy = this.prefs().energy, own = energy[`peak_${id}`];
+    const yamlConfig = (this.config?.energy_page || this.config?.energy)?.peak;
+    const yaml = peakRef(id === 'limit_entity' ? energy.peak_limit ?? yamlConfig?.limit : yamlConfig?.[id],id);
+    const yamlRow = yaml && this.row(yaml);
+    const options = [['',yaml ? `YAML: ${yamlRow ? this.labelFor(yamlRow) : yaml}` : T('Brak')]];
+    const picker = {title:T(PEAK_KEYS[id]),back:`[data-pick=peak][data-id=${id}]`,value:own || '',options};
+    if (selectedOnly && !own) return picker;
+
+    const end = id === 'interval_end';
+    const rows = this.getModel().rows.filter(r=>!r.hidden && peakRef(r.id) &&
+      (end ? r.domain === 'sensor' && (r.attrs.device_class === 'timestamp' || Number.isFinite(peakEnd(r))) : peakUnit(r)));
+    const detail = r=>{
+      if (!end) return fmtW(this.peakW(r.id));
+      const at = peakEnd(r);
+      return Number.isFinite(at) ? this.when(at) : T('Brak odczytu');
+    };
+    if (selectedOnly) {
+      const row = rows.find(r=>r.id === own);
+      if (row) options.push([own,[this.pickerNames(rows).get(own),detail(row)].filter(Boolean).join(' · ')]);
+    } else {
+      options.push(...this.pickerList(rows,detail));
+    }
+    if (own && !options.some(([value])=>value === own)) options.splice(1,0,[own,`${own} · ${T('Brak odczytu')}`]);
+    return picker;
   }
   // listy wyboru w Ustawieniach: pełna nazwa z HA (z nazwą urządzenia) zamiast krótkiej nazwy z kafelka;
   // własna nazwa wygrywa, powtórki dostają urządzenie, potem integrację, a na końcu identyfikator encji
@@ -6339,19 +6450,7 @@ class AuraDomu extends HTMLElement {
       const opts = this.pickerList(rows,r=>available(r) ? money(r) : T('Brak odczytu'));
       return {title:T(COST_SENSORS[id]),value:typeof own === 'string' && opts.some(([v])=>v === own) ? own : '',options:[['',T(id === 'cost_forecast' ? 'Brak' : 'Liczone przez Aurę')],...opts]};
     }
-    if (kind === 'peak' && Object.hasOwn(PEAK_KEYS,id)) {
-      const own = this.prefs().energy[`peak_${id}`], e = this.config?.energy_page || this.config?.energy;
-      const fallback = id === 'limit_entity' ? this.prefs().energy.peak_limit ?? e?.peak?.limit : e?.peak?.[id];
-      const yaml = peakRef(fallback,id), end = id === 'interval_end';
-      const rows = this.getModel().rows.filter(r=>!r.hidden && peakRef(r.id) && (end ? r.domain === 'sensor' && (r.attrs.device_class === 'timestamp' || Number.isFinite(peakEnd(r))) : peakUnit(r)));
-      const opts = this.pickerList(rows,r=>{
-        if (!end) return fmtW(this.peakW(r.id));
-        const at = peakEnd(r);
-        return Number.isFinite(at) ? this.when(at) : T('Brak odczytu');
-      });
-      if (own && !opts.some(([v])=>v === own)) opts.unshift([own,`${own} · ${T('Brak odczytu')}`]);
-      return {title:T(PEAK_KEYS[id]),back:`[data-pick=peak][data-id=${id}]`,value:own || '',options:[['',yaml ? `YAML: ${this.row(yaml) ? this.labelFor(this.row(yaml)) : yaml}` : T('Brak')],...opts]};
-    }
+    if (kind === 'peak') return this.peakPickOptions(id);
     if (kind === 'price') {
       const own = this.prefs().energy.price_chart, auto = this.priceSource({auto:true});
       const opts = this.pickerList(this.getModel().rows.filter(r=>!r.hidden && this.priceSlots(r).length).sort((a,b)=>collator.compare(a.name,b.name)).slice(0,100));
@@ -9116,12 +9215,16 @@ class AuraDomu extends HTMLElement {
     } catch {}
   }
 
-  spark() {
+  sparkPath() {
     const log = this.powerLog;
     if (log.length < 3) return '';
     const vs = log.map(p=>p.v), min = Math.min(...vs), span = Math.max(...vs) - min || 1;
     const t0 = log[0].t, tspan = log.at(-1).t - t0 || 1;
-    const d = log.map((p,i)=>`${i ? 'L' : 'M'}${((p.t - t0) / tspan * 100).toFixed(2)} ${(38 - (p.v - min) / span * 34).toFixed(2)}`).join('');
+    return log.map((p,i)=>`${i ? 'L' : 'M'}${((p.t - t0) / tspan * 100).toFixed(2)} ${(38 - (p.v - min) / span * 34).toFixed(2)}`).join('');
+  }
+
+  spark(d = this.sparkPath()) {
+    if (!d) return '';
     return `<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hot)" stop-opacity=".32"/><stop offset="1" stop-color="var(--hot)" stop-opacity="0"/></linearGradient></defs><path d="${d}L100 40L0 40Z" fill="url(#spark-fill)"/><path class="line" d="${d}"/></svg>`;
   }
 
@@ -9172,7 +9275,7 @@ class AuraDomu extends HTMLElement {
   }
 
   /* ---------- karty „Teraz” ---------- */
-  overview(rows,rooms) {
+  overview(rows,rooms,energyCardUpdate) {
     const lights = rows.filter(row => this.isLight(row));
     const lightsOn = lights.filter(row=>row.state === 'on');
     const climate = rows.filter(row=>row.domain === 'climate' && available(row) && !row.vehicle && this.prefs().entities[row.id]?.central_heat !== false);
@@ -9279,8 +9382,20 @@ class AuraDomu extends HTMLElement {
       const usage = this.usageEnergy();
       const cheap = this.config?.price_cheap ?? 15, dear = this.config?.price_expensive ?? 25;
       const priceLevel = pence != null && pence < cheap ? ['var(--good)',T('tanio')] : pence != null && pence < dear ? ['var(--warn)',T('średnio')] : ['var(--bad)',T('drogo')];
-      const energyBody = `<span class="value">${escapeHTML(power || '—')}</span>${this.spark()}${rate ? `<span class="price"${pence == null ? '' : ` style="color:${priceLevel[0]}"`}>${pence == null ? '' : '<i></i>'}${escapeHTML(rate.text)}${pence == null ? '' : ` · ${priceLevel[1]}`}</span>` : `<small>${escapeHTML(energy ? this.labelFor(energy) : flowHome != null ? T('Pobór domu') : T('Brak czujnika mocy'))}</small>`}${usage ? `<small class="usage">${escapeHTML([format(usage.kwh,'kWh'),usage.label].filter(Boolean).join(' · '))}</small>` : ''}${homeBat}${flowNote ? `<small>${escapeHTML(flowNote)}</small>` : ''}`;
-      return this.card('energy',available(energy) || flowHome != null,energyBody,'',true);
+      const active = available(energy) || flowHome != null;
+      const powerText = power || '—', path = this.sparkPath();
+      const parts = {
+        price:rate ? `<span class="price"${pence == null ? '' : ` style="color:${priceLevel[0]}"`}>${pence == null ? '' : '<i></i>'}${escapeHTML(rate.text)}${pence == null ? '' : ` · ${priceLevel[1]}`}</span>`
+          : `<small>${escapeHTML(energy ? this.labelFor(energy) : flowHome != null ? T('Pobór domu') : T('Brak czujnika mocy'))}</small>`,
+        usage:usage ? `<small class="usage">${escapeHTML([format(usage.kwh,'kWh'),usage.label].filter(Boolean).join(' · '))}</small>` : '',
+        battery:homeBat,
+        flow:flowNote ? `<small>${escapeHTML(flowNote)}</small>` : '',
+      };
+      const part = (key,html) => `<div data-home-energy-part="${key}">${html}</div>`;
+      const body = `<span class="value">${escapeHTML(powerText)}</span>${part('spark',this.spark(path))}${Object.entries(parts).map(([key,html])=>part(key,html)).join('')}`;
+      const html = this.card('energy',active,body,'',true);
+      if (energyCardUpdate) Object.assign(energyCardUpdate,{html,shell:this.card('energy',false,'','',true),active,powerText,path,parts});
+      return html;
     };
     // ruch i obecność same nie robią z karty „Ochrona” (bez okien, drzwi, zamków, kamer, alarmu i czujek dymu/zalania karta znika),
     // a niedostępny czujnik ruchu nie daje „Niepełne dane”
@@ -9349,6 +9464,47 @@ class AuraDomu extends HTMLElement {
       return visible.map((it,i)=>this.wrapEditableTile('home',it,i,visible.length,groupKeys)).join('');
     }
     return visible.map(it=>it.html).join('');
+  }
+
+  renderHomeOverview(rows,rooms) {
+    const energy = {};
+    const html = this.overview(rows,rooms,energy);
+    // Keep power readings out of the grid signature so an energy-only update leaves its neighbours in place.
+    const signature = energy.html ? html.replace(energy.html,()=>energy.shell) : html;
+    const replaceGrid = this.signatures['.overview'] !== signature;
+    this.setHTML('.overview',html,signature);
+    if (this.signatures['.overview'] !== signature) return; // A dragged or pressed control can defer the grid replacement.
+    if (!replaceGrid && energy.html && this.homeEnergy && this.updateHomeEnergy(this.homeEnergy,energy) === false) return;
+    this.homeEnergy = energy.html ? energy : null;
+  }
+
+  updateHomeEnergy(previous,next) {
+    const changedParts = Object.keys(next.parts).filter(key=>previous.parts[key] !== next.parts[key]);
+    const chartVisibilityChanged = Boolean(previous.path) !== Boolean(next.path);
+    const powerChanged = previous.powerText !== next.powerText;
+    if (!changedParts.length && !chartVisibilityChanged && !powerChanged && previous.path === next.path && previous.active === next.active) return;
+
+    const card = this.$('.overview [data-card="energy"]');
+    const canResize = changedParts.length || chartVisibilityChanged || previous.powerText.length !== next.powerText.length;
+    if (canResize && this.pressed && this.holdsPress(this.$('.overview'))) {
+      this.heldBack = true;
+      return false;
+    }
+    const scrollBoxes = canResize ? this.captureScrollPositions() : null;
+    if (previous.active !== next.active) card.classList.toggle('active',next.active);
+    if (powerChanged) card.querySelector('.value').textContent = next.powerText;
+    if (previous.path !== next.path) {
+      const chart = card.querySelector('[data-home-energy-part="spark"]');
+      if (chartVisibilityChanged) chart.innerHTML = this.spark(next.path);
+      else {
+        const [fill,line] = chart.querySelectorAll('path');
+        fill.setAttribute('d',`${next.path}L100 40L0 40Z`);
+        line.setAttribute('d',next.path);
+      }
+    }
+    for (const key of changedParts) card.querySelector(`[data-home-energy-part="${key}"]`).innerHTML = next.parts[key];
+    if (powerChanged || canResize) this.fitKey = '';
+    if (scrollBoxes) this.restoreScrollPositions(scrollBoxes);
   }
 
   displayText(text) {
@@ -9518,6 +9674,15 @@ class AuraDomu extends HTMLElement {
     return {html:this.tabSections('rooms',blocks),hidden};
   }
 
+  roomPresenceSensors(room,withMotion = this.uiPrefs().room_presence_motion === true) {
+    if (room.id === '__unassigned') return [];
+    const classes = withMotion ? ['occupancy','presence','motion'] : ['occupancy','presence'];
+    const registry = this._hass?.entities || {};
+    return room.rows.filter(row=>row.domain === 'binary_sensor' &&
+      classes.includes(row.attrs.device_class) && !row.hidden &&
+      (!registry[row.id] || this.autoRoomEntity(row,registry)));
+  }
+
   roomTile(room) {
     const {lights,on,text} = this.roomStatus(room);
     const note = this.displayText(room.cfg?.subtitle || '');
@@ -9529,13 +9694,18 @@ class AuraDomu extends HTMLElement {
     const style = ig ? ` style="--cx:${ig.x}px;--cy:${ig.y}px"` : '';
     const id = escapeHTML(room.id), name = escapeHTML(this.displayText(room.name));
     const target = this.roomTarget(room);
-    const inner = `<span class="label">${icon(glyph)}${name}</span><span><span class="value">${escapeHTML(text)}${target != null ? `<small class="room-target"><span class="sep"> · </span>${escapeHTML(T('cel'))} ${escapeHTML(format(target,'°'))}</small>` : ''}</span>${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${drawing(roomTileArt(room.name,glyph),true)}`;
+    const occupied = this.uiPrefs().room_presence === true && this._hass?.connected !== false &&
+      this.roomPresenceSensors(room).some(row=>row.state === 'on');
+    const presenceLabel = occupied ? escapeHTML(T('Wykryto obecność')) : '';
+    const presenceChip = occupied ? `<span class="state-chip room-presence" role="img" aria-label="${presenceLabel}" title="${presenceLabel}">${icon('person')}</span>` : '';
+    const roomLabel = `${T('Otwórz')}: ${name}${presenceLabel ? ` · ${presenceLabel}` : ''}`;
+    const inner = `<span class="label">${icon(glyph)}${name}</span><span>${presenceChip}<span class="value">${escapeHTML(text)}${target != null ? `<small class="room-target"><span class="sep"> · </span>${escapeHTML(T('cel'))} ${escapeHTML(format(target,'°'))}</small>` : ''}</span>${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${drawing(roomTileArt(room.name,glyph),true)}`;
     // przy żarówce (przytrzymanie = menu świateł) pasek nie powtarza przycisku świateł
     const stripKinds = lights.length ? kinds.filter(k=>k !== 'light') : kinds;
     const strip = stripKinds.length ? `<div class="ring-strip">${stripKinds.map(kind=>`<button data-act="ring" data-ring="${kind}" data-id="${id}" data-on="${this.ringOn(kind,room)}" aria-haspopup="dialog" aria-label="${T('Szybkie menu')} · ${T(RING[kind].label)}: ${name}">${icon(RING[kind].glyph)}</button>`).join('')}</div>` : '';
-    if (!lights.length && strip) return `<article class="${cls}"><button class="room-hit" data-room="${id}" aria-label="${T('Otwórz')}: ${name}"></button>${inner}${strip}</article>`;
+    if (!lights.length && strip) return `<article class="${cls}"><button class="room-hit" data-room="${id}" aria-label="${roomLabel}"></button>${inner}${strip}</article>`;
     if (!lights.length) return `<button class="${cls}" data-room="${id}">${inner}<span class="arrow">${icon('arrow')}</span></button>`;
-    return `<article class="${cls}"${style}><button class="room-hit" data-room="${id}" aria-label="${T('Otwórz')}: ${name}"></button>${inner}${strip}<button class="bulb" data-act="room" data-id="${id}" ${kinds.includes('light') ? 'data-ring="light" ' : ''}aria-pressed="${on > 0}" aria-label="${T(on ? 'Zgaś światła' : 'Zapal światła')}: ${name}" ${this.pending.has(`room:${room.id}`) ? 'disabled' : ''}>${icon('light')}</button></article>`;
+    return `<article class="${cls}"${style}><button class="room-hit" data-room="${id}" aria-label="${roomLabel}"></button>${inner}${strip}<button class="bulb" data-act="room" data-id="${id}" ${kinds.includes('light') ? 'data-ring="light" ' : ''}aria-pressed="${on > 0}" aria-label="${T(on ? 'Zgaś światła' : 'Zapal światła')}: ${name}" ${this.pending.has(`room:${room.id}`) ? 'disabled' : ''}>${icon('light')}</button></article>`;
   }
 
   roomTiles(rooms) {
@@ -9918,10 +10088,14 @@ class AuraDomu extends HTMLElement {
     this.queue();
   }
   hiddenTabs() {
+    const tabs = this.renderTabs;
+    if (tabs?.hidden) return tabs.hidden;
     const base = Array.isArray(this.config?.hidden_tabs) ? this.config.hidden_tabs : [], prefs = this.effectiveTabPrefs();
     // bez klimatyzacji Klimat powtarzałby Ogrzewanie: ukryty automatycznie (Ogrzewanie przejmuje wilgotność i pokoje
     // bez termostatu); własny wybór w Ustawieniach albo `hidden_tabs` ma pierwszeństwo
-    return Object.keys(tabNames).filter(key=>typeof prefs[key] === 'boolean' ? prefs[key] : base.includes(key) || key === 'climate' && this.climateMerged(prefs,base));
+    const hidden = Object.keys(tabNames).filter(key=>typeof prefs[key] === 'boolean' ? prefs[key] : base.includes(key) || key === 'climate' && this.climateMerged(prefs,base));
+    if (tabs) tabs.hidden = hidden;
+    return hidden;
   }
   climateMerged(prefs = this.effectiveTabPrefs(),base = Array.isArray(this.config?.hidden_tabs) ? this.config.hidden_tabs : []) {
     if (!this.tabAvailable('heating') || (typeof prefs.heating === 'boolean' ? prefs.heating : base.includes('heating'))) return false;
@@ -9943,7 +10117,13 @@ class AuraDomu extends HTMLElement {
     try { localStorage.setItem('aura-domu:tabs',JSON.stringify(prefs)); } catch {}
     this.queue();
   }
-  tabVisible(key) { return this.tabAvailable(key) && !this.hiddenTabs().includes(key); }
+  tabVisible(key) {
+    if (!this.tabAvailable(key)) return false;
+    const tabs = this.renderTabs;
+    if (!tabs) return !this.hiddenTabs().includes(key);
+    tabs.hiddenSet ??= new Set(this.hiddenTabs());
+    return !tabs.hiddenSet.has(key);
+  }
   // bins inside the Calendar tab instead of their own tab (fewer tabs); own tab when there is no Calendar tab,
   // or when chosen in Settings / YAML `bins.own_tab: true`. Hiding the Bins tab still hides bins everywhere, as before.
   binsInCalendar() {
@@ -9952,6 +10132,14 @@ class AuraDomu extends HTMLElement {
   }
 
   render() {
+    // Navigation, Home and Settings share one visibility snapshot during a synchronous render.
+    const previous = this.renderTabs;
+    this.renderTabs = {};
+    try { this.renderDashboard(); }
+    finally { this.renderTabs = previous; }
+  }
+
+  renderDashboard() {
     this.cancelHassRender();
     setLang(this.lang || 'pl');
     this.nameMap = null;
@@ -9983,7 +10171,7 @@ class AuraDomu extends HTMLElement {
       this.revealedTab = null;
     }
     this.applyScreen();
-    this.$('#brand').textContent = this.displayText(this.config?.title || 'Aura domu');
+    setText(this.$('#brand'),this.displayText(this.config?.title || 'Aura domu'));
     const online = Boolean(this._hass && this._hass.connected !== false);
     this.$('#connection').toggleAttribute('data-offline',!online);
     this.setHTML('#connection',`<span class="led"></span>${T(this.config?.demo ? 'Dane demonstracyjne' : online ? 'Połączono z HA' : 'Brak połączenia')}`);
@@ -10024,7 +10212,9 @@ class AuraDomu extends HTMLElement {
       more.toggleAttribute('aria-current',inMore && !this.navOpen);
       if (inMore && !this.navOpen) more.setAttribute('aria-current','page');
       more.setAttribute('aria-expanded',String(Boolean(this.navOpen)));
-      more.title = more.querySelector('.nav-txt').textContent = this.navOpen ? T('Zwiń') : inMore ? OWN_TABS.includes(tab) ? this.tabLabel(tab) : T({...tabNames,home:'Dom',settings:'Ustawienia'}[tab] || 'Więcej') : T('Więcej');
+      const moreLabel = this.navOpen ? T('Zwiń') : inMore ? OWN_TABS.includes(tab) ? this.tabLabel(tab) : T({...tabNames,home:'Dom',settings:'Ustawienia'}[tab] || 'Więcej') : T('Więcej');
+      if (more.title !== moreLabel) more.title = moreLabel;
+      setText(more.querySelector('.nav-txt'),moreLabel);
     }
     const activeTab = this.$(`.nav [data-go=${tab}]`);
     if (activeTab !== this.revealedTab) {
@@ -10038,7 +10228,7 @@ class AuraDomu extends HTMLElement {
     const named = rooms.filter(room=>room.id !== '__unassigned');
     if (page === 'home') {
       const homeEditing = this.tabEdit === 'home';
-      this.setHTML('.overview',this.overview(rows,named));
+      this.renderHomeOverview(rows,named);
       this.observeHomeCameras();
       this.$('.overview').dataset.n = String(this.overviewNarrow || 4);
       const editBtn = this.$('#home [data-act=tab-edit][data-val=home]');
@@ -10230,11 +10420,11 @@ class AuraDomu extends HTMLElement {
     stage.style.setProperty('--orb-tempo',`${s.tempo}s`);
     this.$('.orb').setAttribute('aria-pressed',String(awake));
     this.$('.orb').setAttribute('aria-label',T(awake ? 'Zamknij podgląd zdarzenia' : 'Pokaż zdarzenie lub stan domu'));
-    this.$('.orb-caption').textContent = s.caption;
+    setText(this.$('.orb-caption'),s.caption);
     this.$('.stage-copy').classList.toggle('is-event',awake);
     this.$('.stage-foot [data-act=close-event]').hidden = !awake;
     this.$('[data-act=power]').hidden = awake || !s.power;
-    this.$('.headline').textContent = evt?.livePower ? s.power || T('Brak odczytu') : evt?.title || this.greeting();
+    setText(this.$('.headline'),evt?.livePower ? s.power || T('Brak odczytu') : evt?.title || this.greeting());
     const status = evt?.text || (this._hass?.connected === false ? T('Brak połączenia z Home Assistantem') : '');
     const chips = s.chips.map(([glyph,text,act])=>act ? `<button class="state-chip" type="button" data-act="${act}" aria-haspopup="dialog">${icon(glyph)}${escapeHTML(text)}</button>` : `<span class="state-chip">${icon(glyph)}${escapeHTML(text)}</span>`).join('');
     const media = status ? '' : this.mediaChips();
@@ -10271,7 +10461,7 @@ class AuraDomu extends HTMLElement {
         fcEl.classList?.remove('emerge');
       }
     }
-    if (evt) this.$('.date').textContent = evt.at ? `${T('Zdarzenie')} · ${this.time(evt.at)}` : T(evt.kind === 'energy' ? 'Energia · na żywo' : 'Stan domu');
+    if (evt) setText(this.$('.date'),evt.at ? `${T('Zdarzenie')} · ${this.time(evt.at)}` : T(evt.kind === 'energy' ? 'Energia · na żywo' : 'Stan domu'));
     const progress = this.$('.signal-progress');
     progress.hidden = !awake;
     if (evt !== this.visibleEvent) {
@@ -11335,13 +11525,14 @@ class AuraDomu extends HTMLElement {
     const E = this.prefs().entities, shown = new Set(Object.values(cfg).flatMap(v=>Array.isArray(v) ? v.map(i=>i?.entity) : []));
     const others = this.getModel().rows.filter(r=>r.kind === 'other' && toggleDomains.has(r.domain) && !shown.has(r.id) && !(isObj(E[r.id]) && E[r.id].hidden)
       && String(isObj(E[r.id]) && E[r.id].room ? E[r.id].room : r.room) === String(room.id)).map(r=>({entity:r.id}));
+    const sensors = this.securitySensorNames(listOf(cfg.sensors).map(item=>({item,row:this.row(item.entity)}))).map(x=>x.item);
     return [
       {id:'lights',title:'Światła',glyph:'light',items:lightItems.filter(i=>i.type !== 'fan'),render:i=>this.lampTile(i)},
       {id:'fans',title:'Wentylatory',glyph:'fan',items:lightItems.filter(i=>i.type === 'fan'),render:i=>this.entityTile(this.row(i.entity),{...i,glyph:'fan'})},
       {id:'sockets',title:'Gniazdka',glyph:'plug',items:sockets,render:i=>this.socketTile(i),intro:()=>this.lampAsk(sockets)},
       {id:'climate',title:this.climateTitle(climate),glyph:'thermo',items:climate,render:i=>this.climateCard(i),grid:'cards'},
       {id:'media',title:'Multimedia',glyph:'film',items:listOf(cfg.media),render:i=>this.mediaTile(i)},
-      {id:'sensors',title:'Czujniki',glyph:'sensor',items:listOf(cfg.sensors),render:i=>this.entityTile(this.row(i.entity),i)},
+      {id:'sensors',title:'Czujniki',glyph:'sensor',items:sensors,render:i=>this.entityTile(this.row(i.entity),i)},
       {id:'covers',title:'Rolety i bramy',glyph:'blinds',items:listOf(cfg.covers),render:i=>this.coverTile(i)},
       {id:'other',title:'Inne',glyph:'power',items:others,render:i=>this.entityTile(this.row(i.entity),{...i,glyph:'power'}),intro:()=>this.lampAsk(others)}
     ];
@@ -13150,15 +13341,28 @@ class AuraDomu extends HTMLElement {
     const here = cameras.filter(c=>c?.entity && areaOf(c.entity) === area);
     return here.length === 1 ? ok(here[0]) : null;
   }
+  securitySensorNames(entries) {
+    const label = (item,row) => item.name ? this.displayText(item.name) : this.labelFor(row);
+    const rows = entries.filter(entry=>entry.row).map(({item,row})=>({...row,alias:label(item,row)}));
+    if (new Set(rows.map(row=>fold(row.alias))).size === rows.length) return entries;
+    const names = this.pickerNames(rows);
+    return entries.map(entry=>{
+      const name = names.get(entry.row?.id);
+      if (!name || name === label(entry.item,entry.row)) return entry;
+      const tileClass = [entry.item.tileClass,'security-sensor-named'].filter(Boolean).join(' ');
+      return {...entry,item:{...entry.item,name,tileClass}};
+    });
+  }
   renderSecurity() {
     const security = this.securityConfig(), cfg = security || {}, actions = this.securityActions();
     const groupOf = key => listOf(cfg[key]).map(item=>({item,row:this.row(item.entity)}));
-    const windows = groupOf('windows'), motion = groupOf('motion'), leaks = groupOf('leaks'), co = groupOf('co'), batteries = groupOf('batteries');
+    const windows = this.securitySensorNames(groupOf('windows')), motion = this.securitySensorNames(groupOf('motion'));
+    const leaks = this.securitySensorNames(groupOf('leaks')), co = this.securitySensorNames(groupOf('co')), batteries = groupOf('batteries');
     const listed = new Set([...leaks,...co].map(({item})=>item.entity));
-    const extra = this.lifeAlarms(this.getModel().rows).filter(r=>!listed.has(r.id)).map(row=>({item:{entity:row.id},row}));
+    const extra = this.securitySensorNames(this.lifeAlarms(this.getModel().rows).filter(r=>!listed.has(r.id)).map(row=>({item:{entity:row.id},row})));
     const alerts = [...[...leaks,...co].filter(({row})=>row?.state === 'on'),...extra];
     const open = windows.filter(({row})=>openingReading(row) === 'open');
-    const locks = groupOf('locks');
+    const locks = this.securitySensorNames(groupOf('locks'));
     const windowGaps = windows.filter(({row})=>incompleteSecurityReading(openingReading(row)));
     const lockGaps = locks.filter(({row})=>incompleteSecurityReading(entranceReading(row)));
     const lowBattery = batteries.filter(({row})=>row && this.batteryWeak(row));
@@ -13273,7 +13477,7 @@ class AuraDomu extends HTMLElement {
     const sensorGrid = list => this.grid(list,secSensorTile);
     const typed = (list,type) => list.map(x=>({...x,type}));
     parts.people = this.block('Domownicy','person',people.length ? `<div class="entity-grid">${people.map(r=>this.personTile(r)).join('')}</div>` : '',people.length ? `<span class="floor-sum">${escapeHTML(T('W domu {n}/{m}',{n:people.filter(r=>this.atHome(r)).length,m:people.length}))}</span>` : '');
-    parts.locks = this.block('Zamki i bramy','lock',this.grid(listOf(cfg.locks),item=>this.lockTile(item)));
+    parts.locks = this.block('Zamki i bramy','lock',this.grid(locks,({item})=>this.lockTile(item)));
     // #32: nagłówek wg device_class: same drzwi, same okna albo oba
     parts.windows = this.block(openingGroup(windows.map(({row})=>row)),'door',sensorGrid(typed(windows,'window')));
     parts.leaks = this.block('Wycieki i czad','water',sensorGrid([...extra.map(x=>({...x,type:x.row.attrs.device_class === 'moisture' ? 'leak' : 'co'})),...typed(leaks,'leak'),...typed(co,'co')]));
@@ -16188,7 +16392,12 @@ class AuraDomu extends HTMLElement {
     }).join('');
     const groupsOn = this.roomPrefs('@options').group_members === true;
     const groupRow = `<div class="f1-row${groupsOn ? '' : ' done'}">${icon('light')}<div><b>${T('Ukryj żarówki z grup świateł')}</b><small>${T('Grupa zostaje, znikają jej pojedyncze żarówki.')}</small></div><button class="toggle" data-act="group-members" aria-pressed="${groupsOn}" aria-label="${escapeHTML(T('Ukryj żarówki z grup świateł'))}">${icon('power')}</button></div>`;
-    const roomTile = roomList.length ? `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}</div></div></article>` : '';
+    const presenceOn = this.uiPrefs().room_presence === true, presMotion = this.uiPrefs().room_presence_motion === true;
+    const hasMotion = rooms.some(room=>this.roomPresenceSensors(room,true).some(r=>r.attrs.device_class === 'motion'));
+    const presenceRow = presenceOn || rooms.some(room=>this.roomPresenceSensors(room,true).length)
+      ? `<div class="f1-row${presenceOn ? '' : ' done'}">${icon('person')}<div><b>${escapeHTML(T('Pokaż obecność w pokojach'))}</b></div><button class="toggle" data-act="room-presence" aria-pressed="${presenceOn}" aria-label="${escapeHTML(T('Pokaż obecność w pokojach'))}">${icon('power')}</button></div>` : '';
+    const presenceModes = presenceOn && hasMotion ? `<div class="modes">${[[false,'Tylko obecność','person'],[true,'Ruch i obecność','sensor']].map(([v,l,g])=>`<button class="preset" data-act="room-presence-motion" data-val="${v}" aria-pressed="${presMotion === v}">${icon(g)}${escapeHTML(T(l))}</button>`).join('')}</div>` : '';
+    const roomTile = roomList.length ? `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}${presenceRow}</div>${presenceModes}</div></article>` : '';
     // gotowa konfiguracja: to, co karta teraz pokazuje, jako YAML do skopiowania (karta nie zapisuje pulpitu sama)
     const eff = this.effective(), m = this.getModel();
     const yaml = `type: custom:aura-domu\n${toYaml(eff)}`;
@@ -17645,6 +17854,14 @@ class AuraDomu extends HTMLElement {
     if (act === 'clim-settings') { this.navigate('settings'); setTimeout(()=>this.shadowRoot.querySelector('#house-temp')?.scrollIntoView({block:'start',behavior:'smooth'}),400); }
     if ((act === 'room-hide' || act === 'floor-hide') && button.dataset.val) this.toggleRoomPref(button.dataset.val);
     if (act === 'group-members') this.toggleRoomPref('@options','group_members');
+    if (act === 'room-presence') this.setPrefs(p=>{
+      if (p.ui.room_presence === true) delete p.ui.room_presence;
+      else p.ui.room_presence = true;
+    });
+    if (act === 'room-presence-motion') this.setPrefs(p=>{
+      if (button.dataset.val === 'true') p.ui.room_presence_motion = true;
+      else delete p.ui.room_presence_motion;
+    });
     if (act === 'cost-stat') this.setCostStat(button.dataset.key,button.dataset.val);
     if (act === 'price-day') { this.priceDay = Number(button.dataset.val) === 1 ? 1 : 0; this.queue(); }
     if (act === 'cost-reset') {
@@ -17933,7 +18150,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.73 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.74 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

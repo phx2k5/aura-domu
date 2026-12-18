@@ -1271,6 +1271,7 @@
     "Ukryj: {n}": "Masquer : {n}",
     "Piętro": "Étage",
     "Pokoje i piętra": "Pièces et étages",
+    "Pokaż obecność w pokojach": "Afficher la présence dans les pièces",
     "Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.": "Définissez l’ordre des pièces et masquez les pièces ou les étages entiers inutiles. Enregistré dans votre compte HA.",
     "Ukryj żarówki z grup świateł": "Masquer les ampoules qui font partie de groupes de lumières",
     "Grupa zostaje, znikają jej pojedyncze żarówki.": "Le groupe reste, ses ampoules individuelles sont masquées.",
@@ -1766,7 +1767,8 @@
     "Stacja jakości powietrza": "Station de qualité de l’air",
     "Druga stacja powietrza": "Deuxième station de qualité de l’air",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatique : la station avec le plus de capteurs en marche.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc séparé dans l’onglet Météo, par ex. pour comparer avec un capteur proche."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc séparé dans l’onglet Météo, par ex. pour comparer avec un capteur proche.",
+    "Tylko obecność": "Présence uniquement"
   },
   "demo": {
     "Sufit": "Plafonnier",

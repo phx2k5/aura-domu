@@ -1275,6 +1275,7 @@
     "Ukryj: {n}": "Skrýt: {n}",
     "Piętro": "Patro",
     "Pokoje i piętra": "Místnosti a patra",
+    "Pokaż obecność w pokojach": "Zobrazit přítomnost v místnostech",
     "Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.": "Nastavte pořadí místností a skryjte místnosti nebo celá patra, která nepotřebujete. Uloženo k vašemu účtu HA.",
     "Ukryj żarówki z grup świateł": "Skrýt žárovky ze skupin světel",
     "Grupa zostaje, znikają jej pojedyncze żarówki.": "Skupina zůstane, její jednotlivé žárovky zmizí.",
@@ -1770,7 +1771,8 @@
     "Stacja jakości powietrza": "Stanice kvality ovzduší",
     "Druga stacja powietrza": "Druhá stanice kvality ovzduší",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automaticky: stanice s nejvíce fungujícími senzory.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Samostatný blok na kartě Počasí, např. pro srovnání s blízkým senzorem."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Samostatný blok na kartě Počasí, např. pro srovnání s blízkým senzorem.",
+    "Tylko obecność": "Jen přítomnost"
   },
   "demo": {
     "Sufit": "Stropní světlo",

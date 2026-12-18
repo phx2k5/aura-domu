@@ -1322,6 +1322,7 @@
     "Ukryj: {n}": "Elrejtés: {n}",
     "Piętro": "Emelet",
     "Pokoje i piętra": "Szobák és emeletek",
+    "Pokaż obecność w pokojach": "Jelenlét megjelenítése a helyiségekben",
     "Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.": "Állítsd be a szobák sorrendjét, és rejtsd el a szobákat vagy egész emeleteket, amelyekre nincs szükséged. Mentés: a HA-fiókodba.",
     "Ukryj żarówki z grup świateł": "Lámpacsoportok égőinek elrejtése",
     "Grupa zostaje, znikają jej pojedyncze żarówki.": "A csoport megmarad, az egyes égők eltűnnek.",
@@ -1766,7 +1767,8 @@
     "Stacja jakości powietrza": "Levegőminőség-mérő állomás",
     "Druga stacja powietrza": "Második levegőminőség-mérő állomás",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatikus: a legtöbb működő érzékelővel rendelkező állomás.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Külön blokk az Időjárás lapon, pl. egy közeli érzékelővel való összevetéshez."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Külön blokk az Időjárás lapon, pl. egy közeli érzékelővel való összevetéshez.",
+    "Tylko obecność": "Csak jelenlét"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

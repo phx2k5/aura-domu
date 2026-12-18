@@ -1271,6 +1271,7 @@
     "Ukryj: {n}": "ซ่อน: {n}",
     "Piętro": "ชั้น",
     "Pokoje i piętra": "ห้องและชั้น",
+    "Pokaż obecność w pokojach": "แสดงการตรวจพบคนในห้อง",
     "Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.": "ตั้งลำดับห้อง และซ่อนห้องหรือทั้งชั้นที่ไม่ต้องการ บันทึกในบัญชี HA ของคุณ",
     "Ukryj żarówki z grup świateł": "ซ่อนหลอดไฟที่อยู่ในกลุ่มไฟ",
     "Grupa zostaje, znikają jej pojedyncze żarówki.": "กลุ่มยังอยู่ แต่หลอดไฟเดี่ยวของกลุ่มจะถูกซ่อน",
@@ -1766,7 +1767,8 @@
     "Stacja jakości powietrza": "สถานีวัดคุณภาพอากาศ",
     "Druga stacja powietrza": "สถานีวัดคุณภาพอากาศที่สอง",
     "Automatycznie: stacja z największą liczbą działających czujników.": "อัตโนมัติ: สถานีที่มีเซนเซอร์ทำงานมากที่สุด",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "บล็อกแยกในแท็บสภาพอากาศ เช่น เพื่อเปรียบเทียบกับเซนเซอร์ใกล้เคียง"
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "บล็อกแยกในแท็บสภาพอากาศ เช่น เพื่อเปรียบเทียบกับเซนเซอร์ใกล้เคียง",
+    "Tylko obecność": "เฉพาะการมีคนอยู่"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

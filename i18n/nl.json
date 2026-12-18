@@ -1271,6 +1271,7 @@
     "Ukryj: {n}": "Verbergen: {n}",
     "Piętro": "Verdieping",
     "Pokoje i piętra": "Kamers en verdiepingen",
+    "Pokaż obecność w pokojach": "Aanwezigheid in kamers tonen",
     "Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.": "Stel de volgorde van de kamers in en verberg kamers of hele verdiepingen die je niet nodig hebt. Opgeslagen in je HA-account.",
     "Ukryj żarówki z grup świateł": "Lampen uit lichtgroepen verbergen",
     "Grupa zostaje, znikają jej pojedyncze żarówki.": "De groep blijft, de losse lampen worden verborgen.",
@@ -1766,7 +1767,8 @@
     "Stacja jakości powietrza": "Luchtkwaliteitsstation",
     "Druga stacja powietrza": "Tweede luchtkwaliteitsstation",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatisch: het station met de meeste werkende sensoren.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Een apart blok op het tabblad Weer, bijv. om te vergelijken met een sensor in de buurt."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Een apart blok op het tabblad Weer, bijv. om te vergelijken met een sensor in de buurt.",
+    "Tylko obecność": "Alleen aanwezigheid"
   },
   "demo": {
     "Sufit": "Plafondlamp",

@@ -1272,6 +1272,7 @@
     "Ukryj: {n}": "Ascunde: {n}",
     "Piętro": "Etaj",
     "Pokoje i piętra": "Camere și etaje",
+    "Pokaż obecność w pokojach": "Afișează prezența în camere",
     "Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.": "Stabilește ordinea camerelor și ascunde camerele sau etajele de care nu ai nevoie. Salvat în contul tău HA.",
     "Ukryj żarówki z grup świateł": "Ascunde becurile din grupurile de lumini",
     "Grupa zostaje, znikają jej pojedyncze żarówki.": "Grupul rămâne, becurile lui individuale sunt ascunse.",
@@ -1767,7 +1768,8 @@
     "Stacja jakości powietrza": "Stație de calitate a aerului",
     "Druga stacja powietrza": "A doua stație de calitate a aerului",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automat: stația cu cei mai mulți senzori funcționali.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc separat în fila Vreme, de ex. pentru comparație cu un senzor din apropiere."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un bloc separat în fila Vreme, de ex. pentru comparație cu un senzor din apropiere.",
+    "Tylko obecność": "Doar prezență"
   },
   "demo": {
     "Sufit": "Plafonieră",

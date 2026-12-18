@@ -1271,6 +1271,7 @@
     "Ukryj: {n}": "Nascondi: {n}",
     "Piętro": "Piano",
     "Pokoje i piętra": "Stanze e piani",
+    "Pokaż obecność w pokojach": "Mostra la presenza nelle stanze",
     "Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.": "Imposta l’ordine delle stanze e nascondi stanze o interi piani che non ti servono. Salvato sul tuo account HA.",
     "Ukryj żarówki z grup świateł": "Nascondi lampadine appartenenti a gruppi luci",
     "Grupa zostaje, znikają jej pojedyncze żarówki.": "Il gruppo resta, le singole lampadine vengono nascoste.",
@@ -1766,7 +1767,8 @@
     "Stacja jakości powietrza": "Stazione della qualità dell’aria",
     "Druga stacja powietrza": "Seconda stazione della qualità dell’aria",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automatico: la stazione con più sensori funzionanti.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un blocco separato nella scheda Meteo, ad es. per confrontare con un sensore vicino."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Un blocco separato nella scheda Meteo, ad es. per confrontare con un sensore vicino.",
+    "Tylko obecność": "Solo presenza"
   },
   "demo": {
     "Sufit": "Plafoniera",

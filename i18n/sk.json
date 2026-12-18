@@ -1273,6 +1273,7 @@
     "Ukryj: {n}": "Skryť: {n}",
     "Piętro": "Poschodie",
     "Pokoje i piętra": "Miestnosti a poschodia",
+    "Pokaż obecność w pokojach": "Zobraziť prítomnosť v miestnostiach",
     "Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.": "Nastavte poradie miestností a skryte miestnosti alebo celé poschodia, ktoré nepotrebujete. Uloženie: váš účet HA.",
     "Ukryj żarówki z grup świateł": "Skryť žiarovky zo skupín svetiel",
     "Grupa zostaje, znikają jej pojedyncze żarówki.": "Skupina zostane, jej jednotlivé žiarovky sa skryjú.",
@@ -1770,7 +1771,8 @@
     "Stacja jakości powietrza": "Stanica kvality ovzdušia",
     "Druga stacja powietrza": "Druhá stanica kvality ovzdušia",
     "Automatycznie: stacja z największą liczbą działających czujników.": "Automaticky: stanica s najviac fungujúcimi senzormi.",
-    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Samostatný blok na karte Počasie, napr. na porovnanie s blízkym senzorom."
+    "Osobny blok na zakładce Pogoda, np. do porównania z pobliskim czujnikiem.": "Samostatný blok na karte Počasie, napr. na porovnanie s blízkym senzorom.",
+    "Tylko obecność": "Len prítomnosť"
   },
   "demo": {
     "Sufit": "Stropné svetlo",
