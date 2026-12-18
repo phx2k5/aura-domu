@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.19.77
+
+- PL: **Skróty w menu do innych pulpitów HA (#190):** w *Ustawienia → Zakładki w menu → Skróty do innych pulpitów HA* można dodać do 8 własnych przycisków (nazwa, ścieżka zaczynająca się od `/`, ikona lub obrazek), które otwierają inne pulpity i strony Home Assistanta bezpośrednio z menu Aury.
+- EN: **Menu shortcuts to other HA dashboards (#190):** in *Settings → Menu tabs → Shortcuts to other HA dashboards* you can add up to 8 custom buttons (name, path starting with `/`, icon or picture) that open other Home Assistant dashboards and pages directly from the Aura menu.
+- PL: **Kafelek „Wczoraj” na Domu (#189):** w *Ustawienia → Dom → Karty na Domu* oraz trybikiem *Dostosuj* na Domu można włączyć małą kartę *Wczoraj* z wczorajszym kosztem prądu, poborem z sieci i czujnikiem COP; stuknięcie otwiera zakładkę *Energia*.
+- EN: **“Yesterday” card on Home (#189):** in *Settings → Home → Home screen cards* and via the Home *Customise* gear you can enable a compact *Yesterday* card showing yesterday’s electricity cost, grid import and COP sensor; tapping it opens the *Energy* tab.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.76
+
+- PL: **Asystent głosowy pod kulą (#289):** w *Ustawienia → Dom → Asystent głosowy* można włączyć rozmowę z asystentem HA po przytrzymaniu kuli (albo prawym kliku na komputerze; domyślnie wyłączone). Kula może słuchać, pulsować i odpowiadać głosem (także wybranym głosem TTS) albo otworzyć okno Assist z Home Assistanta.
+- EN: **Voice assistant on the orb (#289):** in *Settings → Home → Voice assistant* you can enable talking to your HA voice assistant by holding the orb (or right-clicking on a computer; off by default). The orb can listen, pulse and answer aloud (including a chosen TTS voice) or open Home Assistant's Assist dialog.
+- PL: **Kolumny na pozostałych zakładkach i kompaktowe karty „Teraz” (#323):** w *Ustawienia → Wygląd → Ten ekran* dodano osobny wybór liczby kolumn (Automatycznie / 3 / 4 / 5) dla pozostałych zakładek na szerokim ekranie, a w *Ustawienia → Dom → Karty na Domu* opcjonalny rozmiar *Kompaktowy* dla kart „Teraz”.
+- EN: **Columns on other tabs and compact “Now” cards (#323):** *Settings → Appearance → This screen* adds a separate column count (Automatic / 3 / 4 / 5) for other tabs on wide screens, and *Settings → Home → Home screen cards* adds an optional *Compact* size for “Now” cards.
+- PL: **Kamery w pokojach i „Gaz dziś” (#319, #316):** czas odświeżania migawek kamer w pokojach można ustawić w *Ustawienia → Pokoje i piętra* (10 s / 30 s / 60 s) oraz w YAML (`camera_refresh`, `refresh` per kamera). Kafelek „Gaz dziś” pokazuje podpowiedź przy braku odczytu, obsługuje `energy_page.gas_today_m3`, a w README dodano tabelę wbudowanych pól urządzeń.
+- EN: **Room cameras and “Gas today” (#319, #316):** room camera snapshot refresh can be set in *Settings → Rooms and floors* (10 s / 30 s / 60 s) and in YAML (`camera_refresh`, per-camera `refresh`). “Gas today” shows a hint when no reading is available, supports `energy_page.gas_today_m3`, and the README lists built-in device fields.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.75
+
+- PL: **Kamera na żywo na Ochronie (#68, #318):** po włączeniu kamer na żywo zakładka Ochrona odtwarza jedną widoczną kamerę we wbudowanym odtwarzaczu Home Assistanta, pokazuje migawkę do czasu startu obrazu i wraca do niej przy błędzie lub opuszczeniu widoku. W README doprecyzowano też, kiedy zatrzymuje się strumień kamery na Domu na tabletach ściennych.
+- EN: **Live camera on Security (#68, #318):** with live cameras turned on, the Security tab plays one visible camera with Home Assistant's native player, keeps the snapshot visible until video starts, and falls back to it if playback fails or leaves the screen. The README also clarifies when Home camera streams stop on wall tablets.
+- PL: **Wskaźnik czujnika na kafelku pokoju (#70):** w dostosowaniu pokoju można przypisać dowolny `binary_sensor` z Home Assistanta; kafelek pokoju na Domu i w Pokojach pokazuje jego nazwę, gdy czujnik jest w stanie `on`.
+- EN: **Binary sensor indicator on room tiles (#70):** in room customisation you can assign any Home Assistant `binary_sensor`; the room tile on Home and Rooms shows its name while the sensor is `on`.
+- PL: **Ogrzewanie: pompy ciepła z samych czujników i dwa obiegi (#324, #39):** zakładkę Ogrzewanie można włączyć dla pomp ciepła bez termostatu (z samymi czujnikami), a w YAML `heating_page.pumps` można skonfigurować dwie pompy obiegowe z przypisaniem pokoi.
+- EN: **Heating: sensor-only heat pumps and two circuits (#324, #39):** the Heating tab can now be enabled for sensor-only heat pumps without a thermostat, and YAML `heating_page.pumps` supports two circulation pumps with mapped rooms.
+- PL: **Energia i Pogoda (#320, #328, #329):** kafelek Energii na Domu podpisuje kierunek mocy sieci (pobór lub oddawanie), opcja YAML `energy_page.solar_zero_at_night` utrzymuje wyliczanie mocy domu po nocnym wyłączeniu falownika PV, a zakładka Pogoda grupuje dwie stacje jakości powietrza obok siebie pod jednym nagłówkiem.
+- EN: **Energy and Weather (#320, #328, #329):** the Home Energy card labels grid power direction (import or export), YAML `energy_page.solar_zero_at_night` keeps household power visible when a solar inverter shuts down at night, and the Weather tab groups two air-quality stations side by side under one heading.
+- PL: **Urządzenia w pokojach i zamki (#317, #338):** karta odkurzacza tłumaczy dodatkowe statusy i obsługuje czujnik pełnego pojemnika `bin_full` w YAML, dodatkowe wiersze urządzeń korzystają z tłumaczeń stanów HA i własnych etykiet `label`, a przycisk otwarcia zamka skrócono do *Otwórz*.
+- EN: **Room devices and locks (#317, #338):** the vacuum card translates secondary statuses and supports an optional `bin_full` sensor in YAML, extra device rows use Home Assistant's state translations and optional `label` entries, and the lock open action is shortened to *Open*.
+- PL: **Ustawienia (#313, #315, #326, #295):** obok pola wyszukiwania dodano przycisk *Rozwiń wszystko / Zwiń wszystko*, opis *Temperatury domu* używa bieżącej nazwy zakładki Klimat, wyśrodkowano obrys ikony trybiku, a Ustawienia pomijają przerysowania od niepowiązanych odczytów liczbowych.
+- EN: **Settings (#313, #315, #326, #295):** added an *Expand all / Collapse all* button next to the search field, *Home temperature* uses the current Climate tab name, the gear icon outline is centred, and Settings skips redraws from unrelated numeric sensor updates.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.74
 
 - PL: **Czytelne nazwy czujników na Ochronie (#305):** gdy w jednym pokoju są dwa takie same czujniki (np. dwa czujniki zalania, ruchu, dymu albo dwa okna), zakładka Ochrona i widok pokoju dopisują nazwę urządzenia i zawijają dłuższy podpis na telefonie zamiast powtarzać ten sam ogólny napis.
