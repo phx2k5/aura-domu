@@ -1827,7 +1827,22 @@
     "Pobór z sieci": "Netzbezug",
     "Skrót do pulpitu HA": "HA-Dashboard-Verknüpfung",
     "Ukryj nagłówek": "Überschrift ausblenden",
-    "Pokaż nagłówek": "Überschrift anzeigen"
+    "Pokaż nagłówek": "Überschrift anzeigen",
+    "Bardzo tanio": "Sehr günstig",
+    "Bardzo drogo": "Sehr teuer",
+    "Trend": "Trend",
+    "Mocno spada": "Stark fallend",
+    "Spada": "Fallend",
+    "Stabilnie": "Stabil",
+    "Rośnie": "Steigend",
+    "Mocno rośnie": "Stark steigend",
+    "Początek okresu rozliczeniowego": "Beginn des Abrechnungszeitraums",
+    "Koniec okresu rozliczeniowego": "Ende des Abrechnungszeitraums",
+    "Sprawdź daty okresu rozliczeniowego.": "Bitte prüfen Sie die Daten des Abrechnungszeitraums.",
+    "Okres rozliczeniowy: {d}": "Abrechnungszeitraum: {d}",
+    "Zużycie domu w okresie": "Hausverbrauch im Zeitraum",
+    "Koszt prądu w okresie": "Stromkosten im Zeitraum",
+    "Średni dzienny koszt w okresie": "Durchschnittliche Tageskosten im Zeitraum"
   },
   "demo": {
     "Sufit": "Deckenlicht",

@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.19.84
+
+- PL: **Brak białego błyśnięcia przy odświeżaniu:** motyw (`dark` / `light`) jest nakładany od razu przy pierwszym rysowaniu karty i zapamiętywany lokalnie dla trybu automatycznego, więc odświeżenie w ciemnym motywie nie mruga już na biało.
+- EN: **No white flash on reload:** the theme (`dark` / `light`) is applied immediately on initial mount and cached locally for Auto mode, preventing a brief white flash when refreshing the dashboard in dark mode.
+- PL: **Okres rozliczeniowy w kosztach energii (#359):** w *Ustawieniach kosztów energii* można wskazać datę początku i końca okresu rozliczeniowego — zużycie, koszt i średni koszt dzienny liczą się wtedy dla wybranego zakresu zamiast miesiąca kalendarzowego.
+- EN: **Custom billing period in Energy costs (#359):** *Energy cost settings* now lets you pick a billing period start and end date so total consumption, cost and average daily cost are calculated for that range instead of the calendar month.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.83
+
+- PL: **Taryfy dynamiczne i „Tibber Price & Planning” (#357):** wykres cen prądu i statystyki dnia obsługują teraz `outlook_hours` (`price_mean` / `price_median`), a kafelek *Cena prądu* na *Energii* obsługuje `el_price`, kolorową plakietkę poziomu ceny (`el_level`), kierunek trendu (`el_trend`) oraz prognozę na najbliższe godziny (`el_outlook`).
+- EN: **Dynamic electricity prices & “Tibber Price & Planning” (#357):** the electricity price chart and day stats now read `outlook_hours` (`price_mean` / `price_median`), and the *Electricity price* tile on *Energy* supports `el_price`, a colour-coded price level badge (`el_level`), trend arrows (`el_trend`) and next-hours outlook (`el_outlook`).
+- PL: **Falownik wyłączający się w nocy (#328):** przy włączonym przełączniku w Ustawieniach po zachodzie słońca za `0 W` do bilansu domu liczy się każdy brak odczytu liczbowego z czujnika PV (także `'null'`, `'offline'` czy zsumowane czujniki `power.sum`).
+- EN: **Inverter shutting down at night (#328):** when enabled in Settings, any non-numeric PV power state after sunset (including `'null'`, `'offline'` and summed PV power sensors) now counts as `0 W` for household consumption.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.82
+
+- PL: **Nowe piktogramy pokoi:** dodano rysunki dla garderoby (*Ankleide / Dressing room*), spiżarni (*Speisekammer / Pantry*), warsztatu (*Werkstatt / Workshop*) i sauny (*Sauna / Spa*) oraz rozszerzono rozpoznawanie nazw we wszystkich obsługiwanych językach także dla biura (*Büro / Office*), piwnicy (*Keller / Basement*) i poddasza (*Dachgeschoss / Attic*).
+- EN: **New room pictograms:** added room artwork for dressing room (*Ankleide / Wardrobe*), pantry (*Speisekammer*), workshop (*Werkstatt*) and sauna (*Spa*), and expanded multi-language name matching across all supported languages for office (*Büro*), basement (*Keller*) and attic (*Dachgeschoss*).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.81
+
+- PL: **Kafelek-link do innego pulpitu HA (#355):** poprawiono stuknięcie oraz obsługę klawiatury (`Enter` i `Spacja`) na kafelku *Skrót do pulpitu HA*, dzięki czemu otwiera wskazaną stronę w Home Assistantcie także po kliknięciu z zakładki.
+- EN: **HA dashboard link tile (#355):** fixed tapping and keyboard activation (`Enter` and `Space`) on the *HA dashboard shortcut* tile so it opens the target Home Assistant page from any tab.
+- PL: Dziękuję wszystkim za zgłoszenia i testy!
+- EN: Thank you all for your reports and testing!
+
 ## 0.19.80
 
 - PL: **Sport — stabilne logo przy odliczaniu:** odliczanie do kolejnego meczu aktualizuje już tylko same cyfry w miejscu, dzięki czemu herby drużyn nie mrugają ani nie skaczą co sekundę.

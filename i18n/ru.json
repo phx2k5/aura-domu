@@ -1830,7 +1830,22 @@
     "Pobór z sieci": "Забор из сети",
     "Skrót do pulpitu HA": "Ярлык панели HA",
     "Ukryj nagłówek": "Скрыть заголовок",
-    "Pokaż nagłówek": "Показать заголовок"
+    "Pokaż nagłówek": "Показать заголовок",
+    "Bardzo tanio": "Очень дёшево",
+    "Bardzo drogo": "Очень дорого",
+    "Trend": "Тренд",
+    "Mocno spada": "Быстро падает",
+    "Spada": "Падает",
+    "Stabilnie": "Стабильно",
+    "Rośnie": "Растёт",
+    "Mocno rośnie": "Быстро растёт",
+    "Początek okresu rozliczeniowego": "Начало расчётного периода",
+    "Koniec okresu rozliczeniowego": "Конец расчётного периода",
+    "Sprawdź daty okresu rozliczeniowego.": "Проверьте даты расчётного периода.",
+    "Okres rozliczeniowy: {d}": "Расчётный период: {d}",
+    "Zużycie domu w okresie": "Потребление дома за период",
+    "Koszt prądu w okresie": "Стоимость энергии за период",
+    "Średni dzienny koszt w okresie": "Средний дневной расход за период"
   },
   "demo": {
     "Sufit": "Потолочный свет",

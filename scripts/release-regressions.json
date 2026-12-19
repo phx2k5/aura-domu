@@ -563,6 +563,20 @@
     ],
     "0.19.80 (Sport countdown, #352 Yesterday card, #350 dashboard link tile, #351 section headings)": [
       "release-0.19.80.test.mjs"
+    ],
+    "0.19.81 (#355 dashboard link tile click and keyboard activation)": [
+      "link-tile-355.test.mjs"
+    ],
+    "0.19.82 (room pictograms: dressing, pantry, workshop, sauna and multi-language matching)": [
+      "room-pictograms-0.19.82.test.mjs"
+    ],
+    "0.19.83 (#357 dynamic price level/trend/outlook and #328 night inverter null/sum handling)": [
+      "tibber-prices-357.test.mjs",
+      "energy.test.mjs"
+    ],
+    "0.19.84 (no white flash on reload and #359 selectable billing period dates)": [
+      "auto-theme.test.mjs",
+      "energy-costs-period-359.test.mjs"
     ]
   },
   "translationKeys": [
