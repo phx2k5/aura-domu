@@ -200,7 +200,7 @@ Marketplace i HACS instalują ilustracje nagłówków obok modułu. Aura wczytuj
 
 ### Ręcznie
 1. Pobierz `aura-domu.js` z [najnowszego wydania](../../releases/latest) i skopiuj do `/config/www/aura-domu.js`.
-2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.77`, typ **Moduł JavaScript**.
+2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.78`, typ **Moduł JavaScript**.
 3. Aby wyświetlać wbudowane ilustracje nagłówków, pobierz wszystkie pliki `header-*.webp` z tego samego wydania do `/config/www/img/`. Sam moduł również działa i wyświetla grafikę zastępczą w miejscu każdej brakującej ilustracji.
 4. Przy każdej aktualizacji zmień `?v=` na nowy numer — przeglądarka trzyma pliki z `/local` nawet 31 dni.
 
@@ -455,7 +455,7 @@ Kołem zębatym obok tytułu zakładki wybierz **Duży**, **Mały** lub **Ukryty
 
 **Ustawienia przetrwają aktualizację.** Ustawienia Aury (na koncie HA albo na tym ekranie) i YAML pulpitu zostają. Własne zmiany zapisuj w YAML albo w Ustawieniach.
 
-Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.77`. Jeśli zainstalowano ilustracje nagłówków, skopiuj pliki z nowego wydania do `/config/www/img/`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
+Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.78`. Jeśli zainstalowano ilustracje nagłówków, skopiuj pliki z nowego wydania do `/config/www/img/`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
 
 ### Pokój (`rooms[]`)
 | Opcja | Opis |
@@ -519,6 +519,7 @@ To wersja beta — każda uwaga pomaga: [zgłoś błąd albo zaproponuj zmianę]
 Dziękuję osobom, które pomagają ulepszać Aurę domu:
 
 - **Sebastian Plesch** ([@phx2k5](https://github.com/phx2k5)): współtwórca Aury domu. Tworzy nowe funkcje i poprawki w pull requestach na GitHubie, uzupełnia tłumaczenia i zamienia pomysły oraz uwagi użytkowników w konkretne ulepszenia.
+- **[@deku-m](https://github.com/deku-m)**: za znajdowanie błędów, proponowanie ulepszeń oraz dostarczanie poprawek i nowych funkcji w pull requestach na GitHubie.
 - **Michael Dias**: za testowanie Aury, znajdowanie błędów, szczegółowe uwagi i świetne pomysły.
 - **Leszek Koźmiński**: za sugestie, podpowiedzi i pomysły, dzięki którym Aura jest lepsza.
 

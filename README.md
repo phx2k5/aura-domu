@@ -201,7 +201,7 @@ Marketplace and HACS install the header illustrations alongside the module. Aura
 
 ### Manual
 1. Download `aura-domu.js` from the [latest release](../../releases/latest) to `/config/www/aura-domu.js`.
-2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.19.77`, type **JavaScript module**.
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.19.78`, type **JavaScript module**.
 3. For the built-in header illustrations, download all `header-*.webp` assets from the same release into `/config/www/img/`. The module also works on its own and shows a placeholder in place of each missing header illustration.
 4. Change `?v=` after every update — browsers cache `/local` files for up to 31 days.
 
@@ -448,7 +448,7 @@ Open the gear beside a tab title to choose **Large**, **Small** or **Hidden**. T
 
 **Your settings survive updates.** Aura settings (saved to your HA account or this screen) and your dashboard YAML stay. Keep customisations in YAML or Settings.
 
-With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.19.77`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Keep the existing dashboard YAML and browser settings.
+With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.19.78`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Keep the existing dashboard YAML and browser settings.
 
 ### Room (`rooms[]`)
 | Option | Description |
@@ -519,6 +519,7 @@ This is a beta — every comment helps: [report a bug or suggest a change](../..
 A big thank you to the people who help make Aura domu better:
 
 - **Sebastian Plesch** ([@phx2k5](https://github.com/phx2k5)): co-developer of Aura domu. He builds new features and fixes through pull requests on GitHub, completes the translations, and turns ideas and feedback from users into real improvements.
+- **[@deku-m](https://github.com/deku-m)**: for finding bugs, proposing improvements, and contributing fixes and new features through pull requests on GitHub.
 - **Michael Dias**: for testing Aura domu, finding bugs, and sharing detailed feedback and great ideas.
 - **Leszek Koźmiński**: for suggestions, tips and ideas that made Aura domu better.
 
