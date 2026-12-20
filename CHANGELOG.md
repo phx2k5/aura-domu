@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.19.91
+
+- PL: **Kafelek Zadania na Domu (#374):** nowy, opcjonalny kafelek dla wybranych list zadań z HA (np. *Obowiązki*). Pokazuje się dopiero po wybraniu list w *Ustawienia → Karty na ekranie głównym → Zadania* albo w YAML `task_lists`, więc istniejące pulpity się nie zmieniają. Liczy otwarte zadania, wyróżnia zadania po terminie i na dziś, a okienko (jak przy Zakupach) sortuje zadania według terminu z opisem *Dziś*, *Jutro* albo datą. Karta Zakupy bez zmian; przy automatycznym doborze pomija listy wybrane do Zadań.
+- EN: **Tasks tile on Home (#374):** a new optional tile for chosen HA to-do lists (for example *Chores*). It appears only after choosing lists in *Settings → Home screen cards → Tasks* or with YAML `task_lists`, so existing dashboards do not change. It counts open tasks, highlights overdue and due today, and its window (like Shopping) sorts tasks by due date with *Today*, *Tomorrow* or the date. The Shopping card is unchanged; when it picks lists by itself it leaves out the lists chosen for Tasks.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.90
+
+- PL: **Szybkie poziomy jasności świateł (#373):** w trybie *Dostosuj* po stuknięciu ściemnianego światła można dodać własne poziomy jasności (1–100%, najwyżej 12). Przyciski pojawiają się na kafelku światła i w jego okienku; przy zgaszonym świetle stuknięcie zapala je od razu z tą jasnością. Domyślne poziomy dla wszystkich lub wybranych świateł można też ustawić w YAML `brightness_presets`. Zasady *Tylko podgląd* i *Pytaj przed przełączeniem* działają jak dotąd.
+- EN: **Quick brightness levels for lights (#373):** in *Customise*, tap a dimmable light to add your own brightness levels (1–100%, up to 12). They show as buttons on the light tile and in the light window; on a switched-off light a tap turns it on at that level. Defaults for all or selected lights can also be set with YAML `brightness_presets`. *View only* and *Confirm before switching* work as before.
+- PL: **Statystyki ładowania dla każdego auta (#371):** przy aucie w `energy_page.ev` można wpisać gotowe czujniki HA: `charge_energy`, `charge_cost`, `charge_sessions`, `charge_solar`, `charge_grid` i okres `charge_period`. Karta auta pokazuje wtedy blok *Statystyki ładowania* (energia, koszt, liczba ładowań, średni koszt za kWh tylko z tego samego okresu, energia z PV i z sieci, udział PV). Brak odczytu nie jest pokazywany jako 0, a wpis bez `soc` (np. wspólna ładowarka) jest podpisany jako ładowarka.
+- EN: **Charging statistics per car (#371):** each car in `energy_page.ev` can now use existing HA sensors: `charge_energy`, `charge_cost`, `charge_sessions`, `charge_solar`, `charge_grid` and a `charge_period`. The car card then shows a *Charging statistics* block (energy, cost, sessions, average cost per kWh only from the same period, solar and grid energy, solar share). Missing readings are never shown as 0, and an entry without `soc` (for example a shared wallbox) is labelled as a charger.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.89
+
+- PL: **Zakładki w menu na telefonach:** poprawiono układ wierszy w *Ustawienia → Zakładki w menu* (i sąsiednich listach w Ustawieniach) na wąskich ekranach, dzięki czemu przełącznik włączania/wyłączania po prawej stronie mieści się w kafelku i nie jest ucinany poza ekranem.
+- EN: **Settings menu tabs on phones:** fixed row sizing and spacing in *Settings → Tabs in menu* (and matching Settings lists) on narrow screens so the right-hand on/off toggle fits inside the tile instead of clipping off-screen.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.88
+
+- PL: **Nawigacja ze stanu kuli (czarny ekran po stuknięciu w Światła):** stuknięcie wiersza *Światła* w podglądzie stanu domu po naciśnięciu kuli przenosi teraz do zakładki *Pokoje* (`rooms`) zamiast nieistniejącej zakładki `lights`, a `navigate()` chroni przed przejściem na nieznaną stronę.
+- EN: **Orb home status navigation (black screen when tapping Lights):** tapping the *Lights* row in the orb's *Home status* list now opens the *Rooms* tab (`rooms`) instead of a non-existent `lights` page, and `navigate()` guards against unknown page targets.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.87
+
+- PL: **Liczba pojedyncza i mnoga dla włączonych świateł (#364):** rozdzielono formę dla `1` i dla reszty liczb na kafelku *Światła*, w pigułce u góry Domu, w *Stanie domu* i na kafelkach pięter (np. po bułgarsku `1 включена` / `2 включени`, 1796 tekstów w 17 językach).
+- EN: **Singular and plural forms for lights on (#364):** separated the `1` form from `0 / 2+` on the Home *Lights* tile, top status chip, *Home status* list, and floor summaries (e.g. Bulgarian `1 включена` / `2 включени`, 1796 strings across 17 languages).
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.86
 
 - PL: **Tłumaczenie węgierskie (#360):** poprawiono i odświeżono tłumaczenie karty na język węgierski (`Magyar`).
