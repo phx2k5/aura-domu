@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.19.96
+
+- PL: **Główny termostat zamiast głowicy (#388):** przy Hive i podobnych systemach Aura brała jako kocioł głowicę grzejnikową z pierwszego pokoju. Teraz wybiera termostat, który ma też ciepłą wodę albo „thermostat” / „boiler” w nazwie, a głowice (TRV) odpadają. Nowy wybór *Ustawienia → Ogrzewanie → Główny termostat* pozwala wskazać go ręcznie, bez YAML.
+- EN: **Main thermostat instead of a radiator TRV (#388):** with Hive and similar systems Aura took a radiator TRV from the first room as the boiler. It now picks the thermostat that also has hot water, or "thermostat" / "boiler" in its name, and skips TRVs. The new *Settings → Heating → Main thermostat* choice lets you pick it yourself, no YAML needed.
+- PL: **Temperatura pokoju bez prognozy pogody (#388):** czujniki serwisów pogodowych (OpenWeatherMap, AccuWeather, Met.no i inne) oraz temperatura odczuwalna, punkt rosy i wind chill nie są już brane jako temperatura pokoju, także gdy urządzenie pogody stoi w obszarze pokoju.
+- EN: **Room temperature without the weather service (#388):** sensors from weather services (OpenWeatherMap, AccuWeather, Met.no and others) and apparent / feels-like temperature, dew point and wind chill are no longer used as a room temperature, also when the weather device sits in a room's area.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.95
+
+- PL: **Karta rekuperatora (#385):** rekuperator (HRV / ERV, np. ThesslaGreen AirPack, Zehnder ComfoAir) jest teraz jedną kartą urządzenia w swoim pokoju. Pokazuje tylko to, co urządzenie ma: tryb (do zmiany na karcie), zasilanie, bieg − / +, Boost i Nieobecność, powietrze zewnętrzne, nawiewane, wywiewane i wyrzucane, przepływ nawiewu i wywiewu, bypass, GWC, filtr i aktywne alarmy. Aura rozpoznaje go sama, a w Ustawieniach encja wentylatora ma nową kategorię *Rekuperator*. Termostat rekuperatora nie liczy się już jako ogrzewanie w Klimacie.
+- EN: **Ventilation unit card (#385):** a heat-recovery ventilation unit (HRV / ERV, for example ThesslaGreen AirPack or Zehnder ComfoAir) now shows as one device card in its room. It shows only what the unit has: mode (change it on the card), power, fan speed − / +, Boost and Away, outdoor, supply, extract and exhaust air, supply and extract airflow, bypass, ground heat exchanger, filter and active alarms. Aura finds the unit on its own, and in Settings a fan entity has a new *Ventilation unit* category. The unit's thermostat no longer counts as heating on Climate.
+- PL: **Ładowanie auta na diagramie energii (PR #386):** moc ładowania liczy się tylko z jednego właściwego czujnika na auto lub ładowarkę, tylko gdy auto naprawdę się ładuje i tylko w domu. Auto stojące albo ładujące się poza domem nie zawyża już zużycia domu.
+- EN: **Car charging in the energy diagram (PR #386):** charging power now comes from one matching sensor per car or charger, only while the car is really charging, and only at home. An idle car or one charging away no longer inflates the home total.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.94
 
 - PL: **Okres rozliczeniowy co miesiąc (#359):** w *Energia → Ustawienia kosztów energii* jest pole *Powtarzaj co miesiąc*. Po końcu okresu Aura sama przesuwa obie daty o miesiąc (np. 15.11–14.12 → 15.12–14.01), więc nie trzeba ich zmieniać co miesiąc. Nowy przycisk *Wyczyść daty* usuwa daty na każdym urządzeniu, także w aplikacji HA na iOS, gdzie przycisk kalendarza nie czyścił pola.
