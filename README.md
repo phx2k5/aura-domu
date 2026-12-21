@@ -204,7 +204,7 @@ Marketplace and HACS install the header illustrations alongside the module. Aura
 
 ### Manual
 1. Download `aura-domu.js` from the [latest release](../../releases/latest) to `/config/www/aura-domu.js`.
-2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.19.91`, type **JavaScript module**.
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.19.94`, type **JavaScript module**.
 3. For the built-in header illustrations, download all `header-*.webp` assets from the same release into `/config/www/img/`. The module also works on its own and shows a placeholder in place of each missing header illustration.
 4. Change `?v=` after every update — browsers cache `/local` files for up to 31 days.
 
@@ -443,6 +443,8 @@ energy_page:
 ```
 
 ### Energy costs
+**Daily meters (no YAML).** In **Settings → Energy → Daily meters** pick the sensors for the *Electricity today* and *Gas today* tiles on the Energy tab: electricity used today, its cost and standing charge, gas used today (kWh or m³), its cost, rate and standing charge (for example from Octopus Energy). This works without the HA Energy dashboard. The same keys in YAML `energy_page` (`el_today`, `el_cost`, `el_standing`, `gas_today_kwh`, `gas_today_m3`, `gas_cost`, `gas_rate`, `gas_standing`) still work; a choice in Settings wins on that HA account.
+
 Open **Energy → Energy cost settings** to enter a fixed price per kWh, choose the currency and optionally provide IDs for grid import, total home consumption or cumulative electricity cost. Existing HA Energy grid sources are used automatically. Supported HA-generated cost statistics and explicit cost statistics take precedence over estimates. The current price of a dynamic tariff, such as Octopus Agile, is displayed where available without being applied to historical usage.
 
 The section shows today's and month-to-date readings. The average divides the month's recorded or estimated import cost by elapsed calendar days including today. This is an import-cost summary, excluding export credits and separately recorded standing charges. A fixed estimate assumes the selected price was valid throughout the period. Device costs appear separately when a cumulative monetary statistic is available. Missing readings and incompatible currencies show a dash.
@@ -455,7 +457,7 @@ Open the gear beside a tab title to choose **Large**, **Small** or **Hidden**. T
 
 **Your settings survive updates.** Aura settings (saved to your HA account or this screen) and your dashboard YAML stay. Keep customisations in YAML or Settings.
 
-With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.19.91`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Keep the existing dashboard YAML and browser settings.
+With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.19.94`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Keep the existing dashboard YAML and browser settings.
 
 ### Room (`rooms[]`)
 | Option | Description |

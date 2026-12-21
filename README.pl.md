@@ -203,7 +203,7 @@ Marketplace i HACS instalują ilustracje nagłówków obok modułu. Aura wczytuj
 
 ### Ręcznie
 1. Pobierz `aura-domu.js` z [najnowszego wydania](../../releases/latest) i skopiuj do `/config/www/aura-domu.js`.
-2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.91`, typ **Moduł JavaScript**.
+2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.94`, typ **Moduł JavaScript**.
 3. Aby wyświetlać wbudowane ilustracje nagłówków, pobierz wszystkie pliki `header-*.webp` z tego samego wydania do `/config/www/img/`. Sam moduł również działa i wyświetla grafikę zastępczą w miejscu każdej brakującej ilustracji.
 4. Przy każdej aktualizacji zmień `?v=` na nowy numer — przeglądarka trzyma pliki z `/local` nawet 31 dni.
 
@@ -450,6 +450,8 @@ energy_page:
 ```
 
 ### Koszty energii
+**Liczniki dzienne (bez YAML).** W **Ustawienia → Energia → Liczniki dzienne** wybierasz czujniki do kafelków *Prąd dziś* i *Gaz dziś* na zakładce Energia: zużycie prądu dziś, jego koszt i opłatę stałą, zużycie gazu dziś (kWh albo m³), jego koszt, stawkę i opłatę stałą (np. z Octopus Energy). Działa bez panelu Energia w HA. Te same klucze w YAML `energy_page` (`el_today`, `el_cost`, `el_standing`, `gas_today_kwh`, `gas_today_m3`, `gas_cost`, `gas_rate`, `gas_standing`) nadal działają; wybór w Ustawieniach wygrywa na danym koncie HA.
+
 Otwórz **Energia → Ustawienia kosztów energii**, aby wpisać stałą cenę za kWh, walutę i opcjonalne identyfikatory poboru z sieci, zużycia domu lub narastającego kosztu. Aura automatycznie odczytuje skonfigurowane źródła sieci w HA Energy. Zapisane statystyki kosztu HA oraz jawnie wskazane statystyki mają pierwszeństwo przed szacunkiem. Cenę dynamiczną, np. Octopus Agile, Aura pokazuje, gdy odczyt jest dostępny. Nie wycenia nią wcześniejszego zużycia.
 
 Sekcja pokazuje odczyty za dziś i od początku miesiąca. Średnia dzieli koszt przez dni kalendarzowe łącznie z bieżącym dniem. Podsumowanie dotyczy kosztu poboru z sieci, bez rozliczania eksportu i osobno naliczanych opłat stałych. Szacunek ze stałej stawki zakłada jej obowiązywanie przez cały okres. Koszty urządzeń widnieją oddzielnie, gdy istnieje odpowiednia narastająca statystyka pieniężna. Brak odczytu lub niezgodne waluty pokazują kreskę.
@@ -462,7 +464,7 @@ Kołem zębatym obok tytułu zakładki wybierz **Duży**, **Mały** lub **Ukryty
 
 **Ustawienia przetrwają aktualizację.** Ustawienia Aury (na koncie HA albo na tym ekranie) i YAML pulpitu zostają. Własne zmiany zapisuj w YAML albo w Ustawieniach.
 
-Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.91`. Jeśli zainstalowano ilustracje nagłówków, skopiuj pliki z nowego wydania do `/config/www/img/`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
+Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.94`. Jeśli zainstalowano ilustracje nagłówków, skopiuj pliki z nowego wydania do `/config/www/img/`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
 
 ### Pokój (`rooms[]`)
 | Opcja | Opis |

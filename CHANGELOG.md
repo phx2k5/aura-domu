@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.19.94
+
+- PL: **Okres rozliczeniowy co miesiąc (#359):** w *Energia → Ustawienia kosztów energii* jest pole *Powtarzaj co miesiąc*. Po końcu okresu Aura sama przesuwa obie daty o miesiąc (np. 15.11–14.12 → 15.12–14.01), więc nie trzeba ich zmieniać co miesiąc. Nowy przycisk *Wyczyść daty* usuwa daty na każdym urządzeniu, także w aplikacji HA na iOS, gdzie przycisk kalendarza nie czyścił pola.
+- EN: **Billing period every month (#359):** *Energy → Energy cost settings* has a *Repeat every month* option. After the period ends, Aura moves both dates on by a month (for example 15.11–14.12 → 15.12–14.01), so you no longer change them by hand. A new *Clear dates* button removes the dates on every device, also in the HA app on iOS, where the calendar's Clear button did not empty the field.
+- PL: **Bułgarski:** poprawione nazwy zużycia w okresie rozliczeniowym.
+- EN: **Bulgarian:** improved wording for consumption in the billing period.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.93
+
+- PL: **Liczniki dzienne w Ustawieniach (#354):** w *Ustawienia → Energia → Liczniki dzienne* wybierasz z listy czujniki do kafelków *Prąd dziś* i *Gaz dziś* (zużycie, koszt, opłata stała, stawka gazu; np. z Octopus Energy). Nie trzeba panelu Energia w HA ani YAML. Kafelek *Gaz dziś* pokazuje też opłatę stałą za gaz. Klucze YAML `energy_page` działają dalej, a wybór w Ustawieniach wygrywa.
+- EN: **Daily meters in Settings (#354):** in *Settings → Energy → Daily meters* pick the sensors for the *Electricity today* and *Gas today* tiles (usage, cost, standing charge, gas rate; for example from Octopus Energy). No HA Energy dashboard or YAML needed. The *Gas today* tile also shows the gas standing charge. YAML `energy_page` keys still work, and the Settings choice wins.
+- PL: **Karta robota sprzątającego (#380):** pokazuje teraz także `filter`, `water_full` i własne wiersze `rows`, tak jak inne karty urządzeń. Niedostępne odczyty są pomijane, przyciski bez zmian.
+- EN: **Robot vacuum card (#380):** now also shows `filter`, `water_full` and your own `rows`, like other device cards. Unavailable readings are left out; the buttons are unchanged.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.92
+
+- PL: **Kolor i barwa światła w okienku światła (#376):** dla świateł, które to obsługują, okienko światła ma suwak barwy bieli (od ciepłej do zimnej, w zakresie podanym przez światło), suwak koloru i 6 gotowych kolorów. Proste żarówki wyglądają jak dotąd, a światła *Tylko podgląd* nie dostają tych przycisków.
+- EN: **Colour and white temperature in the light window (#376):** for lights that support it, the light window has a white temperature slider (warm to cool, within the light's own range), a colour slider and 6 quick colours. Simple bulbs look the same as before, and *View only* lights get no such controls.
+- PL: **Liczba pojedyncza w nagłówku Pokoi i poprawki rumuńskie (#377):** nagłówek *Światła* na zakładce *Pokoje* ma osobną formę dla 1 (np. „1 light on”, po polsku „1 wł. światło”, „3 wł. światła”), a po rumuńsku od 20 dochodzi „de” („20 de lumini aprinse”). Rumuński używa teraz wszędzie „aprinsă / aprinse”.
+- EN: **Singular in the Rooms header and Romanian fixes (#377):** the *Lights* header on the *Rooms* tab has its own form for 1 (for example "1 light on"), and Romanian adds "de" from 20 ("20 de lumini aprinse"). Romanian now uses "aprinsă / aprinse" everywhere.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.91
 
 - PL: **Kafelek Zadania na Domu (#374):** nowy, opcjonalny kafelek dla wybranych list zadań z HA (np. *Obowiązki*). Pokazuje się dopiero po wybraniu list w *Ustawienia → Karty na ekranie głównym → Zadania* albo w YAML `task_lists`, więc istniejące pulpity się nie zmieniają. Liczy otwarte zadania, wyróżnia zadania po terminie i na dziś, a okienko (jak przy Zakupach) sortuje zadania według terminu z opisem *Dziś*, *Jutro* albo datą. Karta Zakupy bez zmian; przy automatycznym doborze pomija listy wybrane do Zadań.
