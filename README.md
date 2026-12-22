@@ -35,6 +35,16 @@
 |:---:|:---:|
 | <img src="docs/screenshots/home-dark.webp" alt="Dark theme dashboard" width="100%"> | <img src="docs/screenshots/mobile.webp" alt="Dashboard on a phone" width="230"> |
 
+## Aura Designer in this fork
+
+For the version with **My templates → Aura Designer**, [download this fork](https://github.com/phx2k5/aura-domu/archive/refs/heads/main.zip). The Marketplace listing below installs the upstream card.
+
+1. Back up your dashboard and note the current resource URL. Copy the **contents** of [dist](dist) into a new directory, for example `/config/www/aura-designer/`. Keep the modules, language files and images together.
+2. In **Settings → Dashboards → Resources**, change the existing Aura resource to `/local/aura-designer/aura-domu.js` or add it as a **JavaScript module** if there is no Aura resource. Load one version at a time.
+3. Refresh the browser. Open Aura settings, find custom tabs and select **My templates**. The Designer opens on demand. Designs and images stay in this browser profile for the current account and dashboard. Clearing site data can remove them.
+
+To roll back, restore your original resource URL and refresh. For a new installation, follow the dashboard setup below. To rebuild after changing `src/designer/`, run `node scripts/build-designer.mjs` with esbuild 0.25.12 on PATH, then `node scripts/build.mjs`.
+
 ## Why Aura domu?
 
 | | |
@@ -204,7 +214,7 @@ Marketplace and HACS install the header illustrations alongside the module. Aura
 
 ### Manual
 1. Download `aura-domu.js` from the [latest release](../../releases/latest) to `/config/www/aura-domu.js`.
-2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.19.99`, type **JavaScript module**.
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.19.100`, type **JavaScript module**.
 3. For the built-in header illustrations, download all `header-*.webp` assets from the same release into `/config/www/img/`. The module also works on its own and shows a placeholder in place of each missing header illustration.
 4. Change `?v=` after every update — browsers cache `/local` files for up to 31 days.
 
@@ -457,7 +467,7 @@ Open the gear beside a tab title to choose **Large**, **Small** or **Hidden**. T
 
 **Your settings survive updates.** Aura settings (saved to your HA account or this screen) and your dashboard YAML stay. Keep customisations in YAML or Settings.
 
-With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.19.99`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Keep the existing dashboard YAML and browser settings.
+With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.19.100`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Keep the existing dashboard YAML and browser settings.
 
 ### Room (`rooms[]`)
 | Option | Description |

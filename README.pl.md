@@ -35,6 +35,16 @@
 |:---:|:---:|
 | <img src="docs/screenshots/home-dark.webp" alt="Pulpit w ciemnym motywie" width="100%"> | <img src="docs/screenshots/mobile.webp" alt="Pulpit na telefonie" width="230"> |
 
+## Aura Designer w tym forku
+
+Aby skorzystać z opcji **Moje szablony → Aura Designer**, [pobierz tę wersję](https://github.com/phx2k5/aura-domu/archive/refs/heads/main.zip). Wersja z Marketplace pochodzi z głównego projektu.
+
+1. Zrób kopię zapasową pulpitu i zapisz adres dotychczasowego zasobu. Skopiuj **zawartość** katalogu [dist](dist) do nowego folderu, np. `/config/www/aura-designer/`. Zachowaj układ plików i folderów.
+2. W ustawieniach pulpitów zmień adres zasobu Aura na `/local/aura-designer/aura-domu.js`. Jeśli nie masz jeszcze zasobu Aura, dodaj go jako **moduł JavaScript**. Wczytuj tylko jedną wersję naraz.
+3. Odśwież przeglądarkę. W ustawieniach Aura przejdź do własnych zakładek i wybierz **Moje szablony**. Projektant ładuje się po wybraniu. Projekty i obrazy są zapisywane lokalnie w tym profilu przeglądarki dla bieżącego konta i pulpitu. Wyczyszczenie danych witryny może je usunąć.
+
+Aby wrócić do poprzedniej wersji, przywróć adres zasobu i odśwież przeglądarkę.
+
 ## Dlaczego Aura domu?
 
 | | |
@@ -203,7 +213,7 @@ Marketplace i HACS instalują ilustracje nagłówków obok modułu. Aura wczytuj
 
 ### Ręcznie
 1. Pobierz `aura-domu.js` z [najnowszego wydania](../../releases/latest) i skopiuj do `/config/www/aura-domu.js`.
-2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.99`, typ **Moduł JavaScript**.
+2. **Ustawienia → Pulpity → ⋮ → Zasoby → Dodaj zasób**: `/local/aura-domu.js?v=0.19.100`, typ **Moduł JavaScript**.
 3. Aby wyświetlać wbudowane ilustracje nagłówków, pobierz wszystkie pliki `header-*.webp` z tego samego wydania do `/config/www/img/`. Sam moduł również działa i wyświetla grafikę zastępczą w miejscu każdej brakującej ilustracji.
 4. Przy każdej aktualizacji zmień `?v=` na nowy numer — przeglądarka trzyma pliki z `/local` nawet 31 dni.
 
@@ -464,7 +474,7 @@ Kołem zębatym obok tytułu zakładki wybierz **Duży**, **Mały** lub **Ukryty
 
 **Ustawienia przetrwają aktualizację.** Ustawienia Aury (na koncie HA albo na tym ekranie) i YAML pulpitu zostają. Własne zmiany zapisuj w YAML albo w Ustawieniach.
 
-Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.99`. Jeśli zainstalowano ilustracje nagłówków, skopiuj pliki z nowego wydania do `/config/www/img/`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
+Przy instalacji przez Marketplace (dawniej HACS) zaktualizuj tam Aurę i odśwież pulpit. Przy instalacji ręcznej podmień plik modułu i zmień adres zasobu na `/local/aura-domu.js?v=0.19.100`. Jeśli zainstalowano ilustracje nagłówków, skopiuj pliki z nowego wydania do `/config/www/img/`. Zachowaj dotychczasowy YAML i ustawienia przeglądarki.
 
 ### Pokój (`rooms[]`)
 | Opcja | Opis |
