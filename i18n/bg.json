@@ -1131,7 +1131,13 @@
     "Oszczędnie od": "Икономия от",
     "Własne godziny: {r}": "Собствени часове: {r}",
     "Jak wszystkie: {a}–{b}": "Като всички стаи: {a}–{b}",
-    "Codziennie. Każdy pokój może mieć własne godziny.": "Всеки ден. Всяка стая може да има собствени часове.",
+    "Wybierz godziny i dni. Każdy pokój może mieć własne.": "Изберете часове и дни. Всяка стая може да има собствени.",
+    "Dni tygodnia": "Дни от седмицата",
+    "Wybierz dni tygodnia.": "Изберете дните от седмицата.",
+    "Ciepło będzie: {r}.": "Топло ще бъде: {r}.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.": "Часовете в графика са променени в Home Assistant. Записването от Aura ще замени тези промени.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Usunięcie planu skasuje je razem z tymi zmianami.": "Часовете в графика са променени в Home Assistant. Изтриването на плана ще ги премахне заедно с тези промени.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.": "Часовете в графика са променени в Home Assistant. Тук се виждат часовете от Home Assistant.",
     "Jak wszystkie": "Като всички стаи",
     "Własne godziny": "Собствени часове",
     "Termostaty ogrzewania: {n} · sterowanie w zakładce {t}": "Термостати за отопление: {n} · управлявайте ги в раздела {t}",
@@ -1925,7 +1931,9 @@
     "Dodaj godziny": "Добави часове",
     "Usuń godziny": "Премахни часове",
     "Jak wszystkie: {r}": "Като всички стаи: {r}",
-    "Wirtualne urządzenie: {n}": "Виртуално устройство: {n}"
+    "Wirtualne urządzenie: {n}": "Виртуално устройство: {n}",
+    "Przyciski przy kamerze": "Бутони при камерата",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Отворете портал, врата или гараж, докато гледате картината. До 3 бутона на камера: под картината и в прозореца на живо. За сигурност трябва да докоснете два пъти."
   },
   "demo": {
     "Sufit": "Таван",

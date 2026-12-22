@@ -1011,7 +1011,13 @@
     "Oszczędnie od": "Ahorro desde",
     "Własne godziny: {r}": "Horas propias: {r}",
     "Jak wszystkie: {a}–{b}": "Como todas las habitaciones: {a}–{b}",
-    "Codziennie. Każdy pokój może mieć własne godziny.": "Todos los días. Cada habitación puede tener sus propias horas.",
+    "Wybierz godziny i dni. Każdy pokój może mieć własne.": "Elige horas y días. Cada habitación puede tener los suyos.",
+    "Dni tygodnia": "Días de la semana",
+    "Wybierz dni tygodnia.": "Elige los días de la semana.",
+    "Ciepło będzie: {r}.": "Cálido será: {r}.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.": "Las horas del horario se modificaron en Home Assistant. Al guardar desde Aura se reemplazarán esos cambios.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Usunięcie planu skasuje je razem z tymi zmianami.": "Las horas del horario se modificaron en Home Assistant. Al eliminar el plan se borrarán junto con esos cambios.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.": "Las horas del horario se modificaron en Home Assistant. Aquí se muestran las horas de Home Assistant.",
     "Jak wszystkie": "Como todas las habitaciones",
     "Własne godziny": "Horas propias",
     "Termostaty ogrzewania: {n} · sterowanie w zakładce {t}": "Termostatos de calefacción: {n} · contrólalos en la pestaña {t}",
@@ -1925,7 +1931,9 @@
     "Dodaj godziny": "Añadir horas",
     "Usuń godziny": "Quitar horas",
     "Jak wszystkie: {r}": "Como todas las habitaciones: {r}",
-    "Wirtualne urządzenie: {n}": "Dispositivo virtual: {n}"
+    "Wirtualne urządzenie: {n}": "Dispositivo virtual: {n}",
+    "Przyciski przy kamerze": "Botones en la cámara",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Abre el portón, la puerta o el garaje mientras ves la imagen. Hasta 3 botones por cámara: debajo de la imagen y en la ventana en directo. Por seguridad hay que tocar dos veces."
   },
   "demo": {
     "Sufit": "Luz del techo",

@@ -1067,7 +1067,13 @@
     "Oszczędnie od": "Економія з",
     "Własne godziny: {r}": "Власний час: {r}",
     "Jak wszystkie: {a}–{b}": "Як усі кімнати: {a}–{b}",
-    "Codziennie. Każdy pokój może mieć własne godziny.": "Щодня. Кожна кімната може мати власний час.",
+    "Wybierz godziny i dni. Każdy pokój może mieć własne.": "Виберіть години й дні. Кожна кімната може мати власні.",
+    "Dni tygodnia": "Дні тижня",
+    "Wybierz dni tygodnia.": "Виберіть дні тижня.",
+    "Ciepło będzie: {r}.": "Тепло буде: {r}.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.": "Години в розкладі змінено в Home Assistant. Збереження з Aura замінить ці зміни.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Usunięcie planu skasuje je razem z tymi zmianami.": "Години в розкладі змінено в Home Assistant. Видалення плану прибере їх разом із цими змінами.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.": "Години в розкладі змінено в Home Assistant. Тут показано години з Home Assistant.",
     "Jak wszystkie": "Як усі кімнати",
     "Własne godziny": "Власний час",
     "Termostaty ogrzewania: {n} · sterowanie w zakładce {t}": "Термостати опалення: {n} · керуйте ними на вкладці {t}",
@@ -1929,7 +1935,9 @@
     "Dodaj godziny": "Додати години",
     "Usuń godziny": "Видалити години",
     "Jak wszystkie: {r}": "Як усі кімнати: {r}",
-    "Wirtualne urządzenie: {n}": "Віртуальний пристрій: {n}"
+    "Wirtualne urządzenie: {n}": "Віртуальний пристрій: {n}",
+    "Przyciski przy kamerze": "Кнопки біля камери",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Відкривайте ворота, двері або гараж, дивлячись на зображення. До 3 кнопок на камеру: під зображенням і у вікні живого перегляду. Для безпеки потрібно торкнутися двічі."
   },
   "demo": {
     "Sufit": "Стельове світло",

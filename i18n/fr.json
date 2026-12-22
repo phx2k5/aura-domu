@@ -965,7 +965,13 @@
     "Oszczędnie od": "Éco dès",
     "Własne godziny: {r}": "Heures propres : {r}",
     "Jak wszystkie: {a}–{b}": "Comme toutes : {a}–{b}",
-    "Codziennie. Każdy pokój może mieć własne godziny.": "Chaque jour. Chaque pièce peut avoir ses propres heures.",
+    "Wybierz godziny i dni. Każdy pokój może mieć własne.": "Choisissez les heures et les jours. Chaque pièce peut avoir les siens.",
+    "Dni tygodnia": "Jours de la semaine",
+    "Wybierz dni tygodnia.": "Choisissez les jours de la semaine.",
+    "Ciepło będzie: {r}.": "Chaud sera : {r}.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.": "Les heures du planning ont été modifiées dans Home Assistant. L'enregistrement depuis Aura remplacera ces modifications.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Usunięcie planu skasuje je razem z tymi zmianami.": "Les heures du planning ont été modifiées dans Home Assistant. Supprimer le plan les supprimera avec ces modifications.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.": "Les heures du planning ont été modifiées dans Home Assistant. Les heures affichées ici viennent de Home Assistant.",
     "Jak wszystkie": "Comme toutes",
     "Własne godziny": "Heures propres",
     "Termostaty ogrzewania: {n} · sterowanie w zakładce {t}": "Thermostats de chauffage : {n} · réglage dans l'onglet {t}",
@@ -1925,7 +1931,9 @@
     "Dodaj godziny": "Ajouter des horaires",
     "Usuń godziny": "Supprimer les horaires",
     "Jak wszystkie: {r}": "Comme toutes : {r}",
-    "Wirtualne urządzenie: {n}": "Appareil virtuel : {n}"
+    "Wirtualne urządzenie: {n}": "Appareil virtuel : {n}",
+    "Przyciski przy kamerze": "Boutons sur la caméra",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Ouvrez un portail, une porte ou un garage en regardant l’image. 3 boutons au maximum par caméra : sous l’image et dans la fenêtre en direct. Par sécurité, il faut toucher deux fois."
   },
   "demo": {
     "Sufit": "Plafonnier",

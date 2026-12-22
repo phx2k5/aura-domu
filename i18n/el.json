@@ -965,7 +965,13 @@
     "Oszczędnie od": "Οικονομία από",
     "Własne godziny: {r}": "Δικές ώρες: {r}",
     "Jak wszystkie: {a}–{b}": "Όπως όλα: {a}–{b}",
-    "Codziennie. Każdy pokój może mieć własne godziny.": "Κάθε μέρα. Κάθε δωμάτιο μπορεί να έχει δικές του ώρες.",
+    "Wybierz godziny i dni. Każdy pokój może mieć własne.": "Επιλέξτε ώρες και ημέρες. Κάθε δωμάτιο μπορεί να έχει δικές του.",
+    "Dni tygodnia": "Ημέρες της εβδομάδας",
+    "Wybierz dni tygodnia.": "Επιλέξτε ημέρες της εβδομάδας.",
+    "Ciepło będzie: {r}.": "Ζεστό θα είναι: {r}.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.": "Οι ώρες στο χρονοδιάγραμμα άλλαξαν στο Home Assistant. Η αποθήκευση από το Aura θα αντικαταστήσει αυτές τις αλλαγές.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Usunięcie planu skasuje je razem z tymi zmianami.": "Οι ώρες στο χρονοδιάγραμμα άλλαξαν στο Home Assistant. Η διαγραφή του προγράμματος θα τις αφαιρέσει μαζί με αυτές τις αλλαγές.",
+    "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Tu widać godziny z Home Assistant.": "Οι ώρες στο χρονοδιάγραμμα άλλαξαν στο Home Assistant. Εδώ φαίνονται οι ώρες από το Home Assistant.",
     "Jak wszystkie": "Όπως όλα",
     "Własne godziny": "Δικές ώρες",
     "Termostaty ogrzewania: {n} · sterowanie w zakładce {t}": "Θερμοστάτες θέρμανσης: {n} · έλεγχος στην καρτέλα {t}",
@@ -1925,7 +1931,9 @@
     "Dodaj godziny": "Προσθήκη ωρών",
     "Usuń godziny": "Αφαίρεση ωρών",
     "Jak wszystkie: {r}": "Όπως όλα: {r}",
-    "Wirtualne urządzenie: {n}": "Εικονική συσκευή: {n}"
+    "Wirtualne urządzenie: {n}": "Εικονική συσκευή: {n}",
+    "Przyciski przy kamerze": "Κουμπιά στην κάμερα",
+    "Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.": "Ανοίξτε πύλη, πόρτα ή γκαράζ βλέποντας την εικόνα. Έως 3 κουμπιά ανά κάμερα: κάτω από την εικόνα και στο ζωντανό παράθυρο. Για ασφάλεια πρέπει να πατήσετε δύο φορές."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",
