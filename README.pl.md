@@ -35,6 +35,16 @@
 |:---:|:---:|
 | <img src="docs/screenshots/home-dark.webp" alt="Pulpit w ciemnym motywie" width="100%"> | <img src="docs/screenshots/mobile.webp" alt="Pulpit na telefonie" width="230"> |
 
+## Aura Designer w tym forku
+
+Aby skorzystać z opcji **Moje szablony → Aura Designer**, [pobierz tę wersję](https://github.com/phx2k5/aura-domu/archive/refs/heads/main.zip). Wersja z Marketplace pochodzi z głównego projektu.
+
+1. Zrób kopię zapasową pulpitu i zapisz adres dotychczasowego zasobu. Skopiuj **zawartość** katalogu [dist](dist) do nowego folderu, np. `/config/www/aura-designer/`. Zachowaj układ plików i folderów.
+2. W ustawieniach pulpitów zmień adres zasobu Aura na `/local/aura-designer/aura-domu.js`. Jeśli nie masz jeszcze zasobu Aura, dodaj go jako **moduł JavaScript**. Wczytuj tylko jedną wersję naraz.
+3. Odśwież przeglądarkę. W ustawieniach Aura przejdź do własnych zakładek i wybierz **Moje szablony**. Projektant ładuje się po wybraniu. Projekty i obrazy są zapisywane lokalnie w tym profilu przeglądarki dla bieżącego konta i pulpitu. Wyczyszczenie danych witryny może je usunąć.
+
+Aby wrócić do poprzedniej wersji, przywróć adres zasobu i odśwież przeglądarkę.
+
 ## Dlaczego Aura domu?
 
 | | |

@@ -4408,6 +4408,8 @@ class AuraDomu extends HTMLElement {
     const old = this._hass;
     this._hass = hass;
     const sessionChanged = old?.user?.id !== hass.user?.id || old?.connection !== hass.connection;
+    if (sessionChanged || hass.connected === false) { delete this._pendingTemplates; this.communityClose?.(); }
+    else this.communityTransfer?.refreshContext();
     if (sessionChanged || hass.connected === false) {
       this.stopSecurityCameras();
       if (this.player?.library) this.closePlayer();
@@ -4681,6 +4683,8 @@ class AuraDomu extends HTMLElement {
   }
 
   disconnectedCallback() {
+    delete this._pendingTemplates;
+    this.communityClose?.();
     this.cancelHassRender();
     if (this.padKeys) window.removeEventListener('keydown',this.padKeys);
     this.stopLiveCameras(true);
@@ -6096,6 +6100,7 @@ class AuraDomu extends HTMLElement {
   }
 
   mount() {
+    this.communityClose?.();
     this.closePlayer();
     this.navLinksSig = null;
     this.navOrder = null;
@@ -6773,6 +6778,7 @@ class AuraDomu extends HTMLElement {
   calendarOptions(rows) { return this.pickerList(rows); }
   // {title, value, options:[[wartość, nazwa]]}; nazwy kodujemy dopiero przy wyświetlaniu
   pickOptions(kind,id) {
+    if (kind === 'template-input') return this.communityTransfer?.pickerOptions(id) || null;
     if (kind === 'special') {
       const ed = this.editing;
       return ed?.type === 'special' && ed.account === this.localKey() && this.tabEdit === ed.tab && this.ui.page === ed.tab
@@ -18078,7 +18084,7 @@ class AuraDomu extends HTMLElement {
       <button class="round" data-act="menu-link-del" data-val="${i}" aria-label="${escapeHTML(T('Usuń: {n}',{n:item.name}))}">×</button>` : ''}</div>`).join('');
     const tabs = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span><div class="card-body"><p class="note-line">${T(this.sharedArea('navigation') ? 'Ustawia administrator pulpitu' : 'Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Własne zakładki'))}</p><p class="note-line">${escapeHTML(T(this.sharedArea('customTabs') ? canEditOwn ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Ustawia administrator pulpitu' :
-        'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
+        'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" aria-haspopup="dialog" data-act="templates-open" ${canEditOwn ? "" : "disabled"}>${escapeHTML(({"en":"My templates","de":"Meine Vorlagen","pl":"Moje szablony","fr":"Mes modèles","es":"Mis plantillas","it":"I miei modelli","pt":"Meus modelos","nl":"Mijn sjablonen","sv":"Mina mallar","da":"Mine skabeloner","cs":"Moje šablony","sk":"Moje šablóny","ro":"Șabloanele mele","hu":"Saját sablonok","bg":"Моите шаблони","el":"Τα πρότυπά μου","ru":"Мои шаблоны","uk":"Мої шаблони","th":"แม่แบบของฉัน"})[LANG] || "My templates")}</button><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Skróty do innych pulpitów HA'))}</p><p class="note-line">${escapeHTML(T('Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.'))}</p>${linkRows ? `<div class="card-list">${linkRows}</div>` : ''}<div class="device-actions"><button class="mini" data-act="menu-link-new" aria-haspopup="dialog" ${menuLinks.length < MENU_LINK_MAX ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj skrót'))}</button></div></div></div></article>`;
     const homeList = this.homeCards(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
     const homeRows = homeList.map(({key,on},i)=>{
@@ -19623,6 +19629,22 @@ class AuraDomu extends HTMLElement {
         if (list.length) q.ui.menu_links = list; else delete q.ui.menu_links;
       });
       return;
+    }
+    if (act === 'templates-open') {
+      if (!this.canEditOwnTabs() || this.communityClose || this._pendingTemplates) return
+      const user = this._hass?.user?.id, path = location.pathname, pending = {}
+      const connection = this._hass?.connection
+      if (!user || !connection || this._hass.connected === false) return
+      this._pendingTemplates = pending
+      Promise.all([import('./templates.js'), this.languageTask]).then(([{openCommunity,labels,canUsePersonalTabs}])=>{
+        if (this._pendingTemplates !== pending || !this.isConnected || connection !== this._hass?.connection ||
+            user !== this._hass?.user?.id || path !== location.pathname ||
+            !canUsePersonalTabs(this)) return
+        openCommunity(this,LANG,{personal:true,base:null,labels:labels(LANG,T),
+          normalize:cleanOwnTab,aura:'0.19.100',loadDesigner:()=>import('./designer.js')})
+      }).catch(()=>{if(this._pendingTemplates===pending) this.toast(T('Błąd'))})
+        .finally(()=>{if(this._pendingTemplates===pending) delete this._pendingTemplates})
+      return
     }
     if (act === 'own-tab-new') { const key = OWN_TABS.find(k=>!this.ownTabs()[k]); if (key && this.canEditOwnTabs()) this.openEditor({type:'owntab',key,icon:'spark',hero:'rooms'}); return; }
     if (act === 'own-tab-edit' && this.canEditOwnTabs() && this.ownTabs()[button.dataset.val]) {

@@ -35,6 +35,16 @@
 |:---:|:---:|
 | <img src="docs/screenshots/home-dark.webp" alt="Dark theme dashboard" width="100%"> | <img src="docs/screenshots/mobile.webp" alt="Dashboard on a phone" width="230"> |
 
+## Aura Designer in this fork
+
+For the version with **My templates → Aura Designer**, [download this fork](https://github.com/phx2k5/aura-domu/archive/refs/heads/main.zip). The Marketplace listing below installs the upstream card.
+
+1. Back up your dashboard and note the current resource URL. Copy the **contents** of [dist](dist) into a new directory, for example `/config/www/aura-designer/`. Keep the modules, language files and images together.
+2. In **Settings → Dashboards → Resources**, change the existing Aura resource to `/local/aura-designer/aura-domu.js` or add it as a **JavaScript module** if there is no Aura resource. Load one version at a time.
+3. Refresh the browser. Open Aura settings, find custom tabs and select **My templates**. The Designer opens on demand. Designs and images stay in this browser profile for the current account and dashboard. Clearing site data can remove them.
+
+To roll back, restore your original resource URL and refresh. For a new installation, follow the dashboard setup below. To rebuild after changing `src/designer/`, run `node scripts/build-designer.mjs` with esbuild 0.25.12 on PATH, then `node scripts/build.mjs`.
+
 ## Why Aura domu?
 
 | | |
