@@ -5,6 +5,8 @@ const kind = 'aura-domu-design';
 const bytes = 32768;
 const colors = ['surface','text','accent'];
 export const profiles = Object.freeze(['phone','tablet','desktop','wall']);
+// Built-in page styles. A theme without one keeps the picture-on-top look.
+export const variants = Object.freeze(['aura','landscape','clear','wall']);
 const int = (n,min,max) => check(Number.isInteger(n) && n >= min && n <= max,'range');
 function list(rows,max) {
   check(Array.isArray(rows) && rows.length && rows.length <= max,'count');
@@ -54,7 +56,8 @@ function checkLayout(layout,complete) {
     else check(i === 0,'section');
     for (const p of list(group.placements,30)) {
       check(++count <= 30,'count');
-      fields(p,['id','tile'],['size','profiles',...(complete ? ['style'] : [])]);
+      fields(p,['id','tile'],['size','profiles','hidden',...(complete ? ['style'] : [])]);
+      if ('hidden' in p) check(p.hidden === true,'hidden');
       unique(ids,p.id,'p');
       check(byTile.has(p.tile),'reference');
       used.add(p.tile);
@@ -77,7 +80,8 @@ export function validateDesign(doc) {
   const theme = doc.type !== 'layout', layout = doc.type !== 'theme';
   check(Object.hasOwn(doc,'theme') === theme && Object.hasOwn(doc,'layout') === layout,'profile');
   if (theme) {
-    fields(doc.theme,['v','tokens']);
+    fields(doc.theme,['v','tokens'],['variant']);
+    if ('variant' in doc.theme) check(variants.includes(doc.theme.variant),'variant');
     check(doc.theme.v === 1,'version');
     tokens(doc.theme.tokens);
   }
@@ -109,7 +113,7 @@ export function parseDesign(text) {
 }
 export const serializeDesign = doc => JSON.stringify(validateDesign(doc));
 
-// Only an unstyled layout with v1 semantics can be exported as a template. Never silently flatten a design.
+// Only an unstyled layout with v1 semantics can return to v1. Never silently flatten a design.
 export function toV1(source) {
   const {type,layout} = validateDesign(source);
   check(type === 'layout','loss');
@@ -118,7 +122,7 @@ export function toV1(source) {
   for (const g of groups) {
     if (g.role) items.push({type:'section',role:g.role});
     for (const p of g.placements) {
-      check(!p.size && !p.profiles && !seen.has(p.tile),'loss');
+      check(!p.size && !p.profiles && !p.hidden && !seen.has(p.tile),'loss');
       seen.add(p.tile);
       const {type,input} = tiles.find(t=>t.id===p.tile);
       items.push({type,input});
@@ -149,7 +153,7 @@ export function resolveDesign(source,bindings,profile='desktop',columns=3) {
   const style = {...theme?.tokens,...layout.style};
   const groups = layout.groups.map(g=>({...g,placements:g.placements.flatMap(p=>{
     const tile = tiles.find(t=>t.id===p.tile), entity = entities[tile.input-1];
-    if (!entity) return [];
+    if (!entity || p.hidden) return [];
     const size = {span:tile.type==='media' ? 2 : 1,rows:1,...p.size,...p.profiles?.[profile]};
     return [{...entity,tileId:p.tile,placementId:p.id,type:tile.type,input:tile.input,
       style:{...style,...p.style},rows:size.rows,span:Math.min(columns,size.span),desiredSpan:size.span}];

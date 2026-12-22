@@ -28,7 +28,7 @@ export function inputPicker(card, inputs, area = '') {
     return rows.sort((a,b)=>score(b)-score(a));
   }
   for (const input of inputs) {
-    const matches = candidates(input).filter(row=>online(card._hass.states[row.id]));
+    const matches = candidates(input).filter(row=>(!area || row.room===area) && online(card._hass.states[row.id]));
     if (matches.length === 1) {
       chosen.set(input.id,matches[0].id);
       automatic.add(input.id);
@@ -59,7 +59,7 @@ export function inputPicker(card, inputs, area = '') {
       if (entity === undefined) fail(input.required ? 'requiredMissing' : 'confirmSkip');
       if (entity !== null && !eligible(card,input,entity)) fail('staleSelection');
       if (automatic.has(input.id)) {
-        const available = candidates(input).filter(row=>online(card._hass.states[row.id]));
+        const available = candidates(input).filter(row=>(!area || row.room===area) && online(card._hass.states[row.id]));
         if (available.length !== 1 || available[0].id !== entity) fail('staleSelection');
       }
       bindings[input.id] = entity === null ? null : card._hass.states[entity];

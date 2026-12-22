@@ -64,14 +64,14 @@ export function createTransfer({root,card,store,t,normalize,close,onApplied,vali
     if (typeof text !== 'string') fail('format');
     openDocument(parseTemplate(text));
   }
-  function openDocument(source) {
+  function openDocument(source,title,area='') {
     check();
-    const next = mapping(card,source,'',t);
+    const next = mapping(card,source,area,t);
     current?.cancel();
     epoch++;
     current = next;
     error.textContent = '';
-    const name = el('input',null,{value:t(next.document.tab.role),maxLength:24,className:'ed-input'});
+    const name = el('input',null,{value:title || t(next.document.tab.role),maxLength:24,className:'ed-input'});
     let confirmed = false;
     function render() {
       check();

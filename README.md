@@ -37,11 +37,15 @@
 
 ## Aura Designer in this fork
 
-For the version with **My templates → Aura Designer**, [download this fork](https://github.com/phx2k5/aura-domu/archive/refs/heads/main.zip). The Marketplace listing below installs the upstream card.
+For the version with **Aura Designer and Templates**, [download this fork](https://github.com/phx2k5/aura-domu/archive/refs/heads/feat/template-library.zip). The Marketplace listing below installs the upstream card.
 
 1. Back up your dashboard and note the current resource URL. Copy the **contents** of [dist](dist) into a new directory, for example `/config/www/aura-designer/`. Keep the modules, language files and images together.
 2. In **Settings → Dashboards → Resources**, change the existing Aura resource to `/local/aura-designer/aura-domu.js` or add it as a **JavaScript module** if there is no Aura resource. Load one version at a time.
-3. Refresh the browser. Open Aura settings, find custom tabs and select **My templates**. The Designer opens on demand. Designs and images stay in this browser profile for the current account and dashboard. Clearing site data can remove them.
+3. Refresh the browser and open custom tabs in Aura settings. **Aura Designer** opens a new design. **Templates** opens your library.
+
+**My templates** contains designs and tab templates saved in this browser for this account and dashboard. **Community templates** includes four built-in designs that work offline. Select a preview and choose a room to suggest devices. You can edit the design, save a local copy or download portable JSON. Device bindings and local images stay out of JSON. To reuse a look in another room, select it again and save another copy.
+
+**Use as a tab** opens the standard device mapping and confirmation flow. Only the device layout transfers to a tab. Styling and images stay in the local Designer. Clearing site data removes local copies.
 
 To roll back, restore your original resource URL and refresh. For a new installation, follow the dashboard setup below. To rebuild after changing `src/designer/`, run `node scripts/build-designer.mjs` with esbuild 0.25.12 on PATH, then `node scripts/build.mjs`.
 

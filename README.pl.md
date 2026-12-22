@@ -37,11 +37,15 @@
 
 ## Aura Designer w tym forku
 
-Aby skorzystać z opcji **Moje szablony → Aura Designer**, [pobierz tę wersję](https://github.com/phx2k5/aura-domu/archive/refs/heads/main.zip). Wersja z Marketplace pochodzi z głównego projektu.
+Aby skorzystać z opcji **Aura Designer i Szablony**, [pobierz tę wersję](https://github.com/phx2k5/aura-domu/archive/refs/heads/feat/template-library.zip). Wersja z Marketplace pochodzi z głównego projektu.
 
 1. Zrób kopię zapasową pulpitu i zapisz adres dotychczasowego zasobu. Skopiuj **zawartość** katalogu [dist](dist) do nowego folderu, np. `/config/www/aura-designer/`. Zachowaj układ plików i folderów.
 2. W ustawieniach pulpitów zmień adres zasobu Aura na `/local/aura-designer/aura-domu.js`. Jeśli nie masz jeszcze zasobu Aura, dodaj go jako **moduł JavaScript**. Wczytuj tylko jedną wersję naraz.
-3. Odśwież przeglądarkę. W ustawieniach Aura przejdź do własnych zakładek i wybierz **Moje szablony**. Projektant ładuje się po wybraniu. Projekty i obrazy są zapisywane lokalnie w tym profilu przeglądarki dla bieżącego konta i pulpitu. Wyczyszczenie danych witryny może je usunąć.
+3. Odśwież przeglądarkę i przejdź do własnych zakładek w ustawieniach Aura. **Aura Designer** otwiera nowy projekt. **Szablony** otwierają bibliotekę.
+
+**Moje szablony** zawierają projekty i szablony zakładek zapisane w przeglądarce dla bieżącego konta i pulpitu. **Szablony społeczności** zawierają cztery wbudowane projekty dostępne offline. Wybierz podgląd i pomieszczenie, aby uzyskać propozycje urządzeń. Możesz edytować projekt, zapisać lokalną kopię lub pobrać plik JSON bez powiązań z urządzeniami i lokalnych obrazów. Aby użyć stylu w kolejnym pokoju, zapisz następną kopię.
+
+**Użyj jako zakładki** otwiera przypisywanie urządzeń i wymaga potwierdzenia. Do zakładki trafia jedynie układ urządzeń. Wygląd i obrazy pozostają w projektancie. Wyczyszczenie danych witryny usuwa lokalne kopie.
 
 Aby wrócić do poprzedniej wersji, przywróć adres zasobu i odśwież przeglądarkę.
 

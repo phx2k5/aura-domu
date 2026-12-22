@@ -120,13 +120,27 @@ export function designSession(card, text, initialImage = null) {
 
   return {
     inputs, style, restyle, step, move, duplicate, resize,
-    preset(surface,accent) {
+    preset(surface,accent,picture = image,{text = '#ffffff',variant} = {}) {
       return edit(doc=>{
         if (!doc.theme) {
           doc.type = 'complete';
           doc.theme = {v:1,tokens:{}};
         }
-        Object.assign(doc.theme.tokens,{surface,accent,text:'#ffffff',opacity:100});
+        if (variant) doc.theme.variant = variant;
+        Object.assign(doc.theme.tokens,{surface,accent,text,opacity:100});
+      },picture);
+    },
+    // Hiding keeps the tile and its device. The last visible tile stays.
+    hide(id) {
+      return edit(doc=>{
+        const rows = doc.layout.groups.flatMap(g=>g.placements);
+        if (rows.filter(p=>!p.hidden).length < 2) fail('limit');
+        place(doc,id).item.hidden = true;
+      });
+    },
+    unhide() {
+      return edit(doc=>{
+        for (const p of doc.layout?.groups.flatMap(g=>g.placements) || []) delete p.hidden;
       });
     },
     reset(target) {

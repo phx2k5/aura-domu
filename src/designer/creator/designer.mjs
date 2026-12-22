@@ -1,3 +1,4 @@
+import {libraryWords} from './library-words.mjs';
 import {controls} from './controls.mjs';
 import {bindPreview, inertEntity, previewColors} from './preview.mjs';
 import {designWords} from './design-words.mjs';
@@ -5,10 +6,12 @@ import {openLocalDesigns} from './local-design.mjs';
 import {readFile} from '../transfer/index.mjs';
 import {backdrops, bestInk, parseColor, readable} from './contrast.mjs';
 import {sections} from './source.mjs';
-import {profiles} from '../foundation/design.mjs';
+import {profiles, serializeDesign, toV1} from '../foundation/design.mjs';
+import {accents, artFile, artURL, fills, lookWords, looks, studioCSS, templateDesign, templates} from './look.mjs';
+import {inputPicker} from '../transfer/mapping.mjs';
 import {bindGestures, columnsFor, layoutCSS, neighbour, profileFor, resizeBy, setSize} from './layout.mjs';
 
-export async function mountDesigner({root,card,context,t,language,store,back,valid}) {
+export async function mountDesigner({root,card,context,t,language,catalog,tabItems,openTab,valid}) {
   const local = await openLocalDesigns(card,context);
   const label = designWords(language,t);
   const {element:el,button,field,show} = controls(root,label);
@@ -39,34 +42,199 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
       catch { error.textContent = t('failure'); }
     };
   }
-  async function list() {
+  let section = 'templates';
+  const words = {...lookWords(language),...libraryWords(language)};
+  function download(document) {
+    const blob = new Blob([serializeDesign(document)],{type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const link = el('a',null,{href:url,download:'aura-design.json'});
+    try { root.append(link); link.click(); }
+    finally { link.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); }
+  }
+  async function list(next=section) {
     leave();
-    show(heading(),error,button('back',back));
-    const rows = await local.list();
-    if (closed || !valid()) return;
+    section = next;
+    const shell = el('div',null,{className:'ad ad-gallery'});
+    const nav = el('div',null,{className:'ad-library-nav'});
+    for (const key of ['templates','community']) {
+      const item = button(key,run(()=>list(key)));
+      item.setAttribute('aria-pressed',String(section===key));
+      nav.append(item);
+    }
+    shell.append(el('style',studioCSS),el('h2',t('library')),nav,error);
+    show(shell);
+    root.closest('dialog')?.setAttribute('data-designer','');
+    if (section==='community') {
+      gallery(shell);
+      if (catalog) shell.append(button('browse',catalog));
+      return;
+    }
+    let rows;
+    try { rows = await local.list(); }
+    catch { rows = []; error.textContent = t('failure'); }
+    if (closed || !valid() || !root.contains(shell)) return;
+    const mine = el('div',null,{className:'ad-mine'});
+    if (rows.length) mine.append(el('h3','Aura Designer'));
+    for (const row of rows) {
+      const line = el('div',null,{className:'device-actions'});
+      const remove = button('remove',()=>{
+        const children = [...line.childNodes];
+        line.replaceChildren(el('strong',row.name+' · '+t('confirmDelete')),
+          button('confirm',run(async()=>{await local.remove(row.id,row.revision);await list();})),
+          button('cancel',()=>line.replaceChildren(...children)));
+      });
+      line.append(el('strong',row.name),button('edit',run(async()=>edit(await local.open(row.id),row.name))),
+        button('export',run(()=>download(row.document))),remove);
+      mine.append(line);
+    }
     const file = el('input',null,{type:'file',accept:'.json,application/json'});
     const open = button('openFile',run(async()=>{
       const selected = file.files[0];
       const text = await readFile(selected);
-      if (!closed && valid() && file.files[0]===selected) edit(local.importText(text),selected.name);
+      if (!closed && valid() && file.files[0]===selected) {
+        const session = local.importText(text);
+        const doc = JSON.parse(session.serialize());
+        const preset = templates.find(t=>t.variant===doc.theme?.variant);
+        const image = preset && serializeDesign(templateDesign(preset))===session.serialize() ? await artwork(preset) : undefined;
+        if (file.files[0]===selected) edit(session,selected.name.replace(/\.json$/i,''),image);
+      }
     }),true);
     file.onchange = ()=>{open.disabled = !file.files.length;};
-    const items = rows.map(row=>{
-      const line = el('div',null,{className:'device-actions'});
-      line.append(el('strong',row.name),button('edit',run(async()=>edit(await local.open(row.id),row.name))));
-      return line;
-    });
-    for (const row of store.list()) {
-      const line = el('div',null,{className:'device-actions'});
-      line.append(el('strong',row.name),button('copy',run(()=>edit(local.importText(JSON.stringify(row.document)),row.name))));
-      items.push(line);
+    const own = el('details');
+    own.append(el('summary',words.ownFile+' · Aura Designer'),field('file',file),open);
+    const tabs = tabItems(entry=>run(()=>edit(local.importText(JSON.stringify(entry.document)),entry.name))());
+    if (!rows.length && !tabs.some(item=>item.querySelector('strong'))) mine.prepend(el('p',words.empty));
+    const tools = el('div',null,{className:'ad-tab-tools'});
+    tools.append(...tabs);
+    mine.append(own,tools);
+    shell.append(mine);
+  }
+  // Every input gets its own device; the first readable match is only a starting point.
+  function assign(picker,inputs,area='') {
+    const used = new Set();
+    for (const input of inputs) {
+      const rows = picker.candidates(input).filter(row=>!area || row.room===area);
+      const match = rows.find(row=>!used.has(row.id))?.id ?? null;
+      picker.choose(input.id,match);
+      used.add(match);
     }
-    show(heading(),error,field('file',file),open,...items,button('back',back));
+  }
+  // The preview shows the user's own devices, so it looks like the page they will get.
+  function thumbnail(template,area='') {
+    const doc = templateDesign(template);
+    const picker = inputPicker(card,doc.layout.inputs);
+    assign(picker,doc.layout.inputs,area);
+    const rows = doc.layout.inputs.map(input=>picker.candidates(input).find(r=>r.id===picker.selected(input.id))).filter(Boolean);
+    picker.cancel();
+    const box = el('div',null,{className:'ad-thumb',inert:true,ariaHidden:'true'}), frame = el('div',null,{className:'ad-frame'});
+    box.style.setProperty('--thumb',template.surface);
+    box.style.setProperty('--thumb-text',template.text);
+    frame.dataset.variant = template.variant;
+    const photo = el('img',null,{alt:'',src:artURL(looks[template.look ?? 0])});
+    const hero = heroNode(photo,template.name);
+    hero.node.style.setProperty('--orb',template.accent);
+    hero.update(rows.map(row=>row.id));
+    const board = el('div',null,{className:'ad-board'}), group = el('div',null,{className:'design-group'}), grid = el('div',null,{className:'design-grid'});
+    const colors = previewColors(board);
+    board.style.cssText = 'color:var(--thumb-text);--design-columns:2';
+    for (const [i,row] of rows.entries()) {
+      const tile = inertEntity(card,row);
+      if (!tile) continue;
+      const node = el('div',null,{className:'design-tile'});
+      setSize(node,i===3 ? 2 : 1,1);
+      tile.style.setProperty('--accent',template.accent);
+      tile.style.setProperty('--preview-fill',template.surface);
+      tile.style.setProperty('--preview-text',template.text);
+      node.append(tile);
+      grid.append(node);
+    }
+    colors.close();
+    group.append(grid);
+    board.append(group);
+    frame.append(hero.node,el('style',layoutCSS),board);
+    box.append(frame);
+    return box;
+  }
+  function gallery(shell) {
+    const rooms = (card.getModel().rooms || []).filter(r=>r.id && r.name);
+    for (const template of templates) {
+      const item = el('article',null,{className:'ad-card'});
+      const preview = el('div');
+      preview.append(thumbnail(template));
+      const options = el('details');
+      const room = el('select');
+      room.append(el('option',label('all'),{value:''}));
+      for (const r of rooms) room.append(el('option',r.name,{value:r.id}));
+      const name = el('input',null,{value:template.name,maxLength:80});
+      room.onchange = act(()=>{
+        name.value = room.value ? room.selectedOptions[0].textContent.slice(0,80) : template.name;
+        preview.replaceChildren(thumbnail(template,room.value));
+      });
+      const controls = el('div',null,{className:'device-actions'});
+      const title = ()=>name.value.trim() || template.name;
+      const save = button('saveCopy',run(async()=>{
+        const next = local.importText(serializeDesign(templateDesign(template)));
+        const image = await artwork(template);
+        if (closed || !valid()) return;
+        if (image) next.setImage(image);
+        await local.save(title(),true);
+        if (!closed && valid()) await list('templates');
+      }));
+      controls.append(el('button',words.editDesign,{type:'button',onclick:run(()=>use(template,title(),room.value))}),
+        save,el('button',words.download,{type:'button',onclick:run(()=>download(templateDesign(template)))}));
+      options.append(el('summary',template.name+' · '+label('select')),field('room',room),field('name',name),controls);
+      if (openTab) {
+        const layout = el('details');
+        layout.append(el('summary',words.tabOnly),el('p',words.tabNote),button('apply',run(()=>{
+          const {layout} = templateDesign(template);
+          openTab(toV1({kind:'aura-domu-design',v:2,type:'layout',layout}),title().slice(0,24),room.value);
+        })));
+        options.append(layout);
+      }
+      options.ontoggle = ()=>{
+        if (!options.open) return;
+        for (const other of shell.querySelectorAll('.ad-card>details[open]')) if (other!==options) other.open=false;
+        options.scrollIntoView({block:'nearest'});
+      };
+      preview.onclick = ()=>{ options.open=!options.open; };
+      item.append(preview,el('h3',template.name),el('p',words.texts[template.variant]),options);
+      shell.append(item);
+    }
+  }
+  async function artwork(template) {
+    const look = looks[template?.look];
+    if (look) return local.prepareImage(await artFile(root.ownerDocument,look));
+    return null;
+  }
+  async function use(template,title,area='') {
+    const next = local.importText(serializeDesign(templateDesign(template)));
+    assign(next.inputs,JSON.parse(next.serialize()).layout.inputs,area);
+    const picture = await artwork(template);
+    if (!closed && valid()) edit(next,title,picture);
+  }
+  function heroNode(photo,title) {
+    const words = lookWords(language), now = new Date();
+    const node = el('div',null,{className:'ad-hero'}), heading = el('strong',title);
+    const time = el('time'), greet = el('span',null,{className:'ad-greet'}), chips = el('span',null,{className:'ad-chips'});
+    node.append(photo,el('small',new Intl.DateTimeFormat(language,{weekday:'long',day:'numeric',month:'long'}).format(now)),
+      heading,time,greet,chips,el('span',null,{className:'ad-orb'}));
+    return {node,heading,update(entities){
+      const at = new Date(), hour = at.getHours();
+      time.textContent = new Intl.DateTimeFormat(language,{hour:'2-digit',minute:'2-digit'}).format(at);
+      greet.textContent = (hour<11 ? words.morning : hour<18 ? words.day : words.evening);
+      chips.replaceChildren(...entities.flatMap(id=>{
+        const state = card._hass.states[id];
+        const unit = state?.attributes?.unit_of_measurement;
+        return id.startsWith('sensor.') && unit && Number.isFinite(Number(state.state)) ?
+          [el('span',new Intl.NumberFormat(language).format(Number(state.state))+' '+unit)] : [];
+      }));
+    }};
   }
 
-  function edit(next,title) {
+  function edit(next,title,picture) {
     if (closed || !valid()) return;
     session = next;
+    if (picture) session.setImage(picture);
     const source = JSON.parse(session.serialize());
     const name = el('input',null,{value:title.slice(0,80),maxLength:80});
     const editor = el('div'), details = el('div'), board = el('div'), panel = el('div');
@@ -88,25 +256,25 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
         target.append(el('option',label(layout.inputs[tile.input-1].role)+' · '+p.id,{value:p.id}));
       }
       target.value = value;
-      if (target.selectedIndex < 0) target.value = arranging ? rows[0].id : 'theme';
+      if (target.selectedIndex < 0) target.value = arranging ? rows.find(p=>!p.hidden).id : 'theme';
     }
     const colors = previewColors(board);
-    const simple = button('simple',()=>{}), advanced = button('advanced',()=>{});
+    const advanced = button('advanced',()=>{});
     const compare = button('compare',()=>{}), undo = button('undo',()=>{});
     const redo = button('redo',()=>{}), reset = button('reset',()=>{});
     const surface = el('input',null,{type:'color'}), accent = el('input',null,{type:'color'});
     const opacity = el('input',null,{type:'range',min:0,max:100});
     const image = el('input',null,{type:'file',accept:'image/jpeg,image/png'});
-    const photo = el('img',null,{alt:'',hidden:true});
+    const photo = el('img',null,{alt:''});
+    const calm = artURL(looks[0]);
     const stage = el('div');
     stage.style.cssText='position:relative;isolation:isolate;border-radius:18px;overflow:hidden';
-    photo.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1';
-    stage.append(el('style',layoutCSS),photo,board);
-    photo.onerror = ()=>{local.release();photo.hidden=true;};
+    stage.append(el('style',layoutCSS),board);
+    photo.onerror = ()=>{if (photo.src.startsWith('blob:')) {local.release();photo.src=calm;}};
     image.onchange = run(async()=>{
       if (image.files[0]) { await local.setImage(image.files[0]); refresh(); }
     });
-    board.style.cssText='min-height:84px;padding:12px;border-radius:18px;background:var(--preview-fill,var(--paper));color:var(--preview-text,inherit)';
+    board.style.cssText='min-height:84px;padding:12px;background:var(--preview-fill,var(--preview-base));color:var(--preview-text,inherit)';
     let columns, profile, device = 'auto', arranging = false, resolved = null, shown, gestures;
     const groups = new Map();
     function paint(node,style) {
@@ -135,6 +303,7 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
       choices.replaceChildren(...inputs);
       status.textContent = '';
       refresh();
+      afterRebuild();
     }
     function handle(kind, glyph) {
       const node = el('button',null,{type:'button',className:'mini'});
@@ -218,9 +387,23 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
       undo.disabled = !session.canUndo;
       redo.disabled = !session.canRedo;
       const url = local.imageURL();
-      photo.hidden = !url;
-      if (url && photo.src!==url) photo.src = url;
-      if (!url) photo.removeAttribute('src');
+      if (photo.getAttribute('src')!==(url || calm)) photo.src = url || calm;
+      const theme = shown.theme?.tokens;
+      for (const [i,look] of looks.entries())
+        lookGrid.children[i]?.setAttribute('aria-pressed',String(theme?.surface===look.surface && theme?.accent===look.accent));
+      const variant = shown.theme?.variant || 'landscape';
+      frame.dataset.variant = variant;
+      hero.node.style.setProperty('--orb',theme?.accent || '#f0a080');
+      hero.node.style.setProperty('--hero-fill',theme?.surface || '#f5f3ee');
+      hero.node.style.setProperty('--hero-text',theme?.text || '#1d1d1b');
+      hero.update(placements().map(p=>p.entityId));
+      for (const choice of styles.children) choice.setAttribute('aria-pressed',String(choice.dataset.variant===variant));
+      lookGrid.hidden = readyTitle.hidden = backgrounds.hidden = variant!=='landscape';
+      swatches.hidden = variant==='landscape' && root.ownerDocument.defaultView.innerWidth<=800;
+      for (const swatch of swatches.children) {
+        swatch.disabled = !theme;
+        swatch.setAttribute('aria-pressed',String(theme?.accent===swatch.dataset.accent));
+      }
       board.toggleAttribute('data-arranging',arranging && !session.comparing);
       showSelection();
       colors.flush();
@@ -264,7 +447,9 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
     function checkContrast() {
       const issues = [];
       if (shown.theme) {
-        const paper = photo.hidden ? parseColor(getComputedStyle(root.closest('dialog') || root).backgroundColor) : null;
+        // A local image lies behind the dashboard, so its colour is unknown.
+        const pictured = (shown.theme.variant || 'landscape')==='landscape';
+        const paper = pictured && local.imageURL() ? null : parseColor(getComputedStyle(root.closest('dialog') || root).backgroundColor);
         const boardStyle = resolved?.style ?? {...shown.theme.tokens,...shown.layout?.style};
         const add = (id,title,styles,text,accent) => {
           const result = readable({text:parseColor(text),accent:accent && parseColor(accent)},backdrops(styles,paper));
@@ -307,7 +492,8 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
       mark(layout);
     }
     function mark(layout) {
-      for (const [id,tile] of nodes) tile.node.toggleAttribute('data-selected',arranging && id===target.value);
+      for (const [id,tile] of nodes) tile.node.toggleAttribute('data-selected',(arranging || shownTab==='tiles') && id===target.value);
+      showQuick();
       if (!arranging || !layout) return;
       const own = layout.groups.find(g=>g.placements.some(p=>p.id===target.value));
       const used = new Set(layout.groups.map(g=>g.role));
@@ -359,7 +545,7 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
       if (id) select(id);
     });
     board.addEventListener('click',e=>{
-      const id = arranging && e.target.closest('[data-placement]')?.dataset.placement;
+      const id = (arranging || shownTab==='tiles') && e.target.closest('[data-placement]')?.dataset.placement;
       if (id) select(id);
     });
     board.addEventListener('keydown',e=>{
@@ -381,7 +567,6 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
     const tools = el('div',null,{className:'device-actions'}), chosen = el('strong');
     tools.append(chosen);
     for (const [key,action] of [
-      ['up',id=>nudge(id,-1)],['down',id=>nudge(id,1)],
       ['narrower',id=>grow(id,-1,0)],['wider',id=>grow(id,1,0)],
       ['shorter',id=>grow(id,0,-1)],['taller',id=>grow(id,0,1)],
       ['duplicate',id=>change(id,()=>session.duplicate(id),describe)],
@@ -393,7 +578,8 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
       layoutMode.setAttribute('aria-pressed',String(arranging));
       if (arranging) {
         if (!current(target.value) && placements().length) target.value = placements()[0].placementId;
-        panel.replaceChildren(tools,field('group',groupSelect),el('p',label('hint')));
+        layoutMore.replaceChildren(el('summary',words.tools),tools,field('group',groupSelect),el('p',label('hint')));
+        panel.replaceChildren(layoutTools,layoutMore);
       } else panel.replaceChildren();
       refresh();
     });
@@ -412,6 +598,7 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
       devices.append(choice);
     }
     target.onchange = showSelection;
+    let shownTab = 'looks', afterRebuild = ()=>{}, showQuick = ()=>{};
     for (const [key,input] of Object.entries({surface,accent,opacity})) {
       const value = ()=>key==='opacity' ? Number(input.value) : input.value;
       input.oninput = ()=>{
@@ -421,20 +608,51 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
       };
       input.onchange = act(()=>{session.style(target.value,key,value());refresh();});
     }
-    const unbind = bindPreview({simple,advanced,details,compare,editor,undo,redo,reset,stage},{
+    const unbind = bindPreview({advanced,details,compare,editor,undo,redo,reset,stage},{
       showOriginal(active) {gestures.cancel();session.showOriginal(active);refresh();},
       step(back) {gestures.cancel();session.step(back);refresh();},
       resetSelection() {session.reset(target.value);refresh();}
     });
-    const presets = el('div',null,{className:'device-actions'});
-    for (const [name,bg,ink] of [['Nordlicht','#101f34','#67e8d0'],['Abendrot','#311e2e','#ffb17a']]) {
-      const swatch = el('button',name,{type:'button',className:'mini'});
-      swatch.style.cssText='background:'+bg+';color:'+ink+';min-height:44px';
-      swatch.onclick = act(()=>{session.preset(bg,ink);refresh();});
-      presets.append(swatch);
+    const words = lookWords(language);
+    const hero = heroNode(photo,name.value), heroTitle = hero.heading, frame = el('div',null,{className:'ad-frame'});
+    const styles = el('div',null,{className:'ad-styles'}), readyTitle = el('h4',words.ready);
+    // Looks are ready once their landscapes are local images; then a click is one history step.
+    const lookGrid = el('div',null,{className:'ad-looks'}), images = new Map();
+    const swatches = el('div',null,{className:'ad-accents'});
+    for (const look of looks) {
+      const choice = el('button',look.name,{type:'button',disabled:true});
+      choice.style.backgroundImage = 'url("'+artURL(look)+'")';
+      choice.onclick = act(()=>{session.preset(look.surface,look.accent,images.get(look),{variant:'landscape'});refresh();});
+      lookGrid.append(choice);
+    }
+    async function prepareLooks() {
+      for (const [i,look] of looks.entries()) {
+        try { images.set(look,look.colors ? await local.prepareImage(await artFile(root.ownerDocument,look)) : null); }
+        catch { if (closed || !valid()) return; images.set(look,null); }
+        if (closed || !valid() || session!==next) return;
+        lookGrid.children[i].disabled = false;
+      }
+    }
+    for (const template of templates) {
+      const choice = el('button',template.name,{type:'button'});
+      choice.dataset.variant = template.variant;
+      choice.onclick = act(()=>{
+        const look = looks[template.look];
+        session.preset(template.surface,template.accent,look ? images.get(look) ?? session.image : session.image,
+          {text:template.text,variant:template.variant});
+        refresh();
+      });
+      styles.append(choice);
+    }
+    for (const color of accents) {
+      const swatch = el('button',null,{type:'button',ariaLabel:color});
+      swatch.style.background = color;
+      swatch.dataset.accent = color;
+      swatch.onclick = act(()=>{session.style('theme','accent',color);refresh();});
+      swatches.append(swatch);
     }
     details.append(field('select',target),field('surface',surface),field('accent',accent),
-      field('opacity',opacity),field('hero',image),button('remove',act(()=>{session.setImage(null);refresh();})));
+      field('opacity',opacity),button('remove',act(()=>{session.setImage(null);refresh();})));
     const save = copy=>run(async()=>{
       const saved = snapshot();
       await local.save(name.value,copy);
@@ -443,9 +661,128 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
       stored = true;
       showSaveState();
     });
-    editor.append(devices,layoutMode,undo,redo,panel,field('name',name),choices,simple,advanced,presets,details,reset,
-      button('save',save(false)),button('saveCopy',save(true)));
-    show(heading(),error,compare,button('back',()=>{ if (!hold(run(list))) run(list)(); }),saveState,status,stage,warning,editor,summary);
+    frame.append(hero.node,stage);
+    const lookPane = el('div'), tilePane = el('div',null,{hidden:true}), devicePane = el('div');
+    const ownImage = el('button',words.own,{type:'button'});
+    ownImage.onclick = ()=>image.click();
+    const backgrounds = el('div',null,{className:'device-actions'});
+    backgrounds.append(ownImage);
+    const lookMore = el('div');
+    lookMore.append(backgrounds,reset);
+    lookPane.append(el('h4',words.style),styles,readyTitle,lookGrid,el('h4',label('accent')),swatches);
+
+    // Tiles: tap one, then two plain actions.
+    const tileTools = el('div',null,{className:'ad-quick'}), tileName = el('strong'), tileHint = el('p',words.tap,{className:'ad-hint'});
+    const quick = (key,action,parent) => {
+      const node = el('button',words[key] ?? label(key),{type:'button'});
+      node.onclick = act(action);
+      parent.append(node);
+      return node;
+    };
+    tileTools.append(tileName);
+    quick('other',()=>{
+      const layout = shown.layout, placed = layout.groups.flatMap(g=>g.placements).find(p=>p.id===target.value);
+      card.openPicker('template-input',String(layout.tiles.find(t=>t.id===placed.tile).input));
+    },tileTools);
+    quick('hide',()=>{
+      const id = target.value;
+      try { session.hide(id); } catch { status.textContent = label('limit'); return; }
+      target.value = 'theme';
+      refresh();
+    },tileTools);
+    // Colours of the tapped tile: symbol colour and tile background, each one step.
+    const tileColors = el('div'), tileAccents = el('div',null,{className:'ad-accents'}), tileFills = el('div',null,{className:'ad-accents'});
+    const dot = (parent,color,title,action) => {
+      const node = el('button',null,{type:'button',ariaLabel:title+' '+color});
+      node.style.background = color;
+      node.dataset.color = color;
+      node.onclick = act(()=>{action();refresh();});
+      parent.append(node);
+    };
+    for (const color of accents) dot(tileAccents,color,words.symbol,()=>session.style(target.value,'accent',color));
+    for (const color of fills)
+      dot(tileFills,color,words.fill,()=>session.restyle([[target.value,{surface:color,text:bestInk(parseColor(color)),opacity:100}]]));
+    const plain = el('button',words.plain,{type:'button'});
+    plain.onclick = act(()=>{session.reset(target.value);refresh();});
+    tileColors.append(el('p',words.symbol,{className:'ad-hint'}),tileAccents,el('p',words.fill,{className:'ad-hint'}),tileFills,plain);
+    const unhide = el('button',words.unhide,{type:'button'});
+    unhide.onclick = act(()=>{session.unhide();refresh();});
+    const allDevices = el('details',null,{open:root.ownerDocument.defaultView.innerWidth>800});
+    allDevices.append(el('summary',words.all));
+    tilePane.append(tileTools,tileColors,tileHint,unhide,allDevices);
+
+    // Layout: up, down and three sizes.
+    const layoutTools = el('div',null,{className:'ad-quick'}), layoutName = el('strong');
+    layoutTools.append(layoutName);
+    for (const [key,step] of [['up',-1],['down',1]]) quick(key,()=>nudge(target.value,step),layoutTools).dataset.move = key;
+    const sizes = [['small',1,1],['wide',2,1],['big',2,2]].map(([key,span,rows])=>{
+      const node = quick(key,()=>resizeTo(target.value,{span:Math.min(span,columns),rows}),layoutTools);
+      node.dataset.size = span+'x'+rows;
+      return node;
+    });
+    const layoutMore = el('details',null,{open:root.ownerDocument.defaultView.innerWidth>800});
+    showQuick = ()=>{
+      const placed = current(target.value);
+      tileTools.hidden = layoutTools.hidden = !placed;
+      tileColors.hidden = !placed || !shown.theme;
+      const own = placed && shown.layout.groups.flatMap(g=>g.placements).find(p=>p.id===placed.placementId)?.style;
+      for (const [row,key] of [[tileAccents,'accent'],[tileFills,'surface']])
+        for (const node of row.children) node.setAttribute('aria-pressed',String(own?.[key]===node.dataset.color));
+      plain.disabled = !own;
+      tileHint.hidden = !!placed;
+      tileName.textContent = layoutName.textContent = nodes.get(target.value)?.name ?? '';
+      for (const node of sizes) {
+        node.setAttribute('aria-pressed',String(!!placed && node.dataset.size===placed.desiredSpan+'x'+placed.rows));
+        node.disabled = node.dataset.size==='1x1' && placed?.type==='media';
+      }
+      unhide.hidden = !shown.layout?.groups.some(g=>g.placements.some(p=>p.hidden));
+    };
+    const tiles = el('button',words.tiles,{type:'button'}), lookTab = el('button',words.looks,{type:'button'});
+    const tabs = el('div',null,{className:'ad-tabs'});
+    tabs.append(lookTab,tiles,layoutMode);
+    function tab(key) {
+      if (key!=='layout' && arranging) layoutMode.click();
+      shownTab = key;
+      lookTab.setAttribute('aria-pressed',String(key==='looks'));
+      tiles.setAttribute('aria-pressed',String(key==='tiles'));
+      lookPane.hidden = lookMore.hidden = key!=='looks';
+      tilePane.hidden = key!=='tiles';
+      devicePane.hidden = false;
+      // Open questions stay visible; once every device is chosen they live with the tiles.
+      const open = (source.layout?.inputs || []).some(i=>session.inputs.selected(i.id)===undefined);
+      if (open) devicePane.append(choices);
+      else allDevices.append(choices);
+      showSelection();
+    }
+    afterRebuild = ()=>tab(shownTab);
+    lookTab.onclick = ()=>tab('looks');
+    tiles.onclick = ()=>tab('tiles');
+    layoutMode.addEventListener('click',()=>tab(arranging ? 'layout' : 'looks'));
+    editor.className = 'ad-panel';
+    advanced.classList.add('ad-advanced');
+    details.append(lookMore);
+    image.hidden = true;
+    editor.append(image,el('h3',words.design),devicePane,tabs,lookPane,tilePane,panel,advanced,details,field('name',name),button('saveCopy',save(true)));
+    name.oninput = ()=>{heroTitle.textContent=name.value;showSaveState();};
+    const top = el('div',null,{className:'ad-top'}), brand = el('div','Aura ',{className:'ad-brand'});
+    brand.append(el('span','Designer'));
+    const keep = button('save',save(false));
+    keep.classList.add('ad-save');
+    const leaveView = button('back',()=>{ if (!hold(run(list))) run(list)(); });
+    for (const [node,icon] of [[leaveView,'‹'],[undo,'↶'],[redo,'↷'],[compare,'◐']]) {
+      node.classList.add('ad-icon');
+      node.dataset.icon = icon;
+    }
+    top.append(brand,leaveView,undo,redo,compare,keep);
+    const preview = el('div',null,{className:'ad-preview'});
+    preview.append(devices,saveState,status,error,frame,warning);
+    const main = el('div',null,{className:'ad-main'});
+    main.append(preview,editor);
+    summary.className = 'ad-hidden';
+    const shell = el('div',null,{className:'ad'});
+    shell.append(el('style',studioCSS),top,main,summary);
+    show(shell);
+    root.closest('dialog')?.setAttribute('data-designer','');
     pick = id=>session.inputs.picker(Number(id),label('select'),'[data-template-input="'+Number(id)+'"]',rebuild);
     function measure() {
       if (closed || !valid()) return;
@@ -461,15 +798,18 @@ export async function mountDesigner({root,card,context,t,language,store,back,val
     view.addEventListener('resize',measure);
     dispose = ()=>{
       view.removeEventListener('resize',measure);
-      observer.disconnect();gestures.close();unbind();colors.close();photo.removeAttribute('src');
+      observer.disconnect();gestures.close();unbind();root.closest('dialog')?.removeAttribute('data-designer');colors.close();photo.removeAttribute('src');
     };
     measure();
     rebuild();
+    tab('looks');
+    prepareLooks();
     baseline = snapshot();
+    if (picture !== undefined && session.inputs && source.layout?.inputs.some(i=>session.inputs.selected(i.id))) status.textContent = words.picked;
     observer.observe(board);
   }
   return {
-    open:run(list),
+    open:design=>run(()=>design ? use(templates[0],label('room')) : list('templates'))(),
     hold:next=>holdBack?.(next) ?? false,
     pickerOptions:id=>pick?.(id) ?? null,
     close(){closed=true;leave();local.close();}
