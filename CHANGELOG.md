@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.19.99
+
+- PL: **Głos kuli: pytanie uzupełniające (PR #394):** gdy odpowiedź jest jeszcze na ekranie, ponowne przytrzymanie kuli od razu słucha następnego pytania. Gdy kula słucha, myśli albo mówi, przytrzymanie nadal ją zatrzymuje.
+- EN: **Orb voice: follow-up questions (PR #394):** while the answer is still on screen, holding the orb again listens for the next question straight away. Holding while it listens, thinks or speaks still stops it.
+- PL: **Głos kuli bez „Myślę…” w nieskończoność (PR #394):** gdy Home Assistant zamilknie po nagraniu, po 60 s pojawia się „Asystent nie odpowiada”.
+- EN: **Orb voice without endless "Thinking…" (PR #394):** if Home Assistant goes quiet after the recording, "The assistant is not responding" appears after 60 s.
+- PL: **Głos kuli nie ucina zdania po 12 s (PR #394):** o końcu nagrania decyduje Home Assistant (najwyżej 15 s), Aura przerywa dopiero po 20 s.
+- EN: **Orb voice no longer cuts you off after 12 s (PR #394):** Home Assistant decides when you are done (at most 15 s); Aura only steps in after 20 s.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.98
+
+- PL: **Wirtualne urządzenia na Domu i Energii (#391):** w trybie *Dostosuj* przycisk *+ Dodaj kafelek* na Domu, Energii i innych wbudowanych zakładkach pokazuje teraz wirtualne urządzenia. Kafelek to ta sama karta co w pokoju, a urządzenie zostaje też w swoim pokoju.
+- EN: **Virtual devices on Home and Energy (#391):** in *Customise* mode, *+ Add tile* on Home, Energy and the other built-in tabs now lists your virtual devices. The tile is the same card as in the room, and the device stays in its room too.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.97
+
+- PL: **Kamera po dzwonku:** po naciśnięciu dzwonka (UniFi, Ring, Nest, Reolink, DoorBird i inne) otwiera się podgląd kamery na żywo, na każdej zakładce. Aura bierze kamerę z tego samego urządzenia albo jedyną kamerę w pokoju dzwonka. *Ustawienia → Urządzenia → Kamera po dzwonku* pozwala wybrać inną kamerę albo to wyłączyć. Okno nie przerywa innego otwartego okna i zamyka się samo po 3 minutach.
+- EN: **Doorbell camera:** when the doorbell is pressed (UniFi, Ring, Nest, Reolink, DoorBird and others), the live camera view opens on every tab. Aura takes the camera of the same device, or the only camera in the doorbell's room. *Settings → Devices → Doorbell camera* lets you pick another camera or turn it off. The window never interrupts another open window and closes by itself after 3 minutes.
+- PL: **Kilka przedziałów w planie ogrzewania (#393):** przycisk *+ Dodaj godziny* pozwala ustawić do trzech okresów „Ciepło” na dobę, np. 6–8 i 17–20, dla wszystkich pokoi albo dla jednego pokoju z własnymi godzinami.
+- EN: **Several periods in the heating plan (#393):** the *+ Add hours* button sets up to three Warm periods a day, e.g. 6–8 and 17–20, for all rooms or for one room with its own hours.
+- PL: **Pisanie w Ustawieniach:** zmiana jakiejkolwiek wartości w domu nie przerysowuje już Ustawień w trakcie pisania, więc kursor nie ucieka z pola wyszukiwania ani innych pól tekstowych.
+- EN: **Typing in Settings:** a live value changing elsewhere in the house no longer redraws Settings while you type, so the cursor stays in the search field and other text fields.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.96
 
 - PL: **Główny termostat zamiast głowicy (#388):** przy Hive i podobnych systemach Aura brała jako kocioł głowicę grzejnikową z pierwszego pokoju. Teraz wybiera termostat, który ma też ciepłą wodę albo „thermostat” / „boiler” w nazwie, a głowice (TRV) odpadają. Nowy wybór *Ustawienia → Ogrzewanie → Główny termostat* pozwala wskazać go ręcznie, bez YAML.
