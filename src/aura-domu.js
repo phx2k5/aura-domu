@@ -1,8 +1,8 @@
-// Aura domu — karta Home Assistanta · v0.19.105
+// Aura domu — karta Home Assistanta · v0.19.108
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.105 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.19.108 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 const AURA_CSS = `
@@ -175,7 +175,7 @@ button svg{flex:none}
 .stage-copy{position:relative;z-index:2;padding:34px 0 68px 41px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
 .stage-copy.is-event{animation:rise .45s ease both}
 .date{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:9px}
-.date::before{content:'';width:21px;height:1px;background:var(--signal);box-shadow:0 0 12px var(--signal)}
+.stage .date::before{content:'';width:21px;height:1px;background:var(--signal);box-shadow:0 0 12px var(--signal)}
 .clock{font-size:clamp(65px,9.3vw,109px);font-weight:300;letter-spacing:-.09em;line-height:1.04;font-variant-numeric:tabular-nums;margin:5px 0 4px}
 .stage-copy.is-event .clock{display:none}
 .headline{font-size:clamp(27px,4vw,50px);font-weight:420;letter-spacing:-.06em;line-height:1.1;max-width:17ch;overflow-wrap:anywhere}
@@ -354,7 +354,7 @@ button.state-chip{cursor:pointer;font:inherit;font-size:11px;min-height:28px}
 .energy-key b{display:block;font-weight:550;font-size:13px;margin-bottom:4px}
 .energy-key > div > small{color:var(--muted)}
 .ev-charge-name{margin:14px 0 2px;font-weight:600;font-size:14px}
-.cost-sensors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 12px}
+.cost-sensors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 12px}.cost-sensors>*{min-width:0}
 .energy-cost-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;align-items:end;margin:12px 0}
 .energy-cost-form label{display:grid;gap:5px;min-width:0}
 .energy-cost-form input{width:100%;box-sizing:border-box}
@@ -889,6 +889,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .block-head h2{display:flex;align-items:center;gap:9px;font-weight:500;font-size:21px;letter-spacing:-.04em}
 .block-head h2 svg{width:20px;height:20px;color:var(--accent)}
+@media(max-width:600px){.block-head{flex-wrap:wrap}}
 .block-head .count{color:var(--muted);font-size:12px;font-weight:400;letter-spacing:0}
 .entity-extra{display:flex;align-items:center;gap:6px;margin-right:12px;flex:none}
 .entity-extra .round{width:34px;height:34px;font-size:13px}
@@ -1567,6 +1568,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .pop-power svg{width:34px;height:34px}.pop-power[aria-pressed=true]{color:var(--accent);box-shadow:var(--raised),0 0 26px color-mix(in srgb,var(--accent) 30%,transparent)}.pop-power:disabled{opacity:.6}
 .pop-dim{display:grid;gap:8px;font-size:13px;color:var(--muted)}.pop-dim .dim{width:100%;margin:0}
 .pop-dim :is(.ct,.hue){-webkit-appearance:none;appearance:none;width:100%;height:12px;margin:5px 0;border-radius:999px;cursor:pointer}.pop-dim .ct{background:linear-gradient(90deg,#ffa95c,#fff1de,#cfe2ff)}.pop-dim .hue{background:linear-gradient(90deg,#f33,#fb3,#ff3,#3d5,#3cf,#36f,#c3f,#f33)}.pop-dim :is(.ct,.hue)::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid color-mix(in srgb,var(--muted) 60%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.25)}.pop-dim :is(.ct,.hue)::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid color-mix(in srgb,var(--muted) 60%,transparent)}.pop-dim :is(.ct,.hue):disabled{opacity:.5}
+.light-scenes{display:flex;flex-wrap:wrap;gap:8px}.block>.light-scenes{margin-bottom:14px}.light-scenes>span{flex:0 0 100%;color:var(--muted);font-size:13px}.light-scenes .mini{min-height:40px;max-width:100%}.light-scenes .mini svg{flex:none}
 .light-swatches{display:flex;flex-wrap:wrap;gap:10px}.light-swatches .swatch{width:32px;height:32px;padding:0;border-radius:50%;background:var(--sw);border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer}.light-swatches .swatch[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}
 .pop-spark{position:relative;height:96px;margin:0 0 16px;padding:14px 0 12px;border-radius:16px;background:var(--low);box-shadow:var(--sunken-sm);overflow:hidden}
 .pop-spark svg{display:block;width:100%;height:100%}.pop-spark .line{fill:none;stroke:var(--hot);stroke-width:2;vector-effect:non-scaling-stroke}.pop-spark .area{fill:color-mix(in srgb,var(--hot) 16%,transparent)}
@@ -1584,8 +1586,13 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 .aura-dialog:has(.pop-map){width:min(560px,calc(100vw / var(--aura-zoom,1) - 30px))}
 .pop-cam{position:relative;aspect-ratio:16/9;margin:14px 0 16px;border-radius:16px;overflow:hidden;background:#000;box-shadow:var(--sunken-sm)}
 .pop-cam iframe,.pop-cam img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.cam-moves{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-bottom:14px}.cam-moves>span{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-width:0}.cam-moves .round{width:44px;height:44px;flex:none}.cam-moves svg{width:20px;height:20px}.cam-moves [aria-disabled=true]{opacity:.5}.cam-moves [data-hold]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.cam-moves [data-hold]:active{color:var(--accent);box-shadow:var(--sunken-sm)}.cam-moves+.cam-hold-note{max-width:none;margin:-4px 0 14px;text-align:center}.cam-presets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}.cam-presets .mini{min-height:44px}.cam-moves [data-val=left] svg{transform:rotate(-90deg)}.cam-moves [data-val=right] svg{transform:rotate(90deg)}
 .pop-cam-wait{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px}
 .pop-cam:has([data-playing]) .pop-cam-wait{display:none}
+/* only while the player really shows a live picture (data-playing), never over a snapshot */
+.pop-cam-live{display:none;align-items:center;gap:6px;position:absolute;left:10px;top:10px;z-index:1;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;pointer-events:none}
+.pop-cam-live::before{content:'';width:7px;height:7px;border-radius:50%;background:#ff5a4d}
+.pop-cam:has([data-playing]) .pop-cam-live{display:flex}
 .pop-cam.off{display:grid;place-items:center;align-content:center;gap:8px;background:var(--low);color:var(--muted);font-size:13px}
 .pop-cam.off svg{width:30px;height:30px;opacity:.7}
 .aura-dialog:has(.pop-cam){width:min(760px,calc(100vw / var(--aura-zoom,1) - 30px))}
@@ -1655,7 +1662,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
 @media(max-width:730px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.activity{grid-template-columns:1fr}.stage{min-height:300px}.orb-zone{min-height:298px}.stage-copy{padding-left:24px}.stage-foot{left:24px}.clock{font-size:clamp(54px,12vw,78px)}}
 @media(max-width:480px){
   .aura{padding-inline:13px}.top{flex-wrap:wrap;gap:0;padding:10px 0 6px;min-height:0;margin-bottom:12px}.top-right{order:1}.nav,.nav-rail{order:2;width:100%;margin-top:8px}.nav button{flex:1;padding-inline:8px}
-  .stage{border-radius:22px;grid-template-columns:1fr 112px;min-height:0}.orb-zone{min-height:132px;margin-right:4px}.stage-copy{padding:14px 0 14px 15px}.clock{font-size:44px;margin:2px 0 1px}.stage-foot{display:none!important}.orbit{opacity:.45}.date{font-size:9px;gap:5px;letter-spacing:.07em}.date::before{width:10px}
+  .stage{border-radius:22px;grid-template-columns:1fr 112px;min-height:0}.orb-zone{min-height:132px;margin-right:4px}.stage-copy{padding:14px 0 14px 15px}.clock{font-size:44px;margin:2px 0 1px}.stage-foot{display:none!important}.orbit{opacity:.45}.date{font-size:9px;gap:5px;letter-spacing:.07em}.stage .date::before{width:10px}
   .stage-copy:not(.is-event) .headline{font-size:20px}.headline{font-size:clamp(22px,6vw,30px)}#summary{gap:5px;margin-top:9px}.state-chip{padding:3px 7px;font-size:10px}.state-chip svg{width:11px;height:11px}
   .stage-foot{left:14px;right:11px;min-height:36px;font-size:10px}.stage-foot button{min-height:27px;font-size:10px;padding:4px 9px}.weather svg{width:12px;height:12px}
   .orb{width:64px}.orbit,.orbit-halo{width:150px}.orb-caption{display:none}.orb-contact{top:76%;width:52px;height:10px}.scene{inset:6% -6%}.stage[data-awake=true] .orb{--orb-x:-60%;--orb-y:55%;--orb-size:.4}.stage-copy.is-event .headline{font-size:22px;margin-top:6px}
@@ -2066,6 +2073,13 @@ const EN = {
   // #392
   'Okres statystyk':'Statistics period','Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.':'Ready sensors from Home Assistant for the charging statistics on the Energy tab. Empty fields are hidden. Saved in your HA account.',
   'Obraz na żywo z odtwarzacza Home Assistant':'Live picture from the Home Assistant player','Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.':'Turn on when the camera window shows the last recording instead of the live picture. Automatic: Arlo cameras only.','Łączę z kamerą…':'Connecting to the camera…',
+  'Ruch kamery przez skrypty':'Move a camera with scripts','Dla kamer, które ruszają się tylko przez skrypty Home Assistanta. Strzałki i zapisane pozycje pojawią się w oknie kamery.':'For cameras that only move through Home Assistant scripts. The arrows and saved positions appear in the camera window.',
+  'Nie ma jeszcze skryptów. Utwórz je w Home Assistant: Ustawienia → Automatyzacje i sceny → Skrypty.':'There are no scripts yet. Create them in Home Assistant: Settings → Automations & scenes → Scripts.',
+  'Jeden skrypt':'One script','Osobny dla każdego kierunku':'One for each direction','Skrypt ruchu':'Movement script','Prędkość ruchu':'Movement speed','Ruch wolny':'Slow','Ruch średni':'Medium','Ruch szybki':'Fast',
+  'Skrypt zatrzymania':'Stop script','Uruchamia się, gdy puścisz strzałkę. Bez niego jedno stuknięcie uruchamia skrypt ruchu jeden raz.':'Runs when you release the arrow. Without it, one tap runs the movement script once.',
+  'Skrypt pozycji':'Position script','Liczba pozycji':'Number of positions','Zapisane pozycje':'Saved positions','Pozycja {n}':'Position {n}',
+  'Aura przekazuje skryptom zmienne: pan, tilt i zoom (od -100 do 100), direction (left, right, up, down, in, out, stop) oraz preset (numer pozycji).':'Aura passes these variables to the scripts: pan, tilt and zoom (from -100 to 100), direction (left, right, up, down, in, out, stop) and preset (position number).',
+  'Przytrzymaj strzałkę. Kamera zatrzyma się, gdy puścisz.':'Hold an arrow. The camera stops when you let go.','Kamera może się nadal ruszać. Stuknij Zatrzymaj.':'The camera may still be moving. Tap Stop.',
   'Przyciski przy kamerze':'Buttons on the camera','Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.':'Open a gate, door or garage while watching the picture. Up to 3 buttons per camera: under the picture and in the live window. For safety you need to tap twice.',
   // #388
   'Kamera po dzwonku':'Doorbell camera','Po naciśnięciu dzwonka otwiera się podgląd kamery na żywo, na każdej zakładce. Okno zamyka się samo po 3 minutach.':'When the doorbell is pressed, the live camera view opens on every tab. The window closes by itself after 3 minutes.','Kamera':'Camera','Dodaj godziny':'Add hours','Usuń godziny':'Remove hours','Jak wszystkie: {r}':'Like all rooms: {r}',
@@ -2412,7 +2426,7 @@ const EN = {
   'Pokaż: {n}':'Show: {n}',
   'Ukryj: {n}':'Hide: {n}',
   'Piętro':'Floor',
-  'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Tylko obecność':'Presence only',
+  'Pokoje i piętra':'Rooms and floors','Pokaż obecność w pokojach':'Show room presence','Pokaż sceny na stronach pokoi':'Show scenes on room pages','Ruch kamery':'Move the camera','Pozycja startowa':'Home position','Przybliż':'Zoom in','Oddal':'Zoom out','Tylko obecność':'Presence only',
   'Wskaźnik na kafelku pokoju':'Room tile indicator',
   'Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.':'Set the room order and hide rooms or whole floors you don’t need. Saved to your HA account.',
   'Ukryj żarówki z grup świateł':'Hide bulbs that belong to light groups',
@@ -2889,6 +2903,7 @@ const prim = v => typeof v === 'boolean' || typeof v === 'number' && Number.isFi
 // szybkie poziomy jasności światła: liczby całkowite 1–100 %, bez powtórzeń, rosnąco, najwyżej LIGHT_LEVEL_MAX
 const LIGHT_LEVEL_MAX = 12;
 // #392: przyciski bramy, furtki albo garażu przy kamerze
+const PTZ_SCRIPTS = ['move','stop','preset','left','right','up','down','in','out'], PTZ_PRESETS_MAX = 8, PTZ_SPEEDS = [[25,'Ruch wolny'],[50,'Ruch średni'],[100,'Ruch szybki']];
 const CAM_GATE_MAX = 3, CAM_GATE_ID = /^(?:button|input_button|script|switch|lock|cover)\.[a-z0-9_]+$/;
 // #376: tryby koloru HA i gotowe kolory w okienku światła (odcień 0–359)
 const LIGHT_COLOR_MODES = ['hs','xy','rgb','rgbw','rgbww'];
@@ -2897,6 +2912,8 @@ const lightLevelList = v => Array.isArray(v) ? [...new Set(v.map(Number).filter(
 const PREF_FIELD = {
   camplayer:v=>typeof v === 'boolean',
   central_heat:v=>typeof v === 'boolean',
+  ptz:v=>isObj(v) && Object.entries(v).every(([k,x])=>PTZ_SCRIPTS.includes(k) ? typeof x === 'string' && /^script\.[a-z0-9_]+$/.test(x)
+    : k === 'count' ? Number.isInteger(x) && x >= 1 && x <= PTZ_PRESETS_MAX : k === 'speed' ? PTZ_SPEEDS.some(([n])=>n === x) : k === 'split' && x === true),
   gates:v=>Array.isArray(v) && v.length <= CAM_GATE_MAX && v.every(x=>typeof x === 'string' && CAM_GATE_ID.test(x)) && new Set(v).size === v.length,
   levels:v=>Array.isArray(v) && v.length <= LIGHT_LEVEL_MAX && v.every(n=>Number.isInteger(n) && n >= 1 && n <= 100) && new Set(v).size === v.length,
   hidden:v=>typeof v === 'boolean',vehicle:v=>typeof v === 'boolean',readonly:v=>typeof v === 'boolean',confirm:v=>typeof v === 'boolean',presets:v=>Array.isArray(v) && v.length <= 4 && v.every(n=>Number.isInteger(n) && n >= 0 && n <= 100),nosec:v=>typeof v === 'boolean',nolamp:v=>typeof v === 'boolean',batmute:v=>typeof v === 'boolean',power:v=>typeof v === 'string' && ENTITY_REF.test(v),icon:v=>typeof v === 'string' && DEVICE_ICONS.some(([g])=>g === v),name:v=>typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
@@ -3188,7 +3205,7 @@ const cleanEvCharge = v => {
   return Object.keys(out).length ? out : undefined;
 };
 const PREF_CLEAN = {
-  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','camplayer']) : undefined,
+  entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','ptz','camplayer']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
   cameras:(id,v)=>id.length <= 300 && typeof v === 'string' && /^camera\.[a-z0-9_]+$/.test(v) ? v : undefined,
   energy:(id,v)=>['grid_power','solar_power','battery_power','battery_soc','home_power','usage_energy','flow_devices','invert',...SPLIT_POWER_KEYS].includes(id) ? (refList(v) ? v : undefined)
@@ -3204,7 +3221,7 @@ const PREF_CLEAN = {
     : ['bins_calendar','outdoor_temp','energy_tile','greeting_entity','weather_entity','orb_status_entity'].includes(id) ? (typeof v === 'string' && ENTITY_REF.test(v) ? v : undefined)
     : id === 'quick_icons' ? (isObj(v) && Object.keys(v).length <= 30 && Object.entries(v).every(([k,g])=>ENTITY_REF.test(k) && QUICK_ICONS.some(([x])=>x === g)) ? v : undefined)
     : id === 'cal_hide' ? (typeof v === 'string' && v.length <= 200 ? v : undefined)
-    : ['bins_in_events','room_presence','room_presence_motion'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
+    : ['bins_in_events','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'heat_pump' ? (['on','off'].includes(v) ? v : undefined)
     : id.startsWith('heat_pump_') ? (HP_KEYS.includes(id.slice(10)) && typeof v === 'string' && (v === 'none' || ENTITY_REF.test(v) && !v.includes('#')) ? v : undefined)
     : id.startsWith('person_device:') ? (/^person_device:person\.[a-z0-9_]{1,255}$/.test(id) && personDeviceIdOk(v) ? v : undefined)
@@ -3473,9 +3490,15 @@ function roomIcon(name) {
   const plain = fold(name);
   return roomIconStyles.find(([matches]) => matches.some(re => re.test(plain)))?.[1] || 'rooms';
 }
+// #416: icons of the scenes in the light window; names of the usual Hue scenes first, then the same rules as the quick actions on Home
+const LIGHT_SCENE_ICONS = [[/zachod|sunset|dusk|zmierzch|abendrot|sonnenuntergang|coucher|tramonto|atardecer/,'sunrise'],[/read|czyt|lese|lectur|lettura|lezen/,'paper'],[/focus|concentr|koncentr|konzentr|work|praca/,'light'],[/energ|bright|jasn|hell|dzien|daylight/,'sun'],[/nightlight|dimm|przyciem|gedimmt/,'moon'],[/relaks|entspann|detente|ontspan|cozy|przytul/,'sofa'],[/tropic|tropik|forest|spring|wiosn|savanna|las(?![a-z])/,'leaf'],[/fire|ogni|candle|swiec|kamin|komin/,'fire'],[/party|imprez/,'sound']];
+function lightSceneIcon(name) {
+  const plain = fold(name);
+  return LIGHT_SCENE_ICONS.find(([match])=>match.test(plain))?.[1] || presetIcon(name);
+}
 function presetIcon(name) {
   const plain = fold(name);
-  const styles = [[/rano|poran|morning|wake/,'sunrise'],[/wiecz|evening|relax/,'sofa'],[/film|movie|kino|tv/,'film'],[/noc|night|sleep|spa/,'moon'],[/wyj|away|leave|poza/,'out']];
+  const styles = [[/rano(?!c)|poran|morning|wake/,'sunrise'],[/wiecz|evening|relax/,'sofa'],[/film|movie|kino|tv/,'film'],[/noc|night|sleep|spa/,'moon'],[/wyj|away|leave|poza/,'out']];
   return styles.find(([match]) => match.test(plain))?.[1] || 'spark';
 }
 
@@ -4429,6 +4452,16 @@ const SPLIT_POWER = {grid_import_power:{label:'Sieć – pobór (moc)',glyph:'py
   battery_discharge_power:{label:'Magazyn – rozładowanie (moc)',glyph:'bolt',max:10,split:true},battery_charge_power:{label:'Magazyn – ładowanie (moc)',glyph:'bolt',max:10,split:true}};
 const SPLIT_POWER_KEYS = Object.keys(SPLIT_POWER);
 // #40: na diagramie mieści się 4 odbiorników, kolejne są tylko kafelkami
+const LIGHT_SCENES_MAX = 6;
+// #413 #392: buttons that move a camera, as integrations name them (Arlo: "Pan left", "Return home"; Reolink: ptz_left, ptz_stop…).
+// Diagonals, calibration and "set position" are left out on purpose
+const CAM_MOVES = [['left','W lewo','chevUp'],['up','W górę','chevUp'],['stop','Zatrzymaj','stop'],['down','W dół','chevDown'],['right','W prawo','chevUp'],['home','Pozycja startowa','home'],['out','Oddal','minus'],['in','Przybliż','plus']];
+const CAM_MOVE_RE = /(?:^|_)(?:(?:ptz|pan|tilt|move|turn)_(left|right|up|down|stop|home)|zoom_(in|out)|(return_home|go_home|go_to_home|home_position|guard_go_to))$/;
+const camMoveOf = text => { const m = CAM_MOVE_RE.exec(fold(text || '').replace(/[^a-z0-9]+/g,'_').replace(/_\d+$/,'')); return m ? m[1] || m[2] || 'home' : null; };
+// #392: a camera moved by scripts. The hold ends by itself after 20 s; a short tap still moves for a moment before Stop
+const CAM_HOLD_MAX = 20000, CAM_STEP_MS = 300, CAM_ACK_MS = 5000, CAM_VECTORS = {left:[-1,0,0],right:[1,0,0],up:[0,1,0],down:[0,-1,0],in:[0,0,1],out:[0,0,-1]};
+// names that scripts give their own fields, besides pan, tilt, zoom, direction and preset
+const CAM_FIELDS = [['pan',/^(?:pan|x|horizontal)(?:_speed)?$/],['tilt',/^(?:tilt|y|vertical)(?:_speed)?$/],['zoom',/^(?:zoom|z)(?:_speed)?$/],['direction',/^(?:direction|dir|move|movement|command|action)$/],['preset',/^(?:preset|position|pos|number|nr)(?:_(?:id|nr|no|number|token))?$/]];
 const FLOW_DEVICES_MAX = 8, FLOW_DIAGRAM_MAX = 4;
 const ENERGY_KEYS = {grid_power:{label:'Sieć – moc',glyph:'pylon',max:10},solar_power:{label:'Panele – moc',glyph:'sun',max:10},battery_power:{label:'Magazyn – moc',glyph:'bolt',max:10},
   battery_soc:{label:'Magazyn – naładowanie',glyph:'bolt',max:10,soc:true},home_power:{label:'Pobór domu',glyph:'home',max:10,multi:true},
@@ -4999,18 +5032,18 @@ class AuraDomu extends HTMLElement {
       clearTimeout(this.topTimer); this.topTimer = setTimeout(()=>{ this.observeTop(); this.fitHome(true); this.placeRing(); this.fitArt(true); },250);
     };
     window.addEventListener('resize',this.onResize);
-    this.onPointerEnd ||= ev => { this.dragging = false; this.pressEnd(ev); };
+    this.onPointerEnd ||= ev => { this.dragging = false; this.camPointerEnd(ev); this.pressEnd(ev); };
     for (const type of ['pointerup','pointercancel']) window.addEventListener(type,this.onPointerEnd);
     this.onRingMove ||= ev => this.ringMove(ev);
     this.onRingEnd ||= ev => this.ringEnd(ev);
-    this.onRingBlur ||= () => this.cancelHold();
+    this.onRingBlur ||= () => { this.cancelHold(); this.camHoldEnd(); };
     window.addEventListener('pointermove',this.onRingMove,{passive:true});
     for (const type of ['pointerup','pointercancel']) window.addEventListener(type,this.onRingEnd);
     window.addEventListener('blur',this.onRingBlur);
     // spoczynek animacji: po chwili bez dotyku pętle animacji stają (tablet na ścianie nie liczy klatek całą dobę)
     this.onActivity ||= () => { if (!this.idle && Date.now() - (this.lastActivity || 0) < 1500) return; this.lastActivity = Date.now(); this.wake(); };
     this.onVisibility ||= () => {
-      if (document.hidden) { this.stopLiveCameras(true); this.stopHomeCameras(); this.voiceStop(); this.setIdle(true); }
+      if (document.hidden) { this.stopLiveCameras(true); this.stopHomeCameras(); this.camHoldEnd(); this.voiceStop(); this.setIdle(true); }
       else {
         this.wake();
         if (this.hassRenderTimer != null || ['security','home'].includes(this.ui.page) || this.editing?.type === 'devpop') this.queue();
@@ -5034,6 +5067,7 @@ class AuraDomu extends HTMLElement {
     this.communityClose?.();
     this.cancelHassRender();
     if (this.padKeys) window.removeEventListener('keydown',this.padKeys);
+    this.camHoldEnd();
     this.stopLiveCameras(true);
     this.voiceStop();
     this.stopHomeCameras();
@@ -6588,7 +6622,7 @@ class AuraDomu extends HTMLElement {
         (picker || tile)?.scrollIntoView({block:'start',behavior:'smooth'});
       }
     });
-    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); if (this.editing?.type === 'devpop') { this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
+    this.$('.aura-dialog').addEventListener('close', () => { if (this.editing?.type === 'teamtracker') this.ttAbort(); this.camHoldEnd(); if (this.editing?.type === 'devpop') { this.$('.aura-dialog').querySelectorAll('iframe').forEach(f=>f.remove()); this.stopPopPlayer(); this.disarm(); } this.bellCameraEnd(); this.padCode = ''; if (this.padKeys) window.removeEventListener('keydown',this.padKeys); this.editing = null; delete this.signatures['.aura-dialog']; this.closePicker(); });
     this.$('.aura-dialog').addEventListener('cancel',ev=>{ if (this.editing?.saving) ev.preventDefault(); });
     this.picking = null;
     const pick = this.$('.pick-dialog');
@@ -6615,6 +6649,7 @@ class AuraDomu extends HTMLElement {
     ring.addEventListener('keydown', ev => this.ringKey(ev));
     this.root.addEventListener('pointerdown', ev => this.ringDown(ev));
     this.root.addEventListener('contextmenu', ev => {
+      if (ev.target.closest?.('[data-hold]')) { ev.preventDefault(); return; }
       const btn = ev.target.closest?.('[data-ring]');
       if (!btn && !ev.target.closest?.('.ring-dialog')) return;
       ev.preventDefault();
@@ -6643,8 +6678,11 @@ class AuraDomu extends HTMLElement {
     });
     this.root.addEventListener('pointerdown',ev => {
       if (ev.target.matches?.('.dim, .cover-pos, .ct, .hue')) this.dragging = true;
-      this.pressStart(ev);
+      this.pressStart(ev); this.camPointerStart(ev);
     });
+    this.root.addEventListener('keydown',ev => this.camKey(ev));
+    this.root.addEventListener('keyup',ev => this.camKey(ev));
+    this.root.addEventListener('focusout',() => this.camHoldEnd('key'));
     this.root.addEventListener('pointermove',ev => this.lightTile(ev),{passive:true});
     this.root.addEventListener('pointerout',ev => {
       if (this.litTile && (!ev.relatedTarget || !this.litTile.contains(ev.relatedTarget))) this.resetTileLight();
@@ -6817,7 +6855,7 @@ class AuraDomu extends HTMLElement {
   }
   holdsPress(container) {
     const p = this.pressed;
-    return Boolean(p && p.el.isConnected && container.contains(p.el) && Date.now() - p.at < 10000);
+    return Boolean(p && p.el.isConnected && container.contains(p.el) && (this.camHold || Date.now() - p.at < 10000));
   }
 
   tick() {
@@ -7309,6 +7347,7 @@ class AuraDomu extends HTMLElement {
       }};
     }
     if (kind === 'camgates') return this.camGateOptions(id);
+    if (kind === 'camptz') return this.camPtzOptions(id);
     if (kind === 'security_action') return {title:T('Dodaj akcję'),value:'',search:true,
       options:this.pickerList(this.securityActionCandidates(),r=>this.displayText(r.roomName))};
     if (kind === 'security_action_icon' && this.editing?.type === 'securityAction') {
@@ -9884,6 +9923,50 @@ class AuraDomu extends HTMLElement {
     }
     return out;
   }
+  // #416: sceny w oknie światła: z tego samego pokoju (tak przypisuje je Hue) albo takie, które zawierają to światło.
+  // Scena jeszcze nieużyta ma stan „unknown”, ale działa, więc odpada tylko „unavailable”
+  lightScenes(row) {
+    const reg = this._hass?.entities || {}, area = this.areaIdOf(row.id), groups = this.hueSceneDevices(lamps=>lamps.includes(row.id));
+    return this.sceneList(area,(id,members)=>area && this.areaIdOf(id) === area || members.includes(row.id) || !this.sceneMoved(id) && groups.has(reg[id]?.device_id));
+  }
+  // #416: the same scenes on the room page. A scene of Home Assistant (or a Hue zone) that reaches other rooms as well is left out
+  roomScenes(room) {
+    if (this.uiPrefs().room_scenes === false) return [];
+    const reg = this._hass?.entities || {}, own = new Set(listOf(room.cfg?.lights).map(i=>i.entity)), areas = new Set([...own].map(id=>this.areaIdOf(id)));
+    // a room from YAML may have its own id: then the area of its lights counts, if they all share one
+    const area = this._hass?.areas?.[room.id] ? String(room.id) : areas.size === 1 ? [...areas][0] : null;
+    const here = id => own.has(id) || area && this.areaIdOf(id) === area;
+    const groups = this.hueSceneDevices(lamps=>lamps.length > 0 && lamps.every(here));
+    return this.sceneList(area,(id,members)=>{
+      const lights = members.filter(m=>String(m).startsWith('light.'));
+      return area && this.areaIdOf(id) === area || !this.sceneMoved(id) && (lights.length > 0 && lights.every(here) || groups.has(reg[id]?.device_id));
+    });
+  }
+  // the room Aura already uses for this entity: set in Aura (also in a shared layout) or the Home Assistant area
+  areaIdOf(id) { const h = this._hass || {}, own = this.layoutPrefs('entities')[id], e = h.entities?.[id]; return isObj(own) && own.room != null && h.areas?.[own.room] ? String(own.room) : e?.area_id || h.devices?.[e?.device_id]?.area_id || null; }
+  // a scene moved to a room in Aura belongs only there
+  sceneMoved(id) { const own = this.layoutPrefs('entities')[id]; return isObj(own) && own.room != null && Boolean(this._hass?.areas?.[own.room]); }
+  // Hue: the light of a room or zone lists its lamps (entity_id) and shares its device with the scenes,
+  // so the scenes are found also when a lamp has no area or another area in Home Assistant
+  hueSceneDevices(match) {
+    const S = this._hass?.states || {}, reg = this._hass?.entities || {};
+    return new Set(Object.keys(S).filter(id=>id.startsWith('light.') && S[id]?.attributes?.is_hue_group === true
+      && (match([].concat(S[id].attributes.entity_id || [])) || match([id]))).map(id=>reg[id]?.device_id).filter(Boolean));
+  }
+  sceneList(area,match) {
+    const S = this._hass?.states || {}, reg = this._hass?.entities || {}, room = area ? fold(this._hass?.areas?.[area]?.name || '') : '';
+    return Object.keys(S).filter(id=>id.startsWith('scene.') && S[id]?.state !== 'unavailable' && match(id,[].concat(S[id].attributes?.entity_id || [])))
+      .map(id=>this.row(id)).filter(r=>r && !r.hidden && !reg[r.id]?.hidden && !this.readOnly(r.id)).map(r=>{
+        const full = this.displayText(this.labelFor(r)), pre = [fold(r.attrs.group_name || ''),room].find(x=>x && fold(full).startsWith(`${x} `)), cut = pre ? full.trim().split(/\s+/).slice(pre.trim().split(/\s+/).length).join(' ') : '';
+        return {id:r.id,name:cut || full,glyph:this.uiPrefs().quick_icons?.[r.id] || lightSceneIcon(cut || full)};
+      }).sort((a,b)=>a.name.localeCompare(b.name,this.lang));
+  }
+  lightScenesHTML(row) { return this.scenesHTML(this.lightScenes(row),row.id); }
+  scenesHTML(list,key) {
+    if (!list.length) return '';
+    const more = list.length > LIGHT_SCENES_MAX, all = this.lightScenesAll === key, shown = more && !all ? list.slice(0,LIGHT_SCENES_MAX) : list;
+    return `<div class="light-scenes" role="group" aria-label="${escapeHTML(T('Sceny'))}"><span aria-hidden="true">${escapeHTML(T('Sceny'))}</span>${shown.map(s=>`<button class="mini" data-act="scene" data-id="${escapeHTML(s.id)}"${this.pending.has(s.id) ? ' disabled' : ''}>${icon(s.glyph)}${escapeHTML(s.name)}</button>`).join('')}${more ? `<button class="mini" data-act="light-scenes-all" data-id="${escapeHTML(key)}" aria-expanded="${all}">${escapeHTML(all ? T('Pokaż mniej') : T('Pokaż wszystkie ({n})',{n:list.length}))}</button>` : ''}</div>`;
+  }
   async lightColor(id,data) {
     const row = this.row(id);
     if (!row || row.domain !== 'light' || this.readOnly(id)) return;
@@ -11986,6 +12069,197 @@ class AuraDomu extends HTMLElement {
       return `<button class="mini${armed ? ' arm' : ''}" data-act="cam-gate" data-cam="${escapeHTML(cam)}" data-id="${escapeHTML(id)}"${cmd && !busy ? '' : ' disabled'}>${glyph}<span>${escapeHTML(text)}</span></button>`;
     }).join('');
   }
+  // buttons of the camera's own device: {left:'button.…', …}; null when the camera cannot move
+  camMoves(cam) {
+    if (this.readOnly(cam)) return null;
+    const reg = this._hass?.entities || {}, devs = new Set(this.camGateIds(cam).map(id=>reg[id]?.device_id).filter(Boolean)), found = {};
+    if (!devs.size) return null;
+    for (const [id,e] of Object.entries(reg)) {
+      if (!id.startsWith('button.') || !devs.has(e?.device_id) || e.hidden) continue;
+      const row = this.row(id), key = row && !row.hidden && !this.readOnly(id) && (camMoveOf(e.translation_key) || camMoveOf(id.slice(7)) || camMoveOf(row.name));
+      if (key) (found[key] ||= []).push(id);
+    }
+    const out = {}, own = `button.${String(cam).split('.')[1]}_`;
+    // a recorder with several cameras in one device: only the button named after this camera
+    for (const [key,ids] of Object.entries(found)) { const id = ids.length === 1 ? ids[0] : ids.find(x=>x.startsWith(own)); if (id) out[key] = id; }
+    return ['left','right','up','down'].filter(k=>out[k]).length >= 2 ? out : null;
+  }
+  camMovesHTML(cam) {
+    const scripts = this.camScripts(cam), moves = scripts || this.camMoves(cam);
+    if (!moves) return '';
+    const holds = k => Boolean(scripts?.stop) && k !== 'stop';
+    const busy = this.pending.has(`cam-move:${cam}`), off = this._hass?.connected === false;
+    const button = ([k,label,glyph]) => `<button class="round" data-act="cam-move" data-id="${escapeHTML(cam)}" data-val="${k}" aria-label="${escapeHTML(T(label))}" title="${escapeHTML(T(label))}"${holds(k) ? ' data-hold' : ''}${off || !(scripts ? this.scriptReady(moves[k]) : available(this.row(moves[k]))) ? ' disabled' : busy && k !== 'stop' ? ' aria-disabled="true"' : ''}>${icon(glyph)}</button>`;
+    // zoom stays together, so on a narrow phone it moves below the arrows as a pair
+    const group = zoom => { const list = CAM_MOVES.filter(([k])=>moves[k] && ['in','out'].includes(k) === zoom); return list.length ? `<span>${list.map(button).join('')}</span>` : ''; };
+    return `<div class="cam-moves" role="group" aria-label="${escapeHTML(T('Ruch kamery'))}">${group(false)}${group(true)}</div>${scripts?.stop ? `<p class="note-line cam-hold-note">${escapeHTML(T('Przytrzymaj strzałkę. Kamera zatrzyma się, gdy puścisz.'))}</p>` : ''}`;
+  }
+  // #392: scripts chosen in Settings, stored with the camera like its gate buttons
+  camPtz(cam) {
+    const E = this.prefs().entities;
+    for (const id of this.camGateIds(cam)) if (isObj(E[id]?.ptz)) return E[id].ptz;
+    return {};
+  }
+  setCamPtz(cam,change) {
+    if (this.row(cam)?.domain !== 'camera') return;
+    const next = {...this.camPtz(cam)};
+    change(next);
+    for (const id of this.camGateIds(cam)) if (id === cam || this.prefs().entities[id]?.ptz) this.editEntity(id,o=>{ if (id === cam && Object.keys(next).length) o.ptz = next; else delete o.ptz; });
+  }
+  scriptFields(id) { const f = this._hass?.services?.script?.[String(id).slice(7)]?.fields; return isObj(f) ? f : {}; }
+  // a script that has never run may report "unknown"
+  scriptReady(id) { const row = this.row(id); return Boolean(row) && (available(row) || row.state === 'unknown') && !this.readOnly(id); }
+  // {left:'script.…', …, stop}; null when no movement script is chosen. Zoom from a single script only when it has such a field
+  camScripts(cam) {
+    if (this.readOnly(cam)) return null;
+    const p = this.camPtz(cam), out = {};
+    if (p.split) { for (const k of Object.keys(CAM_VECTORS)) if (p[k]) out[k] = p[k]; }
+    else if (p.move) {
+      const zoom = Object.keys(this.scriptFields(p.move)).some(n=>CAM_FIELDS[2][1].test(fold(n)));
+      for (const k of Object.keys(CAM_VECTORS)) if (zoom || !['in','out'].includes(k)) out[k] = p.move;
+    }
+    if (!Object.keys(out).length) return null;
+    if (p.stop) out.stop = p.stop;
+    return out;
+  }
+  // the usual names always, plus the script's own field names, range and list of options when it declares them
+  camVars(script,{move = 'stop',speed = 50,preset} = {}) {
+    const [pan,tilt,zoom] = CAM_VECTORS[move] || [0,0,0], base = preset ? {preset} : {pan,tilt,zoom,direction:move}, out = {}, fields = this.scriptFields(script);
+    const scaled = (v,f) => { const max = Number(f?.selector?.number?.max); return v ? Number((v * speed / 100 * (max > 0 ? max : 100)).toFixed(2)) : 0; };
+    const put = (name,key,f) => {
+      if (['pan','tilt','zoom'].includes(key)) { out[name] = scaled(base[key],f); return; }
+      const list = (Array.isArray(f?.selector?.select?.options) ? f.selector.select.options : []).map(o=>isObj(o) ? o.value : o);
+      const hit = key === 'preset' ? list.find(o=>String(o) === String(preset)) : list.find(o=>camMoveOf(`move_${o}`) === move || camMoveOf(o) === move);
+      out[name] = hit ?? base[key];
+    };
+    for (const key of Object.keys(base)) put(key,key,fields[key]);
+    for (const [name,f] of Object.entries(fields)) { const key = CAM_FIELDS.find(([k,re])=>k in base && re.test(fold(name)))?.[0]; if (key && name !== key) put(name,key,f); }
+    return out;
+  }
+  // true only when Home Assistant confirmed; a lost connection must not block the Stop that follows
+  async camSend(script,variables) {
+    let timer;
+    try {
+      const sent = Promise.resolve(this._hass.callService('script','turn_on',{entity_id:script,variables})).then(()=>true);
+      const ok = await Promise.race([sent,new Promise(r=>{ timer = setTimeout(()=>r(false),CAM_ACK_MS); })]);
+      this.hassActionUntil = Date.now() + HASS_ACTION_GRACE;
+      return ok;
+    } catch { return false; }
+    finally { clearTimeout(timer); }
+  }
+  async camSendStop(script) {
+    const vars = this.camVars(script,{move:'stop'});
+    if (!await this.camSend(script,vars) && !await this.camSend(script,vars)) this.toast(T('Kamera może się nadal ruszać. Stuknij Zatrzymaj.'));
+  }
+  // hold = move, release = stop. Moves run one after another, so a Stop never lands on the next move; at most one waits
+  camHoldStart(cam,move,pointer) {
+    if (this.editMode && this.ui.page === 'room' || this.secEdit && this.ui.page === 'security' || this.tabEdit && this.ui.page === this.tabEdit) return;
+    const scripts = this.camScripts(cam), id = scripts?.[move];
+    if (!id || move === 'stop' || !scripts.stop || this.camHold || this.camWaiting || this._hass?.connected === false || !this.scriptReady(id)) return;
+    let release;
+    const released = new Promise(r=>{ release = r; }), speed = this.camPtz(cam).speed || 50;
+    this.camHold = {pointer,release,timer:setTimeout(()=>this.camHoldEnd(),CAM_HOLD_MAX)};
+    this.camJob = this.camHoldRun(this.camJob,id,scripts.stop,this.camVars(id,{move,speed}),released);
+  }
+  async camHoldRun(before,script,stop,vars,released) {
+    if (before) { this.camWaiting = true; await before; this.camWaiting = false; }
+    if (await this.camSend(script,vars)) {
+      const at = Date.now();
+      await released;
+      const left = CAM_STEP_MS - (Date.now() - at);
+      if (left > 0) await new Promise(r=>setTimeout(r,left));
+    } else this.toast(T('Urządzenie nie przyjęło polecenia.'));
+    // also after a failed or unconfirmed start: the camera may have received it
+    await this.camSendStop(stop);
+  }
+  // without a pointer: always (window closed, tab hidden, focus lost); with one: only the hold it started
+  camHoldEnd(pointer) {
+    const hold = this.camHold;
+    if (!hold || pointer !== undefined && hold.pointer !== pointer) return;
+    clearTimeout(hold.timer);
+    this.camHold = null;
+    hold.release();
+  }
+  camPointerStart(ev) {
+    const btn = ev.target?.closest?.('[data-hold]');
+    if (!btn || btn.disabled || ev.isPrimary === false || ev.button || this.camHold) return;
+    this.camPointer = ev.pointerId;
+    this.camHoldStart(btn.dataset.id,btn.dataset.val,ev.pointerId);
+  }
+  camPointerEnd(ev) {
+    if (this.camPointer == null || ev.pointerId !== this.camPointer) return;
+    // the click that follows belongs to this hold
+    this.camPointer = null; this.camHoldAt = Date.now();
+    this.camHoldEnd(ev.pointerId);
+  }
+  camKey(ev) {
+    if (!['Enter',' '].includes(ev.key)) return;
+    if (ev.type === 'keyup') this.camHoldEnd('key');
+    const btn = ev.target?.closest?.('[data-hold]');
+    if (!btn) return;
+    ev.preventDefault();
+    if (ev.type === 'keydown' && !ev.repeat) this.camHoldStart(btn.dataset.id,btn.dataset.val,'key');
+  }
+  camPresetsHTML(cam) {
+    const p = this.camPtz(cam);
+    if (!p.preset || this.readOnly(cam)) return '';
+    const off = this._hass?.connected === false || !this.scriptReady(p.preset) || this.pending.has(`cam-preset:${cam}`);
+    return `<div class="cam-presets" role="group" aria-label="${escapeHTML(T('Zapisane pozycje'))}">${Array.from({length:p.count || 3},(_,i)=>`<button class="mini" data-act="cam-preset" data-id="${escapeHTML(cam)}" data-val="${i + 1}"${off ? ' disabled' : ''}>${escapeHTML(T('Pozycja {n}',{n:i + 1}))}</button>`).join('')}</div>`;
+  }
+  async camPreset(cam,n) {
+    const p = this.camPtz(cam), key = `cam-preset:${cam}`;
+    if (this.readOnly(cam) || !p.preset || !Number.isInteger(n) || n < 1 || n > (p.count || 3) || this.camHold || this.pending.has(key) || !this.scriptReady(p.preset) || this._hass?.connected === false) return;
+    await this.call(key,'script','turn_on',{entity_id:p.preset,variables:this.camVars(p.preset,{preset:n})},'Urządzenie nie przyjęło polecenia.');
+  }
+  camPtzOptions(id) {
+    const [cam,key] = String(id).split('|');
+    if (this.row(cam)?.domain !== 'camera' || !PTZ_SCRIPTS.includes(key)) return null;
+    const rows = this.getModel().rows.filter(r=>r.domain === 'script' && !this.readOnly(r.id)), own = this.camPtz(cam)[key] || '', opts = this.pickerList(rows,r=>r.id);
+    if (own && !opts.some(([v])=>v === own)) opts.unshift([own,own]);
+    return {title:`${T(this.camPtzLabel(key))} · ${this.labelFor(this.row(cam))}`,search:opts.length > 12,value:own,back:`[data-pick="camptz"][data-id="${id}"]`,options:[['',T('Brak')],...opts],
+      apply:val=>this.setCamPtz(cam,o=>{ if (val) o[key] = val; else delete o[key]; })};
+  }
+  camPtzLabel(key) { return {move:'Skrypt ruchu',stop:'Skrypt zatrzymania',preset:'Skrypt pozycji'}[key] || CAM_MOVES.find(([k])=>k === key)[1]; }
+  camPtzTile() {
+    const cams = this.settingsCameras();
+    if (!cams.length) return '';
+    const cam = (cams.find(r=>r.id === this.ptzCam) || cams.find(r=>Object.keys(this.camPtz(r.id)).length) || cams[0]).id, p = this.camPtz(cam);
+    const has = this.getModel().rows.some(r=>r.domain === 'script') || Object.keys(p).length;
+    const line = (label,body,note) => `<div class="ui-pref"><p>${escapeHTML(T(label))}</p>${body}${note ? `<p class="note-line">${escapeHTML(T(note))}</p>` : ''}</div>`;
+    const pick = (key,note) => line(this.camPtzLabel(key),this.pickButton('camptz','cam-ptz-pick',`${cam}|${key}`),note);
+    const modes = (act,list) => `<div class="modes">${list.map(([v,label,on])=>`<button class="preset" data-act="${act}" data-id="${escapeHTML(cam)}" data-val="${v}" aria-pressed="${on}">${escapeHTML(label)}</button>`).join('')}</div>`;
+    const body = !has ? `<p class="note-line">${escapeHTML(T('Nie ma jeszcze skryptów. Utwórz je w Home Assistant: Ustawienia → Automatyzacje i sceny → Skrypty.'))}</p>` : `
+      ${cams.length > 1 ? line('Kamera',`<div class="modes">${cams.map(r=>`<button class="preset" data-act="ptz-cam" data-id="${escapeHTML(r.id)}" aria-pressed="${r.id === cam}">${escapeHTML(this.labelFor(r))}</button>`).join('')}</div>`) : ''}
+      ${line('Ruch kamery',modes('ptz-split',[['no',T('Jeden skrypt'),!p.split],['yes',T('Osobny dla każdego kierunku'),Boolean(p.split)]]))}
+      <div class="cost-sensors">${p.split ? Object.keys(CAM_VECTORS).map(k=>pick(k)).join('') : pick('move')}${pick('stop','Uruchamia się, gdy puścisz strzałkę. Bez niego jedno stuknięcie uruchamia skrypt ruchu jeden raz.')}${pick('preset')}</div>
+      ${p.split || p.move ? line('Prędkość ruchu',modes('ptz-speed',PTZ_SPEEDS.map(([n,label])=>[n,T(label),(p.speed || 50) === n]))) : ''}
+      ${p.preset ? line('Liczba pozycji',modes('ptz-count',Array.from({length:PTZ_PRESETS_MAX},(_,i)=>[i + 1,String(i + 1),(p.count || 3) === i + 1]))) : ''}
+      <p class="note-line">${escapeHTML(T('Aura przekazuje skryptom zmienne: pan, tilt i zoom (od -100 do 100), direction (left, right, up, down, in, out, stop) oraz preset (numer pozycji).'))}</p>
+      <p class="note-line">${T('Zapis: Twoje konto HA.')}</p>`;
+    return `<article class="tile wide-tile" id="cam-ptz"><span class="label">${icon('shield')}${T('Ruch kamery przez skrypty')}</span><div class="card-body">
+      <p class="note-line">${escapeHTML(T('Dla kamer, które ruszają się tylko przez skrypty Home Assistanta. Strzałki i zapisane pozycje pojawią się w oknie kamery.'))}</p>${body}</div></article>`;
+  }
+  // one step at a time; Stop works at once, also while a step is still being sent
+  async camMove(cam,move) {
+    const scripts = this.camScripts(cam);
+    if (scripts) {
+      const script = scripts[move];
+      if (!script || !this.scriptReady(script) || this._hass?.connected === false) return;
+      if (move === 'stop') { this.camHoldEnd(); await this.camSendStop(script); return; }
+      if (scripts.stop) {
+        // a click without a press just before it (screen reader, voice control) is one short step
+        if (this.camHold || Date.now() - (this.camHoldAt || 0) < 600) return;
+        this.camHoldStart(cam,move,'click'); this.camHoldEnd('click');
+        return;
+      }
+      const key = `cam-move:${cam}`;
+      if (!this.pending.has(key)) await this.call(key,'script','turn_on',{entity_id:script,variables:this.camVars(script,{move,speed:this.camPtz(cam).speed || 50})},'Urządzenie nie przyjęło polecenia.');
+      return;
+    }
+    const id = this.camMoves(cam)?.[move], key = `cam-move${move === 'stop' ? '-stop' : ''}:${cam}`;
+    if (!id || this.pending.has(key) || !available(this.row(id)) || this._hass?.connected === false) return;
+    await this.call(key,'button','press',{entity_id:id},'Urządzenie nie przyjęło polecenia.');
+  }
   fillCamGates() {
     this.shadowRoot?.querySelectorAll?.('.cam-box>.cam-gates').forEach(box=>{
       const html = this.camGateButtons(box.dataset.cam);
@@ -12024,9 +12298,13 @@ class AuraDomu extends HTMLElement {
     const names = this.camGates(cam).map(id=>{ const r = this.row(id); return r ? this.labelFor(r) : id; }).join(', ');
     return `<button class="pick" data-act="pick" data-pick="camgates" data-id="${escapeHTML(cam)}" aria-haspopup="dialog"><span>${escapeHTML(names || T('Brak'))}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
   }
-  camGateTile() {
-    const seen = new Set(), cams = this.getModel().rows.filter(r=>r.domain === 'camera' && !r.hidden && !/(^|_)(map|mapa|karte|lidar)(_|$)/.test(r.id.split('.')[1]))
+  settingsCameras() {
+    const seen = new Set();
+    return this.getModel().rows.filter(r=>r.domain === 'camera' && !r.hidden && !/(^|_)(map|mapa|karte|lidar)(_|$)/.test(r.id.split('.')[1]))
       .filter(r=>{ if (seen.has(r.id)) return false; this.camGateIds(r.id).forEach(id=>seen.add(id)); return true; }).sort((a,b)=>collator.compare(this.labelFor(a),this.labelFor(b)));
+  }
+  camGateTile() {
+    const cams = this.settingsCameras();
     if (!cams.length) return '';
     return `<article class="tile wide-tile" id="cam-gates"><span class="label">${icon('gate')}${T('Przyciski przy kamerze')}</span><div class="card-body">
       <p class="note-line">${T('Otwórz bramę, furtkę albo garaż, patrząc na obraz. Najwyżej 3 przyciski na kamerę: pod obrazem i w oknie na żywo. Dla bezpieczeństwa trzeba stuknąć dwa razy.')}</p>
@@ -12182,7 +12460,7 @@ class AuraDomu extends HTMLElement {
     if (!box || document.hidden || this.saverOn || this._hass?.connected === false) return;
     if (this.popPlayer) { if (this.popPlayer.card) this.popPlayer.card.hass = this._hass; return; }
     const id = box.dataset.player, src = safePic(this.row(id)?.attrs.entity_picture);
-    box.innerHTML = `${src ? `<img src="${escapeHTML(src)}" alt="" onerror="this.remove()">` : ''}<small class="pop-cam-wait" role="status">${escapeHTML(T('Łączę z kamerą…'))}</small>`;
+    box.innerHTML = `${src ? `<img src="${escapeHTML(src)}" alt="" onerror="this.remove()">` : ''}<small class="pop-cam-wait" role="status">${escapeHTML(T('Łączę z kamerą…'))}</small><small class="pop-cam-live" role="status">${escapeHTML(T('Na żywo'))}</small>`;
     this.popPlayer = this.cameraPlayer(box,id,{wait:30000,fit:'contain',video:true,failed:()=>{
       if (this.popPlayer?.tile !== box) return;
       this.popPlayer = null;
@@ -12602,9 +12880,9 @@ class AuraDomu extends HTMLElement {
     };
   }
   cameraParts(row) {
-    const name = this.labelFor(row);
+    const name = this.labelFor(row), gates = this.camGates(row.id).length ? `<div class="cam-gates">${this.camGateButtons(row.id)}</div>` : '', controls = this.camMovesHTML(row.id) + this.camPresetsHTML(row.id) + gates;
     return {head:this.popHead('shield','',name,[this.popRoom(row,name),this.stateText(row)].filter(Boolean).join(' · ')),visual:this.popCamera(row),
-      ...(this.camGates(row.id).length ? {controls:`<div class="cam-gates">${this.camGateButtons(row.id)}</div>`} : {}),actions:this.popActions(row)};
+      ...(controls ? {controls} : {}),actions:this.popActions(row)};
   }
   // zamek, brama, drzwi, roleta: rysunek, przyciski z podpisem i ostrzeżeniem przed drugim stuknięciem
   deviceParts(row) {
@@ -12687,6 +12965,8 @@ class AuraDomu extends HTMLElement {
     if (d === 'light' && on) controls += this.lightLevelsHTML(row);
     // #376: barwa bieli i kolor tylko dla świateł, które je obsługują (supported_color_modes), i tylko gdy świeci
     if (d === 'light' && on && isOn && !this.readOnly(row.id)) controls += this.lightColorHTML(row);
+    // #416: sceny także przy zgaszonym świetle, bo scena je zapala
+    if (d === 'light' && on && !this.readOnly(row.id)) controls += this.lightScenesHTML(row);
     if (run && on) controls = `<div class="pop-lock-btns"><button class="mini" data-act="scene" data-id="${id}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(T(d === 'scene' ? 'Włącz' : 'Uruchom'))}</button></div>`;
     const bat = this.deviceBatteryRow(row.id);
     return {
@@ -13208,7 +13488,7 @@ class AuraDomu extends HTMLElement {
       && String(isObj(E[r.id]) && E[r.id].room ? E[r.id].room : r.room) === String(room.id)).map(r=>({entity:r.id}));
     const sensors = this.securitySensorNames(listOf(cfg.sensors).map(item=>({item,row:this.row(item.entity)}))).map(x=>x.item);
     return [
-      {id:'lights',title:'Światła',glyph:'light',items:lightItems.filter(i=>i.type !== 'fan'),render:i=>this.lampTile(i)},
+      {id:'lights',title:'Światła',glyph:'light',items:lightItems.filter(i=>i.type !== 'fan'),render:i=>this.lampTile(i),intro:()=>this.scenesHTML(this.roomScenes(room),`room:${room.id}`)},
       {id:'fans',title:'Wentylatory',glyph:'fan',items:lightItems.filter(i=>i.type === 'fan'),render:i=>this.entityTile(this.row(i.entity),{...i,glyph:'fan'})},
       {id:'sockets',title:'Gniazdka',glyph:'plug',items:sockets,render:i=>this.socketTile(i),intro:()=>this.lampAsk(sockets)},
       {id:'climate',title:this.climateTitle(climate),glyph:'thermo',items:climate,render:i=>this.climateCard(i),grid:'cards'},
@@ -18984,10 +19264,13 @@ class AuraDomu extends HTMLElement {
     const hasMotion = rooms.some(room=>this.roomPresenceSensors(room,true).some(r=>r.attrs.device_class === 'motion'));
     const presenceRow = presenceOn || rooms.some(room=>this.roomPresenceSensors(room,true).length)
       ? `<div class="f1-row${presenceOn ? '' : ' done'}">${icon('person')}<div><b>${escapeHTML(T('Pokaż obecność w pokojach'))}</b></div><button class="toggle" data-act="room-presence" aria-pressed="${presenceOn}" aria-label="${escapeHTML(T('Pokaż obecność w pokojach'))}">${icon('power')}</button></div>` : '';
+    const scenesOn = this.uiPrefs().room_scenes !== false;
+    const scenesRow = this.getModel().rows.some(r=>r.domain === 'scene')
+      ? `<div class="f1-row${scenesOn ? '' : ' done'}">${icon('spark')}<div><b>${escapeHTML(T('Pokaż sceny na stronach pokoi'))}</b></div><button class="toggle" data-act="room-scenes" aria-pressed="${scenesOn}" aria-label="${escapeHTML(T('Pokaż sceny na stronach pokoi'))}">${icon('power')}</button></div>` : '';
     const presenceModes = presenceOn && hasMotion ? `<div class="modes">${[[false,'Tylko obecność','person'],[true,'Ruch i obecność','sensor']].map(([v,l,g])=>`<button class="preset" data-act="room-presence-motion" data-val="${v}" aria-pressed="${presMotion === v}">${icon(g)}${escapeHTML(T(l))}</button>`).join('')}</div>` : '';
     const camSecNow = this.cameraRefreshSec();
     const camRefreshRow = line('Odświeżanie migawek kamer','',`<div class="modes">${CAM_REFRESH_TIMES.map(n=>`<button class="preset" data-act="cam-refresh" data-val="${n}" aria-pressed="${camSecNow === n}">${escapeHTML(T('{n} s',{n}))}</button>`).join('')}</div>`);
-    const roomTile = roomList.length ? `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}${presenceRow}</div>${presenceModes}${camRefreshRow}</div></article>` : '';
+    const roomTile = roomList.length ? `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Pokoje i piętra')}</span><div class="card-body"><p class="note-line">${T('Ustaw kolejność pokoi i ukryj pokoje albo całe piętra, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${roomRows}${groupRow}${scenesRow}${presenceRow}</div>${presenceModes}${camRefreshRow}</div></article>` : '';
     // gotowa konfiguracja: to, co karta teraz pokazuje, jako YAML do skopiowania (karta nie zapisuje pulpitu sama)
     const eff = this.effective(), m = this.getModel();
     const yaml = `type: custom:aura-domu\n${toYaml(eff)}`;
@@ -19045,7 +19328,7 @@ class AuraDomu extends HTMLElement {
     const homeSec = `${homeTile}${assistTile}${noticeTile}${homeData}${peopleTile}${calsTile}${binsTile}${weatherTile}${roomTile}${this.homeTypeTile()}`;
     const heatingSec = `${this.heatSourceTile()}${this.heatTilesTile()}${this.heatPumpTile()}${this.houseTempTile()}`;
     const addSecurityAction = this.tabAvailable('security') ? '' : this.securityActionAddButton();
-    const devicesSec = `${devs}${this.bellCameraTile()}${this.camGateTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
+    const devicesSec = `${devs}${this.bellCameraTile()}${this.camGateTile()}${this.camPtzTile()}${addSecurityAction ? tile('shield','Ochrona',`<div class="device-actions">${addSecurityAction}</div>`) : ''}${this.sportTile()}`;
     const advancedSec = `${aura}${gen}<div class="settings-bottom">${dash}${ha}</div>`;
     const diagnostics = tile('settings','Diagnostyka konfiguracji',`<p class="note-line">${escapeHTML(T('Wyniki na podstawie danych widocznych dla tego konta.'))}</p>
       <input type="search" class="search setup-search" aria-label="${escapeHTML(T('Szukaj w diagnozie…'))}" placeholder="${escapeHTML(T('Szukaj w diagnozie…'))}">
@@ -20558,6 +20841,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'clim-settings') { this.navigate('settings'); setTimeout(()=>this.shadowRoot.querySelector('#house-temp')?.scrollIntoView({block:'start',behavior:'smooth'}),400); }
     if ((act === 'room-hide' || act === 'floor-hide') && button.dataset.val) this.toggleRoomPref(button.dataset.val);
     if (act === 'group-members') this.toggleRoomPref('@options','group_members');
+    if (act === 'room-scenes') this.setPrefs(p=>{ if (p.ui.room_scenes === false) delete p.ui.room_scenes; else p.ui.room_scenes = false; });
     if (act === 'room-presence') this.setPrefs(p=>{
       if (p.ui.room_presence === true) delete p.ui.room_presence;
       else p.ui.room_presence = true;
@@ -20603,6 +20887,12 @@ class AuraDomu extends HTMLElement {
     if (act === 'scene') void this.activateScene(id);
     if (act === 'sec-action-run' && !(ev.detail > 1)) void this.runSecurityAction(id);
     if (act === 'valve' && ['open_valve','close_valve'].includes(button.dataset.cmd)) void this.call(id,'valve',button.dataset.cmd,{entity_id:id},'Urządzenie nie przyjęło polecenia.');
+    if (act === 'cam-move') void this.camMove(id,button.dataset.val);
+    if (act === 'cam-preset') void this.camPreset(id,Number(button.dataset.val));
+    if (act === 'ptz-cam') { this.ptzCam = id; this.queue(); }
+    if (act === 'ptz-split') this.setCamPtz(id,o=>{ if (button.dataset.val === 'yes') o.split = true; else delete o.split; });
+    if (act === 'ptz-speed') this.setCamPtz(id,o=>{ o.speed = Number(button.dataset.val); });
+    if (act === 'ptz-count') this.setCamPtz(id,o=>{ o.count = Number(button.dataset.val); });
     if (act === 'cam-gate' && !(ev.detail > 1)) void this.camGateTap(button.dataset.cam,id);
     if (act === 'press') {
       const domain = id.split('.')[0];
@@ -20611,6 +20901,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'hvac') void this.call(`${id}:set_hvac_mode`,'climate','set_hvac_mode',{entity_id:id,hvac_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'preset') void this.call(`${id}:set_preset_mode`,'climate','set_preset_mode',{entity_id:id,preset_mode:button.dataset.val},'Termostat nie przyjął zmiany.');
     if (act === 'ac') { const data = {entity_id:id}; if (button.dataset.field) data[button.dataset.field] = button.dataset.val; void this.call(`${id}:${button.dataset.cmd}`,'climate',button.dataset.cmd,data,'Klimatyzacja nie przyjęła polecenia.'); }
+    if (act === 'light-scenes-all') { this.lightScenesAll = this.lightScenesAll === id ? null : id; this.queue(); }
     if (act === 'light-hue') { const h = Number(button.dataset.val); if (LIGHT_SWATCHES.some(([x])=>x === h)) void this.lightColor(id,{hs_color:[h,100]}); }
     if (act === 'light-level') {
       // zgaszone światło z „Pytaj przed przełączeniem” zapala się dopiero po drugim stuknięciu, jak przy przycisku zasilania
@@ -20932,7 +21223,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.19.105 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.19.108 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];
