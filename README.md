@@ -214,7 +214,7 @@ Marketplace and HACS install the header illustrations alongside the module. Aura
 
 ### Manual
 1. Download `aura-domu.js` from the [latest release](../../releases/latest) to `/config/www/aura-domu.js`.
-2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.19.107`, type **JavaScript module**.
+2. **Settings → Dashboards → ⋮ → Resources → Add resource**: `/local/aura-domu.js?v=0.19.108`, type **JavaScript module**.
 3. For the built-in header illustrations, download all `header-*.webp` assets from the same release into `/config/www/img/`. The module also works on its own and shows a placeholder in place of each missing header illustration.
 4. For the Inter Tight font, download all `font-*` assets from the same release into `/config/www/fonts/`. Without them Aura uses your device’s system font.
 5. Change `?v=` after every update — browsers cache `/local` files for up to 31 days.
@@ -261,7 +261,7 @@ All users of the same dashboard share the definitions. Admins can edit, remove, 
 
 If Aura gets a device wrong, open **Customise** in its room, or find it in **Settings → Devices in Aura**. You can change its name, category and room, or hide it. This does not change anything in Home Assistant. The changes are saved to your HA user account and apply on all your devices.
 
-**Edit a page.** Tap the gear on any page. Drag a tile by its handle, or tap it to move, hide or change it in the bar at the bottom. Undo, redo and **Cancel** work until you tap **Done**, and nothing is saved before that. On Home, **Hiding applies to → This device only** hides cards on one screen, for example a wall tablet. **Templates** opens ready-made and your own tab templates. **More from aura-domu.org** under Templates → Discover loads the public template list from `templates.aura-domu.org`, only after you tap it. The server sees your IP address and the address of your Home Assistant, never your devices or settings. Two templates bring their own look to a new tab: **Night** (dark, climate curves from HA history, glowing lamps, thermostat dial, music player) and **Aurora** (gradients, glass tiles, a side bar with your scenes). **Remove the template look** behind the gear turns the tab back into a normal one.
+**Edit a page.** Tap the gear on any page. Drag a tile by its handle, or tap it to move, hide or change it in the bar at the bottom. Undo, redo and **Cancel** work until you tap **Done**, and nothing is saved before that. On Home, **Hiding applies to → This device only** hides cards on one screen, for example a wall tablet. **Templates** opens ready-made and your own tab templates. One tap on **Use as a tab** adds the page with your own devices already filled in; **Undo** and **Customise** are right there. **More from aura-domu.org** under Templates → Discover loads the public template list from `templates.aura-domu.org`, only after you tap it. The server sees your IP address and the address of your Home Assistant, never your devices or settings. Two templates bring their own look to a new tab: **Night** (dark, climate curves from HA history, glowing lamps, thermostat dial, music player) and **Aurora** (gradients, glass tiles, a side bar with your scenes). **Remove the template look** behind the gear turns the tab back into a normal one.
 
 **Aura Designer.** Behind the gear on every page, and in **Settings → Appearance**. It restyles the dashboard you already have: ready-made looks, accent and background colour, tile style and a landscape on Home. A single tile gets its own colour with **Colour** in the bar at the bottom. Tiles, order and settings stay as they are, light and dark shades are worked out so text stays readable, and **Back to the original colours** removes everything again. Off by default, saved to your HA account.
 
@@ -475,7 +475,7 @@ Open the gear beside a tab title to choose **Large**, **Small** or **Hidden**. T
 
 **Your settings survive updates.** Aura settings (saved to your HA account or this screen) and your dashboard YAML stay. Keep customisations in YAML or Settings.
 
-With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.19.107`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Do the same with the `font-*` files and `/config/www/fonts/`. Keep the existing dashboard YAML and browser settings.
+With Marketplace (formerly HACS), update Aura Domu there and refresh the dashboard. For a manual installation replace the module file and update its resource URL to `/local/aura-domu.js?v=0.19.108`. If you installed the header illustrations, copy the assets from the new release into `/config/www/img/`. Do the same with the `font-*` files and `/config/www/fonts/`. Keep the existing dashboard YAML and browser settings.
 
 ### Room (`rooms[]`)
 | Option | Description |

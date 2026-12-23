@@ -10,14 +10,14 @@ import {parseDesign, profiles, serializeDesign, toV1} from '../foundation/design
 import {library} from '../community/client.mjs';
 import {localTitle, support} from '../community/index-v2.mjs';
 import {accents, artFile, artURL, fills, lookOf, lookWords, looks, studioCSS, templateDesign, templates} from './look.mjs';
-import {inputPicker, preferred} from '../transfer/mapping.mjs';
+import {inputPicker, assign} from '../transfer/mapping.mjs';
 import {fontFaces, kitPage, kitTheme, kitTile} from '../kit/kit.mjs';
 import {kitCSS} from '../kit/css.mjs';
 import {kitDesign, kitStyles, kitText} from '../kit/styles.mjs';
 import {tabOf} from '../kit/tab.mjs';
 import {bindGestures, columnsFor, layoutCSS, neighbour, profileFor, resizeBy, setSize} from './layout.mjs';
 
-export async function mountDesigner({root,card,context,t,language,online,tabParts,openTab,openText,valid}) {
+export async function mountDesigner({root,card,context,t,language,online,tabParts,openTab,applyTab,openText,valid}) {
   const local = await openLocalDesigns(card,context);
   const label = designWords(language,t);
   const {element:el,button,field,show,saveFile,removeButton,deviceRow} = controls(root,label);
@@ -71,9 +71,16 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
   }
   // The same drawn tile as on the finished tab, without its actions.
   const kitPicture = (theme,row,turn,own,pair)=>inertEntity(card,row,data=>kitTile(theme,{...data,more:{...data.more,uid:'d',turn}},own),pair);
-  const useTab = (doc,title,area) => {
+  const useTab = (doc,title,area,open = applyTab) => {
     const tab = tabOf(doc);
-    return tab && (()=>openTab(tab.document,title().slice(0,24),area(),tab.look));
+    return tab && (()=>{
+      try { open(tab.document,title().slice(0,24),area(),tab.look); }
+      catch (e) {
+        if (!e.code) throw e;
+        error.textContent = label(e.code);
+        error.scrollIntoView({block:'nearest'});
+      }
+    });
   };
   const words = {...lookWords(language),...libraryWords(language)};
   const download = document => saveFile(serializeDesign(document),'aura-design.json');
@@ -106,7 +113,7 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
     const mine = el('div',null,{className:'ad-mine'}), entries = [...saved.rows];
     for (const row of rows) {
       const line = el('div',null,{className:'device-actions'});
-      const apply = openTab && useTab(row.document,()=>row.name,()=>'');
+      const apply = applyTab && useTab(row.document,()=>row.name,()=>'');
       line.append(el('strong',row.name),...(apply ? [el('button',words.tabOnly,{type:'button',onclick:run(apply)})] : []),button('edit',run(async()=>edit(await local.open(row.id),row.name))),
         button('export',run(()=>download(row.document))),
         removeButton(line,row.name,run(async()=>{await local.remove(row.id,row.revision);await list();})));
@@ -160,23 +167,13 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
       error.scrollIntoView({block:'nearest'});
     }
   }
-  // Every input gets its own device; the first readable match is only a starting point.
-  function assign(picker,inputs,area='') {
-    const used = new Set();
-    for (const input of inputs) {
-      const rows = picker.candidates(input).filter(row=>(!area || row.room===area) && !used.has(row.id));
-      const match = preferred(card,input,rows,used)?.id ?? null;
-      picker.choose(input.id,match);
-      used.add(match);
-    }
-  }
   // The preview shows the user's own devices, so it looks like the page they will get.
   function thumbnail({name,doc},area='',again=true) {
     const {tokens={},variant='landscape'} = doc.theme || {}, {surface=looks[0].surface,accent=looks[0].accent,text='#ffffff'} = tokens;
     // Colours alone need something to colour.
     const layout = doc.layout || templateDesign(templates[0]).layout;
     const picker = inputPicker(card,layout.inputs);
-    assign(picker,layout.inputs,area);
+    assign(card,picker,layout.inputs,area);
     const tiles = new Map(layout.tiles.map(tile=>[tile.id,tile])), device = profileFor('auto',root.ownerDocument.defaultView.innerWidth);
     const rows = layout.groups.flatMap(g=>g.placements.map(p=>({...p,group:g}))).filter(p=>!p.hidden).flatMap(p=>{
       const tile = tiles.get(p.tile), input = layout.inputs[tile.input-1];
@@ -260,23 +257,20 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
     }));
     controls.append(el('button',words.editDesign,{type:'button',onclick:run(()=>use(doc,title(),room.value))}),
       save,el('button',words.download,{type:'button',onclick:run(()=>download(doc))}));
-    options.append(el('summary',template.name+' · '+label('select')));
+    options.append(el('summary',label('more')));
     if (inputs.length) options.append(field('room',room));
     options.append(field('name',name),controls);
-    const tab = openTab && useTab(doc,title,()=>room.value);
-    if (tab) {
-      const layout = el('details');
-      layout.append(el('summary',words.tabOnly),el('p',doc.theme?.kit ? words.tabLook : words.tabNote),
-        button('apply',run(tab)));
-      options.append(layout);
-    }
+    // The page is one tap away. Who wants to pick the devices first finds that under the options.
+    const tab = applyTab && useTab(doc,title,()=>room.value);
+    const take = tab && el('button',words.tabOnly,{type:'button',className:'ad-take',onclick:run(tab)});
+    if (tab) controls.append(button('mapping',run(useTab(doc,title,()=>room.value,openTab))));
     options.ontoggle = ()=>{
       if (!options.open) return;
       for (const other of root.querySelectorAll('.ad-card>details[open]')) if (other!==options) other.open=false;
       options.scrollIntoView({block:'nearest'});
     };
-    preview.onclick = ()=>{ options.open=!options.open; };
-    item.append(preview,el('h3',template.name),el('p',template.text),options);
+    preview.onclick = ()=>{ if (take) take.click(); else options.open=!options.open; };
+    item.append(preview,el('h3',template.name),el('p',template.text),...(tab && !doc.theme?.kit && doc.theme ? [el('p',words.tabNote)] : []),...(take ? [take] : []),options);
     return item;
   }
   function gallery(shell) {
@@ -351,7 +345,7 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
   }
   async function use(doc,title,area='') {
     const next = local.importText(serializeDesign(doc));
-    if (doc.layout) assign(next.inputs,doc.layout.inputs,area);
+    if (doc.layout) assign(card,next.inputs,doc.layout.inputs,area);
     const picture = await artwork(doc);
     if (!closed && valid()) edit(next,title,picture);
   }

@@ -72,6 +72,21 @@ export function createTransfer({root,card,store,t,normalize,close,onApplied,back
     if (typeof text !== 'string') fail('format');
     openDocument(parseTemplate(text));
   }
+  // One tap: the devices of the home are filled in and the page is there. Places without a device stay out.
+  function apply(source,title,area='',look=null) {
+    check();
+    const next = mapping(card,{...source,inputs:source.inputs.map(input=>({...input,required:false}))},area,t,look);
+    try {
+      if (!next.target) fail(next.target === false ? 'locked' : 'full');
+      if (!next.document.inputs.some(input=>next.selected(input.id))) fail('unassigned');
+      const name = (title || '').replace(/[\x00-\x1f]/g,' ').trim().slice(0,24).trim() || t(next.document.tab.role);
+      const result = next.commit(name,normalize);
+      current?.cancel();
+      current = null;
+      epoch++;
+      onApplied(result,name);
+    } finally { next.cancel(); }
+  }
   function openDocument(source,title,area='',look=null) {
     check();
     const next = mapping(card,source,area,t,look);
@@ -136,5 +151,5 @@ export function createTransfer({root,card,store,t,normalize,close,onApplied,back
     check();
     saveFile(exportText(document),'aura-template.json');
   }
-  return {openFile,openImport,openDocument,pickerOptions,download,cancel};
+  return {openFile,openImport,openDocument,apply,pickerOptions,download,cancel};
 }

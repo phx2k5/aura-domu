@@ -132,7 +132,8 @@ dialog .kit .kt :disabled{opacity:1}
   .ad-library-nav {display:flex;gap:6px;grid-column:1/-1}
   ${panel} .ad .ad-library-nav button {flex:1;min-height:48px;overflow-wrap:anywhere;padding:7px}
   .ad-gallery input {max-width:100%;min-width:0}
-  .ad-gallery .ad-card>details {margin-top:auto}
+  .ad-gallery .ad-card>details:only-of-type {margin-top:0}
+  .ad-card>p+details {margin-top:auto!important}
   .ad-card>div:first-child {cursor:pointer}
   .ad-gallery .ad-card details details summary {background:transparent;color:var(--ink)}
   .ad-gallery .ad-card .device-actions button:first-child {flex-basis:100%}
@@ -141,7 +142,7 @@ dialog .kit .kt :disabled{opacity:1}
   .ad-gallery .ad-mine summary {color:var(--secondary-text-color)}
   .ad-gallery .ad-card select {border-radius:8px;padding:8px;background:var(--soft);color:inherit}
   .ad-gallery .ad-card details[open] {scroll-margin:12px}
-  .ad-gallery .ad-card summary {background:var(--ui-main);color:var(--ui-on-main);text-align:center;border-radius:12px}
+  .ad-gallery .ad-card summary {background:var(--soft);color:var(--ink);text-align:center;border-radius:12px}
   .ad-gallery .ad-card details[open] summary {margin-bottom:10px}
   .ad-gallery .ad-card .device-actions button {flex:1;min-height:46px}
   .ad-gallery .ad-card label {display:block}
@@ -153,7 +154,6 @@ dialog .kit .kt :disabled{opacity:1}
   .ad-gallery .ad-card>details>summary::after {content:' ＋' / ""}
   .ad-gallery .ad-card>details[open]>summary::after {content:' −' / ""}
   .ad-gallery .ad-card .device-actions button {text-align:center;justify-content:center}
-  .ad-gallery .ad-card .device-actions button:first-child {background:var(--ui-main);color:var(--ui-on-main)}
   .ad-gallery .ad-card summary {overflow-wrap:anywhere}
   .ad-gallery .ad-card details[open]>summary {background:var(--ui-pressed);color:var(--ink)}
   .ad-gallery .ad-mine:only-of-type {min-width:0}
@@ -175,7 +175,7 @@ dialog .kit .kt :disabled{opacity:1}
   .ad-frame.kit .design-group+.design-group {margin-top:22px}
   .ad-card h3 {margin:4px 0 0;font-size:18px}
   .ad-card p {margin:0;color:var(--secondary-text-color)}
-  ${panel} .ad .ad-card>button {background:var(--ui-main);color:var(--ui-on-main);border:0;min-height:48px;font-size:15px}
+  ${panel} .ad .ad-card>.ad-take {margin-top:auto;text-align:center;justify-content:center;border-radius:12px;background:var(--ui-main);color:var(--ui-on-main);border:0;min-height:48px;font-size:15px}
   ${panel} .ad .ad-quick~* .ad-accents button,${panel} .ad .ad-accents button {box-shadow:0 0 0 1px var(--line)}
   .ad-styles {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
   .ad-quick {display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}

@@ -23,32 +23,27 @@ export function templateDialog({root,card,context,t,language,online,loadDesigner
   }
   const back = loadDesigner && (()=>designer ? designer.open() : openLibrary());
   const transfer = createTransfer({...options,normalize,close:dismiss,back,
-    onApplied({target,visible,undo}) {
-      const doc = root.ownerDocument;
-      const title = doc.createElement('p');
-      title.textContent = t(visible ? 'createdLocally' : 'visibilityError');
-      const revert = doc.createElement('button');
-      revert.textContent = t('undo');
-      revert.onclick = () => {
-        try {
-          if (!valid()) return dismiss();
-          if (undo()) dismiss();
-          else { title.textContent=t('visibilityError'); revert.disabled=true; }
-        } catch (e) { title.textContent=t(e.code || 'error'); }
-      };
-      const done = doc.createElement('button');
-      done.textContent = t('customise');
-      done.onclick = () => {
-        if (!valid()) return dismiss();
-        dismiss();
-        if (!sameScope(card,scope) || !card.canEditOwnTabs() || card.sharedArea('customTabs') ||
-          !card.ownTabs(true)[target]) return;
-        card.tabEdit=target;
-        card.openDraft?.(target);
-        card.navigate(target);
-      };
-      root.append(title,revert,done);
-      done.focus();
+    // The finished page opens at once. Taking it back or changing its devices is one tap away.
+    onApplied({target,visible,undo},name) {
+      const from = {...card.ui};
+      const usable = ()=>sameScope(card,scope) && card.canEditOwnTabs() && !card.sharedArea('customTabs') && !!card.ownTabs(true)[target];
+      dismiss();
+      card.navigate(target);
+      card.toast(visible ? name+' · '+t('saved') : t('visibilityError'),[
+        [t('undo'),()=>{
+          try {
+            if (!usable()) return;
+            const done = undo();
+            card.navigate(from.page,from.area);
+            if (!done) card.toast(t('visibilityError'));
+          } catch (e) { card.toast(t(e.code || 'error')); }
+        }],
+        [t('customise'),()=>{
+          if (!usable()) return;
+          card.tabEdit = target;
+          card.openDraft?.(target);
+          card.navigate(target);
+        }]]);
     }});
   let designer;
   async function openLibrary() {
@@ -59,7 +54,7 @@ export function templateDialog({root,card,context,t,language,online,loadDesigner
       const {mountDesigner} = await loadDesigner();
       if (!valid() || !root.contains(launch)) return;
       const controller = await mountDesigner({...options,language,context,
-        online,tabParts:creator.parts,openTab:transfer.openDocument,openText:transfer.openImport});
+        online,tabParts:creator.parts,openTab:transfer.openDocument,applyTab:transfer.apply,openText:transfer.openImport});
       if (!valid() || !root.contains(launch)) return controller.close();
       designer = controller;
       await (start === 'designer' ? designer.start() : designer.open());
