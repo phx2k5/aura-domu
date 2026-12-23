@@ -13,10 +13,10 @@ export function previewTile(card, mapping, item) {
   return inertEntity(card,row);
 }
 
-export function inertEntity(card,row) {
+export function inertEntity(card,row,kit,pair) {
   if (!canUsePersonalTabs(card) || !card.ownTileReadable(row.id)) return null;
   const template = card.ownerDocument.createElement('template');
-  template.innerHTML = card.entityTile(row, {toggle:false});
+  template.innerHTML = kit ? card.kitEntityTile(row.id,kit,pair) : card.entityTile(row, {toggle:false});
   const tile = template.content.firstElementChild;
   if (!tile?.matches('article.entity')) return null;
   tile.inert = true;
@@ -26,10 +26,11 @@ export function inertEntity(card,row) {
     node.removeAttribute('data-id');
     if (node.matches('button,input')) node.disabled = true;
   }
+  tile.style.transition = 'none';
+  if (kit) return tile;
   // Host dialogs style their own buttons. Keep the native main area unfilled.
   const main = tile.querySelector('button.entity-main');
   if (main) main.style.cssText += ';margin:0;padding:9px 11px;border:0;border-radius:inherit;background:none;box-shadow:none;color:inherit;opacity:1';
-  tile.style.transition = 'none';
   tile.style.background = 'var(--preview-fill, var(--convex))';
   tile.style.color = 'var(--preview-text, inherit)';
   return tile;

@@ -120,13 +120,14 @@ export function designSession(card, text, initialImage = null) {
 
   return {
     inputs, style, restyle, step, move, duplicate, resize,
-    preset(surface,accent,picture = image,{text = '#ffffff',variant} = {}) {
+    preset(surface,accent,picture = image,{text = '#ffffff',variant,kit} = {}) {
       return edit(doc=>{
         if (!doc.theme) {
           doc.type = 'complete';
           doc.theme = {v:1,tokens:{}};
         }
-        if (variant) doc.theme.variant = variant;
+        if (kit) { doc.v = 3; delete doc.theme.variant; doc.theme.kit = structuredClone(kit); }
+        else if (variant) { doc.v = 2; delete doc.theme.kit; doc.theme.variant = variant; }
         Object.assign(doc.theme.tokens,{surface,accent,text,opacity:100});
       },picture);
     },
@@ -146,11 +147,12 @@ export function designSession(card, text, initialImage = null) {
     reset(target) {
       return edit(doc=>{
         if (target === 'theme') {
-          if (original.theme) doc.theme = original.theme;
+          if (original.theme) { doc.theme = original.theme; doc.v = original.v; }
           else {
             // Only styling needs a theme. Keep layout edits made since the preset.
             delete doc.theme;
             doc.type = 'layout';
+            doc.v = 2;
             for (const owner of [doc.layout,...doc.layout.groups.flatMap(g=>g.placements)]) delete owner.style;
           }
           return;

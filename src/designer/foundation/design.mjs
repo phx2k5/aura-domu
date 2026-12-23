@@ -1,4 +1,5 @@
 // Portable data only. Local entity/device bindings and wallpaper handles stay outside the file.
+import {validateKit} from '../kit/kit.mjs';
 import {check, fields, limit, migrateTemplate, readJSON, validateTemplate} from './schema.mjs';
 
 const kind = 'aura-domu-design';
@@ -75,16 +76,19 @@ function checkLayout(layout,complete) {
 }
 export function validateDesign(doc) {
   fields(doc,['kind','v','type'],['theme','layout']);
-  check(doc.kind === kind && doc.v === 2,'version');
+  check(doc.kind === kind && (doc.v === 2 || doc.v === 3),'version');
   check(['theme','layout','complete'].includes(doc.type),'type');
   const theme = doc.type !== 'layout', layout = doc.type !== 'theme';
   check(Object.hasOwn(doc,'theme') === theme && Object.hasOwn(doc,'layout') === layout,'profile');
   if (theme) {
-    fields(doc.theme,['v','tokens'],['variant']);
+    // Format 3 is format 2 with a look made from the kit. Everything else stays the same.
+    if (doc.v === 3) { fields(doc.theme,['v','tokens','kit']); validateKit(doc.theme.kit); }
+    else fields(doc.theme,['v','tokens'],['variant']);
     if ('variant' in doc.theme) check(variants.includes(doc.theme.variant),'variant');
     check(doc.theme.v === 1,'version');
     tokens(doc.theme.tokens);
   }
+  check(theme || doc.v === 2,'version');
   if (layout) checkLayout(doc.layout,doc.type === 'complete');
   const text = JSON.stringify(doc);
   limit(text,bytes);

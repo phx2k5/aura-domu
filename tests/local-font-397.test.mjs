@@ -24,7 +24,10 @@ test('#397: wydanie zawiera każdy plik czcionki i licencję, bez zbędnych', ()
   const used = [...dist.matchAll(/fontFile\('(font-[a-f0-9]{16}\.woff2)'\)/g)].map(m => m[1]);
   assert.equal(used.length, 7);
   assert.deepEqual(new Set([...used, FONT_LICENSE]), new Set(files.keys()));
-  assert.deepEqual(new Set(fs.readdirSync(new URL('dist/fonts/', root))), new Set(files.keys()));
+  // the page styles bring their own typefaces, all named kit-*
+  const kit = fs.readdirSync(new URL('src/designer/kit/fonts/', root));
+  assert.ok(kit.includes('kit-OFL.txt') && kit.every(name=>name.startsWith('kit-')));
+  assert.deepEqual(new Set(fs.readdirSync(new URL('dist/fonts/', root))), new Set([...files.keys(),...kit]));
   for (const [name, bytes] of files) assert.deepEqual(read('dist/fonts/' + name), bytes, name);
   assert.match(files.get(FONT_LICENSE).toString(), /SIL OPEN FONT LICENSE Version 1\.1/);
 });

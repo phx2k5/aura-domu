@@ -56,6 +56,7 @@ const words = {
 export const lookWords = language=>words[language] || words.en;
 
 export const studioCSS = `
+dialog .kit .kt :disabled{opacity:1}
   .ad {height:100%;display:flex;flex-direction:column}
   .ad>[role=alertdialog] {position:fixed;z-index:5;inset:auto 16px 16px;padding:16px;border-radius:16px;background:var(--ui-raised);box-shadow:0 12px 40px #0008}
   .ad-top {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 130px 12px 20px;background:var(--card-background-color);border-bottom:1px solid var(--line)}
@@ -72,7 +73,7 @@ export const studioCSS = `
   .ad-hero::after {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#061522b0,transparent 65%)}
   .ad-hero small {font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:11px}
   .ad-hero strong {font-size:clamp(26px,4vw,36px);letter-spacing:-1px;line-height:1.15;overflow-wrap:anywhere}
-  .ad-frame .design-tile>article {border:1px solid #ffffff24;border-radius:18px;box-shadow:0 8px 22px #0003}
+  .ad-frame:not(.kit) .design-tile>article {border:1px solid #ffffff24;border-radius:18px;box-shadow:0 8px 22px #0003}
   .ad-panel {min-height:0;overflow:auto;padding:18px;background:var(--card-background-color);border-inline-start:1px solid var(--line)}
   ${panel} .ad-panel .ad-advanced {width:100%;margin:16px 0 0;display:flex;align-items:center;justify-content:space-between}
   .ad-advanced::after {content:'＋' / ""}
@@ -161,6 +162,17 @@ export const studioCSS = `
   .ad-thumb>.ad-frame {max-width:none;zoom:.75;border:0;border-radius:0;background:var(--thumb)}
   .ad-thumb .design-grid {padding:0}
   .ad-thumb .ad-board {padding:12px}
+  .ad-thumb.ad-kit {height:430px;container-type:inline-size}
+  .ad-thumb.ad-kit>.kit {zoom:.72;min-height:600px}
+  .ad-frame.kit {padding:18px}
+  .ad-frame.kit>div {border-radius:0!important;overflow:visible!important}
+  .ad-frame.kit .ad-board,.ad-frame.kit>div>div {background:none!important;color:inherit!important;padding:0!important}
+  .ad-frame.kit .design-tile>article {flex:1 0 auto;border-radius:var(--k-radius)}
+  .ad-frame.kit[data-flow] .kit-grid.design-grid {grid-template-columns:repeat(var(--design-columns),minmax(0,1fr))}
+  .ad-frame.kit[data-flow] .kit-grid>.design-tile.design-tile:has(>.kt) {grid-column:auto}
+  .ad-frame.kit[data-flow] .kit-grid>.design-tile.design-tile:is(:has(>[data-pic=media]),:has(>[data-span='2'])) {grid-column:span 2}
+  .ad-frame.kit[data-flow] .kit-grid>.design-tile.design-tile:has(>[data-span='3']) {grid-column:1/-1}
+  .ad-frame.kit .design-group+.design-group {margin-top:22px}
   .ad-card h3 {margin:4px 0 0;font-size:18px}
   .ad-card p {margin:0;color:var(--secondary-text-color)}
   ${panel} .ad .ad-card>button {background:var(--ui-main);color:var(--ui-on-main);border:0;min-height:48px;font-size:15px}

@@ -12,6 +12,15 @@ function eligible(card, input, id) {
 const online = state => !['unknown','unavailable'].includes(state.state);
 const slots = ['own1','own2','own3','own4','own5'];
 
+// Among the devices that fit, the ones a finished page can show best: a blind rather than a gate,
+// a dimmable lamp, and the humidity of the room whose temperature is already there.
+export function preferred(card, input, rows, used = new Set()) {
+  const warm = [...used].map(id=>card.row(id)).find(row=>row?.attrs.device_class === 'temperature');
+  const score = ({attrs,room}) => input.domain === 'cover' ? Number(!['gate','garage','door'].includes(attrs.device_class))+Number(attrs.current_position != null)
+    : input.domain === 'light' ? Number(attrs.brightness != null) : input.domain === 'media_player' ? Number(!!attrs.media_title)
+    : input.deviceClass === 'humidity' ? Number(!!warm?.room && warm.room === room) : 0;
+  return rows.reduce((best,row)=>!best || score(row) > score(best) ? row : best,null);
+}
 // Shared picker and permission checks. Only the v1 adapter can install a tab.
 export function inputPicker(card, inputs, area = '') {
   const scope = personalScope(card);
@@ -70,11 +79,21 @@ export function inputPicker(card, inputs, area = '') {
     cancel(){finished=true;chosen.clear();}};
 }
 
-export function mapping(card, source, area = '', translate = key=>key) {
+export function mapping(card, source, area = '', translate = key=>key, look = null) {
   const document = validateTemplate(source);
   const scope = personalScope(card);
   const target = canUsePersonalTabs(card) && slots.find(key=>!card.ownTabs(true)[key]);
   const choices = inputPicker(card,document.inputs,area);
+  // A finished page starts with devices of the home, each used once. They stay changeable before and after.
+  if (look) {
+    const used = new Set();
+    for (const input of document.inputs) {
+      const rows = choices.candidates(input), free = rows.filter(row=>!used.has(row.id));
+      const match = preferred(card,input,area ? free.filter(row=>row.room === area) : free,used)?.id;
+      if (match) used.add(match);
+      if (match || !input.required) choices.choose(input.id,match ?? null);
+    }
+  }
   function build(name) {
     const bindings = choices.snapshot(()=>{
       if (!target || card.ownTabs(true)[target]) fail('slotConflict');
@@ -86,6 +105,10 @@ export function mapping(card, source, area = '', translate = key=>key) {
     const tab = instantiateTemplate(document,bindings);
     for (const section of tab.tiles.sep || []) section.name = translate(section.name);
     tab.name = name.trim();
+    if (look) {
+      const tiles = Object.fromEntries(Object.entries(look.sizes).map(([id,size])=>[choices.selected(Number(id)),size]).filter(([id])=>id).map(([id,size])=>['ent:'+id,size]));
+      tab.kit = {tokens:look.tokens,kit:look.kit,...(Object.keys(tiles).length && {tiles})};
+    }
     return tab;
   }
   function commit(name,normalize) {

@@ -72,9 +72,9 @@ export function createTransfer({root,card,store,t,normalize,close,onApplied,back
     if (typeof text !== 'string') fail('format');
     openDocument(parseTemplate(text));
   }
-  function openDocument(source,title,area='') {
+  function openDocument(source,title,area='',look=null) {
     check();
-    const next = mapping(card,source,area,t);
+    const next = mapping(card,source,area,t,look);
     current?.cancel();
     epoch++;
     current = next;

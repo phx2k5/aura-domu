@@ -10,7 +10,11 @@ import {parseDesign, profiles, serializeDesign, toV1} from '../foundation/design
 import {library} from '../community/client.mjs';
 import {localTitle, support} from '../community/index-v2.mjs';
 import {accents, artFile, artURL, fills, lookOf, lookWords, looks, studioCSS, templateDesign, templates} from './look.mjs';
-import {inputPicker} from '../transfer/mapping.mjs';
+import {inputPicker, preferred} from '../transfer/mapping.mjs';
+import {fontFaces, kitPage, kitTheme, kitTile} from '../kit/kit.mjs';
+import {kitCSS} from '../kit/css.mjs';
+import {kitDesign, kitStyles, kitText} from '../kit/styles.mjs';
+import {tabOf} from '../kit/tab.mjs';
 import {bindGestures, columnsFor, layoutCSS, neighbour, profileFor, resizeBy, setSize} from './layout.mjs';
 
 export async function mountDesigner({root,card,context,t,language,online,tabParts,openTab,openText,valid}) {
@@ -45,6 +49,32 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
     };
   }
   let section = null;
+  // The typefaces of the kit come from the files beside this module, for the document the dialog lives in.
+  function kitFonts(kit) {
+    const keys = [kit.title,kit.text].filter(Boolean), css = fontFaces(keys,file=>card.kitFont(file));
+    if (!css || [...document.querySelectorAll('style[data-aura-kit]')].some(node=>node.dataset.auraKit===keys.join())) return;
+    const style = el('style',css);
+    style.dataset.auraKit = keys.join();
+    document.head.append(style);
+  }
+  const kitWords = () => {
+    const at = new Date();
+    return {lang:language,title:card.greeting(),...card.kitScenes(),time:new Intl.DateTimeFormat(language,{hour:'2-digit',minute:'2-digit'}).format(at),
+      date:new Intl.DateTimeFormat(language,{weekday:'long',day:'numeric',month:'long'}).format(at)};
+  };
+  function kitNode(theme,sections = []) {
+    kitFonts(theme.kit);
+    const hold = el('template');
+    hold.innerHTML = kitPage(theme,kitWords(),sections);
+    for (const node of hold.content.querySelectorAll('[data-act]')) node.removeAttribute('data-act');
+    return hold.content.firstElementChild;
+  }
+  // The same drawn tile as on the finished tab, without its actions.
+  const kitPicture = (theme,row,turn,own,pair)=>inertEntity(card,row,data=>kitTile(theme,{...data,more:{...data.more,uid:'d',turn}},own),pair);
+  const useTab = (doc,title,area) => {
+    const tab = tabOf(doc);
+    return tab && (()=>openTab(tab.document,title().slice(0,24),area(),tab.look));
+  };
   const words = {...lookWords(language),...libraryWords(language)};
   const download = document => saveFile(serializeDesign(document),'aura-design.json');
   async function list(next=section) {
@@ -76,7 +106,8 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
     const mine = el('div',null,{className:'ad-mine'}), entries = [...saved.rows];
     for (const row of rows) {
       const line = el('div',null,{className:'device-actions'});
-      line.append(el('strong',row.name),button('edit',run(async()=>edit(await local.open(row.id),row.name))),
+      const apply = openTab && useTab(row.document,()=>row.name,()=>'');
+      line.append(el('strong',row.name),...(apply ? [el('button',words.tabOnly,{type:'button',onclick:run(apply)})] : []),button('edit',run(async()=>edit(await local.open(row.id),row.name))),
         button('export',run(()=>download(row.document))),
         removeButton(line,row.name,run(async()=>{await local.remove(row.id,row.revision);await list();})));
       entries.unshift(line);
@@ -133,25 +164,25 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
   function assign(picker,inputs,area='') {
     const used = new Set();
     for (const input of inputs) {
-      const rows = picker.candidates(input).filter(row=>!area || row.room===area);
-      const match = rows.find(row=>!used.has(row.id))?.id ?? null;
+      const rows = picker.candidates(input).filter(row=>(!area || row.room===area) && !used.has(row.id));
+      const match = preferred(card,input,rows,used)?.id ?? null;
       picker.choose(input.id,match);
       used.add(match);
     }
   }
   // The preview shows the user's own devices, so it looks like the page they will get.
-  function thumbnail({name,doc},area='') {
+  function thumbnail({name,doc},area='',again=true) {
     const {tokens={},variant='landscape'} = doc.theme || {}, {surface=looks[0].surface,accent=looks[0].accent,text='#ffffff'} = tokens;
     // Colours alone need something to colour.
     const layout = doc.layout || templateDesign(templates[0]).layout;
     const picker = inputPicker(card,layout.inputs);
     assign(picker,layout.inputs,area);
     const tiles = new Map(layout.tiles.map(tile=>[tile.id,tile])), device = profileFor('auto',root.ownerDocument.defaultView.innerWidth);
-    const rows = layout.groups.flatMap(g=>g.placements).filter(p=>!p.hidden).flatMap(p=>{
+    const rows = layout.groups.flatMap(g=>g.placements.map(p=>({...p,group:g}))).filter(p=>!p.hidden).flatMap(p=>{
       const tile = tiles.get(p.tile), input = layout.inputs[tile.input-1];
       const row = picker.candidates(input).find(r=>r.id===picker.selected(input.id));
       const {span=tile.type==='media' ? 2 : 1,rows:high=1} = {...p.size,...p.profiles?.[device]};
-      return row ? [{row,span,high,style:{surface,accent,text,...layout.style,...p.style}}] : [];
+      return row ? [{row,span,high,group:p.group,own:p.style,style:{surface,accent,text,...layout.style,...p.style}}] : [];
     });
     picker.cancel();
     const box = el('div',null,{className:'ad-thumb',inert:true,ariaHidden:'true'}), frame = el('div',null,{className:'ad-frame'});
@@ -166,6 +197,23 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
     const colors = previewColors(board);
     board.style.cssText = 'color:var(--thumb-text);--design-columns:2';
     // More rows than this never fit into the picture.
+    if (doc.theme?.kit) {
+      const theme = kitTheme(doc.theme), groups = new Map();
+      let lamps = 0;
+      const pairs = theme.kit.flow==='wide' ? card.kitPairs(rows.map(({row})=>'ent:'+row.id)) : new Map(), paired = new Set(pairs.values());
+      for (const {row,span,high,group,own} of rows.slice(0,12)) {
+        if (paired.has(row)) continue;
+        const tile = kitPicture(theme,row,row.domain==='light' ? lamps++ : 0,{...own,span,rows:high},pairs.get('ent:'+row.id));
+        if (tile) groups.set(group,(groups.get(group) || '')+tile.outerHTML);
+      }
+      const page = kitNode(theme,[...groups].map(([g,tiles])=>`<section class="kit-group">${g.role ? `<h3 class="kit-sep">${t(g.role)}</h3>` : ''}<div class="kit-grid">${tiles}</div></section>`));
+      box.classList.add('ad-kit');
+      box.append(el('style',kitCSS),page);
+      // The curves need the history of the home, which arrives a moment later.
+      if (again) void card.kitHistory(rows.map(({row})=>row)).then(loaded=>{ if (loaded && box.isConnected) box.replaceChildren(...thumbnail({name,doc},area,false).childNodes); });
+      colors.close();
+      return box;
+    }
     for (const {row,span,high,style} of rows.slice(0,8)) {
       const tile = inertEntity(card,row);
       if (!tile) continue;
@@ -184,17 +232,9 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
     box.append(frame);
     return box;
   }
-  // A tab takes the plain arrangement only. Sizes and hidden tiles need the Designer.
-  function asTab({layout}) {
-    if (!layout) return null;
-    const {style,...plain} = structuredClone(layout);
-    for (const g of plain.groups) for (const p of g.placements) delete p.style;
-    try { return toV1({kind:'aura-domu-design',v:2,type:'layout',layout:plain}); }
-    catch { return null; }
-  }
   // One card for every template, whether it is built in or comes from the server.
   function templateCard(template) {
-    const {doc} = template, inputs = doc.layout?.inputs || [], tab = openTab && asTab(doc);
+    const {doc} = template, inputs = doc.layout?.inputs || [];
     const rooms = inputs.length ? (card.getModel().rooms || []).filter(r=>r.id && r.name) : [];
     const item = el('article',null,{className:'ad-card'});
     const preview = el('div');
@@ -223,10 +263,11 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
     options.append(el('summary',template.name+' · '+label('select')));
     if (inputs.length) options.append(field('room',room));
     options.append(field('name',name),controls);
+    const tab = openTab && useTab(doc,title,()=>room.value);
     if (tab) {
       const layout = el('details');
-      layout.append(el('summary',words.tabOnly),el('p',words.tabNote),
-        button('apply',run(()=>openTab(tab,title().slice(0,24),room.value))));
+      layout.append(el('summary',words.tabOnly),el('p',doc.theme?.kit ? words.tabLook : words.tabNote),
+        button('apply',run(tab)));
       options.append(layout);
     }
     options.ontoggle = ()=>{
@@ -241,6 +282,10 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
   function gallery(shell) {
     for (const template of templates)
       shell.append(templateCard({name:template.name,text:words.texts[template.variant],doc:templateDesign(template)}));
+    for (const style of kitStyles) {
+      const [name,text] = kitText(style.key,language);
+      shell.append(templateCard({name,text,doc:kitDesign(style)}));
+    }
   }
   // Templates from the website. Nothing is requested before the user asks for them.
   function serverTemplates(shell) {
@@ -414,6 +459,31 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
       node.append(tile,bar);
       return {node,grip,corner,size,name:card.labelFor(row)};
     }
+    // With a kit the page itself is the picture: its frame, its head and one drawn tile per device.
+    let kitted = null;
+    function paintKit() {
+      const theme = kitTheme(shown.theme);
+      let lamps = 0;
+      hero.node.hidden = !!theme;
+      if (kitted) { kitted.head?.remove(); for (const name of kitted.names) frame.removeAttribute(name); frame.className='ad-frame'; }
+      if (!theme && !kitted) return;
+      if (theme) {
+        const page = kitNode(theme), head = page.querySelector('.kit-head');
+        for (const {name,value} of page.attributes) if (name!=='class') frame.setAttribute(name,value);
+        frame.className = 'ad-frame kit';
+        if (head) frame.prepend(head);
+        kitted = {head,names:[...page.attributes].map(a=>a.name).filter(n=>n!=='class')};
+      } else kitted = null;
+      for (const {grid} of groups.values()) grid.classList.toggle('kit-grid',!!theme);
+      const own = new Map((shown.layout?.groups || []).flatMap(g=>g.placements).map(p=>[p.id,p.style]));
+      for (const p of placements()) {
+        const slot = nodes.get(p.placementId), row = slot && card.row(p.entityId);
+        const tile = row && (theme ? kitPicture(theme,row,row.domain==='light' ? lamps++ : 0,{...own.get(p.placementId),span:p.span,rows:p.rows}) : inertEntity(card,row));
+        if (tile) slot.node.firstChild.replaceWith(tile);
+        // The look decides how wide a tile is until its handle is pulled.
+        if (tile && theme) slot.node.style.gridColumn = '';
+      }
+    }
     const placements = () => resolved?.groups.flatMap(g=>g.placements) || [];
     // Reconcile by placement id. Existing native tiles stay in the document.
     function arrange() {
@@ -475,6 +545,7 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
       arrange();
       paint(board,resolved?.style ?? {...doc.theme?.tokens,...doc.layout?.style});
       for (const p of placements()) if (nodes.has(p.placementId)) paint(nodes.get(p.placementId).node,p.style);
+      paintKit();
       undo.disabled = !session.canUndo;
       redo.disabled = !session.canRedo;
       const url = local.imageURL();
@@ -482,7 +553,7 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
       const theme = shown.theme?.tokens;
       for (const [i,look] of looks.entries())
         lookGrid.children[i]?.setAttribute('aria-pressed',String(theme?.surface===look.surface && theme?.accent===look.accent));
-      const variant = shown.theme?.variant || 'landscape';
+      const variant = shown.theme?.kit ? kitStyles.find(k=>JSON.stringify(k.kit)===JSON.stringify(shown.theme.kit))?.key || 'kit' : shown.theme?.variant || 'landscape';
       frame.dataset.variant = variant;
       hero.node.style.setProperty('--orb',theme?.accent || '#f0a080');
       frame.style.setProperty('--hero-fill',theme?.surface || '#f5f3ee');
@@ -537,7 +608,7 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
 
     function checkContrast() {
       const issues = [];
-      if (shown.theme) {
+      if (shown.theme && !shown.theme.kit) {
         // A local image lies behind the dashboard, so its colour is unknown.
         const pictured = (shown.theme.variant || 'landscape')==='landscape';
         const paper = pictured && local.imageURL() ? null : parseColor(getComputedStyle(root.closest('dialog') || root).backgroundColor);
@@ -735,6 +806,12 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
       });
       styles.append(choice);
     }
+    for (const style of kitStyles) {
+      const choice = el('button',kitText(style.key,language)[0],{type:'button'});
+      choice.dataset.variant = style.key;
+      choice.onclick = act(()=>{session.preset(style.surface,style.accent,session.image,{text:style.text,kit:style.kit});refresh();});
+      styles.append(choice);
+    }
     for (const color of accents) {
       const swatch = el('button',null,{type:'button',ariaLabel:color});
       swatch.style.background = color;
@@ -871,12 +948,13 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
     main.append(preview,editor);
     summary.className = 'ad-hidden';
     const shell = el('div',null,{className:'ad'});
-    shell.append(el('style',studioCSS),top,main,summary);
+    shell.append(el('style',studioCSS+kitCSS),top,main,summary);
     show(shell);
     pick = id=>session.inputs.picker(Number(id),label('select'),'[data-template-input="'+Number(id)+'"]',rebuild);
     function measure() {
       if (closed || !valid()) return;
-      const n = columnsFor(board.clientWidth-24), next = profileFor(device,view.innerWidth);
+      const kit = shown?.theme?.kit || source.theme?.kit;
+      const n = kit ? (board.clientWidth<620 ? 2 : 3) : columnsFor(board.clientWidth-24), next = profileFor(device,view.innerWidth);
       if (n===columns && next===profile) return;
       columns = n;
       profile = next;
