@@ -1,5 +1,5 @@
 // Heating tab: the heating mode, boiler runtime and heating plan tiles can be turned off one by one
-// (Settings, saved in the HA account, or YAML heating_page.hide_tiles). By default everything stays as before.
+// with Customise on the page itself. Older choices from Settings and YAML heating_page.hide_tiles still count.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cardWith} from './harness.mjs';
@@ -19,7 +19,8 @@ function settings(c) {
   c.setHTML = (sel, v) => { html[sel] = v; }; c.queue = () => {};
   return c.heatTilesTile();
 }
-const tap = (c, key) => c.click({target:{closest:() => ({dataset:{act:'heat-tile', val:key}, setAttribute() {}})}});
+const tap = (c, key) => c.editTabTile('heating', c.heatHidden().has(key) ? 'show' : 'hide', 'heat:' + key);
+const saved = c => c.prefs().ui.tab_tiles?.heating;
 
 test('default: all three tiles shown, foot keeps the original classes', () => {
   const c = card(), b = body(c);
@@ -30,31 +31,29 @@ test('default: all three tiles shown, foot keeps the original classes', () => {
   assert.doesNotMatch(b, /heat-foot custom/);
 });
 
-test('boiler house: each tile can be turned off in Settings and on again', () => {
+test('boiler house: each tile can be hidden and shown again, Settings leads to Customise', () => {
   const c = card();
   const s = settings(c);
   assert.match(s, /Kafelki w zakładce Ogrzewanie/);
-  for (const k of ['modes', 'runtime', 'plan']) assert.match(s, new RegExp(`data-act="heat-tile" data-val="${k}" aria-pressed="true"`));
+  assert.match(s, /data-act="page-customise" data-tab="heating"/);
+  assert.doesNotMatch(s, /data-act="heat-tile"/);
   tap(c, 'runtime');
   let b = body(c);
   assert.deepEqual([...c.heatHidden()], ['runtime']);
   assert.doesNotMatch(b, /Praca kotła dziś/);
   assert.match(b, /Tryb ogrzewania/);
   assert.match(b, /class="heat-foot custom" style="--foot:1.6fr"/);
-  assert.match(settings(c), /data-val="runtime" aria-pressed="false"/);
   tap(c, 'modes'); tap(c, 'plan');
   b = body(c);
   assert.doesNotMatch(b, /Tryb ogrzewania<\/span>|Praca kotła dziś|Plan ogrzewania|heat-foot/);
   tap(c, 'modes'); tap(c, 'plan'); tap(c, 'runtime');
   assert.equal(c.heatHidden().size, 0);
-  assert.equal(c.prefs().ui.heat_hide, undefined);
+  assert.equal(saved(c), undefined);
   assert.match(body(c), /class="heat-foot no-gas"/);
 });
 
 test('flat without boiler: no runtime switch, modes and plan can be hidden', () => {
   const c = card({system:'rooms'});
-  const s = settings(c);
-  assert.doesNotMatch(s, /data-val="runtime"/);
   tap(c, 'plan');
   let b = body(c);
   assert.doesNotMatch(b, /Plan ogrzewania/);
@@ -65,7 +64,7 @@ test('flat without boiler: no runtime switch, modes and plan can be hidden', () 
   assert.match(b, /Przegląd/);
 });
 
-test('YAML hide_tiles works, Settings can show a YAML-hidden tile again', () => {
+test('YAML hide_tiles works, Customise can show a YAML-hidden tile again', () => {
   const c = card({hide_tiles:['plan', 'runtime', 'nonsense']});
   assert.deepEqual([...c.heatHidden()].sort(), ['plan', 'runtime']);
   let b = body(c);
@@ -73,8 +72,7 @@ test('YAML hide_tiles works, Settings can show a YAML-hidden tile again', () => 
   tap(c, 'plan');
   assert.deepEqual([...c.heatHidden()], ['runtime']);
   tap(c, 'runtime');
-  assert.equal(c.prefs().ui.heat_hide, undefined);
-  assert.deepEqual([...c.prefs().ui.heat_show].sort(), ['plan', 'runtime']);
+  assert.deepEqual([...saved(c).show].sort(), ['heat:plan', 'heat:runtime']);
   b = body(c);
   assert.match(b, /Plan ogrzewania/);
   assert.match(b, /Praca kotła dziś/);
@@ -100,9 +98,21 @@ test('YAML hide_tiles is not blocked by an older Settings choice; both add up', 
   tap(c, 'plan');
   assert.deepEqual([...c.heatHidden()].sort(), ['modes', 'plan']);
   tap(c, 'modes');
-  assert.deepEqual([...c.prefs().ui.heat_show], ['modes']);
   assert.deepEqual([...c.heatHidden()], ['plan']);
   tap(c, 'modes');
-  assert.equal(c.prefs().ui.heat_show, undefined);
   assert.deepEqual([...c.heatHidden()].sort(), ['modes', 'plan']);
+});
+
+test('a tile hidden earlier in Settings is offered in Customise and the old value stays untouched', () => {
+  const c = card();
+  c.setPrefs(p => { p.ui.heat_hide = ['plan']; });
+  assert.doesNotMatch(body(c), /Plan ogrzewania/);
+  c.tabEdit = 'heating';
+  assert.match(body(c), /data-act="tab-tile-show" data-tab="heating" data-val="heat:plan"/);
+  tap(c, 'plan');
+  c.tabEdit = null;
+  assert.match(body(c), /Plan ogrzewania/);
+  assert.deepEqual([...c.prefs().ui.heat_hide], ['plan']);
+  c.editTabTile('heating', 'reset');
+  assert.doesNotMatch(body(c), /Plan ogrzewania/);
 });

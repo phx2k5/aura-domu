@@ -51,7 +51,7 @@ export function mountLibrary({root,context,storage,base,aura,openImport,fetcher,
   const t = translations(language,translate)
   const client = library({api,base,aura,context,storage,openImport,fetcher})
   const store = api.createTemplateStore({context,storage})
-  const {element:el,button,field,select} = controls(root,t)
+  const {element:el,button,field,select,saveFile} = controls(root,t)
   const scope = JSON.stringify(context())
   const active = () => !closed && scope === JSON.stringify(context())
   let closed = false, busy = false, view = 'browse', snapshot, page = 0
@@ -237,9 +237,7 @@ export function mountLibrary({root,context,storage,base,aura,openImport,fetcher,
     const consent = el('input',null,{type:'checkbox'})
     const download = action('save',()=>{
       if (!consent.checked) return
-      const link = el('a',null,{download:'template.json',href:URL.createObjectURL(new Blob([body],{type:'application/json'}))})
-      link.click()
-      setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+      saveFile(body,'aura-template.json')
     },true)
     const group = actions(download,action('cancel',submit))
     // Optional future handoff, never post file contents or account data.

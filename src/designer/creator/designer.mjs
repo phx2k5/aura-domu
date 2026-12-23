@@ -11,10 +11,10 @@ import {accents, artFile, artURL, fills, lookWords, looks, studioCSS, templateDe
 import {inputPicker} from '../transfer/mapping.mjs';
 import {bindGestures, columnsFor, layoutCSS, neighbour, profileFor, resizeBy, setSize} from './layout.mjs';
 
-export async function mountDesigner({root,card,context,t,language,catalog,tabItems,openTab,valid}) {
+export async function mountDesigner({root,card,context,t,language,catalog,tabParts,openTab,openText,valid}) {
   const local = await openLocalDesigns(card,context);
   const label = designWords(language,t);
-  const {element:el,button,field,show} = controls(root,label);
+  const {element:el,button,field,show,saveFile,removeButton,deviceRow} = controls(root,label);
   const error = el('p','',{role:'alert'});
   const heading = () => el('h2','Aura Designer');
   let session, dispose, pick, holdBack, closed = false, busy = false;
@@ -42,72 +42,90 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabIte
       catch { error.textContent = t('failure'); }
     };
   }
-  let section = 'templates';
+  let section = null;
   const words = {...lookWords(language),...libraryWords(language)};
-  function download(document) {
-    const blob = new Blob([serializeDesign(document)],{type:'application/json'});
-    const url = URL.createObjectURL(blob);
-    const link = el('a',null,{href:url,download:'aura-design.json'});
-    try { root.append(link); link.click(); }
-    finally { link.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); }
-  }
+  const download = document => saveFile(serializeDesign(document),'aura-design.json');
   async function list(next=section) {
     leave();
+    let rows = [], failed = false;
+    try { rows = await local.list(); }
+    catch { failed = true; }
+    if (closed || !valid()) return;
+    const saved = tabParts(entry=>run(()=>edit(local.importText(JSON.stringify(entry.document)),entry.name))());
+    // An empty list helps nobody, so the first visit starts with the ready-made templates.
+    next ??= rows.length || saved.rows.length || failed ? 'templates' : 'community';
     section = next;
     const shell = el('div',null,{className:'ad ad-gallery'});
     const nav = el('div',null,{className:'ad-library-nav'});
     for (const key of ['templates','community']) {
       const item = button(key,run(()=>list(key)));
+      if (key==='community') item.textContent = words.discover;
       item.setAttribute('aria-pressed',String(section===key));
       nav.append(item);
     }
     shell.append(el('style',studioCSS),el('h2',t('library')),nav,error);
     show(shell);
-    root.closest('dialog')?.setAttribute('data-designer','');
     if (section==='community') {
       gallery(shell);
       if (catalog) shell.append(button('browse',catalog));
       return;
     }
-    let rows;
-    try { rows = await local.list(); }
-    catch { rows = []; error.textContent = t('failure'); }
-    if (closed || !valid() || !root.contains(shell)) return;
-    const mine = el('div',null,{className:'ad-mine'});
-    if (rows.length) mine.append(el('h3','Aura Designer'));
+    if (failed) error.textContent = t('failure');
+    const mine = el('div',null,{className:'ad-mine'}), entries = [...saved.rows];
     for (const row of rows) {
       const line = el('div',null,{className:'device-actions'});
-      const remove = button('remove',()=>{
-        const children = [...line.childNodes];
-        line.replaceChildren(el('strong',row.name+' · '+t('confirmDelete')),
-          button('confirm',run(async()=>{await local.remove(row.id,row.revision);await list();})),
-          button('cancel',()=>line.replaceChildren(...children)));
-      });
       line.append(el('strong',row.name),button('edit',run(async()=>edit(await local.open(row.id),row.name))),
-        button('export',run(()=>download(row.document))),remove);
-      mine.append(line);
+        button('export',run(()=>download(row.document))),
+        removeButton(line,row.name,run(async()=>{await local.remove(row.id,row.revision);await list();})));
+      entries.unshift(line);
     }
     const file = el('input',null,{type:'file',accept:'.json,application/json'});
     const open = button('openFile',run(async()=>{
       const selected = file.files[0];
       const text = await readFile(selected);
       if (!closed && valid() && file.files[0]===selected) {
-        const session = local.importText(text);
-        const doc = JSON.parse(session.serialize());
-        const preset = templates.find(t=>t.variant===doc.theme?.variant);
-        const image = preset && serializeDesign(templateDesign(preset))===session.serialize() ? await artwork(preset) : undefined;
-        if (file.files[0]===selected) edit(session,selected.name.replace(/\.json$/i,''),image);
+        await openAny(text,selected.name.replace(/\.json$/i,''),()=>file.files[0]===selected);
       }
     }),true);
     file.onchange = ()=>{open.disabled = !file.files.length;};
+    const pasted = el('textarea',null,{className:'ed-input',maxLength:32769,rows:5});
+    const check = button('checkText',run(()=>openAny(pasted.value,label('room'),()=>true)),true);
+    pasted.oninput = ()=>{check.disabled = !pasted.value.trim();};
+    const text = el('details');
+    text.append(el('summary',label('advanced')),field('json',pasted),check);
     const own = el('details');
-    own.append(el('summary',words.ownFile+' · Aura Designer'),field('file',file),open);
-    const tabs = tabItems(entry=>run(()=>edit(local.importText(JSON.stringify(entry.document)),entry.name))());
-    if (!rows.length && !tabs.some(item=>item.querySelector('strong'))) mine.prepend(el('p',words.empty));
-    const tools = el('div',null,{className:'ad-tab-tools'});
-    tools.append(...tabs);
-    mine.append(own,tools);
+    own.append(el('summary',words.ownFile),field('file',file),open,text);
+    const [form,...sources] = saved.create;
+    form.textContent = words.form;
+    const create = el('details'), start = el('div',null,{className:'device-actions'});
+    start.append(el('button','Aura Designer',{type:'button',onclick:run(()=>use(templates[0],label('room')))}),form);
+    create.append(el('summary',t('new')),start,...sources);
+    if (entries.length > 1) {
+      const search = el('input',null,{type:'search'});
+      search.oninput = ()=>{
+        const query = search.value.toLocaleLowerCase();
+        for (const row of entries) row.hidden = !row.querySelector('strong').textContent.toLocaleLowerCase().includes(query);
+      };
+      mine.append(field('search',search));
+    }
+    mine.append(saved.error,el('p',entries.length ? words.stored : words.empty),...entries,create,own);
     shell.append(mine);
+  }
+  // One entry for both formats: a tab template goes on to its devices, a design opens in the editor.
+  async function openAny(text,name,current) {
+    try {
+      let doc;
+      try { doc = JSON.parse(text); } catch { throw Object.assign(new Error('json'),{code:'json'}); }
+      if (doc?.kind === 'aura-domu-tab-template') return openText(text);
+      const next = local.importText(text), source = next.serialize();
+      const preset = templates.find(t=>t.variant===JSON.parse(source).theme?.variant);
+      const image = preset && serializeDesign(templateDesign(preset))===source ? await artwork(preset) : undefined;
+      if (current()) edit(next,name,image);
+    } catch (e) {
+      if (!e.code) throw e;
+      error.textContent = t('error.'+e.code);
+      error.scrollIntoView({block:'nearest'});
+    }
   }
   // Every input gets its own device; the first readable match is only a starting point.
   function assign(picker,inputs,area='') {
@@ -290,15 +308,8 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabIte
       board.replaceChildren();
       const inputs = [];
       for (const input of source.layout?.inputs || []) {
-        const id = session.inputs.selected(input.id);
-        const row = el('div',null,{className:'device-actions'});
-        const choose = button('select',()=>card.openPicker('template-input',String(input.id)));
-        choose.dataset.templateInput = String(input.id);
-        const match = session.inputs.candidates(input).find(r=>r.id===id);
-        row.append(el('span',label(input.role)+' · '+(match ? card.labelFor(match) :
-          label(id===null?'skipped':'unassigned'))),choose);
-        if (!input.required) row.append(button('skip',act(()=>{session.inputs.choose(input.id,null);rebuild();})));
-        inputs.push(row);
+        inputs.push(deviceRow(card,session.inputs,input,
+          {skip:act(()=>{session.inputs.choose(input.id,null);rebuild();})}).node);
       }
       choices.replaceChildren(...inputs);
       status.textContent = '';
@@ -782,7 +793,6 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabIte
     const shell = el('div',null,{className:'ad'});
     shell.append(el('style',studioCSS),top,main,summary);
     show(shell);
-    root.closest('dialog')?.setAttribute('data-designer','');
     pick = id=>session.inputs.picker(Number(id),label('select'),'[data-template-input="'+Number(id)+'"]',rebuild);
     function measure() {
       if (closed || !valid()) return;
@@ -798,7 +808,7 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabIte
     view.addEventListener('resize',measure);
     dispose = ()=>{
       view.removeEventListener('resize',measure);
-      observer.disconnect();gestures.close();unbind();root.closest('dialog')?.removeAttribute('data-designer');colors.close();photo.removeAttribute('src');
+      observer.disconnect();gestures.close();unbind();colors.close();photo.removeAttribute('src');
     };
     measure();
     rebuild();
@@ -809,7 +819,7 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabIte
     observer.observe(board);
   }
   return {
-    open:design=>run(()=>design ? use(templates[0],label('room')) : list('templates'))(),
+    open:()=>run(()=>list(section))(),
     hold:next=>holdBack?.(next) ?? false,
     pickerOptions:id=>pick?.(id) ?? null,
     close(){closed=true;leave();local.close();}

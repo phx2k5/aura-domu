@@ -211,7 +211,7 @@ test('Klimat w mieszkaniu wygląda jak w domu: bez trybów ogrzewania; bez klima
   assert.doesNotMatch(body, /data-act="heat-mode"/);
   // Thermostate stehen im Reiter Heizung, Klima verweist nur dorthin (keine Doppelung)
   assert.doesNotMatch(body, />Thermostate</);
-  assert.match(body, /data-go="heating"[^>]*>.*Heizungsthermostate: 2 · steuern im Reiter Heizung/);
+  assert.match(body, /data-go="heating"[^>]*>.*Heizungsthermostate: 2 · steuern im Tab Heizung/);
   // Reiter Heizung ausgeblendet: Thermostate wieder in Klima wie im Original
   c.toggleTab('heating');
   const hidden = renderClimate(c);

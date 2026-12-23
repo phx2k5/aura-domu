@@ -2552,7 +2552,7 @@ const EN = {
   'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Pokaż mapę':'Show map','Mapa ładuje się przez Home Assistant z OpenStreetMap.':'The map loads through Home Assistant from OpenStreetMap.','Mapa wymaga Home Assistant 2026.9 lub nowszego.':'The map needs Home Assistant 2026.9 or newer.','Mapa jest chwilowo niedostępna.':'The map is not available right now.','Uruchom':'Run','Adres':'Address','Od kiedy':'Since',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
   'Przeciągnij kafelki za uchwyt albo użyj strzałek. Zmiany zapisuje dopiero „Zakończ”.':'Drag tiles by the handle or use the arrows. Changes are saved only when you tap Done.',
-  'Zmień encję: {n}':'Change entity: {n}','Widoczna na wszystkich urządzeniach':'Shown on all devices','Ukryta na wszystkich urządzeniach':'Hidden on all devices','Dostosuj na Domu':'Customise on Home','Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.':'The order set with the gear on Home applies to all devices.','Cofnij':'Undo','Ponów':'Redo','Odrzuć':'Discard','Edytuj dalej':'Continue editing','Masz niezapisany szkic układu.':'You have an unsaved layout draft.',
+  'Zmień encję: {n}':'Change entity: {n}','Widoczna na wszystkich urządzeniach':'Shown on all devices','Ukryta na wszystkich urządzeniach':'Hidden on all devices','Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.':'The order set with the gear on Home applies to all devices.','Cofnij':'Undo','Ponów':'Redo','Odrzuć':'Discard','Edytuj dalej':'Continue editing','Masz niezapisany szkic układu.':'You have an unsaved layout draft.',
   'Ten układ zmieniono też na innym urządzeniu.':'This layout was also changed on another device.','Zastosuj moje zmiany':'Apply my changes','Zachowaj tamte zmiany':'Keep the other changes',
   'Brak połączenia z Home Assistant. Szkic pozostaje otwarty.':'No connection to Home Assistant. The draft stays open.',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
@@ -2572,7 +2572,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-0edba67186e9c09f.json","checksum":"0edba67186e9c09f60805dad2361f289258cf7c7605779927e03575d90a9d30c"},{"code":"cs","name":"Čeština","filename":"language-cs-321db80049263197.json","checksum":"321db8004926319750cf6c29f73bc56fd6e738ba75083398f34e5498311470c8"},{"code":"da","name":"Dansk","filename":"language-da-4313413af15a213b.json","checksum":"4313413af15a213b41a9e41b23f21bc3a4d9e04b003534566e1ed95fabde40fb"},{"code":"de","name":"Deutsch","filename":"language-de-86989695f2d19b20.json","checksum":"86989695f2d19b20145a2716d3c72565e4245569f3047eaebc21075fbb4e1663"},{"code":"el","name":"Ελληνικά","filename":"language-el-b55adc2ca3092afb.json","checksum":"b55adc2ca3092afb7701a6fd5fa9d710ad44d9650a1f937d0b75882375e94a55"},{"code":"es","name":"Español","filename":"language-es-f340bdf3a774c390.json","checksum":"f340bdf3a774c3903d1994010c37aba380c8e5a74f9fbefa15ee67a27ad8a950"},{"code":"fr","name":"Français","filename":"language-fr-9a5f955036e40cab.json","checksum":"9a5f955036e40cab07b6dd489a1c280f7e2be4b6097ec9bb49c321843559ca3c"},{"code":"hu","name":"Magyar","filename":"language-hu-7ce08858676c7c91.json","checksum":"7ce08858676c7c91abd9d2338204258d75c0317a6022827b2156b086eff1e52c"},{"code":"it","name":"Italiano","filename":"language-it-2b52810cc9f22a49.json","checksum":"2b52810cc9f22a49fa610288df4bf3046b6a84da5fde3849aee4b7ed4e9560fb"},{"code":"nl","name":"Nederlands","filename":"language-nl-6f3aa537c15c42a8.json","checksum":"6f3aa537c15c42a83b15e63425a1466d1bc68820357727ef58bf3ba671edf742"},{"code":"pt","name":"Português","filename":"language-pt-46f5e5a219de454e.json","checksum":"46f5e5a219de454e52cd6228aba10fc75871dca36344ab5540bd7df79637f464"},{"code":"ro","name":"Română","filename":"language-ro-1f8e683fc1cb1555.json","checksum":"1f8e683fc1cb1555fcd9df31c16108b318def97921b7a141c1ad50245289c635"},{"code":"ru","name":"Русский","filename":"language-ru-c35a1b96b8c9ab53.json","checksum":"c35a1b96b8c9ab53db4868c65ef52d72ee912814c3fa240c72c728ad85b3fe76"},{"code":"sk","name":"Slovenčina","filename":"language-sk-2c063947a34e57c7.json","checksum":"2c063947a34e57c725d9e348a5abba5231344e4481f691d48eaabbb73bc70340"},{"code":"sv","name":"Svenska","filename":"language-sv-98be5c72b8977899.json","checksum":"98be5c72b897789968008754bccd934fb5c6ef54a4e221a2b4f60b7027c2ee5f"},{"code":"th","name":"ไทย","filename":"language-th-7a9067e357c9bd83.json","checksum":"7a9067e357c9bd8321f6e87562d99aa77ab370166d13790b1ea6efa4320c1255"},{"code":"uk","name":"Українська","filename":"language-uk-cee5dbe2a8e17dde.json","checksum":"cee5dbe2a8e17dde03e4c9de2db71ecfa273aaee3cb67e85bce9bc46b831ec14"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-44edcc48d48dc7ad.json","checksum":"44edcc48d48dc7ad44d9fc5e58be4ea49c6c6ed3dc33bb01b4e7b0a28028fc96"},{"code":"cs","name":"Čeština","filename":"language-cs-aceb98f433d2a2d9.json","checksum":"aceb98f433d2a2d92d56577455ed038d1074e7ba2c8f63056ce90a35f954b2f9"},{"code":"da","name":"Dansk","filename":"language-da-145313ca203ee33e.json","checksum":"145313ca203ee33e6813a51ff506265fa39fc60d7ef030bcb807e719f329bdc0"},{"code":"de","name":"Deutsch","filename":"language-de-48e811b9c311be55.json","checksum":"48e811b9c311be55cc9bbc3f86c1538d6692af75072b878fe14845f5f7461d01"},{"code":"el","name":"Ελληνικά","filename":"language-el-3de50366355f68fc.json","checksum":"3de50366355f68fce1f2c3fc8f458ca66154c9f54df59a36561efdd8cfab6b44"},{"code":"es","name":"Español","filename":"language-es-b8f0e8bb0ab356e7.json","checksum":"b8f0e8bb0ab356e70717badc7e71ff949c621274d3d965dc0f358ba3ac073d2f"},{"code":"fr","name":"Français","filename":"language-fr-64d3de38d7ed0243.json","checksum":"64d3de38d7ed02431c0d80267c1365d5cffa46900e0d5aca48cab76d544a209e"},{"code":"hu","name":"Magyar","filename":"language-hu-de1c7c235158610e.json","checksum":"de1c7c235158610ebc367b1a2120a1c6ba315d9b56b9f51f230440c98191786c"},{"code":"it","name":"Italiano","filename":"language-it-300cde65c458b749.json","checksum":"300cde65c458b749637d75131fdab3d5a5fb9ec9854896b937f8bdc1a8033390"},{"code":"nl","name":"Nederlands","filename":"language-nl-b2883c6d843dcfd9.json","checksum":"b2883c6d843dcfd97b620c6eb68cce962c580de25c095196e67a32deff977847"},{"code":"pt","name":"Português","filename":"language-pt-ce0d6b4c967db05d.json","checksum":"ce0d6b4c967db05dd4310545aa53433e716bc84e6899c603def070ac6d59e043"},{"code":"ro","name":"Română","filename":"language-ro-0cb74f212b25cac4.json","checksum":"0cb74f212b25cac41131d0ea552763d5b649364dd3d65c5d2c7aab95802e140a"},{"code":"ru","name":"Русский","filename":"language-ru-36ca64919891690f.json","checksum":"36ca64919891690f9a048faa5284ea9f4ba6c008e49a6d0049e9f45791005cf4"},{"code":"sk","name":"Slovenčina","filename":"language-sk-5e18022fb2f56580.json","checksum":"5e18022fb2f56580160caf9f9d83b9f57e7640f9f71bc922fe43e2dd713f6b76"},{"code":"sv","name":"Svenska","filename":"language-sv-67bfba8a45478c75.json","checksum":"67bfba8a45478c753dc18fa4cde36facd012caddea55be7155777b1b7e78e44c"},{"code":"th","name":"ไทย","filename":"language-th-d3a422fa4dfc7e52.json","checksum":"d3a422fa4dfc7e52b87d278921125c030dcc24665f5c0f58de4eb28a7b35d1bc"},{"code":"uk","name":"Українська","filename":"language-uk-a58c1164adc6ab34.json","checksum":"a58c1164adc6ab34d9808508c01934e838632b92c89c5b4f0d812ef3a437351f"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -5283,7 +5283,7 @@ class AuraDomu extends HTMLElement {
     if (!tabKeyOk(tab)) return;
     const scoped = Boolean(roomGridScope(tab)), grid = scoped && this.activeRoomGrid(tab);
     if (scoped && (!grid || !['up','down','hide','show','place'].includes(act))) return;
-    const baseHome = tab === 'home' ? this.homeCards() : null;
+    const baseHome = tab === 'home' ? this.homeCards() : null, heatOff = tab === 'heating' ? [...this.heatHiddenBefore()].map(k=>`heat:${k}`) : [];
     const own = OWN_TABS.includes(tab);
     if (own && (!this.ownTabs()[tab] || !this.canEditOwnTabs())) return;
     if (own) {
@@ -5361,7 +5361,7 @@ class AuraDomu extends HTMLElement {
         for (const list of [entry.order,entry.hide,entry.show]) if (list.includes(key)) list[list.indexOf(key)] = `ent:${to}`;
       } else if (act === 'show') {
         entry.hide = entry.hide.filter(x=>x !== key);
-        const defOff = baseHome && baseHome.some(c=>c.key === key && !c.on);
+        const defOff = baseHome?.some(c=>c.key === key && !c.on) || heatOff.includes(key);
         if (defOff && !entry.show.includes(key)) entry.show.push(key);
       } else if ((act === 'up' || act === 'down') && Array.isArray(groupKeys)) {
         const list = groupKeys.filter(x=>typeof x === 'string'), i = list.indexOf(key), d = Math.max(1,Number(step) || 1);
@@ -6674,6 +6674,8 @@ class AuraDomu extends HTMLElement {
   }
 
   queueHassRender() {
+    // The page under a dragged tile is held back anyway. Do not work it out for every reading; urgent updates use queue().
+    if (this.tileDrag?.moved) { this.heldBack = true; return; }
     if (!this.isConnected || !this.root || this.frame || this.hassRenderTimer != null) return;
     this.hassRenderTimer = setTimeout(()=>this.queue(),HASS_RENDER_INTERVAL);
   }
@@ -18651,15 +18653,15 @@ class AuraDomu extends HTMLElement {
     const runLabel = src0 === 'Pompa ciepła' && !(p.boiler && this.row(p.boiler)) ? 'Praca pompy ciepła dziś' : 'Praca kotła dziś';
     const footItems = [
       gasTile,
-      !hide.has('modes') && {key:'heat:modes',label:T('Tryb ogrzewania'),w:'1.6fr',html:`<article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div><p class="note-line">${escapeHTML(note)}</p></div></article>`},
-      !hide.has('runtime') && {key:'heat:runtime',label:T(runLabel),w:'1fr',html:`<article class="tile"><span class="label">${icon('clock')}${T(runLabel)}</span><div class="card-body"><span class="big-value">${m == null ? '—' : durationHM(m,true)}</span><small>${T(p.boiler && this.row(p.boiler) ? 'według kotła' : this.heatOwnState() ? 'według pompy ciepła' : 'według żądań termostatu')}</small></div></article>`}
+      {key:'heat:modes',on:!hide.has('modes'),label:T('Tryb ogrzewania'),w:'1.6fr',html:`<article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div><p class="note-line">${escapeHTML(note)}</p></div></article>`},
+      {key:'heat:runtime',on:!hide.has('runtime'),label:T(runLabel),w:'1fr',html:`<article class="tile"><span class="label">${icon('clock')}${T(runLabel)}</span><div class="card-body"><span class="big-value">${m == null ? '—' : durationHM(m,true)}</span><small>${T(p.boiler && this.row(p.boiler) ? 'według kotła' : this.heatOwnState() ? 'według pompy ciepła' : 'według żądań termostatu')}</small></div></article>`}
     ].filter(Boolean);
     const fg = this.resolveTabGroup('heating',footItems), fgKeys = fg.visible.map(x=>x.key);
-    const foot = this.heatFoot(`heat-foot${gasTile ? '' : ' no-gas'}`,fg.visible.map((it,i)=>[editing ? this.wrapEditableTile('heating',it,i,fg.visible.length,fgKeys) : it.html,it.w]),hide.size > 0 || fg.hidden.length > 0 || Boolean(this.tabCustom('heating').order.length));
+    const foot = this.heatFoot(`heat-foot${gasTile ? '' : ' no-gas'}`,fg.visible.map((it,i)=>[editing ? this.wrapEditableTile('heating',it,i,fg.visible.length,fgKeys) : it.html,it.w]),fg.hidden.length > 0 || Boolean(this.tabCustom('heating').order.length));
     if (hide.has('plan')) this.hpSync();
     const bg = this.tabStackItems('heating',[
       !hpSide && hpCard && {key:'heat:pump',label:T('Pompa ciepła'),html:hpCard},
-      !hide.has('plan') && {key:'heat:plan',label:T('Plan ogrzewania'),html:this.hpTile()}
+      {key:'heat:plan',on:!hide.has('plan'),label:T('Plan ogrzewania'),html:hide.has('plan') ? '' : this.hpTile()}
     ].filter(Boolean),{editing});
     const top = `<div class="heat-top">${chip('weather',`${T('Na zewnątrz')} ${out != null && Number.isFinite(out) ? format(out,unit) : '—'}`)}${chip('thermo',`${T('Tryb systemu')}: ${mode}`)}${chip('fire',`${T(src0)}: ${T(unk ? 'brak odczytu' : on ? 'grzeje' : 'czuwa')}`)}</div>`;
     const ex = this.heatClimateExtras();
@@ -18841,9 +18843,14 @@ class AuraDomu extends HTMLElement {
     const list = Array.isArray(y) ? y : typeof y === 'string' ? y.split(/[\s,]+/) : [];
     return list.map(k=>String(k).trim()).filter(k=>HEAT_TILES.includes(k));
   }
-  heatHidden() {
+  // choices from before Customise covered this page: still read, never rewritten
+  heatHiddenBefore() {
     const u = this.uiPrefs(), hide = Array.isArray(u.heat_hide) ? u.heat_hide : [], show = new Set(Array.isArray(u.heat_show) ? u.heat_show : []);
     return new Set([...this.heatHiddenYaml().filter(k=>!show.has(k)),...hide].filter(k=>HEAT_TILES.includes(k)));
+  }
+  heatHidden() {
+    const {hide,show} = this.tabCustom('heating'), before = this.heatHiddenBefore();
+    return new Set(HEAT_TILES.filter(k=>hide.includes(`heat:${k}`) || before.has(k) && !show.includes(`heat:${k}`)));
   }
   // kocioł na przekaźniku (switch / input_boolean): opcjonalny przycisk Wł./Wył. na kafelku kotła, domyślnie wyłączony.
   // Wybór z Ustawień (konto HA, `ui.boiler_control`) ma pierwszeństwo przed YAML `heating_page.boiler_control: true`.
@@ -18872,18 +18879,17 @@ class AuraDomu extends HTMLElement {
       ${tiles.map(([h])=>h).join('\n      ')}</div>`;
     return left.length ? `<div class="heat-foot custom" style="--foot:${left.map(([,w])=>w).join(' ')}">${left.map(([h])=>h).join('')}</div>` : '';
   }
+  // Tiles are arranged and hidden in one place, on their own page. Settings only leads there.
+  customiseLink(tab,name) {
+    return `<button class="mini" data-act="page-customise" data-tab="${tab}">${icon('settings')}${escapeHTML(`${T('Dostosuj')}: ${T(name)}`)}</button>`;
+  }
   heatTilesTile() {
     if (!this.heatCfg()) return '';
-    const hide = this.heatHidden(), boiler = this.heatSystem() !== 'rooms';
-    const list = [['modes','thermo','Tryb ogrzewania'],...(boiler ? [['runtime','clock','Praca kotła dziś']] : []),['plan','clock','Plan ogrzewania']];
-    const rows = list.map(([key,glyph,label])=>{
-      const on = !hide.has(key);
-      return `<div class="f1-row${on ? '' : ' done'}">${icon(glyph)}<div><b>${escapeHTML(T(label))}</b></div>
-        <button class="toggle" data-act="heat-tile" data-val="${key}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj kartę: {n}' : 'Pokaż kartę: {n}',{n:T(label)}))}">${icon('power')}</button></div>`;
-    }).join('') + (boiler && this.heatBoilerSwitch() ? (on=>`<div class="f1-row${on ? '' : ' done'}">${icon('power')}<div><b>${escapeHTML(T('Przycisk Wł./Wył. na kafelku kotła'))}</b><small>${escapeHTML(T('Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.'))}</small></div>
+    const boiler = this.heatSystem() !== 'rooms';
+    const rows = (boiler && this.heatBoilerSwitch() ? (on=>`<div class="f1-row${on ? '' : ' done'}">${icon('power')}<div><b>${escapeHTML(T('Przycisk Wł./Wył. na kafelku kotła'))}</b><small>${escapeHTML(T('Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.'))}</small></div>
         <button class="toggle" data-act="boiler-ctl" aria-pressed="${on}" aria-label="${escapeHTML(T('Przycisk Wł./Wył. na kafelku kotła'))}">${icon('power')}</button></div>`)(this.heatBoilerControl()) : '');
     return `<article class="tile wide-tile" id="heat-tiles"><span class="label">${icon('fire')}${T('Kafelki w zakładce Ogrzewanie')}</span><div class="card-body">
-      <p class="note-line">${T('Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${rows}</div>
+      <p class="note-line">${T('Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="device-actions">${this.customiseLink('heating','Ogrzewanie')}</div>${rows ? `<div class="card-list">${rows}</div>` : ''}
       <p class="note-line">${T('Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).')}</p></div></article>`;
   }
   heatGasTile(p) {
@@ -18982,11 +18988,11 @@ class AuraDomu extends HTMLElement {
     if (!p.sensorOnly && hide.has('plan')) this.hpSync();
     const footItems = [
       gasTile,
-      !p.sensorOnly && !hide.has('modes') && {key:'heat:modes',label:T('Tryb ogrzewania'),w:'1.6fr',html:this.heatModesTile()},
-      !p.sensorOnly && !hide.has('plan') && {key:'heat:plan',label:T('Plan ogrzewania'),w:'1.2fr',html:this.hpTile(true)}
+      !p.sensorOnly && {key:'heat:modes',on:!hide.has('modes'),label:T('Tryb ogrzewania'),w:'1.6fr',html:this.heatModesTile()},
+      !p.sensorOnly && {key:'heat:plan',on:!hide.has('plan'),label:T('Plan ogrzewania'),w:'1.2fr',html:hide.has('plan') ? '' : this.hpTile(true)}
     ].filter(Boolean);
     const fg = this.resolveTabGroup('heating',footItems), fgKeys = fg.visible.map(x=>x.key);
-    const foot = this.heatFoot(`heat-foot rooms-foot${gasTile ? '' : ' no-gas'}`,fg.visible.map((it,i)=>[editing ? this.wrapEditableTile('heating',it,i,fg.visible.length,fgKeys) : it.html,it.w]),hide.size > 0 || fg.hidden.length > 0 || Boolean(this.tabCustom('heating').order.length));
+    const foot = this.heatFoot(`heat-foot rooms-foot${gasTile ? '' : ' no-gas'}`,fg.visible.map((it,i)=>[editing ? this.wrapEditableTile('heating',it,i,fg.visible.length,fgKeys) : it.html,it.w]),fg.hidden.length > 0 || Boolean(this.tabCustom('heating').order.length));
     const bg = this.tabStackItems('heating',!hpSide && hpCard ? [{key:'heat:pump',label:T('Pompa ciepła'),html:hpCard}] : [],{editing});
     const top = `<div class="heat-top">${chip('weather',`${T('Na zewnątrz')} ${out != null && Number.isFinite(out) ? format(out,unit) : '—'}`)}${mk ? chip('thermo',`${T('Tryb ogrzewania')}: ${modeName}`) : ''}</div>`;
     const ex = this.heatClimateExtras();
@@ -19104,7 +19110,7 @@ class AuraDomu extends HTMLElement {
       <button class="round" data-act="menu-link-del" data-val="${i}" aria-label="${escapeHTML(T('Usuń: {n}',{n:item.name}))}">×</button>` : ''}</div>`).join('');
     const tabs = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span><div class="card-body"><p class="note-line">${T(this.sharedArea('navigation') ? 'Ustawia administrator pulpitu' : 'Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Własne zakładki'))}</p><p class="note-line">${escapeHTML(T(this.sharedArea('customTabs') ? canEditOwn ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Ustawia administrator pulpitu' :
-        'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" aria-haspopup="dialog" data-act="designer-open" ${canEditOwn ? "" : "disabled"}>Aura Designer</button><button class="mini" aria-haspopup="dialog" data-act="templates-open" ${canEditOwn ? "" : "disabled"}>${escapeHTML(({"en":"Templates","de":"Vorlagen","pl":"Szablony","fr":"Modèles","es":"Plantillas","it":"Modelli","pt":"Modelos","nl":"Sjablonen","sv":"Mallar","da":"Skabeloner","cs":"Šablony","sk":"Šablóny","ro":"Șabloane","hu":"Sablonok","bg":"Шаблони","el":"Πρότυπα","ru":"Шаблоны","uk":"Шаблони","th":"แม่แบบ"})[LANG] || "Templates")}</button><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
+        'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" aria-haspopup="dialog" data-act="templates-open" ${canEditOwn ? "" : "disabled"}>${escapeHTML(({"en":"Templates","de":"Vorlagen","pl":"Szablony","fr":"Modèles","es":"Plantillas","it":"Modelli","pt":"Modelos","nl":"Sjablonen","sv":"Mallar","da":"Skabeloner","cs":"Šablony","sk":"Šablóny","ro":"Șabloane","hu":"Sablonok","bg":"Шаблони","el":"Πρότυπα","ru":"Шаблоны","uk":"Шаблони","th":"แม่แบบ"})[LANG] || "Templates")} · Aura Designer</button><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Skróty do innych pulpitów HA'))}</p><p class="note-line">${escapeHTML(T('Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.'))}</p>${linkRows ? `<div class="card-list">${linkRows}</div>` : ''}<div class="device-actions"><button class="mini" data-act="menu-link-new" aria-haspopup="dialog" ${menuLinks.length < MENU_LINK_MAX ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj skrót'))}</button></div></div></div></article>`;
     const homeList = this.homeCardState(), homeOrder = this.homeOrderAll(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
     const homeRows = homeList.map(({key,on,all},i)=>{
@@ -19120,7 +19126,7 @@ class AuraDomu extends HTMLElement {
     }).join('');
     const nowCompactOn = this.nowCompact();
     const nowSizeRow = `<p class="note-line set-label">${T('Rozmiar kart „Teraz”')}</p><div class="modes">${[['off','Standardowy','rooms'],['on','Kompaktowy','more']].map(([k,l,g])=>`<button class="preset" data-act="now-compact" data-mode="${k}" aria-pressed="${nowCompactOn === (k === 'on')}">${icon(g)}${T(l)}</button>`).join('')}</div>`;
-    const homeTile = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Karty na Domu')}</span><div class="card-body"><p class="note-line">${T('Wybierz karty w części „Teraz” i ich kolejność. Wybór zapamiętuje to urządzenie.')}${homeOrder ? ` ${T('Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.')}` : ''}</p>${nowSizeRow}<div class="card-list">${homeRows}</div><div class="device-actions"><button class="mini" data-act="home-customise">${icon('settings')}${escapeHTML(T('Dostosuj na Domu'))}</button></div></div></article>`;
+    const homeTile = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Karty na Domu')}</span><div class="card-body"><p class="note-line">${T('Wybierz karty w części „Teraz” i ich kolejność. Wybór zapamiętuje to urządzenie.')}${homeOrder ? ` ${T('Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.')}` : ''}</p>${nowSizeRow}<div class="card-list">${homeRows}</div><div class="device-actions">${this.customiseLink('home','Dom')}</div></div></article>`;
     // Dom i domownicy: wybory z menu zamiast YAML (konto HA, wszystkie urządzenia)
     const U = {...this.uiPrefs(),home_rooms:this.homeRoomPrefs()};
     const pickBtn = (id,text) => `<button class="mini" data-act="pick" data-pick="ui" data-id="${id}" aria-haspopup="dialog">${escapeHTML(text)}</button>`;
@@ -20581,9 +20587,10 @@ class AuraDomu extends HTMLElement {
       }
       const tab = button.dataset.val;
       this.toggleDraft(tab,on=>{ this.tabEdit = on ? tab : null; }); return; }
-    if (act === 'home-customise') {
-      this.navigate('home');
-      if (this.tabEdit !== 'home') this.toggleDraft('home',()=>{ this.tabEdit = 'home'; });
+    if (act === 'page-customise') {
+      const {tab} = button.dataset;
+      this.navigate(tab);
+      if (this.ui.page === tab && this.tabEdit !== tab) this.toggleDraft(tab,()=>{ this.tabEdit = tab; });
       return;
     }
     if (act === 'draft-resume') {
@@ -20727,7 +20734,7 @@ class AuraDomu extends HTMLElement {
       });
       return;
     }
-    if (act === 'templates-open' || act === 'designer-open') {
+    if (act === 'templates-open') {
       if (!this.canEditOwnTabs() || this.communityClose || this._pendingTemplates) return
       const user = this._hass?.user?.id, path = location.pathname, pending = {}
       const connection = this._hass?.connection
@@ -20737,7 +20744,7 @@ class AuraDomu extends HTMLElement {
         if (this._pendingTemplates !== pending || !this.isConnected || connection !== this._hass?.connection ||
             user !== this._hass?.user?.id || path !== location.pathname ||
             !canUsePersonalTabs(this)) return
-        openCommunity(this,LANG,{personal:true,design:act==='designer-open',base:null,labels:labels(LANG,T),
+        openCommunity(this,LANG,{personal:true,base:null,labels:labels(LANG,T),
           normalize:cleanOwnTab,aura:'0.19.105',loadDesigner:()=>import('./designer.js')})
       }).catch(()=>{if(this._pendingTemplates===pending) this.toast(T('Błąd'))})
         .finally(()=>{if(this._pendingTemplates===pending) delete this._pendingTemplates})
@@ -20869,16 +20876,6 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'room-up' || act === 'room-down') this.moveRoom(act,button.dataset.val);
     if (act === 'heat-pump' && ['on','off'].includes(button.dataset.mode)) { const on = button.dataset.mode === 'on', yaml = Boolean(this.heatPumpYaml()); this.setPrefs(p=>{ if (on === yaml) delete p.ui.heat_pump; else p.ui.heat_pump = button.dataset.mode; }); }
-    if (act === 'heat-tile' && HEAT_TILES.includes(button.dataset.val)) {
-      const k = button.dataset.val, show = !this.heatHidden().has(k) ? false : true, yaml = this.heatHiddenYaml().includes(k);
-      this.setPrefs(p=>{
-        const set = (key,list) => { if (list.length) p.ui[key] = list; else delete p.ui[key]; };
-        const hide = (Array.isArray(p.ui.heat_hide) ? p.ui.heat_hide : []).filter(x=>x !== k), on = (Array.isArray(p.ui.heat_show) ? p.ui.heat_show : []).filter(x=>x !== k);
-        if (!show && !yaml) hide.push(k);
-        if (show && yaml) on.push(k);
-        set('heat_hide',hide); set('heat_show',on);
-      });
-    }
     if (act === 'boiler-ctl') { const next = !this.heatBoilerControl(), yaml = this.heatCfg()?.boiler_control === true; this.setPrefs(p=>{ if (next === yaml) delete p.ui.boiler_control; else p.ui.boiler_control = next; }); }
     if (act === 'boiler-power') this.boilerPower();
     if (act === 'home-type' && ['auto','house','apartment'].includes(button.dataset.mode)) this.setPrefs(p=>{ if (button.dataset.mode === 'auto') delete p.rooms['@home']; else p.rooms['@home'] = {type:button.dataset.mode}; });

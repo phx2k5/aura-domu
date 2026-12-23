@@ -1,4 +1,5 @@
 import {templateDialog} from '../transfer/host.mjs'
+import {uiCSS} from '../foundation/ui.mjs'
 import {mountLibrary} from './ui.mjs'
 import {translations} from './words.mjs'
 export function openCommunity(card,language,options) {
@@ -59,13 +60,15 @@ export function openCommunity(card,language,options) {
   card.shadowRoot.append(dialog)
   try {
     if (options.personal) {
-      dialog.setAttribute('aria-label',options.design ? 'Aura Designer' : options.labels('library'))
+      dialog.dataset.designer=''
+      style.textContent+=uiCSS
+      dialog.setAttribute('aria-label',options.labels('library'))
       transfer=templateDialog({root,card,context,t:options.labels,language,
         catalog:options.base ? ()=>{close();openCommunity(card,language,{...options,personal:false})} : null,
         loadDesigner:options.loadDesigner,normalize:options.normalize,close})
       card.communityTransfer=transfer
       dialog.showModal()
-      transfer.open(options.design)
+      transfer.open()
       return
     }
     view = mountLibrary({...options,language,root,storage:localStorage,context,

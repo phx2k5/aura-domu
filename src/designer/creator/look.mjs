@@ -1,5 +1,6 @@
 // The studio surface of the Designer: built-in looks, their landscapes and the page layout.
 import {artURL, looks} from './art.mjs';
+import {panel} from '../foundation/ui.mjs';
 export {artSVG, artURL, looks} from './art.mjs';
 export const accents = Object.freeze(['#73ead1','#8fbaff','#c0a3ff','#ff9eb9','#ffb76e','#f6df78']);
 
@@ -49,22 +50,13 @@ const words = {
 };
 export const lookWords = language=>words[language] || words.en;
 
-const panel = 'dialog.template-modal[data-designer]:has(.ad)';
 export const studioCSS = `
-  ${panel} {width:100vw!important;max-width:100vw!important;height:100vh;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border-radius:0!important;overflow:hidden!important;color-scheme:dark;
-    --card-background-color:#181d26;--primary-text-color:#eef3fa;--secondary-text-color:#9aa6b8;--paper:#202734;--line:#2a3140;--soft:#222a37;
-    --ink:#73ead1;--brand:#73ead1;--on:#0b2b28;--convex:#1d2533;--preview-base:#111825;background:#0e1219;color:#eef3fa;font:14px/1.45 system-ui,sans-serif}
-  ${panel}>button {position:fixed;top:12px;right:12px;float:none;margin:0;z-index:3}
-  ${panel}>div {height:100%}
   .ad {height:100%;display:flex;flex-direction:column}
-  .ad>[role=alertdialog] {position:fixed;z-index:5;inset:auto 16px 16px;padding:16px;border-radius:16px;background:#2b3344;box-shadow:0 12px 40px #0008}
-  ${panel} .ad button {min-height:40px;margin:0;padding:8px 13px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:inherit;font:600 13px system-ui,sans-serif}
-  ${panel} .ad button:disabled {opacity:.4}
-  ${panel} .ad button[aria-pressed=true] {background-color:#183735;color:var(--ink);border-color:#73ead166}
-  .ad-top {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 130px 12px 20px;background:#181d26;border-bottom:1px solid var(--line)}
+  .ad>[role=alertdialog] {position:fixed;z-index:5;inset:auto 16px 16px;padding:16px;border-radius:16px;background:var(--ui-raised);box-shadow:0 12px 40px #0008}
+  .ad-top {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 130px 12px 20px;background:var(--card-background-color);border-bottom:1px solid var(--line)}
   .ad-brand {margin-inline-end:auto;font-size:20px;letter-spacing:-.6px;font-weight:700}
-  .ad-brand span {font-weight:400;color:#9aa6b8}
-  ${panel} .ad .ad-save {background:#77e6ce;color:#0a302c;border-color:transparent}
+  .ad-brand span {font-weight:400;color:var(--secondary-text-color)}
+  ${panel} .ad .ad-save {background:var(--ui-main);color:var(--ui-on-main);border-color:transparent}
   .ad-main {flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
   .ad-preview {min-height:0;overflow:auto;padding:10px clamp(10px,3vw,48px) 32px;background:radial-gradient(#27303c .8px,transparent 1px) 0 0/18px 18px}
   .ad-preview>.device-actions {justify-content:center;margin-bottom:10px}
@@ -76,7 +68,7 @@ export const studioCSS = `
   .ad-hero small {font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:11px}
   .ad-hero strong {font-size:clamp(26px,4vw,36px);letter-spacing:-1px;line-height:1.15;overflow-wrap:anywhere}
   .ad-frame .design-tile>article {border:1px solid #ffffff24;border-radius:18px;box-shadow:0 8px 22px #0003}
-  .ad-panel {min-height:0;overflow:auto;padding:18px;background:#181d26;border-inline-start:1px solid var(--line)}
+  .ad-panel {min-height:0;overflow:auto;padding:18px;background:var(--card-background-color);border-inline-start:1px solid var(--line)}
   ${panel} .ad-panel .ad-advanced {width:100%;margin:16px 0 0;display:flex;align-items:center;justify-content:space-between}
   .ad-advanced::after {content:'＋' / ""}
   .ad-advanced[aria-expanded=true]::after {content:'−' / ""}
@@ -84,18 +76,15 @@ export const studioCSS = `
   .ad-panel h4 {margin:18px 0 10px;font-size:14px}
   .ad-panel .device-actions {margin:8px 0}
   .ad-panel label {display:block;margin:10px 0;font-weight:600;font-size:13px}
-  ${panel} .ad :is(select,input:not([type=range],[type=checkbox],[type=color])) {width:100%;min-height:42px;margin-top:4px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:inherit;font-size:15px}
-  ${panel} .ad input[type=color] {width:100%;height:42px}
-  .ad input[type=range] {width:100%;accent-color:#73ead1}
   ${panel} .ad .ad-tabs {display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0;border-bottom:1px solid var(--line)}
-  ${panel} .ad .ad-tabs button {border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:#9aa6b8;font-size:14px;min-height:46px}
-  ${panel} .ad .ad-tabs button[aria-pressed=true] {color:#73ead1;border-bottom-color:#73ead1;background-color:transparent}
+  ${panel} .ad .ad-tabs button {border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--secondary-text-color);font-size:14px;min-height:46px}
+  ${panel} .ad .ad-tabs button[aria-pressed=true] {color:var(--ink);border-bottom-color:var(--ink);background-color:transparent}
   .ad-looks {display:grid;grid-template-columns:1fr 1fr;gap:9px}
   ${panel} .ad .ad-looks button {height:84px;display:flex;align-items:flex-end;padding:9px 11px;background-size:cover!important;background-position:center 40%!important;color:#fff;text-shadow:0 1px 5px #000;border:2px solid #ffffff22}
   ${panel} .ad .ad-looks button:first-child {grid-column:1/-1;height:56px}
-  ${panel} .ad .ad-looks button[aria-pressed=true] {border-color:#73ead1;color:#fff}
+  ${panel} .ad .ad-looks button[aria-pressed=true] {border-color:var(--ink);color:#fff}
   ${panel} .ad .ad-accents {display:flex;flex-wrap:wrap;gap:10px}
-  ${panel} .ad .ad-accents button {width:40px;height:40px;border-radius:50%;padding:0;border:3px solid #181d26}
+  ${panel} .ad .ad-accents button {width:40px;height:40px;border-radius:50%;padding:0;border:3px solid var(--card-background-color)}
   ${panel} .ad .ad-accents button[aria-pressed=true] {outline:2px solid #fff}
   .ad-hero :is(time,.ad-greet,.ad-orb,.ad-chips) {display:none}
   [data-variant=aura]>.ad-hero {min-height:178px;justify-content:center;text-shadow:none;margin:10px 10px 0;border-radius:18px;background:linear-gradient(120deg,#20242d,#2c2224);padding:16px 130px 16px 18px}
@@ -122,10 +111,11 @@ export const studioCSS = `
   .ad-gallery {box-sizing:border-box;height:100%;overflow:auto;padding:16px;display:grid;gap:18px;align-content:start;justify-content:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),390px))}
   .ad-gallery>:is(h2,p,details,.ad-mine) {grid-column:1/-1;margin:0}
   .ad-gallery .ad-mine {display:grid;gap:12px;min-width:0}
-  .ad-gallery .ad-mine>.device-actions {border:1px solid #ffffff20;background:#181d26;border-radius:16px;padding:12px}
+  .ad-gallery .ad-mine>.device-actions {border:1px solid #ffffff20;background:var(--card-background-color);border-radius:16px;padding:12px}
   .ad-gallery .ad-mine strong {width:100%;font-size:16px}
-  .ad-gallery .ad-mine .device-actions button {flex:1}
-  .ad-gallery .ad-mine p {margin:0;color:#bdcadd}
+  .ad-gallery .ad-mine .device-actions button {flex:1 0 auto;max-width:100%;text-align:center}
+  .ad-gallery .ad-mine .device-actions>span {width:100%;color:var(--secondary-text-color)}
+  .ad-gallery .ad-mine p {margin:0;color:var(--secondary-text-color)}
   .ad-library-nav {display:flex;gap:6px;grid-column:1/-1}
   ${panel} .ad .ad-library-nav button {flex:1;min-height:48px;overflow-wrap:anywhere;padding:7px}
   .ad-gallery input {max-width:100%;min-width:0}
@@ -133,18 +123,16 @@ export const studioCSS = `
   .ad-card>div:first-child {cursor:pointer}
   .ad-gallery .ad-card details details summary {background:transparent;color:#9be2d2}
   .ad-gallery .ad-card .device-actions button:first-child {flex-basis:100%}
-  .ad-tab-tools {border-top:1px solid #ffffff20;padding-top:12px}
-  .ad-tab-tools>button {margin:3px!important}
-  .ad-tab-tools>.device-actions {margin:10px 0}
+  .ad-gallery .ad-mine>details .device-actions {margin:10px 0}
   .ad-gallery .ad-mine {max-width:760px;width:100%;margin-inline:auto}
-  .ad-gallery .ad-mine summary {color:#b4c5d8}
-  .ad-gallery .ad-card select {border-radius:8px;padding:8px;background:#222a37;color:white}
+  .ad-gallery .ad-mine summary {color:var(--secondary-text-color)}
+  .ad-gallery .ad-card select {border-radius:8px;padding:8px;background:var(--soft);color:inherit}
   .ad-gallery .ad-card details[open] {scroll-margin:12px}
-  .ad-gallery .ad-card summary {background:#77e6ce;color:#0a302c;text-align:center;border-radius:12px}
+  .ad-gallery .ad-card summary {background:var(--ui-main);color:var(--ui-on-main);text-align:center;border-radius:12px}
   .ad-gallery .ad-card details[open] summary {margin-bottom:10px}
   .ad-gallery .ad-card .device-actions button {flex:1;min-height:46px}
   .ad-gallery .ad-card label {display:block}
-  .ad-gallery .ad-card input {background:#222a37;color:white;border:1px solid #66758a;border-radius:10px;padding:8px}
+  .ad-gallery .ad-card input {background:var(--soft);color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px}
   .ad-gallery .ad-card {min-width:0}
   .ad-card .ad-thumb {cursor:pointer;pointer-events:auto}
   .ad-gallery h2 {padding-inline-end:100px;outline:none}
@@ -152,12 +140,9 @@ export const studioCSS = `
   .ad-gallery .ad-card>details>summary::after {content:' ＋' / ""}
   .ad-gallery .ad-card>details[open]>summary::after {content:' −' / ""}
   .ad-gallery .ad-card .device-actions button {text-align:center;justify-content:center}
-  .ad-gallery .ad-card .device-actions button:first-child {background:#77e6ce;color:#0a302c}
+  .ad-gallery .ad-card .device-actions button:first-child {background:var(--ui-main);color:var(--ui-on-main)}
   .ad-gallery .ad-card summary {overflow-wrap:anywhere}
   .ad-gallery .ad-card details[open]>summary {background:#253843;color:#9be2d2}
-  .ad-gallery .ad-tab-tools details {margin-top:8px}
-  .ad-gallery .ad-tab-tools details .device-actions {margin:8px 0}
-  .ad-gallery .ad-tab-tools summary {cursor:pointer}
   .ad-gallery .ad-mine:only-of-type {min-width:0}
   .ad-card {display:flex;flex-direction:column;gap:6px}
   .ad-thumb {height:330px;overflow:hidden;border:1px solid #2c3950;border-radius:20px;background:var(--thumb);color:var(--thumb-text);pointer-events:none}
@@ -165,15 +150,15 @@ export const studioCSS = `
   .ad-thumb .design-grid {padding:0}
   .ad-thumb .ad-board {padding:12px}
   .ad-card h3 {margin:4px 0 0;font-size:18px}
-  .ad-card p {margin:0;color:#9aa6b8}
-  ${panel} .ad .ad-card>button {background:#77e6ce;color:#0a302c;border:0;min-height:48px;font-size:15px}
+  .ad-card p {margin:0;color:var(--secondary-text-color)}
+  ${panel} .ad .ad-card>button {background:var(--ui-main);color:var(--ui-on-main);border:0;min-height:48px;font-size:15px}
   ${panel} .ad .ad-quick~* .ad-accents button,${panel} .ad .ad-accents button {box-shadow:0 0 0 1px #ffffff45}
   .ad-styles {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
   .ad-quick {display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
   ${panel} .ad .ad-quick button {flex:1;min-height:48px;font-size:14px;white-space:nowrap}
   .ad-quick strong {flex-basis:100%;text-align:center;font-size:15px}
-  .ad-hint {text-align:center;color:#9aa6b8}
-  .ad-panel summary,.ad-gallery summary {cursor:pointer;padding:12px 0;color:#9aa6b8;font-weight:600}
+  .ad-hint {text-align:center;color:var(--secondary-text-color)}
+  .ad-panel summary,.ad-gallery summary {cursor:pointer;padding:12px 0;color:var(--secondary-text-color);font-weight:600}
   .ad-frame .ad-board>.design-group {min-width:0}
   [data-variant=clear]>div {border-radius:0!important}
   [data-variant=clear] .entity-icon {background:#0000000d}
@@ -184,8 +169,6 @@ export const studioCSS = `
   @media(max-width:800px){
     .ad-top {padding:8px 56px 8px 8px;gap:4px;flex-wrap:nowrap}
     .ad-brand {display:none}
-    ${panel}>button {top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;font-size:0!important;padding:0!important}
-    ${panel}>button::before {content:'×' / "";font:24px/1 system-ui}
     ${panel} .ad .ad-top button {min-width:40px;min-height:44px;padding:6px 7px;font-size:12px;overflow-wrap:anywhere}
     ${panel} .ad .ad-top button:is(.ad-icon) {font-size:0;display:grid;place-items:center}
     .ad-icon::before {content:attr(data-icon) / "";font-size:19px}
@@ -195,7 +178,7 @@ export const studioCSS = `
     .ad-panel {flex:0 0 auto;max-height:46%;display:flex;flex-direction:column;border-inline-start:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:10px 14px 0}
     .ad-panel>* {flex-shrink:0}
     .ad-panel>h3,.ad-preview>.device-actions,.ad-panel h4 {display:none}
-    ${panel} .ad .ad-tabs {order:9;position:sticky;bottom:0;z-index:2;background:#181d26;margin:8px -14px 0;padding:6px 8px;border-top:1px solid var(--line);border-bottom:0}
+    ${panel} .ad .ad-tabs {order:9;position:sticky;bottom:0;z-index:2;background:var(--card-background-color);margin:8px -14px 0;padding:6px 8px;border-top:1px solid var(--line);border-bottom:0}
     ${panel} .ad .ad-tabs button {border-radius:12px;border:0;min-height:48px}
     ${panel} .ad .ad-tabs button[aria-pressed=true] {background-color:#183735}
     ${panel} .ad .ad-accents {justify-content:space-between;flex-wrap:nowrap}

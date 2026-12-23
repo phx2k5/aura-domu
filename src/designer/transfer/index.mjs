@@ -16,8 +16,8 @@ export async function readFile(file) {
   catch { fail('encoding'); }
 }
 
-export function createTransfer({root,card,store,t,normalize,close,onApplied,valid=()=>true}) {
-  const {element:el,button,field,show} = controls(root,t);
+export function createTransfer({root,card,store,t,normalize,close,onApplied,back,valid=()=>true}) {
+  const {element:el,button,field,show,saveFile,deviceRow} = controls(root,t);
   const scope = personalScope(card);
   let current, epoch = 0;
   const error = el('p','',{role:'alert'});
@@ -28,6 +28,14 @@ export function createTransfer({root,card,store,t,normalize,close,onApplied,vali
     current = null;
     root.replaceChildren();
     close();
+  }
+  // Leaving a step returns to the template list when there is one.
+  function leave() {
+    if (!back) return cancel();
+    epoch++;
+    current?.cancel();
+    current = null;
+    back();
   }
   function act(key,fn,disabled) {
     return button(key,async()=>{
@@ -57,7 +65,7 @@ export function createTransfer({root,card,store,t,normalize,close,onApplied,vali
     file.onchange = () => { open.disabled = !file.files.length; };
     text.oninput = () => { checkText.disabled = !text.value.trim(); };
     show(el('h2',t('import')),error,field('file',file),open,
-      field('json',text),checkText,act('cancel',cancel));
+      field('json',text),checkText,act('cancel',leave));
   }
   function openImport(text) {
     check();
@@ -79,19 +87,9 @@ export function createTransfer({root,card,store,t,normalize,close,onApplied,vali
       const labels = new Map(), rows = [];
       let missing = false;
       for (const input of next.document.inputs) {
-        const value = next.selected(input.id);
-        const row = el('fieldset');
-        row.append(el('legend',t(input.role)+' #'+input.id+' · '+t(input.required?'required':'optional')));
-        const match = next.candidates(input).find(r=>r.id===value);
-        const label = match ? card.labelFor(match)+' · '+value : t(value === null ? 'skipped' : 'unassigned');
-        if (!match && value !== null) missing = true;
-        labels.set(input.id,label);
-        row.append(el('p',label));
-        if (match && ['unknown','unavailable'].includes(card._hass.states[value].state)) row.append(el('p',t('offline')));
-        const pick = act('select',()=>card.openPicker('template-input',String(input.id)));
-        pick.dataset.templateInput = String(input.id);
-        row.append(pick);
-        if (!input.required) row.append(act('skip',()=>{next.choose(input.id,null);render();}));
+        const row = deviceRow(card,next,input,{action:act,skip(){next.choose(input.id,null);render();}});
+        missing ||= row.missing;
+        labels.set(input.id,row.device);
         rows.push(row);
       }
       const buttons = [];
@@ -111,8 +109,7 @@ export function createTransfer({root,card,store,t,normalize,close,onApplied,vali
         }
         confirmed = true;
         show(el('h2',t('review')),error,el('p',tab.name+' · '+next.target),
-          ...rows.map(row=>el('p',row.querySelector('legend').textContent+' · '+
-            [...row.querySelectorAll('p')].map(p=>p.textContent).join(' · '))),
+          ...rows.map(row=>el('p',row.text)),
           summary,el('p',t('localOnly')),act('apply',()=>{
             if (!confirmed || current!==next) fail('context');
             const result = next.commit(name.value,normalize);
@@ -121,10 +118,10 @@ export function createTransfer({root,card,store,t,normalize,close,onApplied,vali
             epoch++;
             root.replaceChildren();
             onApplied(result);
-          }),act('back',()=>{confirmed=false;render();}),act('cancel',cancel));
+          }),act('back',()=>{confirmed=false;render();}),act('cancel',leave));
       },missing));
-      show(el('h2',t('mapping')),error,field('name',name),...rows,
-        preview(root.ownerDocument,next.document,t,labels),...buttons,act('cancel',cancel));
+      show(el('h2',t('mapping')),error,field('name',name),...rows.map(row=>row.node),
+        preview(root.ownerDocument,next.document,t,labels),...buttons,act('cancel',leave));
     }
     next.options = id => {
       if (confirmed || current!==next || !Number.isInteger(id)) return null;
@@ -137,17 +134,7 @@ export function createTransfer({root,card,store,t,normalize,close,onApplied,vali
   }
   function download(document) {
     check();
-    const text = exportText(document);
-    const file = new Blob([text],{type:'application/json'});
-    const url = URL.createObjectURL(file);
-    const link = el('a',null,{href:url,download:'aura-template.json'});
-    try {
-      root.append(link);
-      link.click();
-    } finally {
-      link.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),1000);
-    }
+    saveFile(exportText(document),'aura-template.json');
   }
   return {openFile,openImport,openDocument,pickerOptions,download,cancel};
 }

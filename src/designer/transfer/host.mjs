@@ -21,7 +21,8 @@ export function templateDialog({root,card,context,t,language,catalog,loadDesigne
     root.replaceChildren();
     close();
   }
-  const transfer = createTransfer({...options,normalize,close:dismiss,
+  const back = loadDesigner && (()=>designer ? designer.open() : openLibrary());
+  const transfer = createTransfer({...options,normalize,close:dismiss,back,
     onApplied({target,visible,undo}) {
       const doc = root.ownerDocument;
       const title = doc.createElement('p');
@@ -49,18 +50,18 @@ export function templateDialog({root,card,context,t,language,catalog,loadDesigne
       done.focus();
     }});
   let designer;
-  async function openLibrary(design) {
+  async function openLibrary() {
     const launch = root.ownerDocument.createElement('p');
-    launch.textContent = design ? 'Aura Designer' : t('library');
+    launch.textContent = t('library');
     root.replaceChildren(launch);
     try {
       const {mountDesigner} = await loadDesigner();
       if (!valid() || !root.contains(launch)) return;
       const controller = await mountDesigner({...options,language,context,
-        catalog,tabItems:creator.tabItems,openTab:transfer.openDocument});
+        catalog,tabParts:creator.parts,openTab:transfer.openDocument,openText:transfer.openImport});
       if (!valid() || !root.contains(launch)) return controller.close();
       designer = controller;
-      await designer.open(design);
+      await designer.open();
     } catch {
       if (!valid() || !root.contains(launch)) return;
       launch.textContent = t('failure');
@@ -68,12 +69,12 @@ export function templateDialog({root,card,context,t,language,catalog,loadDesigne
     }
   }
   const creator = createCreator({...options,close:dismiss,useTemplate:transfer.openDocument,
-    returnToLibrary:loadDesigner && (()=>designer ? designer.open(false) : openLibrary(false)),
+    returnToLibrary:back,
     exportTemplate:transfer.download,openFile:transfer.openFile});
   return {
-    open(design=false){
+    open(){
       if (!valid()) return dismiss();
-      if (loadDesigner) return openLibrary(design);
+      if (loadDesigner) return openLibrary();
       creator.open();
     },
     capture(...args){ if (valid()) creator.capture(...args); else dismiss(); },

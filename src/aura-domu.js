@@ -2552,7 +2552,7 @@ const EN = {
   'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Pokaż mapę':'Show map','Mapa ładuje się przez Home Assistant z OpenStreetMap.':'The map loads through Home Assistant from OpenStreetMap.','Mapa wymaga Home Assistant 2026.9 lub nowszego.':'The map needs Home Assistant 2026.9 or newer.','Mapa jest chwilowo niedostępna.':'The map is not available right now.','Uruchom':'Run','Adres':'Address','Od kiedy':'Since',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
   'Przeciągnij kafelki za uchwyt albo użyj strzałek. Zmiany zapisuje dopiero „Zakończ”.':'Drag tiles by the handle or use the arrows. Changes are saved only when you tap Done.',
-  'Zmień encję: {n}':'Change entity: {n}','Widoczna na wszystkich urządzeniach':'Shown on all devices','Ukryta na wszystkich urządzeniach':'Hidden on all devices','Dostosuj na Domu':'Customise on Home','Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.':'The order set with the gear on Home applies to all devices.','Cofnij':'Undo','Ponów':'Redo','Odrzuć':'Discard','Edytuj dalej':'Continue editing','Masz niezapisany szkic układu.':'You have an unsaved layout draft.',
+  'Zmień encję: {n}':'Change entity: {n}','Widoczna na wszystkich urządzeniach':'Shown on all devices','Ukryta na wszystkich urządzeniach':'Hidden on all devices','Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.':'The order set with the gear on Home applies to all devices.','Cofnij':'Undo','Ponów':'Redo','Odrzuć':'Discard','Edytuj dalej':'Continue editing','Masz niezapisany szkic układu.':'You have an unsaved layout draft.',
   'Ten układ zmieniono też na innym urządzeniu.':'This layout was also changed on another device.','Zastosuj moje zmiany':'Apply my changes','Zachowaj tamte zmiany':'Keep the other changes',
   'Brak połączenia z Home Assistant. Szkic pozostaje otwarty.':'No connection to Home Assistant. The draft stays open.',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
@@ -5282,7 +5282,7 @@ class AuraDomu extends HTMLElement {
     if (!tabKeyOk(tab)) return;
     const scoped = Boolean(roomGridScope(tab)), grid = scoped && this.activeRoomGrid(tab);
     if (scoped && (!grid || !['up','down','hide','show','place'].includes(act))) return;
-    const baseHome = tab === 'home' ? this.homeCards() : null;
+    const baseHome = tab === 'home' ? this.homeCards() : null, heatOff = tab === 'heating' ? [...this.heatHiddenBefore()].map(k=>`heat:${k}`) : [];
     const own = OWN_TABS.includes(tab);
     if (own && (!this.ownTabs()[tab] || !this.canEditOwnTabs())) return;
     if (own) {
@@ -5360,7 +5360,7 @@ class AuraDomu extends HTMLElement {
         for (const list of [entry.order,entry.hide,entry.show]) if (list.includes(key)) list[list.indexOf(key)] = `ent:${to}`;
       } else if (act === 'show') {
         entry.hide = entry.hide.filter(x=>x !== key);
-        const defOff = baseHome && baseHome.some(c=>c.key === key && !c.on);
+        const defOff = baseHome?.some(c=>c.key === key && !c.on) || heatOff.includes(key);
         if (defOff && !entry.show.includes(key)) entry.show.push(key);
       } else if ((act === 'up' || act === 'down') && Array.isArray(groupKeys)) {
         const list = groupKeys.filter(x=>typeof x === 'string'), i = list.indexOf(key), d = Math.max(1,Number(step) || 1);
@@ -6673,6 +6673,8 @@ class AuraDomu extends HTMLElement {
   }
 
   queueHassRender() {
+    // The page under a dragged tile is held back anyway. Do not work it out for every reading; urgent updates use queue().
+    if (this.tileDrag?.moved) { this.heldBack = true; return; }
     if (!this.isConnected || !this.root || this.frame || this.hassRenderTimer != null) return;
     this.hassRenderTimer = setTimeout(()=>this.queue(),HASS_RENDER_INTERVAL);
   }
@@ -18650,15 +18652,15 @@ class AuraDomu extends HTMLElement {
     const runLabel = src0 === 'Pompa ciepła' && !(p.boiler && this.row(p.boiler)) ? 'Praca pompy ciepła dziś' : 'Praca kotła dziś';
     const footItems = [
       gasTile,
-      !hide.has('modes') && {key:'heat:modes',label:T('Tryb ogrzewania'),w:'1.6fr',html:`<article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div><p class="note-line">${escapeHTML(note)}</p></div></article>`},
-      !hide.has('runtime') && {key:'heat:runtime',label:T(runLabel),w:'1fr',html:`<article class="tile"><span class="label">${icon('clock')}${T(runLabel)}</span><div class="card-body"><span class="big-value">${m == null ? '—' : durationHM(m,true)}</span><small>${T(p.boiler && this.row(p.boiler) ? 'według kotła' : this.heatOwnState() ? 'według pompy ciepła' : 'według żądań termostatu')}</small></div></article>`}
+      {key:'heat:modes',on:!hide.has('modes'),label:T('Tryb ogrzewania'),w:'1.6fr',html:`<article class="tile"><span class="label">${icon('thermo')}${T('Tryb ogrzewania')}</span><div class="card-body"><div class="modes">${modes}</div><p class="note-line">${escapeHTML(note)}</p></div></article>`},
+      {key:'heat:runtime',on:!hide.has('runtime'),label:T(runLabel),w:'1fr',html:`<article class="tile"><span class="label">${icon('clock')}${T(runLabel)}</span><div class="card-body"><span class="big-value">${m == null ? '—' : durationHM(m,true)}</span><small>${T(p.boiler && this.row(p.boiler) ? 'według kotła' : this.heatOwnState() ? 'według pompy ciepła' : 'według żądań termostatu')}</small></div></article>`}
     ].filter(Boolean);
     const fg = this.resolveTabGroup('heating',footItems), fgKeys = fg.visible.map(x=>x.key);
-    const foot = this.heatFoot(`heat-foot${gasTile ? '' : ' no-gas'}`,fg.visible.map((it,i)=>[editing ? this.wrapEditableTile('heating',it,i,fg.visible.length,fgKeys) : it.html,it.w]),hide.size > 0 || fg.hidden.length > 0 || Boolean(this.tabCustom('heating').order.length));
+    const foot = this.heatFoot(`heat-foot${gasTile ? '' : ' no-gas'}`,fg.visible.map((it,i)=>[editing ? this.wrapEditableTile('heating',it,i,fg.visible.length,fgKeys) : it.html,it.w]),fg.hidden.length > 0 || Boolean(this.tabCustom('heating').order.length));
     if (hide.has('plan')) this.hpSync();
     const bg = this.tabStackItems('heating',[
       !hpSide && hpCard && {key:'heat:pump',label:T('Pompa ciepła'),html:hpCard},
-      !hide.has('plan') && {key:'heat:plan',label:T('Plan ogrzewania'),html:this.hpTile()}
+      {key:'heat:plan',on:!hide.has('plan'),label:T('Plan ogrzewania'),html:hide.has('plan') ? '' : this.hpTile()}
     ].filter(Boolean),{editing});
     const top = `<div class="heat-top">${chip('weather',`${T('Na zewnątrz')} ${out != null && Number.isFinite(out) ? format(out,unit) : '—'}`)}${chip('thermo',`${T('Tryb systemu')}: ${mode}`)}${chip('fire',`${T(src0)}: ${T(unk ? 'brak odczytu' : on ? 'grzeje' : 'czuwa')}`)}</div>`;
     const ex = this.heatClimateExtras();
@@ -18840,9 +18842,14 @@ class AuraDomu extends HTMLElement {
     const list = Array.isArray(y) ? y : typeof y === 'string' ? y.split(/[\s,]+/) : [];
     return list.map(k=>String(k).trim()).filter(k=>HEAT_TILES.includes(k));
   }
-  heatHidden() {
+  // choices from before Customise covered this page: still read, never rewritten
+  heatHiddenBefore() {
     const u = this.uiPrefs(), hide = Array.isArray(u.heat_hide) ? u.heat_hide : [], show = new Set(Array.isArray(u.heat_show) ? u.heat_show : []);
     return new Set([...this.heatHiddenYaml().filter(k=>!show.has(k)),...hide].filter(k=>HEAT_TILES.includes(k)));
+  }
+  heatHidden() {
+    const {hide,show} = this.tabCustom('heating'), before = this.heatHiddenBefore();
+    return new Set(HEAT_TILES.filter(k=>hide.includes(`heat:${k}`) || before.has(k) && !show.includes(`heat:${k}`)));
   }
   // kocioł na przekaźniku (switch / input_boolean): opcjonalny przycisk Wł./Wył. na kafelku kotła, domyślnie wyłączony.
   // Wybór z Ustawień (konto HA, `ui.boiler_control`) ma pierwszeństwo przed YAML `heating_page.boiler_control: true`.
@@ -18871,18 +18878,17 @@ class AuraDomu extends HTMLElement {
       ${tiles.map(([h])=>h).join('\n      ')}</div>`;
     return left.length ? `<div class="heat-foot custom" style="--foot:${left.map(([,w])=>w).join(' ')}">${left.map(([h])=>h).join('')}</div>` : '';
   }
+  // Tiles are arranged and hidden in one place, on their own page. Settings only leads there.
+  customiseLink(tab,name) {
+    return `<button class="mini" data-act="page-customise" data-tab="${tab}">${icon('settings')}${escapeHTML(`${T('Dostosuj')}: ${T(name)}`)}</button>`;
+  }
   heatTilesTile() {
     if (!this.heatCfg()) return '';
-    const hide = this.heatHidden(), boiler = this.heatSystem() !== 'rooms';
-    const list = [['modes','thermo','Tryb ogrzewania'],...(boiler ? [['runtime','clock','Praca kotła dziś']] : []),['plan','clock','Plan ogrzewania']];
-    const rows = list.map(([key,glyph,label])=>{
-      const on = !hide.has(key);
-      return `<div class="f1-row${on ? '' : ' done'}">${icon(glyph)}<div><b>${escapeHTML(T(label))}</b></div>
-        <button class="toggle" data-act="heat-tile" data-val="${key}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj kartę: {n}' : 'Pokaż kartę: {n}',{n:T(label)}))}">${icon('power')}</button></div>`;
-    }).join('') + (boiler && this.heatBoilerSwitch() ? (on=>`<div class="f1-row${on ? '' : ' done'}">${icon('power')}<div><b>${escapeHTML(T('Przycisk Wł./Wył. na kafelku kotła'))}</b><small>${escapeHTML(T('Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.'))}</small></div>
+    const boiler = this.heatSystem() !== 'rooms';
+    const rows = (boiler && this.heatBoilerSwitch() ? (on=>`<div class="f1-row${on ? '' : ' done'}">${icon('power')}<div><b>${escapeHTML(T('Przycisk Wł./Wył. na kafelku kotła'))}</b><small>${escapeHTML(T('Przełącza przekaźnik kotła. Dwa stuknięcia: pierwsze uzbraja, drugie przełącza.'))}</small></div>
         <button class="toggle" data-act="boiler-ctl" aria-pressed="${on}" aria-label="${escapeHTML(T('Przycisk Wł./Wył. na kafelku kotła'))}">${icon('power')}</button></div>`)(this.heatBoilerControl()) : '');
     return `<article class="tile wide-tile" id="heat-tiles"><span class="label">${icon('fire')}${T('Kafelki w zakładce Ogrzewanie')}</span><div class="card-body">
-      <p class="note-line">${T('Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="card-list">${rows}</div>
+      <p class="note-line">${T('Wyłącz kafelki, których nie potrzebujesz. Zapis: Twoje konto HA.')}</p><div class="device-actions">${this.customiseLink('heating','Ogrzewanie')}</div>${rows ? `<div class="card-list">${rows}</div>` : ''}
       <p class="note-line">${T('Kafelek „Gaz dziś” pojawia się, gdy gaz jest dodany w panelu Energia HA albo w energy_page (gas_today_kwh / gas_today_m3).')}</p></div></article>`;
   }
   heatGasTile(p) {
@@ -18981,11 +18987,11 @@ class AuraDomu extends HTMLElement {
     if (!p.sensorOnly && hide.has('plan')) this.hpSync();
     const footItems = [
       gasTile,
-      !p.sensorOnly && !hide.has('modes') && {key:'heat:modes',label:T('Tryb ogrzewania'),w:'1.6fr',html:this.heatModesTile()},
-      !p.sensorOnly && !hide.has('plan') && {key:'heat:plan',label:T('Plan ogrzewania'),w:'1.2fr',html:this.hpTile(true)}
+      !p.sensorOnly && {key:'heat:modes',on:!hide.has('modes'),label:T('Tryb ogrzewania'),w:'1.6fr',html:this.heatModesTile()},
+      !p.sensorOnly && {key:'heat:plan',on:!hide.has('plan'),label:T('Plan ogrzewania'),w:'1.2fr',html:hide.has('plan') ? '' : this.hpTile(true)}
     ].filter(Boolean);
     const fg = this.resolveTabGroup('heating',footItems), fgKeys = fg.visible.map(x=>x.key);
-    const foot = this.heatFoot(`heat-foot rooms-foot${gasTile ? '' : ' no-gas'}`,fg.visible.map((it,i)=>[editing ? this.wrapEditableTile('heating',it,i,fg.visible.length,fgKeys) : it.html,it.w]),hide.size > 0 || fg.hidden.length > 0 || Boolean(this.tabCustom('heating').order.length));
+    const foot = this.heatFoot(`heat-foot rooms-foot${gasTile ? '' : ' no-gas'}`,fg.visible.map((it,i)=>[editing ? this.wrapEditableTile('heating',it,i,fg.visible.length,fgKeys) : it.html,it.w]),fg.hidden.length > 0 || Boolean(this.tabCustom('heating').order.length));
     const bg = this.tabStackItems('heating',!hpSide && hpCard ? [{key:'heat:pump',label:T('Pompa ciepła'),html:hpCard}] : [],{editing});
     const top = `<div class="heat-top">${chip('weather',`${T('Na zewnątrz')} ${out != null && Number.isFinite(out) ? format(out,unit) : '—'}`)}${mk ? chip('thermo',`${T('Tryb ogrzewania')}: ${modeName}`) : ''}</div>`;
     const ex = this.heatClimateExtras();
@@ -19103,7 +19109,7 @@ class AuraDomu extends HTMLElement {
       <button class="round" data-act="menu-link-del" data-val="${i}" aria-label="${escapeHTML(T('Usuń: {n}',{n:item.name}))}">×</button>` : ''}</div>`).join('');
     const tabs = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span><div class="card-body"><p class="note-line">${T(this.sharedArea('navigation') ? 'Ustawia administrator pulpitu' : 'Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Własne zakładki'))}</p><p class="note-line">${escapeHTML(T(this.sharedArea('customTabs') ? canEditOwn ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Ustawia administrator pulpitu' :
-        'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" aria-haspopup="dialog" data-act="designer-open" ${canEditOwn ? "" : "disabled"}>Aura Designer</button><button class="mini" aria-haspopup="dialog" data-act="templates-open" ${canEditOwn ? "" : "disabled"}>${escapeHTML(({"en":"Templates","de":"Vorlagen","pl":"Szablony","fr":"Modèles","es":"Plantillas","it":"Modelli","pt":"Modelos","nl":"Sjablonen","sv":"Mallar","da":"Skabeloner","cs":"Šablony","sk":"Šablóny","ro":"Șabloane","hu":"Sablonok","bg":"Шаблони","el":"Πρότυπα","ru":"Шаблоны","uk":"Шаблони","th":"แม่แบบ"})[LANG] || "Templates")}</button><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
+        'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" aria-haspopup="dialog" data-act="templates-open" ${canEditOwn ? "" : "disabled"}>${escapeHTML(({"en":"Templates","de":"Vorlagen","pl":"Szablony","fr":"Modèles","es":"Plantillas","it":"Modelli","pt":"Modelos","nl":"Sjablonen","sv":"Mallar","da":"Skabeloner","cs":"Šablony","sk":"Šablóny","ro":"Șabloane","hu":"Sablonok","bg":"Шаблони","el":"Πρότυπα","ru":"Шаблоны","uk":"Шаблони","th":"แม่แบบ"})[LANG] || "Templates")} · Aura Designer</button><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Skróty do innych pulpitów HA'))}</p><p class="note-line">${escapeHTML(T('Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.'))}</p>${linkRows ? `<div class="card-list">${linkRows}</div>` : ''}<div class="device-actions"><button class="mini" data-act="menu-link-new" aria-haspopup="dialog" ${menuLinks.length < MENU_LINK_MAX ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj skrót'))}</button></div></div></div></article>`;
     const homeList = this.homeCardState(), homeOrder = this.homeOrderAll(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
     const homeRows = homeList.map(({key,on,all},i)=>{
@@ -19119,7 +19125,7 @@ class AuraDomu extends HTMLElement {
     }).join('');
     const nowCompactOn = this.nowCompact();
     const nowSizeRow = `<p class="note-line set-label">${T('Rozmiar kart „Teraz”')}</p><div class="modes">${[['off','Standardowy','rooms'],['on','Kompaktowy','more']].map(([k,l,g])=>`<button class="preset" data-act="now-compact" data-mode="${k}" aria-pressed="${nowCompactOn === (k === 'on')}">${icon(g)}${T(l)}</button>`).join('')}</div>`;
-    const homeTile = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Karty na Domu')}</span><div class="card-body"><p class="note-line">${T('Wybierz karty w części „Teraz” i ich kolejność. Wybór zapamiętuje to urządzenie.')}${homeOrder ? ` ${T('Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.')}` : ''}</p>${nowSizeRow}<div class="card-list">${homeRows}</div><div class="device-actions"><button class="mini" data-act="home-customise">${icon('settings')}${escapeHTML(T('Dostosuj na Domu'))}</button></div></div></article>`;
+    const homeTile = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Karty na Domu')}</span><div class="card-body"><p class="note-line">${T('Wybierz karty w części „Teraz” i ich kolejność. Wybór zapamiętuje to urządzenie.')}${homeOrder ? ` ${T('Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.')}` : ''}</p>${nowSizeRow}<div class="card-list">${homeRows}</div><div class="device-actions">${this.customiseLink('home','Dom')}</div></div></article>`;
     // Dom i domownicy: wybory z menu zamiast YAML (konto HA, wszystkie urządzenia)
     const U = {...this.uiPrefs(),home_rooms:this.homeRoomPrefs()};
     const pickBtn = (id,text) => `<button class="mini" data-act="pick" data-pick="ui" data-id="${id}" aria-haspopup="dialog">${escapeHTML(text)}</button>`;
@@ -20580,9 +20586,10 @@ class AuraDomu extends HTMLElement {
       }
       const tab = button.dataset.val;
       this.toggleDraft(tab,on=>{ this.tabEdit = on ? tab : null; }); return; }
-    if (act === 'home-customise') {
-      this.navigate('home');
-      if (this.tabEdit !== 'home') this.toggleDraft('home',()=>{ this.tabEdit = 'home'; });
+    if (act === 'page-customise') {
+      const {tab} = button.dataset;
+      this.navigate(tab);
+      if (this.ui.page === tab && this.tabEdit !== tab) this.toggleDraft(tab,()=>{ this.tabEdit = tab; });
       return;
     }
     if (act === 'draft-resume') {
@@ -20726,7 +20733,7 @@ class AuraDomu extends HTMLElement {
       });
       return;
     }
-    if (act === 'templates-open' || act === 'designer-open') {
+    if (act === 'templates-open') {
       if (!this.canEditOwnTabs() || this.communityClose || this._pendingTemplates) return
       const user = this._hass?.user?.id, path = location.pathname, pending = {}
       const connection = this._hass?.connection
@@ -20736,7 +20743,7 @@ class AuraDomu extends HTMLElement {
         if (this._pendingTemplates !== pending || !this.isConnected || connection !== this._hass?.connection ||
             user !== this._hass?.user?.id || path !== location.pathname ||
             !canUsePersonalTabs(this)) return
-        openCommunity(this,LANG,{personal:true,design:act==='designer-open',base:null,labels:labels(LANG,T),
+        openCommunity(this,LANG,{personal:true,base:null,labels:labels(LANG,T),
           normalize:cleanOwnTab,aura:'0.19.105',loadDesigner:()=>import('./designer.js')})
       }).catch(()=>{if(this._pendingTemplates===pending) this.toast(T('Błąd'))})
         .finally(()=>{if(this._pendingTemplates===pending) delete this._pendingTemplates})
@@ -20868,16 +20875,6 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'room-up' || act === 'room-down') this.moveRoom(act,button.dataset.val);
     if (act === 'heat-pump' && ['on','off'].includes(button.dataset.mode)) { const on = button.dataset.mode === 'on', yaml = Boolean(this.heatPumpYaml()); this.setPrefs(p=>{ if (on === yaml) delete p.ui.heat_pump; else p.ui.heat_pump = button.dataset.mode; }); }
-    if (act === 'heat-tile' && HEAT_TILES.includes(button.dataset.val)) {
-      const k = button.dataset.val, show = !this.heatHidden().has(k) ? false : true, yaml = this.heatHiddenYaml().includes(k);
-      this.setPrefs(p=>{
-        const set = (key,list) => { if (list.length) p.ui[key] = list; else delete p.ui[key]; };
-        const hide = (Array.isArray(p.ui.heat_hide) ? p.ui.heat_hide : []).filter(x=>x !== k), on = (Array.isArray(p.ui.heat_show) ? p.ui.heat_show : []).filter(x=>x !== k);
-        if (!show && !yaml) hide.push(k);
-        if (show && yaml) on.push(k);
-        set('heat_hide',hide); set('heat_show',on);
-      });
-    }
     if (act === 'boiler-ctl') { const next = !this.heatBoilerControl(), yaml = this.heatCfg()?.boiler_control === true; this.setPrefs(p=>{ if (next === yaml) delete p.ui.boiler_control; else p.ui.boiler_control = next; }); }
     if (act === 'boiler-power') this.boilerPower();
     if (act === 'home-type' && ['auto','house','apartment'].includes(button.dataset.mode)) this.setPrefs(p=>{ if (button.dataset.mode === 'auto') delete p.rooms['@home']; else p.rooms['@home'] = {type:button.dataset.mode}; });

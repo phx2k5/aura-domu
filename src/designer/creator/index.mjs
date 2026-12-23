@@ -4,7 +4,7 @@ import {categories,icons,heroes,sections,roles,placeholder,placement,fromTab,
   personalScope,sameScope,canUsePersonalTabs} from './source.mjs';
 
 export function createCreator({root,card,store,t,useTemplate,exportTemplate,openFile,returnToLibrary,close}) {
-  const {element:el,button,field,select,show} = controls(root,t);
+  const {element:el,button,field,select,show,removeButton} = controls(root,t);
   const scope = personalScope(card);
   const error = el('p', '', {role:'alert'});
   const heading = key => el('h2',t(key));
@@ -24,14 +24,18 @@ export function createCreator({root,card,store,t,useTemplate,exportTemplate,open
     if (returnToLibrary) return returnToLibrary();
     show(heading('templates'),...tabItems());
   }
-  function tabItems(openCopy) {
+  // Used alone only when the library cannot be loaded.
+  function tabItems() {
+    const {create,rows} = parts();
+    if (openFile) create.push(act('import',openFile));
+    return [error,...create,...rows];
+  }
+  function parts(openCopy) {
     const rows = store.list().map(entry=>{
       const row = el('div',null,{className:'device-actions'});
       row.append(el('strong',entry.name),el('span',t(entry.document.tab.role)),
         act('edit',()=>edit(entry.document,entry)),
-        act('copy',()=>edit(entry.document,null,[],entry.name)),
-        act('delete',()=>show(heading('confirmDelete'),el('p',entry.name),error,
-          act('delete',()=>{store.remove(entry.id,entry.revision);list();}),act('cancel',list))));
+        act('copy',()=>edit(entry.document,null,[],entry.name)));
       if (openCopy) {
         const design = el('button','Aura Designer',{type:'button'});
         design.onclick = ()=>openCopy(entry);
@@ -39,30 +43,18 @@ export function createCreator({root,card,store,t,useTemplate,exportTemplate,open
       }
       if (useTemplate) row.append(act('use',()=>useTemplate(structuredClone(entry.document))));
       if (exportTemplate) row.append(act('export',()=>exportTemplate(entry.document)));
+      row.append(removeButton(row,entry.name,()=>{store.remove(entry.id,entry.revision);list();},act));
       return row;
     });
-    const search = el('input',null,{type:'search',className:'ed-input'});
-    search.oninput = () => rows.forEach(row=>{
-      row.hidden = !row.firstChild.textContent.toLocaleLowerCase().includes(search.value.toLocaleLowerCase());
-    });
-    const actions = [act('new',()=>edit({kind:'aura-domu-tab-template',v:1,
+    const create = [act('new',()=>edit({kind:'aura-domu-tab-template',v:1,
       tab:{role:'room',icon:'spark',hero:'none'},inputs:[],layout:{mode:'auto',items:[]}}))];
-    const sources = [];
     if (canUsePersonalTabs(card)) for (const [key,tab] of Object.entries(card.ownTabs(true))) {
       const row = el('div',null,{className:'device-actions'});
       row.append(el('b',tab.name || key),act('fromTab',()=>capture(key)),
         act('fromTile',()=>chooseTile(key)));
-      sources.push(row);
+      create.push(row);
     }
-    if (openFile) actions.push(act('import',openFile));
-    if (sources.length) {
-      if (openCopy) {
-        const capture = el('details');
-        capture.append(el('summary',t('fromTab')+' / '+t('fromTile')),...sources);
-        actions.push(capture);
-      } else actions.push(...sources);
-    }
-    return [error,...actions,...(rows.length ? [field('search',search)] : []),...rows];
+    return {error,create,rows};
   }
 
   function chooseTile(key) {
@@ -186,5 +178,5 @@ export function createCreator({root,card,store,t,useTemplate,exportTemplate,open
     }
     render();
   }
-  return {tabItems,open:guard(list),capture:guard(capture),edit:guard(doc=>edit(validateTemplate(doc)))};
+  return {tabItems,parts,open:guard(list),capture:guard(capture),edit:guard(doc=>edit(validateTemplate(doc)))};
 }

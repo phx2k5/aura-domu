@@ -1,26 +1,26 @@
 // Actions shared by the library and the local editor.
 const rows = {
-  en:'Edit in Designer|Use as a tab|Only the device layout is applied. Colours and images stay in Designer.|No saved templates yet.|Download JSON',
-  de:'Im Designer bearbeiten|Als Tab verwenden|Nur die Geräteanordnung wird übernommen. Farben und Bilder bleiben im Designer.|Du hast noch keine Vorlagen gespeichert.|JSON herunterladen',
-  pl:'Edytuj w projektancie|Użyj jako zakładki|Tylko układ urządzeń. Kolory i obrazy pozostają w projektancie.|Brak zapisanych szablonów.|Pobierz JSON',
-  fr:'Modifier dans le Designer|Utiliser comme onglet|Seule la disposition est reprise. Couleurs et images restent dans le Designer.|Aucun modèle enregistré.|Télécharger le JSON',
-  es:'Editar en Designer|Usar como pestaña|Solo se aplica la distribución. Los colores y las imágenes quedan en Designer.|No hay plantillas guardadas.|Descargar JSON',
-  it:'Modifica in Designer|Usa come scheda|Solo la disposizione viene applicata. Colori e immagini restano in Designer.|Nessun modello salvato.|Scarica JSON',
-  pt:'Editar no Designer|Usar como aba|Apenas a disposição é aplicada. Cores e imagens ficam no Designer.|Nenhum modelo guardado.|Transferir JSON',
-  nl:'Bewerken in Designer|Als tabblad gebruiken|Alleen de indeling wordt toegepast. Kleuren en afbeeldingen blijven in Designer.|Nog geen opgeslagen sjablonen.|JSON downloaden',
-  sv:'Redigera i Designer|Använd som flik|Bara layouten används. Färger och bilder stannar i Designer.|Inga sparade mallar.|Hämta JSON',
-  da:'Rediger i Designer|Brug som fane|Kun layoutet bruges. Farver og billeder bliver i Designer.|Ingen gemte skabeloner.|Hent JSON',
-  cs:'Upravit v Designeru|Použít jako záložku|Použije se pouze rozložení. Barvy a obrázky zůstanou v Designeru.|Žádné uložené šablony.|Stáhnout JSON',
-  sk:'Upraviť v Designeri|Použiť ako kartu|Použije sa iba rozloženie. Farby a obrázky zostanú v Designeri.|Žiadne uložené šablóny.|Stiahnuť JSON',
-  ro:'Editează în Designer|Folosește ca filă|Se aplică doar aranjarea. Culorile și imaginile rămân în Designer.|Nu ai șabloane salvate.|Descarcă JSON',
-  hu:'Szerkesztés a Designerben|Használat lapként|Csak az elrendezés kerül át. A színek és képek a Designerben maradnak.|Nincsenek mentett sablonok.|JSON letöltése',
-  bg:'Редактиране в Designer|Използване като раздел|Прилага се само подредбата. Цветовете и изображенията остават в Designer.|Няма запазени шаблони.|Изтегляне на JSON',
-  el:'Επεξεργασία στο Designer|Χρήση ως καρτέλα|Εφαρμόζεται μόνο η διάταξη. Τα χρώματα και οι εικόνες παραμένουν στο Designer.|Δεν υπάρχουν αποθηκευμένα πρότυπα.|Λήψη JSON',
-  ru:'Изменить в Designer|Использовать как вкладку|Применяется только раскладка. Цвета и изображения остаются в Designer.|Нет сохранённых шаблонов.|Скачать JSON',
-  uk:'Змінити в Designer|Використати як вкладку|Застосовується лише розміщення. Кольори й зображення залишаються в Designer.|Немає збережених шаблонів.|Завантажити JSON',
-  th:'แก้ไขใน Designer|ใช้เป็นแท็บ|ใช้เฉพาะการจัดวางอุปกรณ์ สีและภาพยังอยู่ใน Designer|ยังไม่มีแม่แบบที่บันทึกไว้|ดาวน์โหลด JSON'
+  en:'Edit in Designer|Use as a tab|Only the device layout is applied. Colours and images stay in Designer.|No saved templates yet.|Download JSON|Discover|Blank form|Saved in this browser only. Export a file to keep or share it.',
+  de:'Im Designer bearbeiten|Als Tab verwenden|Nur die Geräteanordnung wird übernommen. Farben und Bilder bleiben im Designer.|Du hast noch keine Vorlagen gespeichert.|JSON herunterladen|Entdecken|Leeres Formular|Nur in diesem Browser gespeichert. Als Datei exportieren, um sie zu sichern oder weiterzugeben.',
+  pl:'Edytuj w projektancie|Użyj jako zakładki|Tylko układ urządzeń. Kolory i obrazy pozostają w projektancie.|Brak zapisanych szablonów.|Pobierz JSON|Odkrywaj|Pusty formularz|Zapisane tylko w tej przeglądarce. Wyeksportuj plik, aby je zachować lub udostępnić.',
+  fr:'Modifier dans le Designer|Utiliser comme onglet|Seule la disposition est reprise. Couleurs et images restent dans le Designer.|Aucun modèle enregistré.|Télécharger le JSON|Découvrir|Formulaire vide|Enregistrés uniquement dans ce navigateur. Exportez un fichier pour les conserver ou les partager.',
+  es:'Editar en Designer|Usar como pestaña|Solo se aplica la distribución. Los colores y las imágenes quedan en Designer.|No hay plantillas guardadas.|Descargar JSON|Descubrir|Formulario vacío|Guardadas solo en este navegador. Exporta un archivo para conservarlas o compartirlas.',
+  it:'Modifica in Designer|Usa come scheda|Solo la disposizione viene applicata. Colori e immagini restano in Designer.|Nessun modello salvato.|Scarica JSON|Scopri|Modulo vuoto|Salvati solo in questo browser. Esporta un file per conservarli o condividerli.',
+  pt:'Editar no Designer|Usar como separador|Apenas a disposição é aplicada. Cores e imagens ficam no Designer.|Nenhum modelo guardado.|Transferir JSON|Descobrir|Formulário vazio|Guardados apenas neste navegador. Exporte um ficheiro para os conservar ou partilhar.',
+  nl:'Bewerken in Designer|Als tabblad gebruiken|Alleen de indeling wordt toegepast. Kleuren en afbeeldingen blijven in Designer.|Nog geen opgeslagen sjablonen.|JSON downloaden|Ontdekken|Leeg formulier|Alleen in deze browser opgeslagen. Exporteer een bestand om ze te bewaren of te delen.',
+  sv:'Redigera i Designer|Använd som flik|Bara layouten används. Färger och bilder stannar i Designer.|Inga sparade mallar.|Hämta JSON|Upptäck|Tomt formulär|Sparas bara i den här webbläsaren. Exportera en fil för att behålla eller dela dem.',
+  da:'Rediger i Designer|Brug som fane|Kun layoutet bruges. Farver og billeder bliver i Designer.|Ingen gemte skabeloner.|Hent JSON|Opdag|Tom formular|Gemmes kun i denne browser. Eksportér en fil for at bevare eller dele dem.',
+  cs:'Upravit v Designeru|Použít jako záložku|Použije se pouze rozložení. Barvy a obrázky zůstanou v Designeru.|Žádné uložené šablony.|Stáhnout JSON|Objevovat|Prázdný formulář|Uloženo jen v tomto prohlížeči. Pro zálohu nebo sdílení exportujte soubor.',
+  sk:'Upraviť v Designeri|Použiť ako záložku|Použije sa iba rozloženie. Farby a obrázky zostanú v Designeri.|Žiadne uložené šablóny.|Stiahnuť JSON|Objavovať|Prázdny formulár|Uložené len v tomto prehliadači. Na zálohu alebo zdieľanie exportujte súbor.',
+  ro:'Editează în Designer|Folosește ca filă|Se aplică doar aranjarea. Culorile și imaginile rămân în Designer.|Nu ai șabloane salvate.|Descarcă JSON|Descoperă|Formular gol|Salvate doar în acest browser. Exportă un fișier pentru a le păstra sau distribui.',
+  hu:'Szerkesztés a Designerben|Használat lapként|Csak az elrendezés kerül át. A színek és képek a Designerben maradnak.|Nincsenek mentett sablonok.|JSON letöltése|Felfedezés|Üres űrlap|Csak ebben a böngészőben mentve. Megőrzéshez vagy megosztáshoz exportáld fájlba.',
+  bg:'Редактиране в Designer|Използване като раздел|Прилага се само подредбата. Цветовете и изображенията остават в Designer.|Няма запазени шаблони.|Изтегляне на JSON|Разгледайте|Празен формуляр|Запазени само в този браузър. Експортирайте файл, за да ги съхраните или споделите.',
+  el:'Επεξεργασία στο Designer|Χρήση ως καρτέλα|Εφαρμόζεται μόνο η διάταξη. Τα χρώματα και οι εικόνες παραμένουν στο Designer.|Δεν υπάρχουν αποθηκευμένα πρότυπα.|Λήψη JSON|Ανακαλύψτε|Κενή φόρμα|Αποθηκεύονται μόνο σε αυτό το πρόγραμμα περιήγησης. Εξαγάγετε αρχείο για να τα κρατήσετε ή να τα μοιραστείτε.',
+  ru:'Изменить в Designer|Использовать как вкладку|Применяется только раскладка. Цвета и изображения остаются в Designer.|Нет сохранённых шаблонов.|Скачать JSON|Обзор|Пустая форма|Сохранены только в этом браузере. Экспортируйте файл, чтобы сохранить их или поделиться.',
+  uk:'Змінити в Designer|Використати як вкладку|Застосовується лише розміщення. Кольори й зображення залишаються в Designer.|Немає збережених шаблонів.|Завантажити JSON|Огляд|Порожня форма|Збережено лише в цьому браузері. Експортуйте файл, щоб зберегти їх або поділитися.',
+  th:'แก้ไขใน Designer|ใช้เป็นแท็บ|ใช้เฉพาะการจัดวางอุปกรณ์ สีและภาพยังอยู่ใน Designer|ยังไม่มีแม่แบบที่บันทึกไว้|ดาวน์โหลด JSON|สำรวจ|แบบฟอร์มเปล่า|บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น ส่งออกเป็นไฟล์เพื่อเก็บไว้หรือแบ่งปัน'
 };
 export function libraryWords(lang) {
-  const [editDesign,tabOnly,tabNote,empty,download] = (rows[lang] || rows.en).split('|');
-  return {editDesign,tabOnly,tabNote,empty,download};
+  const [editDesign,tabOnly,tabNote,empty,download,discover,form,stored] = (rows[lang] || rows.en).split('|');
+  return {editDesign,tabOnly,tabNote,empty,download,discover,form,stored};
 }
