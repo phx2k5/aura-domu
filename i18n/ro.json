@@ -1959,7 +1959,11 @@
     "Zastosuj moje zmiany": "Aplică modificările mele",
     "Zachowaj tamte zmiany": "Păstrează celelalte modificări",
     "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Fără conexiune la Home Assistant. Schița rămâne deschisă.",
-    "Zmień encję: {n}": "Schimbă entitatea: {n}"
+    "Zmień encję: {n}": "Schimbă entitatea: {n}",
+    "Dostosuj na Domu": "Personalizează în Acasă",
+    "Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.": "Ordinea stabilită cu rotița din Acasă se aplică pe toate dispozitivele.",
+    "Widoczna na wszystkich urządzeniach": "Afișat pe toate dispozitivele",
+    "Ukryta na wszystkich urządzeniach": "Ascuns pe toate dispozitivele"
   },
   "demo": {
     "Sufit": "Plafonieră",

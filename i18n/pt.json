@@ -1958,7 +1958,11 @@
     "Zastosuj moje zmiany": "Aplicar as minhas alterações",
     "Zachowaj tamte zmiany": "Manter as outras alterações",
     "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Sem ligação ao Home Assistant. O rascunho continua aberto.",
-    "Zmień encję: {n}": "Alterar entidade: {n}"
+    "Zmień encję: {n}": "Alterar entidade: {n}",
+    "Dostosuj na Domu": "Personalizar em «Casa»",
+    "Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.": "A ordem definida com a engrenagem em «Casa» aplica-se a todos os dispositivos.",
+    "Widoczna na wszystkich urządzeniach": "Visível em todos os dispositivos",
+    "Ukryta na wszystkich urządzeniach": "Oculto em todos os dispositivos"
   },
   "demo": {
     "Sufit": "Luz do teto",

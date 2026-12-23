@@ -1676,7 +1676,7 @@ button.day[aria-expanded=true]{background:var(--concave);box-shadow:var(--sunken
   .presets{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:10px -13px 0;padding:6px 13px 12px;scrollbar-width:none}.presets::-webkit-scrollbar{display:none}.preset{flex:none}.preset{padding:8px 12px 8px 10px;font-size:12.5px;border-radius:14px}.preset svg{width:15px;height:15px}
   .overview,.rooms{gap:12px}.tile{border-radius:19px;padding:12px 12px 14px}.overview .tile{min-height:178px}.label{font-size:12px}.label svg{width:24px;height:24px;padding:4px}.arrow{top:9px;right:9px;width:24px;height:24px}.arrow svg{width:11px;height:11px}
   .dial{width:84px;height:72px;margin:0}.dial .mid{inset:21px 0 auto}.dial .mid b{font-size:19px}.dial .mid span{font-size:9px}.round{width:30px;height:30px;font-size:15px}.climate-row{gap:0}
-  .section-head h2{font-size:24px}.room{min-height:104px}.bulb{top:6px;right:6px;width:42px;height:42px}.bulb::after{content:'';position:absolute;inset:-1px;border-radius:50%}.stage[data-awake=true] .close-x{display:grid}.room .label{max-width:calc(100% - 46px)}.room .tile-art{width:76px;height:54px}.entity-grid{grid-template-columns:1fr}.room-banner{padding:14px 110px 14px 16px}.room-banner .tile-art{width:125px;height:100px;right:0}
+  .block-head{flex-wrap:wrap}.block-head .mini{max-width:100%;white-space:normal;text-align:start}.section-head h2{font-size:24px}.room{min-height:104px}.bulb{top:6px;right:6px;width:42px;height:42px}.bulb::after{content:'';position:absolute;inset:-1px;border-radius:50%}.stage[data-awake=true] .close-x{display:grid}.room .label{max-width:calc(100% - 46px)}.room .tile-art{width:76px;height:54px}.entity-grid{grid-template-columns:1fr}.room-banner{padding:14px 110px 14px 16px}.room-banner .tile-art{width:125px;height:100px;right:0}
   .notice{gap:8px;padding:9px 10px 9px 12px;max-width:100%;box-sizing:border-box}.notice-ico{width:30px;height:30px;border-radius:10px}.notice-txt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.notice .mini{min-height:30px;padding:0 10px;font-size:12px}
   #settings .tile :is(.tab-toggles,.card-list) .f1-row{gap:6px;padding:9px 10px}#settings .tile :is(.tab-toggles,.card-list) .f1-row :is(.round,.toggle){width:32px;height:32px;font-size:12px}}
 /* ---------- Dom na niskich, szerokich ekranach (tablet na ścianie) ---------- */
@@ -2552,7 +2552,7 @@ const EN = {
   'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Pokaż mapę':'Show map','Mapa ładuje się przez Home Assistant z OpenStreetMap.':'The map loads through Home Assistant from OpenStreetMap.','Mapa wymaga Home Assistant 2026.9 lub nowszego.':'The map needs Home Assistant 2026.9 or newer.','Mapa jest chwilowo niedostępna.':'The map is not available right now.','Uruchom':'Run','Adres':'Address','Od kiedy':'Since',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
   'Przeciągnij kafelki za uchwyt albo użyj strzałek. Zmiany zapisuje dopiero „Zakończ”.':'Drag tiles by the handle or use the arrows. Changes are saved only when you tap Done.',
-  'Zmień encję: {n}':'Change entity: {n}','Cofnij':'Undo','Ponów':'Redo','Odrzuć':'Discard','Edytuj dalej':'Continue editing','Masz niezapisany szkic układu.':'You have an unsaved layout draft.',
+  'Zmień encję: {n}':'Change entity: {n}','Widoczna na wszystkich urządzeniach':'Shown on all devices','Ukryta na wszystkich urządzeniach':'Hidden on all devices','Dostosuj na Domu':'Customise on Home','Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.':'The order set with the gear on Home applies to all devices.','Cofnij':'Undo','Ponów':'Redo','Odrzuć':'Discard','Edytuj dalej':'Continue editing','Masz niezapisany szkic układu.':'You have an unsaved layout draft.',
   'Ten układ zmieniono też na innym urządzeniu.':'This layout was also changed on another device.','Zastosuj moje zmiany':'Apply my changes','Zachowaj tamte zmiany':'Keep the other changes',
   'Brak połączenia z Home Assistant. Szkic pozostaje otwarty.':'No connection to Home Assistant. The draft stays open.',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
@@ -2572,7 +2572,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-94125221799e265e.json","checksum":"94125221799e265e9184e326911070ee2399d3d76f9eb3512699f9c9e5166942"},{"code":"cs","name":"Čeština","filename":"language-cs-e662364d8acbf54c.json","checksum":"e662364d8acbf54c9278c521b64079f501ebf2eaf1c846a337bdda9813d92060"},{"code":"da","name":"Dansk","filename":"language-da-c3310266f390f506.json","checksum":"c3310266f390f506e281c1e5fb88630724dd9d7574dfd75fbb1e2d570484c7c6"},{"code":"de","name":"Deutsch","filename":"language-de-cd3229a447aaebfc.json","checksum":"cd3229a447aaebfc496d189df862389ff1f2cecb845ce7eaabdb8eec18fdb30d"},{"code":"el","name":"Ελληνικά","filename":"language-el-6f3e0eff51406076.json","checksum":"6f3e0eff5140607673cd7356b03fa6b72e2f1e60c3e61b9731fb6d320e276462"},{"code":"es","name":"Español","filename":"language-es-986c0e9664f0d783.json","checksum":"986c0e9664f0d78322611b97041682cc3f911f8f10b4cac81d36b78c123cd7a3"},{"code":"fr","name":"Français","filename":"language-fr-560a29cfd6c9819c.json","checksum":"560a29cfd6c9819c765a86c3c35340a174e98e76364762b9fdbbd74f8e5d9358"},{"code":"hu","name":"Magyar","filename":"language-hu-13d42f5240595fce.json","checksum":"13d42f5240595fce64fb3f4231a78832376d56b2c0fb608d54ccad10dddb62e1"},{"code":"it","name":"Italiano","filename":"language-it-309b616a60516f68.json","checksum":"309b616a60516f6893b4306a73308d6e97bbced10bd58867179d018b32dfed88"},{"code":"nl","name":"Nederlands","filename":"language-nl-dd46a704097df97a.json","checksum":"dd46a704097df97ae7f326c264dcf7752143c062f6cddd43efebacdba79b3bcd"},{"code":"pt","name":"Português","filename":"language-pt-38ef6fe8947b0e12.json","checksum":"38ef6fe8947b0e122986f66fcd02489b1c5b5117df8cd31c3b34f5753f6d83e4"},{"code":"ro","name":"Română","filename":"language-ro-ddc98a1a8654d356.json","checksum":"ddc98a1a8654d356b7283b5a7599da773f4795e40ffb0c13b4b99283814a0de4"},{"code":"ru","name":"Русский","filename":"language-ru-ade9b2199c86a946.json","checksum":"ade9b2199c86a9464fb15d91546eaa0384705b59c58fb052094b9a11ee105006"},{"code":"sk","name":"Slovenčina","filename":"language-sk-ecde4dcaab6d4705.json","checksum":"ecde4dcaab6d4705982f10f708b911ff9bee028e520bb8a6e2edef326c4355e7"},{"code":"sv","name":"Svenska","filename":"language-sv-5edc98682963989b.json","checksum":"5edc98682963989ba70daec4e7391a838eca2e03ee79312e00726254e98f606a"},{"code":"th","name":"ไทย","filename":"language-th-34ecfc1d70db5a8e.json","checksum":"34ecfc1d70db5a8eb3395d1eb6684f768d3eb89231c2d87b0b84d2dcdac6d856"},{"code":"uk","name":"Українська","filename":"language-uk-a1477956f6292134.json","checksum":"a1477956f62921343fb4deba2a3ed83503b5c3138dd76dfcb4dedef4f428734a"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-0edba67186e9c09f.json","checksum":"0edba67186e9c09f60805dad2361f289258cf7c7605779927e03575d90a9d30c"},{"code":"cs","name":"Čeština","filename":"language-cs-321db80049263197.json","checksum":"321db8004926319750cf6c29f73bc56fd6e738ba75083398f34e5498311470c8"},{"code":"da","name":"Dansk","filename":"language-da-4313413af15a213b.json","checksum":"4313413af15a213b41a9e41b23f21bc3a4d9e04b003534566e1ed95fabde40fb"},{"code":"de","name":"Deutsch","filename":"language-de-86989695f2d19b20.json","checksum":"86989695f2d19b20145a2716d3c72565e4245569f3047eaebc21075fbb4e1663"},{"code":"el","name":"Ελληνικά","filename":"language-el-b55adc2ca3092afb.json","checksum":"b55adc2ca3092afb7701a6fd5fa9d710ad44d9650a1f937d0b75882375e94a55"},{"code":"es","name":"Español","filename":"language-es-f340bdf3a774c390.json","checksum":"f340bdf3a774c3903d1994010c37aba380c8e5a74f9fbefa15ee67a27ad8a950"},{"code":"fr","name":"Français","filename":"language-fr-9a5f955036e40cab.json","checksum":"9a5f955036e40cab07b6dd489a1c280f7e2be4b6097ec9bb49c321843559ca3c"},{"code":"hu","name":"Magyar","filename":"language-hu-7ce08858676c7c91.json","checksum":"7ce08858676c7c91abd9d2338204258d75c0317a6022827b2156b086eff1e52c"},{"code":"it","name":"Italiano","filename":"language-it-2b52810cc9f22a49.json","checksum":"2b52810cc9f22a49fa610288df4bf3046b6a84da5fde3849aee4b7ed4e9560fb"},{"code":"nl","name":"Nederlands","filename":"language-nl-6f3aa537c15c42a8.json","checksum":"6f3aa537c15c42a83b15e63425a1466d1bc68820357727ef58bf3ba671edf742"},{"code":"pt","name":"Português","filename":"language-pt-46f5e5a219de454e.json","checksum":"46f5e5a219de454e52cd6228aba10fc75871dca36344ab5540bd7df79637f464"},{"code":"ro","name":"Română","filename":"language-ro-1f8e683fc1cb1555.json","checksum":"1f8e683fc1cb1555fcd9df31c16108b318def97921b7a141c1ad50245289c635"},{"code":"ru","name":"Русский","filename":"language-ru-c35a1b96b8c9ab53.json","checksum":"c35a1b96b8c9ab53db4868c65ef52d72ee912814c3fa240c72c728ad85b3fe76"},{"code":"sk","name":"Slovenčina","filename":"language-sk-2c063947a34e57c7.json","checksum":"2c063947a34e57c725d9e348a5abba5231344e4481f691d48eaabbb73bc70340"},{"code":"sv","name":"Svenska","filename":"language-sv-98be5c72b8977899.json","checksum":"98be5c72b897789968008754bccd934fb5c6ef54a4e221a2b4f60b7027c2ee5f"},{"code":"th","name":"ไทย","filename":"language-th-7a9067e357c9bd83.json","checksum":"7a9067e357c9bd8321f6e87562d99aa77ab370166d13790b1ea6efa4320c1255"},{"code":"uk","name":"Українська","filename":"language-uk-cee5dbe2a8e17dde.json","checksum":"cee5dbe2a8e17dde03e4c9de2db71ecfa273aaee3cb67e85bce9bc46b831ec14"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -5215,9 +5215,17 @@ class AuraDomu extends HTMLElement {
     const order = [...new Set([...prefs.order.filter(k=>known.includes(k)),...base,...known])];
     return order.map(key=>({key,on:Object.prototype.hasOwnProperty.call(prefs.on,key) && typeof prefs.on[key] === 'boolean' ? prefs.on[key] : base.includes(key)}));
   }
+  // the cards as Home shows them: the choice of this device, then what Customise saved for every device
+  homeCardState() {
+    const tc = this.tabCustom('home'), pos = new Map(tc.order.map((k,i)=>[k,i]));
+    return this.homeCards().map(c=>({...c,all:tc.hide.includes(c.key) || tc.show.includes(c.key),on:tc.hide.includes(c.key) ? false : tc.show.includes(c.key) || c.on}))
+      .sort((a,b)=>(pos.get(a.key) ?? 9999) - (pos.get(b.key) ?? 9999));
+  }
+  homeOrderAll() { return this.tabCustom('home').order.some(k=>Object.hasOwn(HOME_CARDS,k)); }
   editCards(act,key) {
+    // what Customise saved for every device is changed there, a choice of this device would have no effect
+    if (act === 'card-toggle' ? this.homeCardState().find(c=>c.key === key)?.all : this.homeOrderAll()) return;
     const list = this.homeCards(), i = list.findIndex(c=>c.key === key), j = act === 'card-up' ? i - 1 : i + 1;
-    if (i < 0) return;
     if (act === 'card-toggle') list[i].on = !list[i].on;
     else if (j < 0 || j >= list.length) return;
     else [list[i],list[j]] = [list[j],list[i]];
@@ -10577,8 +10585,7 @@ class AuraDomu extends HTMLElement {
     if (f1c) chips.push(['flag',f1c]);
     const fbc = this.footballChip();
     if (fbc) { const r = this.sportHomeTeam(); chips.push([r && !this.fbSoccer(r) ? this.sportProfile(this.sportKey(r)).glyph : 'ball',fbc]); }
-    const baseCards = this.homeCards(), homeTc = this.tabCustom('home');
-    const homeCardOn = key => homeTc.hide.includes(key) ? false : homeTc.show.includes(key) ? true : Boolean(baseCards.find(c=>c.key === key)?.on);
+    const baseCards = this.homeCards(), cardState = this.homeCardState(), homeCardOn = key => Boolean(cardState.find(c=>c.key === key)?.on);
     const calendarVisible = this.tabVisible('calendar');
     const calendarEvents = calendarVisible ? this.calendarHomeEvents() : [];
     const calNext = !homeCardOn('calendar') ? calendarEvents.find(e=>!e.allDay && this.dayDiff(e.k) === 0) : null;
@@ -10718,7 +10725,7 @@ class AuraDomu extends HTMLElement {
     const footballTeam = this.tabVisible('football') && this.sportHomeTeam();
     const todoLists = this.todoLists(), taskLists = this.taskLists();
     const eCfg = this.config?.energy_page || {}, yPlan = this.energyCostPlan(eCfg);
-    if (baseCards.some(x=>x.key === 'yesterday' && x.on) && yPlan.enabled) void this.loadEnergyCosts(yPlan);
+    if (homeCardOn('yesterday') && yPlan.enabled) void this.loadEnergyCosts(yPlan);
     const yesterdayData = this.yesterdayHomeData(rows);
     const renderCards = {
       lights:lights.length && lightsCard,
@@ -19099,21 +19106,21 @@ class AuraDomu extends HTMLElement {
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Własne zakładki'))}</p><p class="note-line">${escapeHTML(T(this.sharedArea('customTabs') ? canEditOwn ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Ustawia administrator pulpitu' :
         'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" aria-haspopup="dialog" data-act="designer-open" ${canEditOwn ? "" : "disabled"}>Aura Designer</button><button class="mini" aria-haspopup="dialog" data-act="templates-open" ${canEditOwn ? "" : "disabled"}>${escapeHTML(({"en":"Templates","de":"Vorlagen","pl":"Szablony","fr":"Modèles","es":"Plantillas","it":"Modelli","pt":"Modelos","nl":"Sjablonen","sv":"Mallar","da":"Skabeloner","cs":"Šablony","sk":"Šablóny","ro":"Șabloane","hu":"Sablonok","bg":"Шаблони","el":"Πρότυπα","ru":"Шаблоны","uk":"Шаблони","th":"แม่แบบ"})[LANG] || "Templates")}</button><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Skróty do innych pulpitów HA'))}</p><p class="note-line">${escapeHTML(T('Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.'))}</p>${linkRows ? `<div class="card-list">${linkRows}</div>` : ''}<div class="device-actions"><button class="mini" data-act="menu-link-new" aria-haspopup="dialog" ${menuLinks.length < MENU_LINK_MAX ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj skrót'))}</button></div></div></div></article>`;
-    const homeList = this.homeCards(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
-    const homeRows = homeList.map(({key,on},i)=>{
+    const homeList = this.homeCardState(), homeOrder = this.homeOrderAll(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
+    const homeRows = homeList.map(({key,on,all},i)=>{
       const [glyph] = HOME_CARDS[key], label = this.cardLabel(key), name = escapeHTML(label);
       const empty = (key === 'lights' && !this.getModel().rows.some(row=>this.isLight(row))) || (key === 'covers' && noCovers) || (key === 'bins' && noBins) || (key === 'shopping' && !this.todoLists().length) || (key === 'tasks' && !this.taskLists().length) || (['calendar','calendar_month'].includes(key) && !this.calIds().length) || (key === 'yesterday' && !this.yesterdayHomeData(this.getModel().rows));
-      const note = key === 'tasks' && empty ? T('Wybierz listy, aby karta się pojawiła') : empty ? T('Brak danych, karta się nie pokaże') : ['bins','calendar','calendar_month'].includes(key) && this.hiddenTabs().includes(key === 'calendar_month' ? 'calendar' : key) ? T('Pokaż zakładkę {n}',{n:this.tabLabel(key === 'calendar_month' ? 'calendar' : key)}) : '';
+      const note = key === 'tasks' && empty ? T('Wybierz listy, aby karta się pojawiła') : empty ? T('Brak danych, karta się nie pokaże') : ['bins','calendar','calendar_month'].includes(key) && this.hiddenTabs().includes(key === 'calendar_month' ? 'calendar' : key) ? T('Pokaż zakładkę {n}',{n:this.tabLabel(key === 'calendar_month' ? 'calendar' : key)}) : all ? T(on ? 'Widoczna na wszystkich urządzeniach' : 'Ukryta na wszystkich urządzeniach') : '';
       const btn = (act,text,sign,off) => `<button class="round" data-act="${act}" data-val="${key}" aria-label="${escapeHTML(T(text,{n:label}))}" ${off ? 'disabled' : ''}>${sign}</button>`;
       // karta Zadania pokazuje tylko wybrane listy: wybór od razu w tym wierszu, także zanim karta pierwszy raz się pojawi
       const pick = key === 'tasks' ? `<button class="mini" data-act="pick" data-pick="ui" data-id="task_lists" aria-haspopup="dialog">${escapeHTML(T('Wybierz listy'))}</button>` : '';
       return `<div class="f1-row${on ? '' : ' done'}">${icon(glyph)}<div><b>${name}</b>${note ? `<small>${escapeHTML(note)}</small>` : ''}</div>${pick}
-        ${btn('card-up','Przesuń wyżej: {n}','▲',i === 0)}${btn('card-down','Przesuń niżej: {n}','▼',i === homeList.length - 1)}
-        <button class="toggle" data-act="card-toggle" data-val="${key}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj kartę: {n}' : 'Pokaż kartę: {n}',{n:label}))}">${icon('power')}</button></div>`;
+        ${homeOrder ? '' : btn('card-up','Przesuń wyżej: {n}','▲',i === 0) + btn('card-down','Przesuń niżej: {n}','▼',i === homeList.length - 1)}
+        ${all ? '' : `<button class="toggle" data-act="card-toggle" data-val="${key}" aria-pressed="${on}" aria-label="${escapeHTML(T(on ? 'Ukryj kartę: {n}' : 'Pokaż kartę: {n}',{n:label}))}">${icon('power')}</button>`}</div>`;
     }).join('');
     const nowCompactOn = this.nowCompact();
     const nowSizeRow = `<p class="note-line set-label">${T('Rozmiar kart „Teraz”')}</p><div class="modes">${[['off','Standardowy','rooms'],['on','Kompaktowy','more']].map(([k,l,g])=>`<button class="preset" data-act="now-compact" data-mode="${k}" aria-pressed="${nowCompactOn === (k === 'on')}">${icon(g)}${T(l)}</button>`).join('')}</div>`;
-    const homeTile = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Karty na Domu')}</span><div class="card-body"><p class="note-line">${T('Wybierz karty w części „Teraz” i ich kolejność. Wybór zapamiętuje to urządzenie.')}</p>${nowSizeRow}<div class="card-list">${homeRows}</div></div></article>`;
+    const homeTile = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Karty na Domu')}</span><div class="card-body"><p class="note-line">${T('Wybierz karty w części „Teraz” i ich kolejność. Wybór zapamiętuje to urządzenie.')}${homeOrder ? ` ${T('Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.')}` : ''}</p>${nowSizeRow}<div class="card-list">${homeRows}</div><div class="device-actions"><button class="mini" data-act="home-customise">${icon('settings')}${escapeHTML(T('Dostosuj na Domu'))}</button></div></div></article>`;
     // Dom i domownicy: wybory z menu zamiast YAML (konto HA, wszystkie urządzenia)
     const U = {...this.uiPrefs(),home_rooms:this.homeRoomPrefs()};
     const pickBtn = (id,text) => `<button class="mini" data-act="pick" data-pick="ui" data-id="${id}" aria-haspopup="dialog">${escapeHTML(text)}</button>`;
@@ -20574,6 +20581,11 @@ class AuraDomu extends HTMLElement {
       }
       const tab = button.dataset.val;
       this.toggleDraft(tab,on=>{ this.tabEdit = on ? tab : null; }); return; }
+    if (act === 'home-customise') {
+      this.navigate('home');
+      if (this.tabEdit !== 'home') this.toggleDraft('home',()=>{ this.tabEdit = 'home'; });
+      return;
+    }
     if (act === 'draft-resume') {
       if (this.ui.page === 'room') this.editMode = true; else if (this.ui.page === 'security') this.secEdit = true; else this.tabEdit = this.ui.page;
       this.invalidate(); this.queue(); return;
@@ -20719,7 +20731,7 @@ class AuraDomu extends HTMLElement {
       if (!this.canEditOwnTabs() || this.communityClose || this._pendingTemplates) return
       const user = this._hass?.user?.id, path = location.pathname, pending = {}
       const connection = this._hass?.connection
-      if (!user || !connection || this._hass.connected === false) return
+      if (!user || !connection || this._hass.connected === false) { this.toast(T('Brak połączenia z Home Assistantem')); return }
       this._pendingTemplates = pending
       Promise.all([import('./templates.js'), this.languageTask]).then(([{openCommunity,labels,canUsePersonalTabs}])=>{
         if (this._pendingTemplates !== pending || !this.isConnected || connection !== this._hass?.connection ||

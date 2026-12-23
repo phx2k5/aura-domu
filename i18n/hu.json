@@ -1958,7 +1958,11 @@
     "Zastosuj moje zmiany": "Saját módosítások alkalmazása",
     "Zachowaj tamte zmiany": "A másik módosítások megtartása",
     "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Nincs kapcsolat a Home Assistanttal. A piszkozat nyitva marad.",
-    "Zmień encję: {n}": "Entitás módosítása: {n}"
+    "Zmień encję: {n}": "Entitás módosítása: {n}",
+    "Dostosuj na Domu": "Testreszabás az „Otthon” lapon",
+    "Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.": "Az „Otthon” lapon a fogaskerékkel beállított sorrend minden eszközön érvényes.",
+    "Widoczna na wszystkich urządzeniach": "Minden eszközön látható",
+    "Ukryta na wszystkich urządzeniach": "Minden eszközön elrejtve"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

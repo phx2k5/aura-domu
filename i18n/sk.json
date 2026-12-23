@@ -1962,7 +1962,11 @@
     "Zastosuj moje zmiany": "Použiť moje zmeny",
     "Zachowaj tamte zmiany": "Ponechať druhé zmeny",
     "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Bez pripojenia k Home Assistant. Koncept zostáva otvorený.",
-    "Zmień encję: {n}": "Zmeniť entitu: {n}"
+    "Zmień encję: {n}": "Zmeniť entitu: {n}",
+    "Dostosuj na Domu": "Prispôsobiť na Domov",
+    "Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.": "Poradie nastavené ozubeným kolesom na Domov platí pre všetky zariadenia.",
+    "Widoczna na wszystkich urządzeniach": "Zobrazená na všetkých zariadeniach",
+    "Ukryta na wszystkich urządzeniach": "Skrytá na všetkých zariadeniach"
   },
   "demo": {
     "Sufit": "Stropné svetlo",

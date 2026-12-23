@@ -1962,7 +1962,11 @@
     "Zastosuj moje zmiany": "Застосувати мої зміни",
     "Zachowaj tamte zmiany": "Залишити інші зміни",
     "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Немає зв’язку з Home Assistant. Чернетка залишається відкритою.",
-    "Zmień encję: {n}": "Змінити сутність: {n}"
+    "Zmień encję: {n}": "Змінити сутність: {n}",
+    "Dostosuj na Domu": "Налаштувати на вкладці «Дім»",
+    "Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.": "Порядок, заданий шестернею на вкладці «Дім», діє на всіх пристроях.",
+    "Widoczna na wszystkich urządzeniach": "Видима на всіх пристроях",
+    "Ukryta na wszystkich urządzeniach": "Прихована на всіх пристроях"
   },
   "demo": {
     "Sufit": "Стельове світло",

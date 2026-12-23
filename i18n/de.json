@@ -1958,7 +1958,11 @@
     "Zastosuj moje zmiany": "Meine Änderung übernehmen",
     "Zachowaj tamte zmiany": "Andere behalten",
     "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Keine Verbindung zu Home Assistant. Der Entwurf bleibt offen.",
-    "Zmień encję: {n}": "Entität ändern: {n}"
+    "Zmień encję: {n}": "Entität ändern: {n}",
+    "Dostosuj na Domu": "Auf „Zuhause“ anpassen",
+    "Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.": "Die mit dem Zahnrad auf „Zuhause“ festgelegte Reihenfolge gilt auf allen Geräten.",
+    "Widoczna na wszystkich urządzeniach": "Auf allen Geräten sichtbar",
+    "Ukryta na wszystkich urządzeniach": "Auf allen Geräten ausgeblendet"
   },
   "demo": {
     "Sufit": "Deckenlicht",

@@ -1931,6 +1931,10 @@
     "Zastosuj moje zmiany": "Apply my changes",
     "Zachowaj tamte zmiany": "Keep the other changes",
     "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "No connection to Home Assistant. The draft stays open.",
-    "Zmień encję: {n}": "Change entity: {n}"
+    "Zmień encję: {n}": "Change entity: {n}",
+    "Widoczna na wszystkich urządzeniach": "Shown on all devices",
+    "Ukryta na wszystkich urządzeniach": "Hidden on all devices",
+    "Dostosuj na Domu": "Customise on Home",
+    "Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.": "The order set with the gear on Home applies to all devices."
   }
 }

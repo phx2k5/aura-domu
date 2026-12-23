@@ -1958,7 +1958,11 @@
     "Zastosuj moje zmiany": "ใช้การเปลี่ยนแปลงของฉัน",
     "Zachowaj tamte zmiany": "เก็บการเปลี่ยนแปลงอื่นไว้",
     "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "ไม่ได้เชื่อมต่อกับ Home Assistant ฉบับร่างยังเปิดอยู่",
-    "Zmień encję: {n}": "เปลี่ยนเอนทิตี: {n}"
+    "Zmień encję: {n}": "เปลี่ยนเอนทิตี: {n}",
+    "Dostosuj na Domu": "ปรับแต่งที่ “บ้าน”",
+    "Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.": "ลำดับที่ตั้งด้วยรูปเฟืองใน “บ้าน” จะใช้กับอุปกรณ์ทั้งหมด",
+    "Widoczna na wszystkich urządzeniach": "แสดงบนอุปกรณ์ทั้งหมด",
+    "Ukryta na wszystkich urządzeniach": "ซ่อนบนอุปกรณ์ทั้งหมด"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

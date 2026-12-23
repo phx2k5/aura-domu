@@ -376,7 +376,7 @@ const moveCover = (id, service, data) => {
 const chipPrefs = {v: 1, ui: {tab_tiles: {home: {add: ['sensor.odjazd']}}}, entities: {'sensor.odjazd': {chips: [{e: 'sensor.opoznienie', zero: true, warn: true}, {e: 'sensor.peron'}]}}};
 const ownTabPrefs = () => ({v: 1, own: {own1: {name: data.garden, icon: 'mdi:flower', hero: 'covers',
   tiles: {add: ['light.kuchnia_led', 'switch.kuchnia_okap', 'cover.salon_taras', 'cover.brama', 'climate.sypialnia_klima', 'scene.wieczor', 'script.podlewanie', 'sensor.stacja_aqi', 'sensor.ogrod_wilgotnosc']}}}});
-hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {name: 'Ania', is_admin: true}, connected: true,
+hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {id: 'demo', name: 'Ania', is_admin: true}, connected: true,
   config: {time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone, unit_system: {temperature: '°C'}, version: 'demo'},
   callWS: async msg => {
     if (msg.type === 'energy/get_prefs') return {device_consumption: [], energy_sources: [

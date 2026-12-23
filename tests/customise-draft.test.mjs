@@ -181,3 +181,26 @@ test('Done is offered once: in the bar while a draft is open',async()=>{
   assert.match(card.tabEditTools('home'),/data-act="tab-edit"/);
   card.edit(); assert.doesNotMatch(card.tabEditTools('home'),/data-act="tab-edit"/); assert.match(card.draftBar(),/draft-done/);
 });
+const homeOrder = card => card.resolveTabGroup('home',card.homeCards().map(c=>({key:c.key,on:c.on}))).visible.map(c=>c.key).filter(k=>!k.startsWith('ent:'));
+const cardOn = (card,key) => card.homeCardState().find(c=>c.key === key).on;
+const agree = card => assert.deepEqual(plain(card.homeCardState().filter(c=>c.on).map(c=>c.key)),plain(homeOrder(card)));
+test('Settings and Customise agree on which cards Home shows',async()=>{
+  const ha = fakeHA(), storage = new Map([['aura-domu:cards',JSON.stringify({order:['climate','lights'],on:{yesterday:true}})]]), card = device(ha,storage); await tick(10);
+  const saved = storage.get('aura-domu:cards'); agree(card); assert.equal(cardOn(card,'yesterday'),true);
+  card.edit(); card.editTabTile('home','hide','lights'); card.finishDraft(); card.ui.page = 'settings'; await settle(card);
+  assert.equal(cardOn(card,'lights'),false); agree(card);
+  card.editCards('card-toggle','lights'); assert.equal(cardOn(card,'lights'),false,'a switch of this device does not pretend to win'); assert.equal(storage.get('aura-domu:cards'),saved);
+  card.editCards('card-toggle','energy'); assert.equal(cardOn(card,'energy'),false); agree(card);
+  const other = device(ha); await settle(other);
+  assert.equal(cardOn(other,'lights'),false,'Customise reaches the second device'); assert.equal(cardOn(other,'energy'),true,'the choice of a device stays there'); agree(other);
+  card.ui.page = 'home'; card.edit(); card.editTabTile('home','show','lights'); card.editTabTile('home','show','energy'); card.finishDraft();
+  assert.equal(cardOn(card,'lights') && cardOn(card,'energy'),true); agree(card);
+});
+test('The order from Customise wins over the order of this device until it is reset',async()=>{
+  const ha = fakeHA({...START,ui:{tab_tiles:{home:{order:['climate','ent:light.a','lights'],add:['light.a']}}}}), storage = new Map([['aura-domu:cards',JSON.stringify({order:['security'],on:{}})]]), card = device(ha,storage);
+  await settle(card); card.ui.page = 'settings';
+  assert.deepEqual(plain(card.homeCardState().slice(0,3).map(c=>c.key)),['climate','lights','security']); agree(card);
+  card.editCards('card-up','lights'); assert.equal(card.homeCardState()[0].key,'climate');
+  card.editTabTile('home','reset',''); assert.equal(card.homeCardState()[0].key,'security'); agree(card);
+  card.editCards('card-down','security'); assert.equal(card.homeCardState()[1].key,'security'); agree(card);
+});

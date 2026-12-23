@@ -1958,7 +1958,11 @@
     "Zastosuj moje zmiany": "Anvend mine ændringer",
     "Zachowaj tamte zmiany": "Behold de andre ændringer",
     "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Ingen forbindelse til Home Assistant. Kladden forbliver åben.",
-    "Zmień encję: {n}": "Skift entitet: {n}"
+    "Zmień encję: {n}": "Skift entitet: {n}",
+    "Dostosuj na Domu": "Tilpas på Hjem",
+    "Kolejność ustawiona trybikiem na Domu obowiązuje na wszystkich urządzeniach.": "Rækkefølgen, der er valgt med tandhjulet på Hjem, gælder for alle enheder.",
+    "Widoczna na wszystkich urządzeniach": "Vises på alle enheder",
+    "Ukryta na wszystkich urządzeniach": "Skjult på alle enheder"
   },
   "demo": {
     "Sufit": "Loftlys",
