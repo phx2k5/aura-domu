@@ -1,6 +1,5 @@
 import {templateDialog} from '../transfer/host.mjs'
 import {uiCSS} from '../foundation/ui.mjs'
-import {mountLibrary} from './ui.mjs'
 import {translations} from './words.mjs'
 export function openCommunity(card,language,options) {
   if(card.communityClose) return
@@ -9,8 +8,8 @@ export function openCommunity(card,language,options) {
   const root = doc.createElement('div')
   const closeButton = doc.createElement('button')
   closeButton.className = 'mini'
-  closeButton.textContent = translations(language,options.translate)('close')
-  dialog.setAttribute('aria-label',translations(language,options.translate)('community'))
+  closeButton.textContent = translations(language)('close')
+  dialog.setAttribute('aria-label',translations(language)('community'))
   dialog.style.cssText = 'box-sizing:border-box;width:min(760px,94vw);max-height:88dvh;overflow:auto;border:none;border-radius:22px;padding:20px;background:var(--card-background-color,Canvas);color:var(--primary-text-color,CanvasText);box-shadow:0 12px 64px #0004'
   const style = doc.createElement('style')
   dialog.className='template-modal'
@@ -29,14 +28,13 @@ export function openCommunity(card,language,options) {
   const context = () => card.isConnected && card._hass?.user?.id ? {
     installation:location.origin,userId:card._hass.user.id,dashboard:location.pathname.split('/')[1]||'lovelace'
   } : null
-  let view, transfer
+  let transfer
   const close = card.communityClose = () => {
     if (card.communityClose !== close) return
     delete card.communityClose
     if(card.picking?.kind === 'template-input') card.closePicker()
     delete card.communityTransfer
     transfer?.dispose()
-    view?.close()
     dialog.close()
     dialog.remove()
     window.removeEventListener('location-changed',close)
@@ -60,35 +58,15 @@ export function openCommunity(card,language,options) {
   window.addEventListener('popstate',close)
   card.shadowRoot.append(dialog)
   try {
-    if (options.personal) {
-      dialog.dataset.designer=''
-      style.textContent+=uiCSS
-      dialog.setAttribute('aria-label',options.labels('library'))
-      transfer=templateDialog({root,card,context,t:options.labels,language,
-        catalog:options.base ? ()=>{close();openCommunity(card,language,{...options,personal:false})} : null,
-        loadDesigner:options.loadDesigner,start:options.start,normalize:options.normalize,close})
-      card.communityTransfer=transfer
-      dialog.showModal()
-      transfer.open()
-      return
-    }
-    view = mountLibrary({...options,language,root,storage:localStorage,context,
-      canApply:()=>card.canEditOwnTabs() && !card.sharedArea('customTabs') &&
-        !card.activeSharedDraft() && card._hass.connected !== false,
-      openImport:text=>{
-        const target = doc.createElement('div')
-        dialog.append(target)
-        const t = translations(language,options.mappingTranslate)
-        transfer = templateDialog({root:target,card,context,t:options.labels || (key=>t('map_'+key) || t(key) || t('failure')),
-          normalize:options.normalize,close})
-        try { transfer.openImport(text) }
-        catch(e) { transfer.dispose();target.remove();throw e }
-        card.communityTransfer = transfer
-        view.close()
-        root.remove()
-        target.querySelector('h2')?.focus()
-      }})
+    dialog.dataset.designer=''
+    style.textContent+=uiCSS
+    dialog.setAttribute('aria-label',options.labels('library'))
+    transfer=templateDialog({root,card,context,t:options.labels,language,
+      online:options.base && {base:options.base,aura:options.aura},
+      loadDesigner:options.loadDesigner,start:options.start,normalize:options.normalize,close})
+    card.communityTransfer=transfer
     dialog.showModal()
+    transfer.open()
   } catch(e) {
     close()
     card.toast(translations(language)('failure'))

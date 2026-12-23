@@ -20968,7 +20968,7 @@ class AuraDomu extends HTMLElement {
         if (this._pendingTemplates !== pending || !this.isConnected || connection !== this._hass?.connection ||
             user !== this._hass?.user?.id || path !== location.pathname ||
             !canUsePersonalTabs(this)) return
-        openCommunity(this,LANG,{personal:true,base:null,labels:labels(LANG,T),
+        openCommunity(this,LANG,{base:'https://templates.aura-domu.org/v2/',labels:labels(LANG,T),
           normalize:cleanOwnTab,aura:'0.19.105',start:button.dataset.start,loadDesigner:()=>import('./designer.js')})
       }).catch(()=>{if(this._pendingTemplates===pending) this.toast(T('Błąd'))})
         .finally(()=>{if(this._pendingTemplates===pending) delete this._pendingTemplates})

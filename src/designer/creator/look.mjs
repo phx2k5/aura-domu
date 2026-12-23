@@ -35,6 +35,11 @@ export function templateDesign({variant,surface,accent,text}) {
       tiles:inputs.map(i=>({id:'t'+i.id,type:i.role==='player' ? 'media' : 'entity',input:i.id})),
       groups:[{id:'g1',placements:inputs.map(i=>({id:'p'+i.id,tile:'t'+i.id}))}]}};
 }
+// Landscapes stay out of the file. The colours tell which built-in one belongs to a design.
+export function lookOf({theme}) {
+  if (!theme || (theme.variant || 'landscape') !== 'landscape') return null;
+  return looks.find(l=>l.surface === theme.tokens.surface && l.accent === theme.tokens.accent) || null;
+}
 
 const words = {
   de:{choose:'Wähle eine Vorlage',take:'nehmen',mine:'Meine Designs',ownFile:'Eigene Datei öffnen',
@@ -112,6 +117,11 @@ export const studioCSS = `
   [data-variant=wall] .design-tile>article {aspect-ratio:1;width:100%;max-width:240px;margin:auto;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent,#c8ff3d) 70%,transparent);justify-content:center;text-align:center;box-shadow:none}
   .ad-gallery {box-sizing:border-box;height:100%;overflow:auto;padding:16px;display:grid;gap:18px;align-content:start;justify-content:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),390px))}
   .ad-gallery>:is(h2,p,details,.ad-mine) {grid-column:1/-1;margin:0}
+  .ad-gallery>.ad-online {grid-column:1/-1;display:grid;gap:10px;justify-items:start;border-top:1px solid var(--line);padding-top:18px}
+  .ad-online>* {margin:0}
+  .ad-online>input {width:100%;max-width:390px;box-sizing:border-box;min-height:46px;background:var(--soft);color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px}
+  .ad-online p {color:var(--secondary-text-color);max-width:760px}
+  .ad-gallery .ad-wait {height:330px;border:1px solid var(--line);border-radius:20px;background:var(--soft)}
   .ad-gallery .ad-mine {display:grid;gap:12px;min-width:0}
   .ad-gallery .ad-mine>.device-actions {border:1px solid var(--line);background:var(--card-background-color);border-radius:16px;padding:12px}
   .ad-gallery .ad-mine strong {width:100%;font-size:16px}

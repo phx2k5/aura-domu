@@ -6,18 +6,20 @@ import {openLocalDesigns} from './local-design.mjs';
 import {readFile} from '../transfer/index.mjs';
 import {backdrops, bestInk, parseColor, readable} from './contrast.mjs';
 import {sections} from './source.mjs';
-import {profiles, serializeDesign, toV1} from '../foundation/design.mjs';
-import {accents, artFile, artURL, fills, lookWords, looks, studioCSS, templateDesign, templates} from './look.mjs';
+import {parseDesign, profiles, serializeDesign, toV1} from '../foundation/design.mjs';
+import {library} from '../community/client.mjs';
+import {localTitle, support} from '../community/index-v2.mjs';
+import {accents, artFile, artURL, fills, lookOf, lookWords, looks, studioCSS, templateDesign, templates} from './look.mjs';
 import {inputPicker} from '../transfer/mapping.mjs';
 import {bindGestures, columnsFor, layoutCSS, neighbour, profileFor, resizeBy, setSize} from './layout.mjs';
 
-export async function mountDesigner({root,card,context,t,language,catalog,tabParts,openTab,openText,valid}) {
+export async function mountDesigner({root,card,context,t,language,online,tabParts,openTab,openText,valid}) {
   const local = await openLocalDesigns(card,context);
   const label = designWords(language,t);
   const {element:el,button,field,show,saveFile,removeButton,deviceRow} = controls(root,label);
   const error = el('p','',{role:'alert'});
   const heading = () => el('h2','Aura Designer');
-  let session, dispose, pick, holdBack, closed = false, busy = false;
+  let session, dispose, pick, holdBack, remote, closed = false, busy = false;
   function leave() {
     dispose?.();
     dispose = pick = holdBack = session = null;
@@ -67,7 +69,7 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabPar
     show(shell);
     if (section==='community') {
       gallery(shell);
-      if (catalog) shell.append(button('browse',catalog));
+      if (online) serverTemplates(shell);
       return;
     }
     if (failed) error.textContent = t('failure');
@@ -98,7 +100,7 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabPar
     const [form,...sources] = saved.create;
     form.textContent = words.form;
     const create = el('details'), start = el('div',null,{className:'device-actions'});
-    start.append(el('button','Aura Designer',{type:'button',onclick:run(()=>use(templates[0],label('room')))}),form);
+    start.append(el('button','Aura Designer',{type:'button',onclick:run(()=>use(templateDesign(templates[0]),label('room')))}),form);
     create.append(el('summary',t('new')),start,...sources);
     if (entries.length > 1) {
       const search = el('input',null,{type:'search'});
@@ -118,8 +120,8 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabPar
       try { doc = JSON.parse(text); } catch { throw Object.assign(new Error('json'),{code:'json'}); }
       if (doc?.kind === 'aura-domu-tab-template') return openText(text);
       const next = local.importText(text), source = next.serialize();
-      const preset = templates.find(t=>t.variant===JSON.parse(source).theme?.variant);
-      const image = preset && serializeDesign(templateDesign(preset))===source ? await artwork(preset) : undefined;
+      const preset = templates.map(templateDesign).find(design=>serializeDesign(design)===source);
+      const image = preset && await artwork(preset);
       if (current()) edit(next,name,image);
     } catch (e) {
       if (!e.code) throw e;
@@ -138,31 +140,40 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabPar
     }
   }
   // The preview shows the user's own devices, so it looks like the page they will get.
-  function thumbnail(template,area='') {
-    const doc = templateDesign(template);
-    const picker = inputPicker(card,doc.layout.inputs);
-    assign(picker,doc.layout.inputs,area);
-    const rows = doc.layout.inputs.map(input=>picker.candidates(input).find(r=>r.id===picker.selected(input.id))).filter(Boolean);
+  function thumbnail({name,doc},area='') {
+    const {tokens={},variant='landscape'} = doc.theme || {}, {surface=looks[0].surface,accent=looks[0].accent,text='#ffffff'} = tokens;
+    // Colours alone need something to colour.
+    const layout = doc.layout || templateDesign(templates[0]).layout;
+    const picker = inputPicker(card,layout.inputs);
+    assign(picker,layout.inputs,area);
+    const tiles = new Map(layout.tiles.map(tile=>[tile.id,tile])), device = profileFor('auto',root.ownerDocument.defaultView.innerWidth);
+    const rows = layout.groups.flatMap(g=>g.placements).filter(p=>!p.hidden).flatMap(p=>{
+      const tile = tiles.get(p.tile), input = layout.inputs[tile.input-1];
+      const row = picker.candidates(input).find(r=>r.id===picker.selected(input.id));
+      const {span=tile.type==='media' ? 2 : 1,rows:high=1} = {...p.size,...p.profiles?.[device]};
+      return row ? [{row,span,high,style:{surface,accent,text,...layout.style,...p.style}}] : [];
+    });
     picker.cancel();
     const box = el('div',null,{className:'ad-thumb',inert:true,ariaHidden:'true'}), frame = el('div',null,{className:'ad-frame'});
-    box.style.setProperty('--thumb',template.surface);
-    box.style.setProperty('--thumb-text',template.text);
-    frame.dataset.variant = template.variant;
-    const photo = el('img',null,{alt:'',src:artURL(looks[template.look ?? 0])});
-    const hero = heroNode(photo,template.name);
-    hero.node.style.setProperty('--orb',template.accent);
-    hero.update(rows.map(row=>row.id));
+    box.style.setProperty('--thumb',surface);
+    box.style.setProperty('--thumb-text',text);
+    frame.dataset.variant = variant;
+    const photo = el('img',null,{alt:'',src:artURL(lookOf(doc) || looks[0])});
+    const hero = heroNode(photo,name);
+    hero.node.style.setProperty('--orb',accent);
+    hero.update(rows.map(({row})=>row.id));
     const board = el('div',null,{className:'ad-board'}), group = el('div',null,{className:'design-group'}), grid = el('div',null,{className:'design-grid'});
     const colors = previewColors(board);
     board.style.cssText = 'color:var(--thumb-text);--design-columns:2';
-    for (const [i,row] of rows.entries()) {
+    // More rows than this never fit into the picture.
+    for (const {row,span,high,style} of rows.slice(0,8)) {
       const tile = inertEntity(card,row);
       if (!tile) continue;
       const node = el('div',null,{className:'design-tile'});
-      setSize(node,i===3 ? 2 : 1,1);
-      tile.style.setProperty('--accent',template.accent);
-      tile.style.setProperty('--preview-fill',template.surface);
-      tile.style.setProperty('--preview-text',template.text);
+      setSize(node,Math.min(2,span),high);
+      tile.style.setProperty('--accent',style.accent);
+      tile.style.setProperty('--preview-fill',style.surface);
+      tile.style.setProperty('--preview-text',style.text);
       node.append(tile);
       grid.append(node);
     }
@@ -173,61 +184,130 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabPar
     box.append(frame);
     return box;
   }
-  function gallery(shell) {
-    const rooms = (card.getModel().rooms || []).filter(r=>r.id && r.name);
-    for (const template of templates) {
-      const item = el('article',null,{className:'ad-card'});
-      const preview = el('div');
-      preview.append(thumbnail(template));
-      const options = el('details');
-      const room = el('select');
-      room.append(el('option',label('all'),{value:''}));
-      for (const r of rooms) room.append(el('option',r.name,{value:r.id}));
-      const name = el('input',null,{value:template.name,maxLength:80});
-      room.onchange = act(()=>{
-        name.value = room.value ? room.selectedOptions[0].textContent.slice(0,80) : template.name;
-        preview.replaceChildren(thumbnail(template,room.value));
-      });
-      const controls = el('div',null,{className:'device-actions'});
-      const title = ()=>name.value.trim() || template.name;
-      const save = button('saveCopy',run(async()=>{
-        const next = local.importText(serializeDesign(templateDesign(template)));
-        const image = await artwork(template);
-        if (closed || !valid()) return;
-        if (image) next.setImage(image);
-        await local.save(title(),true);
-        if (!closed && valid()) await list('templates');
-      }));
-      controls.append(el('button',words.editDesign,{type:'button',onclick:run(()=>use(template,title(),room.value))}),
-        save,el('button',words.download,{type:'button',onclick:run(()=>download(templateDesign(template)))}));
-      options.append(el('summary',template.name+' · '+label('select')),field('room',room),field('name',name),controls);
-      if (openTab) {
-        const layout = el('details');
-        layout.append(el('summary',words.tabOnly),el('p',words.tabNote),button('apply',run(()=>{
-          const {layout} = templateDesign(template);
-          openTab(toV1({kind:'aura-domu-design',v:2,type:'layout',layout}),title().slice(0,24),room.value);
-        })));
-        options.append(layout);
-      }
-      options.ontoggle = ()=>{
-        if (!options.open) return;
-        for (const other of shell.querySelectorAll('.ad-card>details[open]')) if (other!==options) other.open=false;
-        options.scrollIntoView({block:'nearest'});
-      };
-      preview.onclick = ()=>{ options.open=!options.open; };
-      item.append(preview,el('h3',template.name),el('p',words.texts[template.variant]),options);
-      shell.append(item);
+  // A tab takes the plain arrangement only. Sizes and hidden tiles need the Designer.
+  function asTab({layout}) {
+    if (!layout) return null;
+    const {style,...plain} = structuredClone(layout);
+    for (const g of plain.groups) for (const p of g.placements) delete p.style;
+    try { return toV1({kind:'aura-domu-design',v:2,type:'layout',layout:plain}); }
+    catch { return null; }
+  }
+  // One card for every template, whether it is built in or comes from the server.
+  function templateCard(template) {
+    const {doc} = template, inputs = doc.layout?.inputs || [], tab = openTab && asTab(doc);
+    const rooms = inputs.length ? (card.getModel().rooms || []).filter(r=>r.id && r.name) : [];
+    const item = el('article',null,{className:'ad-card'});
+    const preview = el('div');
+    preview.append(thumbnail(template));
+    const options = el('details');
+    const room = el('select');
+    room.append(el('option',label('all'),{value:''}));
+    for (const r of rooms) room.append(el('option',r.name,{value:r.id}));
+    const name = el('input',null,{value:template.name,maxLength:80});
+    room.onchange = act(()=>{
+      name.value = room.value ? room.selectedOptions[0].textContent.slice(0,80) : template.name;
+      preview.replaceChildren(thumbnail(template,room.value));
+    });
+    const controls = el('div',null,{className:'device-actions'});
+    const title = ()=>name.value.trim() || template.name;
+    const save = button('saveCopy',run(async()=>{
+      const next = local.importText(serializeDesign(doc));
+      const image = await artwork(doc);
+      if (closed || !valid()) return;
+      if (image) next.setImage(image);
+      await local.save(title(),true);
+      if (!closed && valid()) await list('templates');
+    }));
+    controls.append(el('button',words.editDesign,{type:'button',onclick:run(()=>use(doc,title(),room.value))}),
+      save,el('button',words.download,{type:'button',onclick:run(()=>download(doc))}));
+    options.append(el('summary',template.name+' · '+label('select')));
+    if (inputs.length) options.append(field('room',room));
+    options.append(field('name',name),controls);
+    if (tab) {
+      const layout = el('details');
+      layout.append(el('summary',words.tabOnly),el('p',words.tabNote),
+        button('apply',run(()=>openTab(tab,title().slice(0,24),room.value))));
+      options.append(layout);
     }
+    options.ontoggle = ()=>{
+      if (!options.open) return;
+      for (const other of root.querySelectorAll('.ad-card>details[open]')) if (other!==options) other.open=false;
+      options.scrollIntoView({block:'nearest'});
+    };
+    preview.onclick = ()=>{ options.open=!options.open; };
+    item.append(preview,el('h3',template.name),el('p',template.text),options);
+    return item;
   }
-  async function artwork(template) {
-    const look = looks[template?.look];
-    if (look) return local.prepareImage(await artFile(root.ownerDocument,look));
-    return null;
+  function gallery(shell) {
+    for (const template of templates)
+      shell.append(templateCard({name:template.name,text:words.texts[template.variant],doc:templateDesign(template)}));
   }
-  async function use(template,title,area='') {
-    const next = local.importText(serializeDesign(templateDesign(template)));
-    assign(next.inputs,JSON.parse(next.serialize()).layout.inputs,area);
-    const picture = await artwork(template);
+  // Templates from the website. Nothing is requested before the user asks for them.
+  function serverTemplates(shell) {
+    remote ??= library(online);
+    const box = el('section',null,{className:'ad-online'}), status = el('p','',{role:'status'});
+    const facts = {theme:words.themeOnly,layout:words.layoutOnly,complete:''};
+    let shown = [];
+    const clear = ()=>{ for (const node of shown) node.remove(); shown = []; };
+    async function fill(slot,entry,name) {
+      const text = [entry.area==='standard' ? words.official : t('community')+' · '+entry.author,facts[entry.type]].filter(Boolean).join(' · ');
+      try {
+        if (support(entry,{aura:online.aura})!=='ok') throw Error('incompatible');
+        const doc = parseDesign(await remote.file(entry));
+        if (!closed && valid() && slot.isConnected) slot.replaceWith(shown[shown.indexOf(slot)] = templateCard({name,text,doc}));
+      } catch (e) {
+        if (closed || !slot.isConnected) return;
+        slot.replaceChildren(el('div',null,{className:'ad-wait'}),el('h3',name),el('p',text),
+          el('p',t(['network','checksum','incompatible'].includes(e.message) ? e.message : 'failure')));
+      }
+    }
+    function draw(entries,count) {
+      clear();
+      for (const {entry,name} of entries.slice(0,count)) {
+        const slot = el('article',null,{className:'ad-card'});
+        slot.append(el('div',null,{className:'ad-wait'}),el('h3',name));
+        shown.push(slot);
+        shell.append(slot);
+        fill(slot,entry,name);
+      }
+      if (entries.length>count) {
+        const more = button('more',()=>draw(entries,count+12));
+        shown.push(more);
+        shell.append(more);
+      }
+      status.textContent = entries.length ? '' : t('empty');
+    }
+    const open = el('button',words.load,{type:'button',className:'mini',onclick:run(async()=>{
+      open.disabled = true;
+      status.textContent = '…';
+      try {
+        const entries = (await remote.list()).map(entry=>({entry,name:localTitle(entry,language)}));
+        if (closed || !valid() || !box.isConnected) return;
+        const search = el('input',null,{type:'search',maxLength:80,placeholder:t('search'),ariaLabel:t('search')});
+        search.oninput = ()=>{
+          const query = search.value.trim().toLocaleLowerCase();
+          draw(entries.filter(({entry,name})=>(name+' '+entry.author).toLocaleLowerCase().includes(query)),12);
+        };
+        if (entries.length>6) open.replaceWith(search);
+        else open.remove();
+        draw(entries,12);
+      } catch (e) {
+        if (closed || !box.isConnected) return;
+        open.disabled = false;
+        status.textContent = t(e.message==='network' ? 'network' : 'failure');
+      }
+    })});
+    box.append(el('h3',words.online),el('p',words.contact.replace('{host}',remote.host)),open,status);
+    shell.append(box);
+  }
+  async function artwork(doc) {
+    const look = lookOf(doc);
+    return look ? local.prepareImage(await artFile(root.ownerDocument,look)) : null;
+  }
+  async function use(doc,title,area='') {
+    const next = local.importText(serializeDesign(doc));
+    if (doc.layout) assign(next.inputs,doc.layout.inputs,area);
+    const picture = await artwork(doc);
     if (!closed && valid()) edit(next,title,picture);
   }
   function heroNode(photo,title) {
@@ -821,9 +901,9 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabPar
   return {
     open:()=>run(()=>list(section))(),
     // straight into the editor, with the landscape as a colourful start
-    start:()=>run(()=>use(templates[1],label('room')))(),
+    start:()=>run(()=>use(templateDesign(templates[1]),label('room')))(),
     hold:next=>holdBack?.(next) ?? false,
     pickerOptions:id=>pick?.(id) ?? null,
-    close(){closed=true;leave();local.close();}
+    close(){closed=true;remote?.close();leave();local.close();}
   };
 }
