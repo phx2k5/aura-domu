@@ -267,7 +267,9 @@ Potem zostaje tylko poprawić nazwy, dopisać urządzenia (pralka, drukarka, kuw
 
 Jeśli Aura źle rozpozna urządzenie, użyj **Dostosuj** w jego pokoju albo znajdź je w **Ustawienia → Urządzenia w Aura**. Możesz zmienić nazwę, kategorię i pokój albo ukryć urządzenie. Nic nie zmienia się w Home Assistancie. Zmiany zapisują się na Twoim koncie użytkownika HA i działają na wszystkich Twoich urządzeniach.
 
-**Edycja strony.** Stuknij trybik na dowolnej stronie. Przeciągnij kafelek za uchwyt albo stuknij go, aby go przesunąć, ukryć lub zmienić na pasku na dole. Cofnij, Ponów i **Anuluj** działają, dopóki nie stukniesz **Zakończ**; wcześniej nic się nie zapisuje. Na Domu **Ukrywanie dotyczy → Tylko to urządzenie** chowa karty na jednym ekranie, na przykład na tablecie na ścianie. **Szablony** otwierają gotowe i własne szablony zakładek oraz Aura Designer.
+**Edycja strony.** Stuknij trybik na dowolnej stronie. Przeciągnij kafelek za uchwyt albo stuknij go, aby go przesunąć, ukryć lub zmienić na pasku na dole. Cofnij, Ponów i **Anuluj** działają, dopóki nie stukniesz **Zakończ**; wcześniej nic się nie zapisuje. Na Domu **Ukrywanie dotyczy → Tylko to urządzenie** chowa karty na jednym ekranie, na przykład na tablecie na ścianie. **Szablony** otwierają gotowe i własne szablony zakładek.
+
+**Aura Designer.** Za trybikiem na każdej stronie oraz w **Ustawienia → Wygląd**. Zmienia wygląd pulpitu, który już masz: gotowe wyglądy, kolor akcentu i tła, styl kafelków i krajobraz na Domu. Pojedynczy kafelek dostaje własny kolor przyciskiem **Kolor** na pasku na dole. Kafelki, kolejność i ustawienia zostają bez zmian, odcienie dla jasnego i ciemnego motywu są dobierane tak, żeby tekst był czytelny, a **Przywróć oryginalne kolory** usuwa wszystko. Domyślnie wyłączone, zapis na Twoim koncie HA.
 
 **Kolejność sekcji.** W trybie Dostosuj możesz niezależnie przesuwać i resetować sekcje na zakładkach Pokoje, Rolety, Multimedia, Klimat i Ochrona. Kolejność sekcji zapisuje się na Twoim koncie HA bez zmieniania Domu, kolejności pojedynczych kafelków ani YAML. Widoczność sekcji Ochrony pozostaje osobna dla każdego urządzenia.
 

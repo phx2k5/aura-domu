@@ -820,6 +820,8 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabPar
   }
   return {
     open:()=>run(()=>list(section))(),
+    // straight into the editor, with the landscape as a colourful start
+    start:()=>run(()=>use(templates[1],label('room')))(),
     hold:next=>holdBack?.(next) ?? false,
     pickerOptions:id=>pick?.(id) ?? null,
     close(){closed=true;leave();local.close();}

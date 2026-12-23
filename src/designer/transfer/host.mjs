@@ -4,7 +4,7 @@ import {personalScope,sameScope} from '../creator/source.mjs';
 import {createTransfer} from './index.mjs';
 
 // One controller per open dialog. The caller routes only template-input picks.
-export function templateDialog({root,card,context,t,language,catalog,loadDesigner,normalize,close,storage=localStorage}) {
+export function templateDialog({root,card,context,t,language,catalog,loadDesigner,start,normalize,close,storage=localStorage}) {
   const scope = personalScope(card);
   const initial = {...context()};
   function valid() {
@@ -61,7 +61,7 @@ export function templateDialog({root,card,context,t,language,catalog,loadDesigne
         catalog,tabParts:creator.parts,openTab:transfer.openDocument,openText:transfer.openImport});
       if (!valid() || !root.contains(launch)) return controller.close();
       designer = controller;
-      await designer.open();
+      await (start === 'designer' ? designer.start() : designer.open());
     } catch {
       if (!valid() || !root.contains(launch)) return;
       launch.textContent = t('failure');

@@ -897,6 +897,26 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .tile-edit-item[data-drop=column-before]::after{left:-9px}.tile-edit-item[data-drop=column-after]::after{right:-9px}
 .tile-edit-item[data-drop=row-before]::after{top:-9px}.tile-edit-item[data-drop=row-after]::after{bottom:-9px}
 #draft-slot:empty{display:none}
+/* the two ways to a new look stand out from the other tools */
+.mini.lead{background:var(--accent);border-color:transparent;color:var(--base);font-weight:600}
+.mini.lead.soft{background:var(--wash);border-color:var(--accent);color:var(--accent)}
+.mini.lead[aria-expanded=true]{outline:2px solid var(--accent);outline-offset:2px}
+.tint-dot{width:14px;height:14px;border-radius:50%;background:conic-gradient(#e0524d,#e3bd3a,#4fae6a,#4a8fe0,#9a6fdc,#e0524d)}
+.look-swatches{display:flex;flex-wrap:wrap;gap:7px 6px;align-items:center}
+.tile-edit-bar>.look-swatches{flex:1 0 100%;padding:4px 2px}
+.swatch{position:relative;width:34px;height:34px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px #0003;cursor:pointer}
+.swatch.none{background:linear-gradient(135deg,var(--high) 47%,var(--bad) 47% 53%,var(--low) 53%)}
+.swatch.own{background:conic-gradient(#e0524d,#e3bd3a,#4fae6a,#4a8fe0,#9a6fdc,#e0524d)}
+.swatch.own input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.swatch[aria-pressed=true],.swatch.on,.swatch:focus-within{outline:2.5px solid var(--ink);outline-offset:2px}
+.look-panel{order:0;flex:1 1 100%;display:grid;gap:12px;max-height:min(46vh,430px);overflow:auto;overscroll-behavior:contain;padding:4px 4px 12px;border-bottom:1px solid var(--edge)}
+.look-head{display:flex;align-items:center;justify-content:space-between}.look-head b{font-size:17px;font-weight:600}.look-head .round{width:40px;height:40px}.look-head .round svg{width:16px;height:16px}
+.look-panel .look-row{display:grid;gap:7px}.look-row>small{color:var(--muted);font-size:12px}.look-row.two{display:flex;flex-wrap:wrap;gap:10px}
+.look-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.look-card{min-height:58px;padding:8px 10px;border-radius:14px;display:flex;align-items:end;font-size:12.5px;font-weight:600;overflow-wrap:anywhere;background:var(--convex);border:1px solid var(--edge)}
+.look-card[style]{color:#fff;text-shadow:0 1px 3px #000c;background:linear-gradient(transparent 30%,#0009),var(--art)}
+.look-card[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:2px}
+@media(min-width:1000px){.look-panel{grid-template-columns:1fr 1fr;column-gap:26px}.look-panel>:is(.look-head,p,.look-row:nth-of-type(1),.look-row:nth-child(3),.two,.device-actions){grid-column:1/-1}}
 #draft-slot{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4;margin:16px 0 0}
 .draft-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:var(--base);box-shadow:var(--raised)}
 .draft-bar p{flex:1 1 180px;margin:0;font-size:13px}
@@ -2345,6 +2365,9 @@ const EN = {
   'ustawienie':'setting','ustawienia':'settings','ustawień':'settings','Kopia ustawień jest za duża.':'The settings backup is too large.','podłączony':'plugged in','podłączony, nie ładuje':'plugged in, not charging','nie ładuje':'not charging','Ładowarka':'Charger','Statystyki ładowania':'Charging statistics','Energia ładowania':'Charging energy','Koszt ładowania':'Charging cost','Liczba ładowań':'Charging sessions','Średni koszt':'Average cost','Z fotowoltaiki':'From solar','Z sieci':'From the grid','Udział PV':'Solar share','Zasięg':'Range','auto':'car','Sieć':'Grid','Fotowoltaika':'Solar','Magazyn energii':'Home battery','Magazyn {n}':'Battery {n}',
   'pobór z sieci':'importing','Pobór z sieci':'Grid import','oddawanie do sieci':'exporting','Pobrano dziś':'Imported today','Oddano dziś':'Exported today','Instalacje':'Arrays','Moc':'Power',
   'rozładowanie':'discharging','ładowanie':'charging','Naładowano dziś':'Charged today','Oddano z magazynu dziś':'Discharged today','PV':'Solar','magazyn':'battery','Pobór domu':'Home use',
+  'Zmienia kolory całej Aury. Kafelki i układ zostają bez zmian.':'Changes the colours of your whole Aura. Tiles and layout stay as they are.','Gotowy wygląd':'Ready-made looks','Zorza':'Northern lights','Zachód słońca':'Sunset','Leśne jezioro':'Forest lake','Lawenda':'Lavender',
+  'Kolor akcentu':'Accent colour','Kolor tła':'Background colour','Kolory Aury':'Aura colours','Własny kolor':'Own colour','Kolor: {n}':'Colour: {n}','Kafelki':'Tiles','Miękkie':'Soft','Płaskie':'Flat','Obrys':'Outline','Krajobraz na stronie głównej':'Landscape on Home',
+  'Przywróć oryginalne kolory':'Back to the original colours','Zaprojektuj własną zakładkę':'Design a tab of your own','Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.':'Colours, ready-made looks and tile style for your whole Aura, with a preview.',
   'Dostosuj':'Customise','Zakończ':'Done',
   'Czujnik temperatury':'Temperature sensor','Czujnik wilgotności':'Humidity sensor','Automatycznie':'Automatic','Waluta':'Currency','Jednostka':'Unit','Ukryte w tym pokoju':'Hidden in this room',
   'Ukryj w Aura domu':'Hide in Aura domu','Pokaż w Aura domu':'Show in Aura domu','Nazwa w Aura domu':'Name in Aura domu','Kategoria':'Category','Pokój':'Room',
@@ -2587,7 +2610,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-50369e21a42a7316.json","checksum":"50369e21a42a7316be7100caf68565fa5ed04cf607cc67e815a52155d5806b4e"},{"code":"cs","name":"Čeština","filename":"language-cs-b412a2c7ba377bd6.json","checksum":"b412a2c7ba377bd693d3b9a7b65757b9b5e0794ded8434f11788ec5880721fb9"},{"code":"da","name":"Dansk","filename":"language-da-e795b96c5b900170.json","checksum":"e795b96c5b9001700756b7f79a82c5580b800f18601ff047266d3bf68f418636"},{"code":"de","name":"Deutsch","filename":"language-de-cffa4081170afa38.json","checksum":"cffa4081170afa388c9cf6c17672346aa61b67582f8c3c6116121efeaffc9c96"},{"code":"el","name":"Ελληνικά","filename":"language-el-6fbff3781916a564.json","checksum":"6fbff3781916a56430e0f749d8798a2274b3fef37c52d2c5db5de6bf5f0354e4"},{"code":"es","name":"Español","filename":"language-es-8b201c51678ac0c6.json","checksum":"8b201c51678ac0c682f01106c5c46a6b6f1995e02a1022d5177117c199928935"},{"code":"fr","name":"Français","filename":"language-fr-7ffd8771d1f605bd.json","checksum":"7ffd8771d1f605bde9d40278be8702b07df0abfbd40ceb95ec434f2daa75fce4"},{"code":"hu","name":"Magyar","filename":"language-hu-badd170cb2552d99.json","checksum":"badd170cb2552d99bdc966da4f1a2f5605a17a192a524f4b1f16ca6115236319"},{"code":"it","name":"Italiano","filename":"language-it-1d2ccf13d91cf99f.json","checksum":"1d2ccf13d91cf99f95a8695e990bad70be5f0e5bc9d268b69c8125fb30bce2ca"},{"code":"nl","name":"Nederlands","filename":"language-nl-1eff439537b13d9e.json","checksum":"1eff439537b13d9eb21d9b1642a6805885db7f5937a0a614b98eb33c1e151d6a"},{"code":"pt","name":"Português","filename":"language-pt-2ee7d84394122aed.json","checksum":"2ee7d84394122aedf933eef6539b28101639b75b9b319c44d0dce52d551d8732"},{"code":"ro","name":"Română","filename":"language-ro-8b6609c9db287f76.json","checksum":"8b6609c9db287f761a2535a2226c4f36edfdda4ff2e9157880c061927957198c"},{"code":"ru","name":"Русский","filename":"language-ru-8d224af9adff3ed8.json","checksum":"8d224af9adff3ed83a48963eff82a1bcbbf11efd74efba40a9a8df67845afe37"},{"code":"sk","name":"Slovenčina","filename":"language-sk-09724e7508068bc0.json","checksum":"09724e7508068bc0e1c9bf26d79d162abc8c37f7889f29816478e0b62e98391f"},{"code":"sv","name":"Svenska","filename":"language-sv-2425fb22ae0daec0.json","checksum":"2425fb22ae0daec08a1c02bee37a952ab42a5e914b0470d2094171e5e5f85eae"},{"code":"th","name":"ไทย","filename":"language-th-fdce2a69482226b5.json","checksum":"fdce2a69482226b51d4b60d71418821b4423ff3464984683775e205dd12553de"},{"code":"uk","name":"Українська","filename":"language-uk-69450d1fd5465676.json","checksum":"69450d1fd5465676226a04e8c3d47776214421b9b149ed4e97ba54c336324010"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-1960192b6ed12e83.json","checksum":"1960192b6ed12e83491ce6db8daf244fe7ba817026939409a65c27adbf3d9aa5"},{"code":"cs","name":"Čeština","filename":"language-cs-fe41b02059c8ea33.json","checksum":"fe41b02059c8ea33f2561ec30cf46dc5026b186efaffa02af81ecd8b09da4793"},{"code":"da","name":"Dansk","filename":"language-da-96c813afe5185130.json","checksum":"96c813afe5185130b57d37d16e679cb81bb2b4419956842a7fc859a3194cd3c8"},{"code":"de","name":"Deutsch","filename":"language-de-bfc2ef3870ceea42.json","checksum":"bfc2ef3870ceea4290d0e1c1c4e263d224a04e66ead1dd5f71f3d233f75261c3"},{"code":"el","name":"Ελληνικά","filename":"language-el-a4dad8ec2d0e18a6.json","checksum":"a4dad8ec2d0e18a6f1553c53dedb549a31c25131100327a8e87d8090ec756803"},{"code":"es","name":"Español","filename":"language-es-b28e81f2c1943e2d.json","checksum":"b28e81f2c1943e2dcd0291e38d16b1a87101ad2e2647173078ce9529d08d18d6"},{"code":"fr","name":"Français","filename":"language-fr-b29200d4923e8727.json","checksum":"b29200d4923e8727e9403d0a327270b5b58596d6d4bf3646942a4a20d00d5f83"},{"code":"hu","name":"Magyar","filename":"language-hu-1eca302f1f67fe68.json","checksum":"1eca302f1f67fe688c166f7e57a0b376f9c3bbc48fde484c489cdbbc948b5444"},{"code":"it","name":"Italiano","filename":"language-it-a584bbbda89041bb.json","checksum":"a584bbbda89041bb1aeaae39863b4b6803780a62354df55385cdeb3cd28e2e58"},{"code":"nl","name":"Nederlands","filename":"language-nl-345ab368aedbeda3.json","checksum":"345ab368aedbeda3ec620a3bd6edf830d1c17d53821dc3c3cff270e44acc7907"},{"code":"pt","name":"Português","filename":"language-pt-7bebeb63886b1c12.json","checksum":"7bebeb63886b1c12f76f5ca0bfba9f11b9de63ce819217676268c938102690de"},{"code":"ro","name":"Română","filename":"language-ro-ff9bb28eae94e65a.json","checksum":"ff9bb28eae94e65ab3bb0440969d51eb1195601a143f3e94eb41c80ce79ef1c9"},{"code":"ru","name":"Русский","filename":"language-ru-7fd6efa678a2fc5b.json","checksum":"7fd6efa678a2fc5b5fd8f78f8b06473379587c454c7cf5fd50ad047a1863daf3"},{"code":"sk","name":"Slovenčina","filename":"language-sk-b15406ed77f00b81.json","checksum":"b15406ed77f00b81ce6f5fd3c5b55ed3fd002a0faf25ebccb42d920a07fa57ef"},{"code":"sv","name":"Svenska","filename":"language-sv-dc609e61c889bac8.json","checksum":"dc609e61c889bac8ca0f24c219f5a6caa28b4b3c36dd8580c426f182fe853b46"},{"code":"th","name":"ไทย","filename":"language-th-fc3e77f83f29687c.json","checksum":"fc3e77f83f29687c126dddacd51df8d0c53cf7022fcf9ce8cee0901477ed3a8e"},{"code":"uk","name":"Українська","filename":"language-uk-3537de7722537ac5.json","checksum":"3537de7722537ac595a963d78617d8affb4eb0a096f630c2e70f99d81a5fe140"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -2903,7 +2926,7 @@ const findHrvDevices = (rows,registry,devices) => {
 // {v:1, entities:{<entity_id>:{…}}, rooms:{<id>:{…}}, cameras:{…}, energy:{…}}; nieznane pola zostają nietknięte
 // `own` (own tabs, #79) is a section of its own: older Aura versions keep unknown top-level sections untouched
 // when they load and save the settings, so own tabs survive a downgrade or an old cached card on another screen
-const PREF_SECTIONS = ['entities','rooms','cameras','energy','ui','own'];
+const PREF_SECTIONS = ['entities','rooms','cameras','energy','ui','own','look'];
 const WRAPPER_CLIMATES = /^(versatile_thermostat|better_thermostat)$/;
 const isObj = v => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 const underlyingClimates = (a,id) => [a.underlying_entities,...Object.values(a).filter(isObj).map(v=>v.underlying_entities)]
@@ -3221,6 +3244,75 @@ const cleanEvCharge = v => {
   if (Object.hasOwn(METER_PERIOD,v.charge_period)) out.charge_period = v.charge_period;
   return Object.keys(out).length ? out : undefined;
 };
+/* ---------- Aura Designer: own colours for the existing dashboard ----------
+   Only a tint and an accent are stored. The shades for light and dark are worked out from them, so text stays readable. */
+const LOOKS = {
+  aura:{name:'Aura'},
+  nordlicht:{name:'Zorza',tint:'#182c49',accent:'#67e8d0',art:['#40579c','#ffaaa2','#101e35']},
+  abendrot:{name:'Zachód słońca',tint:'#5a2f4c',accent:'#ffb17a',art:['#914c76','#ffc381','#351f35']},
+  waldsee:{name:'Leśne jezioro',tint:'#14383b',accent:'#bce688',art:['#246373','#efd690','#102f36']},
+  lavendel:{name:'Lawenda',tint:'#30264d',accent:'#cfafff',art:['#8458ab','#f4bdde','#251d46']},
+};
+const LOOK_SCENES = ['nordlicht','abendrot','waldsee','lavendel'];   // the order of the drawings in looks.js
+const LOOK_STYLES = [['soft','Miękkie'],['flat','Płaskie'],['line','Obrys']];
+const LOOK_COLOURS = [['#e0524d','Czerwony'],['#f08a3c','Pomarańczowy'],['#e3bd3a','Żółty'],['#4fae6a','Zielony'],['#4a8fe0','Niebieski'],['#9a6fdc','Fioletowy']];
+const isHex = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+const cleanLook = v => {
+  if (!isObj(v)) return undefined;
+  const out = {};
+  for (const k of ['tint','accent']) if (isHex(v[k])) out[k] = v[k].toLowerCase();
+  if (['flat','line'].includes(v.style)) out.style = v.style;
+  if (LOOK_SCENES.includes(v.scene)) out.scene = v.scene;
+  return Object.keys(out).length ? out : undefined;
+};
+const hexHSL = hex => {
+  const [r,g,b] = [1,3,5].map(i=>parseInt(hex.slice(i,i + 2),16) / 255), hi = Math.max(r,g,b), lo = Math.min(r,g,b), d = hi - lo, l = (hi + lo) / 2;
+  const h = !d ? 0 : hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60,d ? d / (1 - Math.abs(2 * l - 1)) : 0,l];
+};
+const hslHex = (h,s,l) => {
+  const f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l,1 - l) * Math.max(-1,Math.min(k - 3,9 - k,1)))).toString(16).padStart(2,'0'); };
+  return `#${f(0)}${f(8)}${f(4)}`;
+};
+const hexContrast = (a,b) => {
+  const lum = hex => [1,3,5].map(i=>parseInt(hex.slice(i,i + 2),16) / 255).map(n=>n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4).reduce((n,c,i)=>n + c * [.2126,.7152,.0722][i],0);
+  const [x,y] = [lum(a),lum(b)];
+  return (Math.max(x,y) + .05) / (Math.min(x,y) + .05);
+};
+// the colour itself when it is readable on every ground, otherwise the nearest lighter or darker shade
+const readableOn = (hex,grounds,dark,min) => {
+  let [h,sat,l] = hexHSL(hex), out = hex;
+  while (grounds.some(g=>hexContrast(out,g) < min) && (dark ? l < 1 : l > 0)) { l += dark ? .02 : -.02; out = hslHex(h,sat,Math.max(0,Math.min(1,l))); }
+  return out;
+};
+const lookGround = (dark,tint,tile = false) => {
+  if (!tint) return dark ? {'--base':'#15181e','--high':'#242932','--low':'#191d24','--muted':'#a8b1b5'} : {'--base':'#e8ebef','--high':'#f6f8fa','--low':'#e2e6eb','--muted':'#59636b'};
+  const [h,s] = hexHSL(tint), sat = Math.min(s,dark ? .5 : .62), shade = (l,k = 1)=>hslHex(h,sat * k,l);
+  const [base,high,low] = tile ? dark ? [.2,.26,.19] : [.86,.9,.83] : dark ? [.105,.19,.135] : [.925,.975,.89];
+  return {'--base':shade(base),'--high':shade(high),'--low':shade(low),'--ink':shade(dark ? .95 : .13,.4),
+    '--muted':readableOn(shade(dark ? .74 : .33,.35),[shade(base),shade(high),shade(low)],dark,4.5),'--symbol':shade(dark ? .62 : .48,.3)};
+};
+const lookVars = (dark,{tint,accent = dark ? '#f6ab8e' : '#9d4935'},tile = false) => {
+  const ground = lookGround(dark,tint,tile), out = tint ? ground : {};
+  const [h,s] = hexHSL(accent), wash = hslHex(h,Math.min(s,dark ? .3 : .75),dark ? .2 : .92), on = [ground['--base'],ground['--high'],ground['--low'],wash];
+  return {...out,'--accent':readableOn(accent,on,dark,4.5),'--hot':readableOn(accent,on.slice(0,3),dark,3),'--wash':wash,'--tint':hslHex(h,Math.min(s,dark ? .4 : .75),dark ? .32 : .84)};
+};
+const GRADIENTS = '--convex:linear-gradient(145deg,var(--high),var(--low));--concave:linear-gradient(145deg,var(--low),var(--high));';
+const NO_SHADOW = ['--raised','--raised-sm','--raised-xs'].map(k=>`${k}:0 0 0 0 transparent;`).join('');
+const lookCSS = (look,scene = '') => {
+  const all = look?.all || {}, rule = (sel,vars,more = '')=>`${sel}{${Object.entries(vars).map(([k,v])=>`${k}:${v};`).join('')}${more}}`;
+  const both = (sel,fn,more)=>rule(`.aura:not([data-theme=dark])${sel}`,fn(false),more) + rule(`.aura[data-theme=dark]${sel}`,fn(true),more);
+  let css = all.tint || all.accent ? both('',dark=>lookVars(dark,all)) : '';
+  if (all.style) {
+    css += `.aura{${NO_SHADOW}--sunken:inset 0 0 0 1px var(--edge);--sunken-sm:inset 0 0 0 1px var(--edge)}` + both('',dark=>({'--edge':all.style === 'line' ? dark ? '#ffffff3d' : '#0000002e' : dark ? '#ffffff12' : '#00000014'}));
+    css += all.style === 'line' ? '.aura{--convex:linear-gradient(var(--base),var(--base));--concave:linear-gradient(var(--low),var(--low))}' : '.aura{--convex:linear-gradient(var(--high),var(--high));--concave:linear-gradient(var(--low),var(--low))}';
+  }
+  if (scene) css += `.aura{--look-from:95%;--look-to:52%}.aura[data-theme=dark]{--look-from:86%;--look-to:26%}.stage{background:linear-gradient(90deg,color-mix(in srgb,var(--base) var(--look-from),transparent) 30%,color-mix(in srgb,var(--base) var(--look-to),transparent)),url("${scene}") center 40%/cover}.orb-caption:not(:empty){width:fit-content;margin-inline:auto;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--base) 88%,transparent)}`;
+  const flat = all.style ? '--convex:linear-gradient(var(--high),var(--high));--concave:linear-gradient(var(--low),var(--low));' : GRADIENTS;
+  for (const hex of new Set(Object.entries(look || {}).filter(([k])=>k.startsWith('tile:')).map(([,v])=>v)))
+    css += both(` [data-tint="${hex}"]`,dark=>lookVars(dark,{tint:hex,accent:hex},true),`${flat}color:var(--ink);background:var(--convex)`);
+  return css;
+};
 const PREF_CLEAN = {
   entities:(id,v)=>/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id) ? cleanFields(v,['hidden','vehicle','name','kind','room','readonly','confirm','presets','levels','nosec','power','icon','batmute','nolamp','central_heat','chips','media_audio','gates','camplayer']) : undefined,
   rooms:(id,v)=>id.length <= 64 ? cleanFields(v,['temperature','humidity','room_notice','pos','hidden']) : undefined,
@@ -3260,6 +3352,8 @@ const PREF_CLEAN = {
     : id === 'tab_names' ? (isObj(v) && Object.entries(v).every(([k,n])=>Object.hasOwn(tabNames,k) && typeof n === 'string' && n.trim() && n.length <= 24) ? v : undefined)
     : prim(v) ? v : undefined,
   own:(id,v)=>/^own\d{1,2}$/.test(id) ? cleanOwnTab(v) : undefined,
+  // own colours: 'all' for the whole dashboard, 'tile:<tab>|<key>' for one tile
+  look:(id,v)=>id === 'all' ? cleanLook(v) : /^tile:[^|]{1,80}\|[^\u0000-\u001f]{1,300}$/.test(id) && isHex(v) ? v.toLowerCase() : undefined,
 };
 const normPrefs = value => {
   const out = isObj(value) ? {...value} : {};
@@ -3334,7 +3428,7 @@ const ownTabChange = (current,before,after) => {
   }
   return {tab};
 };
-const FIELD_SECTIONS = ['entities','rooms'];
+const FIELD_SECTIONS = ['entities','rooms','look'];
 // Built-in tabs are compared one by one, so two devices editing different tabs keep both changes. `force` lets our
 // fields win when the same field changed on both.
 const tabTilesChange = (current,before,after,force = false) => {
@@ -5294,6 +5388,7 @@ class AuraDomu extends HTMLElement {
       const pos = new Map(tc.order.map((k,i)=>[k,i]));
       visible.sort((a,b)=>(pos.get(a.key) ?? 9999) - (pos.get(b.key) ?? 9999));
     }
+    if (Object.keys(this.lookPrefs()).length) for (const [i,it] of visible.entries()) if (it.html) visible[i] = {...it,html:this.tintTile(tab,it.key,it.html)};
     return {visible,hidden};
   }
   editTabTile(tab,act,key,groupKeys = [],step = 1,actionOptions = {}) {
@@ -5376,6 +5471,8 @@ class AuraDomu extends HTMLElement {
         if (at < 0 || entry.add.includes(to) || !/^[a-z0-9_]+\.[a-z0-9_]+$/.test(to)) return;
         entry.add[at] = to;
         for (const list of [entry.order,entry.hide,entry.show]) if (list.includes(key)) list[list.indexOf(key)] = `ent:${to}`;
+        const tint = `tile:${tab}|${key}`;
+        if (q.look?.[tint]) { q.look[`tile:${tab}|ent:${to}`] = q.look[tint]; delete q.look[tint]; }
       } else if (act === 'show') {
         entry.hide = entry.hide.filter(x=>x !== key);
         const defOff = baseHome?.some(c=>c.key === key && !c.on) || heatOff.includes(key);
@@ -5402,6 +5499,53 @@ class AuraDomu extends HTMLElement {
       home.tiles = q.ui.tab_tiles?.home || {};
     })) return;
     if (own) this.ownSave(edit); else this.setPrefs(edit);
+  }
+  // Aura Designer: the colours sit in one small style sheet, so nothing changes while no look is chosen
+  applyLook() {
+    const look = this.lookPrefs(), scene = look.all?.scene, art = scene && this.lookArt?.[scene];
+    if (scene && !this.lookArt) {
+      this.lookArt = {};
+      import('./looks.js').then(({artURL,looks})=>{
+        this.lookArt = Object.fromEntries(LOOK_SCENES.map((k,i)=>[k,artURL(looks[i + 1])])); this.queue();
+      }).catch(()=>{});
+    }
+    const css = Object.keys(look).length ? lookCSS(look,art || '') : '';
+    if (css === this.lookShown) return;
+    const node = this.shadowRoot.querySelector('#look');
+    if (!node) return;
+    node.textContent = this.lookShown = css;
+  }
+  lookPrefs() { return this.prefs().look || {}; }
+  editLook(change) {
+    if (this.activeDraft()) this.setPrefs(q=>{ q.look.all = {...q.look.all}; change(q.look.all,q.look); });
+  }
+  setLookColour({k,tab,val},colour) {
+    const hex = isHex(colour) ? colour : undefined;
+    this.editLook((all,look)=>{ if (k) all[k] = hex; else if (hex) look[`tile:${tab}|${val}`] = hex; else delete look[`tile:${tab}|${val}`]; });
+  }
+  tintTile(tab,key,html) {
+    const hex = this.lookPrefs()[`tile:${tab}|${key}`];
+    return hex && html ? html.replace(/^(\s*<[^>]+?)(\/?>)/,(_,a,b)=>`${a} data-tint="${hex}"${b}`) : html;
+  }
+  swatches(current,attrs,none) {
+    const own = current && !LOOK_COLOURS.some(([hex])=>hex === current);
+    return `<div class="look-swatches"><button class="swatch none" ${attrs} data-colour="" aria-pressed="${!current}" aria-label="${escapeHTML(T(none))}" title="${escapeHTML(T(none))}"></button>${LOOK_COLOURS.map(([hex,name])=>`<button class="swatch" ${attrs} data-colour="${hex}" style="--sw:${hex}" aria-pressed="${current === hex}" aria-label="${escapeHTML(T(name))}" title="${escapeHTML(T(name))}"></button>`).join('')}<label class="swatch own${own ? ' on' : ''}" title="${escapeHTML(T('Własny kolor'))}"><input class="look-own" type="color" ${attrs} value="${current || '#4a8fe0'}" aria-label="${escapeHTML(T('Własny kolor'))}"></label></div>`;
+  }
+  lookPanel() {
+    const look = this.lookPrefs(), all = look.all || {}, row = (label,html)=>`<div class="look-row" role="group" aria-label="${escapeHTML(T(label))}"><small>${escapeHTML(T(label))}</small>${html}</div>`;
+    const now = Object.keys(LOOKS).find(k=>LOOKS[k].tint === all.tint && LOOKS[k].accent === all.accent);
+    const cards = Object.entries(LOOKS).map(([k,{name,art}])=>`<button class="look-card" data-act="look-ready" data-val="${k}" aria-pressed="${k === now}"${art ? ` style="--art:linear-gradient(${art[0]},${art[1]} 58%,${art[2]} 60%)"` : ''}>${escapeHTML(T(name))}</button>`).join('');
+    const style = all.style || 'soft';
+    return `<div class="look-panel"><div class="look-head"><b>Aura Designer</b><button class="round" data-act="look-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button></div>
+      <p>${escapeHTML(T('Zmienia kolory całej Aury. Kafelki i układ zostają bez zmian.'))}</p>
+      ${row('Gotowy wygląd',`<div class="look-cards">${cards}</div>`)}
+      ${row('Kolor akcentu',this.swatches(all.accent,'data-act="look-colour" data-k="accent"','Kolory Aury'))}
+      ${row('Kolor tła',this.swatches(all.tint,'data-act="look-colour" data-k="tint"','Kolory Aury'))}
+      <div class="look-row two">${this.segment('Kafelki',LOOK_STYLES.map(([k,text])=>['look-style',k,text,k === style]))}${this.segment('Krajobraz na stronie głównej',[['look-scene','on','Włączone',all.scene],['look-scene','off','Wyłączone',!all.scene]])}</div>
+      <div class="device-actions">${this.canEditOwnTabs() && !this.sharedArea('customTabs') ? `<button class="mini" data-act="templates-open" data-start="designer" aria-haspopup="dialog">${icon('spark')}${escapeHTML(T('Zaprojektuj własną zakładkę'))}</button>` : ''}<button class="mini" data-act="look-reset" ${Object.keys(look).length ? '' : 'disabled'}>${icon('arrow')}${escapeHTML(T('Przywróć oryginalne kolory'))}</button></div></div>`;
+  }
+  lookButton() {
+    return this.activeDraft() ? `<button class="mini lead" data-act="look-open" aria-expanded="${Boolean(this.lookOpen)}">${icon('tune')}Aura Designer</button>` : '';
   }
   // Customise edits a draft: nothing reaches HA before Done. An unfinished draft waits in this browser, one per page.
   pageScope() { return this.ui.page === 'room' ? `room:${this.ui.area}` : this.ui.page; }
@@ -5436,7 +5580,7 @@ class AuraDomu extends HTMLElement {
     this.cancelTileDrag();
     if (this.editScope() !== scope) return;
     if (this.ui.page === 'room') this.editMode = false;
-    this.secEdit = false; this.tabEdit = null; this.picked = null; this.homeHere = false;
+    this.secEdit = false; this.tabEdit = null; this.picked = null; this.homeHere = false; this.lookOpen = false;
   }
   closeDraft(scope = this.pageScope()) {
     this.closeEdit(scope);
@@ -5491,7 +5635,7 @@ class AuraDomu extends HTMLElement {
     const scope = this.editScope(), d = this.layoutDrafts?.get(this.pageScope());
     const btn = (act,text,val = '')=>`<button class="mini" data-act="${act}"${val ? ` data-val="${escapeHTML(val)}"` : ''}>${escapeHTML(T(text))}</button>`;
     const bar = body=>`<div class="draft-bar" role="group" aria-label="${escapeHTML(T('Dostosuj'))}">${body}</div>`;
-    const tile = `<div class="draft-tile">${this.pickedTools || `<p>${escapeHTML(T('Stuknij kafelek, aby go zmienić, albo przeciągnij go za uchwyt.'))}</p>`}</div>`;
+    const tile = this.lookOpen && this.activeDraft() ? this.lookPanel() : `<div class="draft-tile">${this.pickedTools || `<p>${escapeHTML(T('Stuknij kafelek, aby go zmienić, albo przeciągnij go za uchwyt.'))}</p>`}</div>`;
     // the shared area of an administrator is a preview without a draft: the same bar, only without undo
     if (!d || this.scopeShared(d.scope)) return scope ? bar(`${tile}<span class="draft-space"></span>${scope.startsWith('room:') ? btn('edit-mode','Zakończ') : scope === 'security' ? btn('sec-edit','Zakończ') : btn('hero-tools','Zakończ',scope)}`) : '';
     if (d.conflict) return bar(`<p role="status">${escapeHTML(T('Ten układ zmieniono też na innym urządzeniu.'))}</p>${btn('draft-mine','Zastosuj moje zmiany')}${btn('draft-cancel','Zachowaj tamte zmiany')}`);
@@ -5511,6 +5655,7 @@ class AuraDomu extends HTMLElement {
     const same = this.picked?.tab === tab && this.picked.key === key;
     this.picked = same ? null : {tab,key};
     this.pickedTools = ''; this.pickFocus = byKey && !same;
+    this.lookOpen = this.tintOpen = false;
     this.invalidate(); this.queue();
   }
   // dragging a tile by its handle: only transforms change until the drop, the order is written once
@@ -6117,7 +6262,7 @@ class AuraDomu extends HTMLElement {
     const keys = vis.flatMap(g=>g.sep ? [`sep:${g.sep.id}`,...g.keys] : g.keys), t = escapeHTML(tab);
     const tile = k => {
       const id = k.slice(4);
-      const it = items.get(k) || {key:k,label:this.ownTileLabel(tab,id),html:this.ownEntityTile(id,tab),custom:true};
+      const it = items.get(k) || {key:k,label:this.ownTileLabel(tab,id),html:this.tintTile(tab,k,this.ownEntityTile(id,tab)),custom:true};
       return editing ? this.wrapEditableTile(tab,it,keys.indexOf(k),keys.length,keys,{moveTo:true}) : it.html;
     };
     let body = editing ? (gridClass ? this.hiddenTileTools(tab,hiddenSeps) : this.tabEditTools(tab,hiddenSeps)) : '';
@@ -6144,7 +6289,7 @@ class AuraDomu extends HTMLElement {
     return body;
   }
   templatesButton(label = '') {
-    return this.canEditOwnTabs() && !this.sharedArea('customTabs') ? `<button class="mini" data-act="templates-open" aria-haspopup="dialog">${icon('spark')}${escapeHTML(label || templatesWord())}</button>` : '';
+    return this.lookButton() + (this.canEditOwnTabs() && !this.sharedArea('customTabs') ? `<button class="mini lead soft" data-act="templates-open" aria-haspopup="dialog">${icon('spark')}${escapeHTML(label || templatesWord())}</button>` : '');
   }
   // two or three choices in one slim row
   segment(label,options) {
@@ -6196,8 +6341,10 @@ class AuraDomu extends HTMLElement {
       item.special && item.editable ? mini('special-edit',at,'Edytuj','Edytuj: {n}') : ''}${
       item.special ? mini('special-remove',at,'Usuń','Usuń: {n}',{dialog:false}) : ''}${
       sharedEntity || item.homeCamera ? mini('tab-tile-remove',at,'Usuń','Usuń: {n}',{dialog:false}) : ''}${
+      this.activeDraft() ? mini('tile-tint-open','','Kolor','Kolor: {n}',{dialog:false,glyph:'<i class="tint-dot"></i>'}) : ''}${
       card ? mini('card-toggle',`data-val="${k}"`,'Ukryj','Ukryj: {n}',{dialog:false,off:card.all})
-      : mini('tab-tile-hide',at,remove ? 'Usuń' : 'Ukryj',remove ? 'Usuń: {n}' : 'Ukryj: {n}',{dialog:false})}</div>`;
+      : mini('tab-tile-hide',at,remove ? 'Usuń' : 'Ukryj',remove ? 'Usuń: {n}' : 'Ukryj: {n}',{dialog:false})}${
+      this.tintOpen && this.activeDraft() ? this.swatches(this.lookPrefs()[`tile:${tab}|${item.key}`],`data-act="tile-tint" ${at}`,'Kolory Aury') : ''}</div>`;
   }
   customEntityTile(id,{hideArea = false} = {}) {
     const row = this.row(id);
@@ -6752,7 +6899,7 @@ class AuraDomu extends HTMLElement {
     this.navLinksSig = null;
     this.navOrder = null;
     this.revealedTab = null;
-    this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><main class="aura" data-theme="${this.resolveTheme()}">
+    this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><style id="look"></style><main class="aura" data-theme="${this.resolveTheme()}">
       <div class="top-sentinel" aria-hidden="true"></div><header class="top"><button class="brand" data-go="home" aria-label="${T('Dom')}"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
         <circle cx="24" cy="27" r="6.5" fill="var(--hot)"/>
         <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -6932,6 +7079,7 @@ class AuraDomu extends HTMLElement {
       if (ev.target.matches('.hp-time') && /^\d\d:\d\d/.test(ev.target.value)) { const o = this.hpTarget(ev.target.dataset.room || ''); if (o && HP_SLOTS.some(([f,t])=>[f,t].includes(ev.target.dataset.k))) { o[ev.target.dataset.k] = ev.target.value.slice(0,5); const n = [...this.$('.aura-dialog').querySelectorAll('[data-hp-note]')].find(x=>x.dataset.hpNote === (ev.target.dataset.room || '')); if (n) n.textContent = this.hpNote(o); } return; }
       if (ev.target.matches('.voice-id')) { const o = this.voiceChoice(); if (o) this.setVoiceChoice({...o,v:ev.target.value.trim(),custom:true}); return; }
       if (ev.target.matches('.ed-name')) { const v = ev.target.value.trim(); this.editTilePresentation(ev.target.dataset.id,o=>{ if (v) o.name = v; else delete o.name; },true); return; }
+      if (ev.target.matches('.look-own')) { this.setLookColour(ev.target.dataset,ev.target.value); return; }
       if (ev.target.matches('.prefs-file-in')) { void this.readPrefsFile(ev.target); return; }
       if (ev.target.matches('.shared-backup-file')) { void this.readSharedDashboardFile(ev.target); return; }
       if (ev.target.matches('[data-peak-field]')) { this.savePeakField(ev.target); return; }
@@ -10800,7 +10948,7 @@ class AuraDomu extends HTMLElement {
     // Hidden cards only need metadata for the restore controls.
     const items = baseCards.filter(({key})=>renderCards[key]).map(({key,on})=>({key,label:this.cardLabel(key),on}));
     const {visible,hidden} = this.resolveTabGroup('home',items,{includeAdd:true});
-    for (const item of visible) item.html ??= renderCards[item.key]();
+    for (const item of visible) item.html ??= this.tintTile('home',item.key,renderCards[item.key]());
     this.homeHidden = hidden;
     this.overviewCount = visible.length;
     // #211: a full-width card takes its own row, so it does not count for the number of columns
@@ -11573,6 +11721,7 @@ class AuraDomu extends HTMLElement {
     this.root.toggleAttribute('data-edit',Boolean(this.editMode));
     this.theme = this.resolveTheme();
     this.root.dataset.theme = this.theme;
+    this.applyLook();
     this.root.dataset.nav = this.navMode();
     // margines przyklejonego górnego menu nie przechodzi do menu bocznego ani dolnego
     if (this.root.dataset.nav !== 'top' && this.$('.top')?.style.marginBottom) { this.$('.top').style.removeProperty('margin-bottom'); this.topGap = null; }
@@ -19169,7 +19318,7 @@ class AuraDomu extends HTMLElement {
       <button class="round" data-act="menu-link-del" data-val="${i}" aria-label="${escapeHTML(T('Usuń: {n}',{n:item.name}))}">×</button>` : ''}</div>`).join('');
     const tabs = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span><div class="card-body"><p class="note-line">${T(this.sharedArea('navigation') ? 'Ustawia administrator pulpitu' : 'Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Własne zakładki'))}</p><p class="note-line">${escapeHTML(T(this.sharedArea('customTabs') ? canEditOwn ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Ustawia administrator pulpitu' :
-        'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" aria-haspopup="dialog" data-act="templates-open" ${canEditOwn ? "" : "disabled"}>${escapeHTML(templatesWord())}</button><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
+        'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini lead soft" aria-haspopup="dialog" data-act="templates-open" ${canEditOwn ? "" : "disabled"}>${icon('spark')}${escapeHTML(templatesWord())}</button><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Skróty do innych pulpitów HA'))}</p><p class="note-line">${escapeHTML(T('Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.'))}</p>${linkRows ? `<div class="card-list">${linkRows}</div>` : ''}<div class="device-actions"><button class="mini" data-act="menu-link-new" aria-haspopup="dialog" ${menuLinks.length < MENU_LINK_MAX ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj skrót'))}</button></div></div></div></article>`;
     const nowCompactOn = this.nowCompact();
     const nowSizeRow = `<p class="note-line set-label">${T('Rozmiar kart „Teraz”')}</p><div class="modes">${[['off','Standardowy','rooms'],['on','Kompaktowy','more']].map(([k,l,g])=>`<button class="preset" data-act="now-compact" data-mode="${k}" aria-pressed="${nowCompactOn === (k === 'on')}">${icon(g)}${T(l)}</button>`).join('')}</div>`;
@@ -19348,7 +19497,8 @@ class AuraDomu extends HTMLElement {
       advanced:[`${T('Twoje zmiany')}: ${own}`]
     };
     const state = key => (states[key] || []).filter(Boolean).join(' · ');
-    const appearance = `${this.renderLanguageSettings()}${this.renderSharedDashboardSettings()}<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${menuTile}${saverTile}${tabs}`;
+    const design = `<article class="tile wide-tile"><span class="label">${icon('tune')}Aura Designer</span><div class="card-body"><p class="note-line">${escapeHTML(T('Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.'))} ${escapeHTML(T('Zapis: Twoje konto HA.'))}</p><div class="device-actions"><button class="mini lead" data-act="look-settings">${icon('tune')}Aura Designer</button>${canEditOwn ? this.templatesButton() : ''}</div></div></article>`;
+    const appearance = `${design}${this.renderLanguageSettings()}${this.renderSharedDashboardSettings()}<div class="settings-top${calendarTile ? '' : ' solo'}">${screen}${calendarTile ? `<div class="settings-side">${calendarTile}</div>` : ''}</div>${menuTile}${saverTile}${tabs}`;
     const pipes = this.assistPipelines(), assistVal = this.orbAssist() || 'off';
     const assistTile = `<article class="tile wide-tile"><span class="label">${icon('spark')}${T('Asystent głosowy')}</span><div class="card-body">
       ${line('Przytrzymaj kulę',T('Przytrzymaj kulę, żeby porozmawiać z asystentem. Na komputerze: prawy przycisk myszy na kuli. Asystentów ustawisz w HA: Ustawienia → Asystenci głosowi.'),`<div class="modes">${[['off',T('Wyłączone')],['preferred',T('Asystent domyślny')],...pipes.map(p=>[p.id,p.name])].map(([v,l])=>`<button class="preset" data-act="orb-assist" data-val="${escapeHTML(v)}" aria-pressed="${assistVal === v}">${escapeHTML(l)}</button>`).join('')}</div>`)}
@@ -20450,7 +20600,7 @@ class AuraDomu extends HTMLElement {
       const hit = slot ? null : (btn?.dataset?.id ? btn : null) || ev.target.closest?.('[data-id]');
       const body = this.$('#room-body');
       virtualEdit = btn?.dataset.act === 'virtual-edit';
-      const tool = virtualEdit || ['edit','edit-room-sensor','tab-add','tab-reset','tab-tile-show','virtual-new','own-sep-add','own-sep-up','own-sep-down','own-sep-remove','own-sep-rename','sec-title-edit','sec-title-toggle','templates-open'].includes((btn || hit)?.dataset.act) || btn?.closest?.('.tile-edit-bar') || btn?.closest?.('.head-tools') || slot;
+      const tool = virtualEdit || ['edit','edit-room-sensor','tab-add','tab-reset','tab-tile-show','virtual-new','own-sep-add','own-sep-up','own-sep-down','own-sep-remove','own-sep-rename','sec-title-edit','sec-title-toggle','templates-open','look-open'].includes((btn || hit)?.dataset.act) || btn?.closest?.('.tile-edit-bar') || btn?.closest?.('.head-tools') || slot;
       if (!tool && hit && body?.contains(hit)) { ev.preventDefault(); ev.stopPropagation(); this.openEditor({type:'entity',id:hit.dataset.id}); return; }
       if (!tool && btn && body?.contains(btn)) { ev.preventDefault(); ev.stopPropagation(); return; }
     }
@@ -20644,6 +20794,30 @@ class AuraDomu extends HTMLElement {
       if (this.ui.page === tab && this.tabEdit !== tab) this.toggleDraft(tab,()=>{ this.tabEdit = tab; });
       return;
     }
+    if (act === 'look-open' || act === 'look-close') {
+      this.lookOpen = act === 'look-open' && !this.lookOpen; this.picked = null; this.pickedTools = '';
+      this.invalidate(); this.queue(); return;
+    }
+    if (act === 'look-settings') {
+      const tab = this.scopeShared('home') ? 'rooms' : 'home';
+      this.navigate(tab);
+      if (this.ui.page !== tab) return;
+      if (this.tabEdit !== tab) this.toggleDraft(tab,()=>{ this.tabEdit = tab; });
+      this.lookOpen = Boolean(this.activeDraft());
+      this.queue(); return;
+    }
+    if (act === 'look-ready' && Object.hasOwn(LOOKS,button.dataset.val)) {
+      const {val} = button.dataset, {tint,accent} = LOOKS[val];
+      this.editLook(all=>{ Object.assign(all,{tint,accent,scene:tint ? val : undefined}); }); return;
+    }
+    if (act === 'look-colour') { this.setLookColour(button.dataset,button.dataset.colour); return; }
+    if (act === 'look-style') { this.editLook(all=>{ all.style = button.dataset.mode; }); return; }
+    if (act === 'look-scene') {
+      this.editLook(all=>{ all.scene = button.dataset.mode === 'on' ? all.scene || LOOK_SCENES.find(k=>LOOKS[k].tint === all.tint) || LOOK_SCENES[0] : undefined; }); return;
+    }
+    if (act === 'look-reset') { if (this.activeDraft()) this.setPrefs(q=>{ q.look = {}; }); return; }
+    if (act === 'tile-tint-open') { this.tintOpen = !this.tintOpen; this.invalidate(); this.queue(); return; }
+    if (act === 'tile-tint') { this.setLookColour(button.dataset,button.dataset.colour); return; }
     if (act === 'draft-resume') {
       if (this.ui.page === 'room') this.editMode = true; else if (this.ui.page === 'security') this.secEdit = true; else this.tabEdit = this.ui.page;
       this.invalidate(); this.queue(); return;
@@ -20796,7 +20970,7 @@ class AuraDomu extends HTMLElement {
             user !== this._hass?.user?.id || path !== location.pathname ||
             !canUsePersonalTabs(this)) return
         openCommunity(this,LANG,{personal:true,base:null,labels:labels(LANG,T),
-          normalize:cleanOwnTab,aura:'0.19.105',loadDesigner:()=>import('./designer.js')})
+          normalize:cleanOwnTab,aura:'0.19.105',start:button.dataset.start,loadDesigner:()=>import('./designer.js')})
       }).catch(()=>{if(this._pendingTemplates===pending) this.toast(T('Błąd'))})
         .finally(()=>{if(this._pendingTemplates===pending) delete this._pendingTemplates})
       return

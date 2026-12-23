@@ -66,7 +66,7 @@ export function openCommunity(card,language,options) {
       dialog.setAttribute('aria-label',options.labels('library'))
       transfer=templateDialog({root,card,context,t:options.labels,language,
         catalog:options.base ? ()=>{close();openCommunity(card,language,{...options,personal:false})} : null,
-        loadDesigner:options.loadDesigner,normalize:options.normalize,close})
+        loadDesigner:options.loadDesigner,start:options.start,normalize:options.normalize,close})
       card.communityTransfer=transfer
       dialog.showModal()
       transfer.open()

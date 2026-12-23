@@ -1,4 +1,4 @@
-// Rebuild the two optional modules after editing src/designer.
+// Rebuild the optional modules after editing src/designer.
 import {execFileSync} from 'node:child_process';
 import {mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -13,6 +13,7 @@ const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 mkdirSync(dist, {recursive:true});
 const entries = {
   templates: "export {canUsePersonalTabs} from './creator/source.mjs';export {openCommunity} from './community/host.mjs';export {labels} from './integration/labels.mjs'",
+  looks: "export {artURL, looks} from './creator/art.mjs'",
   designer: "export {mountDesigner} from './creator/designer.mjs'"
 };
 for (const [name, input] of Object.entries(entries)) {
