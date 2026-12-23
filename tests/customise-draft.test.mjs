@@ -178,8 +178,8 @@ test('Drop target names a neighbour and a side',()=>{
 });
 test('Done is offered once: in the bar while a draft is open',async()=>{
   const card = device(fakeHA()); await tick(10); card.tabEdit = 'home';
-  assert.match(card.tabEditTools('home'),/data-act="tab-edit"/);
-  card.edit(); assert.doesNotMatch(card.tabEditTools('home'),/data-act="tab-edit"/); assert.match(card.draftBar(),/draft-done/);
+  assert.match(card.draftBar(),/data-act="hero-tools" data-val="home"/);
+  card.edit(); assert.doesNotMatch(card.draftBar(),/hero-tools/); assert.match(card.draftBar(),/draft-done/);
 });
 const homeOrder = card => card.resolveTabGroup('home',card.homeCards().map(c=>({key:c.key,on:c.on}))).visible.map(c=>c.key).filter(k=>!k.startsWith('ent:'));
 const cardOn = (card,key) => card.homeCardState().find(c=>c.key === key).on;
