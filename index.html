@@ -11,9 +11,9 @@
 <p class="hint"></p>
 <script>
 document.querySelector('.hint').textContent = {
-  pl: 'Demo z wymyślonymi urządzeniami. Stuknij trybik na dowolnej stronie, potem kafelek albo przeciągnij go za sześć kropek. Szablony i Designer są za trybikiem.',
-  de: 'Demo mit erfundenen Geräten. Zahnrad auf einer beliebigen Seite antippen, dann eine Kachel antippen oder an den sechs Punkten ziehen. Vorlagen und Designer liegen hinter dem Zahnrad.',
-}[new URLSearchParams(location.search).get('lang') || navigator.language.slice(0, 2)] || 'Demo with made-up devices. Tap the gear on any page, then tap a tile or drag it by the six dots. Templates and the Designer are behind the gear.';
+  pl: 'Demo z wymyślonymi urządzeniami. Stuknij trybik na dowolnej stronie, potem kafelek albo przeciągnij go za sześć kropek. Kolory zmienisz przyciskiem Aura Designer za trybikiem.',
+  de: 'Demo mit erfundenen Geräten. Zahnrad auf einer beliebigen Seite antippen, dann eine Kachel antippen oder an den sechs Punkten ziehen. Farben und Looks änderst du dort mit „Aura Designer“.',
+}[new URLSearchParams(location.search).get('lang') || navigator.language.slice(0, 2)] || 'Demo with made-up devices. Tap the gear on any page, then tap a tile or drag it by the six dots. Aura Designer behind the gear changes colours and looks.';
 </script>
 <div id="host"></div>
 <script>
@@ -37,7 +37,7 @@ if (!q.has('own_tab')) q.set('own_tab', '');
 // ?theme=light|dark ustawia motyw tylko dla tej strony (bez zapisu, żeby kilka ramek demo mogło mieć różne motywy)
 const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : null;
 if ((forcedTheme || localStorage.getItem('aura-domu:theme')) === 'dark') document.body.classList.add('dark');
-await import(q.get('src') || './dist/aura-domu.js');
+await import(q.get('src') || './dist/aura-domu.js?v=f6c310dd');
 await import('./mdi-demo.js');
 
 const now = Date.now(), H = 3600e3, D = 864e5;
