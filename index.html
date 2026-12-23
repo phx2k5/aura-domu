@@ -37,7 +37,7 @@ if (!q.has('own_tab')) q.set('own_tab', '');
 // ?theme=light|dark ustawia motyw tylko dla tej strony (bez zapisu, żeby kilka ramek demo mogło mieć różne motywy)
 const forcedTheme = ['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : null;
 if ((forcedTheme || localStorage.getItem('aura-domu:theme')) === 'dark') document.body.classList.add('dark');
-await import(q.get('src') || './dist/aura-domu.js?v=1902394c');
+await import(q.get('src') || './dist/aura-domu.js?v=70178dfd');
 await import('./mdi-demo.js');
 
 const now = Date.now(), H = 3600e3, D = 864e5;
@@ -110,8 +110,8 @@ const cal = {
     {summary: L('Przegląd projektu', 'Project review'), start: {dateTime: atT(3, 14)}, end: {dateTime: atT(3, 15, 30)}},
   ],
 };
-put('media_player.salon_tv', 'playing', {friendly_name: L('Telewizor', 'TV'), media_title: L('Formuła 1 · kwalifikacje', 'Formula 1 · qualifying', 'F1', 'Kwalifikacje'), supported_features: 152463});
-put('media_player.kuchnia_glosnik', 'paused', {friendly_name: L('Głośnik', 'Speaker'), media_title: L('Poranne radio', 'Morning radio'), supported_features: 152463});
+put('media_player.salon_tv', 'playing', {friendly_name: L('Telewizor', 'TV'), media_title: L('Formuła 1 · kwalifikacje', 'Formula 1 · qualifying', 'F1', 'Kwalifikacje'), supported_features: 152511, volume_level: .36});
+put('media_player.kuchnia_glosnik', 'paused', {friendly_name: L('Głośnik', 'Speaker'), media_title: L('Poranne radio', 'Morning radio'), supported_features: 152511, volume_level: .24});
 
 // --- jakość powietrza (stacja w stylu GIOŚ) ---
 put('sensor.stacja_aqi', 'good', {friendly_name: L('Indeks jakości powietrza', 'Air quality index', 'Jakość powietrza', 'AQI'), device_class: 'enum', options: ['very_good', 'good', 'moderate', 'sufficient', 'bad', 'very_bad']});
@@ -264,7 +264,7 @@ const daily = [['partlycloudy', 9, 3, 0.2], ['rainy', 8, 4, 6.5], ['cloudy', 7, 
 put('sensor.waste_collection_schedule_bin', L('Czarny · jutro', 'Black · tomorrow', 'czarny', 'jutro'), {friendly_name: L('Odbiór odpadów', 'Waste collection'), ...(q.has('bins_today') ? {[day(0)]: 'Green'} : {}), [day(1)]: 'Black, Brown', [day(8)]: 'Green', [day(15)]: 'Black', [day(22)]: 'Green, Brown'});
 
 // --- sceny ---
-for (const [id, name] of [['wieczor', L('Wieczór', 'Evening')], ['film', L('Film', 'Movie')], ['dobranoc', L('Dobranoc', 'Good night')], ['wyjscie', L('Wyjście', 'Away', 'Poza domem')]]) put(`scene.${id}`, iso(now - (id === 'wieczor' ? 2 : 30) * H), {friendly_name: name});
+for (const [id, name] of [['wieczor', L('Wieczór', 'Evening')], ['film', L('Film', 'Movie')], ['dobranoc', L('Dobranoc', 'Good night')], ['wyjscie', L('Wyjście', 'Away', 'Poza domem')]]) put(`scene.${id}`, iso(now - (id === 'wieczor' ? 2 : 30) * H), {friendly_name: name, entity_id: id === 'film' ? ['light.salon_sufit'] : ['light.salon_sufit', 'light.kuchnia_led', 'light.sypialnia_nocna']});
 
 // --- piłka nożna (Team Tracker, ESPN) — przykładowe drużyny ---
 const fbAt = (days, h, m = 0) => { const t = new Date(); t.setDate(t.getDate() + days); t.setHours(h, m, 0, 0); return t.toISOString(); };
@@ -432,6 +432,7 @@ hass = {states: {}, entities: {}, devices: {}, areas: {}, user: {id: 'demo', nam
         if (target !== 'disarmed') setTimeout(() => update({[id]: {state: target}}), 3000);
       }
       if (domain === 'vacuum') c[id] = {state: {start: 'cleaning', pause: 'paused', return_to_base: 'returning'}[service] || cur.state};
+      if (domain === 'media_player' && service === 'volume_set') c[id] = {attributes: {volume_level: data.volume_level}};
       if (domain === 'media_player' && service === 'media_play_pause') c[id] = {state: cur.state === 'playing' ? 'paused' : 'playing'};
     }
     update(c);
