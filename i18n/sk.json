@@ -1961,7 +1961,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Toto rozloženie bolo zmenené aj na inom zariadení.",
     "Zastosuj moje zmiany": "Použiť moje zmeny",
     "Zachowaj tamte zmiany": "Ponechať druhé zmeny",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Bez pripojenia k Home Assistant. Koncept zostáva otvorený."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Bez pripojenia k Home Assistant. Koncept zostáva otvorený.",
+    "Zmień encję: {n}": "Zmeniť entitu: {n}"
   },
   "demo": {
     "Sufit": "Stropné svetlo",

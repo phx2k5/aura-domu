@@ -1961,7 +1961,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Це розташування змінили й на іншому пристрої.",
     "Zastosuj moje zmiany": "Застосувати мої зміни",
     "Zachowaj tamte zmiany": "Залишити інші зміни",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Немає зв’язку з Home Assistant. Чернетка залишається відкритою."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Немає зв’язку з Home Assistant. Чернетка залишається відкритою.",
+    "Zmień encję: {n}": "Змінити сутність: {n}"
   },
   "demo": {
     "Sufit": "Стельове світло",

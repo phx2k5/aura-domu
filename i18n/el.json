@@ -1957,7 +1957,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Η διάταξη άλλαξε και σε άλλη συσκευή.",
     "Zastosuj moje zmiany": "Εφαρμογή των αλλαγών μου",
     "Zachowaj tamte zmiany": "Διατήρηση των άλλων αλλαγών",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Δεν υπάρχει σύνδεση με το Home Assistant. Το προσχέδιο παραμένει ανοιχτό."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Δεν υπάρχει σύνδεση με το Home Assistant. Το προσχέδιο παραμένει ανοιχτό.",
+    "Zmień encję: {n}": "Αλλαγή οντότητας: {n}"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

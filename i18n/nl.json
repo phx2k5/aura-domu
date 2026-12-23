@@ -1957,7 +1957,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Deze indeling is ook op een ander apparaat gewijzigd.",
     "Zastosuj moje zmiany": "Mijn wijzigingen toepassen",
     "Zachowaj tamte zmiany": "De andere wijzigingen behouden",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Geen verbinding met Home Assistant. Het concept blijft open."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Geen verbinding met Home Assistant. Het concept blijft open.",
+    "Zmień encję: {n}": "Entiteit wijzigen: {n}"
   },
   "demo": {
     "Sufit": "Plafondlamp",

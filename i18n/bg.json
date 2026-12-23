@@ -1957,7 +1957,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Тази подредба е променена и на друго устройство.",
     "Zastosuj moje zmiany": "Приложи моите промени",
     "Zachowaj tamte zmiany": "Запази другите промени",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Няма връзка с Home Assistant. Черновата остава отворена."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Няма връзка с Home Assistant. Черновата остава отворена.",
+    "Zmień encję: {n}": "Смени обекта: {n}"
   },
   "demo": {
     "Sufit": "Таван",

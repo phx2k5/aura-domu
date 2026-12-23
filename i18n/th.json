@@ -1957,7 +1957,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "เลย์เอาต์นี้ถูกเปลี่ยนบนอุปกรณ์อื่นด้วย",
     "Zastosuj moje zmiany": "ใช้การเปลี่ยนแปลงของฉัน",
     "Zachowaj tamte zmiany": "เก็บการเปลี่ยนแปลงอื่นไว้",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "ไม่ได้เชื่อมต่อกับ Home Assistant ฉบับร่างยังเปิดอยู่"
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "ไม่ได้เชื่อมต่อกับ Home Assistant ฉบับร่างยังเปิดอยู่",
+    "Zmień encję: {n}": "เปลี่ยนเอนทิตี: {n}"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

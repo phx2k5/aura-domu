@@ -59,9 +59,9 @@ test('Undo and redo, a new change clears redo, history is limited',()=>{
   card.draftHistory('undo','redo'); assert.deepEqual(plain(card.keys()),plain(first));
   card.draftHistory('redo','undo'); assert.equal(card.keys()[0],'energy');
   card.draftHistory('undo','redo'); card.editTabTile('home','hide','climate');
-  assert.equal(card.layoutDraft.redo.length,0);
+  assert.equal(card.activeDraft().redo.length,0);
   for (let i = 0; i < 60; i++) card.editTabTile('home',i % 2 ? 'show' : 'hide','lights');
-  assert.equal(card.layoutDraft.undo.length,50);
+  assert.equal(card.activeDraft().undo.length,50);
 });
 test('A tile keeps the places of keys that are not on screen',()=>{
   const card = device(fakeHA({...START,ui:{tab_tiles:{home:{order:['lights','gone','climate','energy']}}}}));
@@ -69,22 +69,30 @@ test('A tile keeps the places of keys that are not on screen',()=>{
   card.edit(); card.editTabTile('home','place','energy',['lights','climate','energy'],1,{anchor:'lights',after:false});
   assert.deepEqual(plain(card.tabCustom('home').order),['energy','gone','lights','climate']);
 });
-test('Settings changed while a draft is open are saved without the draft',async()=>{
+test('Everything changed on the page belongs to the draft, the language does not',async()=>{
   const ha = fakeHA(), card = device(ha); await tick(10);
-  card.edit(); card.place('security','lights');
+  card.edit(); card.setPrefs(p=>{ p.entities['light.x'] = {name:'New'}; p.ui.language = 'de'; }); await settle(card);
+  assert.equal(ha.value.ui.language,'de'); assert.equal(ha.value.entities['light.x'],undefined); assert.equal(card.prefs().entities['light.x'].name,'New');
+  card.closeDraft(); assert.equal(card.prefs().entities['light.x'],undefined);
+});
+test('Settings changed on another page while a draft waits are saved without the draft',async()=>{
+  const ha = fakeHA(), card = device(ha); await tick(10);
+  card.edit(); card.place('security','lights'); card.ui.page = 'settings';
   card.setPrefs(p=>{ p.entities['light.x'] = {name:'New'}; }); await settle(card);
   assert.equal(ha.value.entities['light.x'].name,'New'); assert.equal(order(ha),undefined);
-  assert.equal(card.keys()[0],'security');
+  card.ui.page = 'home'; assert.equal(card.keys()[0],'security');
 });
 test('A draft survives leaving the page and a reload, but not a change of account',async()=>{
   const ha = fakeHA(), storage = new Map(), card = device(ha,storage); await tick(10);
   card.edit(); card.place('security','lights'); card.ui.page = 'settings';
+  assert.equal(card.draftBar(),'');
+  card.ui.page = 'home'; card.tabEdit = null;
   assert.deepEqual(plain(card.tabCustom('home').order),[]);
   assert.match(card.draftBar(),/draft-resume/);
-  const other = device(ha,storage,'u2'); other.ensureStore(); assert.equal(other.layoutDraft,null);
+  const other = device(ha,storage,'u2'); other.ensureStore(); assert.equal(other.layoutDrafts.size,0);
   const again = device(ha,storage); await tick(10); again.tabEdit = 'home';
   assert.equal(again.keys()[0],'security'); again.finishDraft(); await settle(again);
-  assert.equal(order(ha)[0],'security'); assert.equal([...storage.keys()].some(k=>k.endsWith(':u1:draft')),false);
+  assert.equal(order(ha)[0],'security'); assert.equal([...storage.keys()].some(k=>k.endsWith(':u1:drafts')),false);
 });
 test('Without a connection the draft stays open',async()=>{
   const ha = fakeHA(), card = device(ha); await tick(10);
@@ -119,21 +127,46 @@ for (const mine of [true,false]) test(`The same order changed on two devices ask
   a.finishDraft(); await settle(a,b); b.finishDraft(); await settle(a,b);
   assert.equal(order(ha)[0],'security'); assert.match(b.draftBar(),/draft-mine/);
   if (mine) b.finishDraft(true); else b.closeDraft();
-  await settle(a,b); assert.equal(order(ha)[0],mine ? 'energy' : 'security'); assert.equal(b.layoutDraft,null);
+  await settle(a,b); assert.equal(order(ha)[0],mine ? 'energy' : 'security'); assert.equal(b.layoutDrafts.size,0);
 });
 test('A conflict found while saving becomes a draft again',async()=>{
   const ha = fakeHA(), a = device(ha), b = device(ha); await tick(10);
   a.edit(); b.edit(); a.place('security','lights'); b.place('energy','lights'); a.finishDraft(); b.finishDraft();
   await settle(a,b); await settle(a,b);
-  const asks = [a,b].filter(c=>c.layoutDraft?.conflict); assert.equal(asks.length,1);
+  const asks = [a,b].filter(c=>c.layoutDrafts.get('home')?.conflict); assert.equal(asks.length,1);
   const winner = order(ha)[0]; asks[0].finishDraft(true); await settle(a,b);
   assert.notEqual(order(ha)[0],winner);
 });
-test('Other tabs still save at once, the last change of the same order wins',async()=>{
+test('Drafts of a room, a custom tab and Security stay apart and are saved separately',async()=>{
+  const ha = fakeHA({...START,own:{own1:{name:'Mine',tiles:{add:['light.a','light.b','light.c']}}}}), card = device(ha); await tick(10);
+  card.ui.page = 'own1'; card.tabEdit = 'own1'; card.openDraft('own1');
+  card.editTabTile('own1','place','ent:light.c',['ent:light.a','ent:light.b','ent:light.c'],1,{anchor:'ent:light.a',after:false});
+  card.editTabTile('own1','swap','ent:light.b',[],1,{to:'light.z'});
+  card.editTabTile('own1','swap','ent:light.a',[],1,{to:'light.z'});
+  assert.deepEqual(plain(card.tabCustom('own1').add),['light.a','light.z','light.c'],'an entity is on a tab only once');
+  card.tabEdit = null; card.ui.page = 'security'; card.secEdit = true; card.openDraft('security'); card.editTabTile('security','hide','cam:x');
+  card.secEdit = false; card.ui.page = 'room'; card.ui.area = 'living'; card.editMode = true; card.openDraft('room:living');
+  card.setPrefs(p=>{ p.ui.tab_tiles = {...p.ui.tab_tiles,'room:living':{order:['b','a']},'room-grid:lights:living':{hide:['entity:light.x']}}; });
+  assert.equal(card.layoutDrafts.size,3); assert.equal(ha.writes,0);
+  card.finishDraft(); assert.equal(card.editMode,false); await settle(card);
+  assert.deepEqual(Object.keys(ha.value.ui.tab_tiles).sort(),['room-grid:lights:living','room:living']);
+  card.ui.page = 'own1'; card.finishDraft(); await settle(card);
+  assert.deepEqual(plain(ha.value.own.own1.tiles.order),['ent:light.c','ent:light.a','ent:light.z']); assert.equal(ha.value.own.own1.name,'Mine');
+  card.ui.page = 'security'; card.closeDraft(); await settle(card); assert.equal(ha.value.ui.tab_tiles.security,undefined);
+});
+test('A tile dropped under another header moves to that group',()=>{
+  const tiles = {add:['light.a','light.b','light.c'],order:['ent:light.a','sep:s1','ent:light.b','ent:light.c'],sep:[{id:'s1',name:'One'}]};
+  const card = device(fakeHA()); card.store.user = {...card.store.user,own:{own1:{name:'Mine',tiles}}}; card.prefsCache = null;
+  card.ui.page = 'own1'; card.tabEdit = 'own1'; card.openDraft('own1');
+  card.editTabTile('own1','place','ent:light.a',tiles.order,1,{anchor:'ent:light.b',after:true});
+  assert.deepEqual(plain(card.tabCustom('own1').order),['sep:s1','ent:light.b','ent:light.a','ent:light.c']);
+});
+test('The same order of another tab changed on two devices asks as well',async()=>{
   const ha = fakeHA(), a = device(ha), b = device(ha); await tick(10);
-  a.editTabTile('climate','up','b',['a','b']); await settle(a,b);
-  b.editTabTile('climate','up','a',['b','a']); await settle(a,b);
-  assert.deepEqual(plain(ha.value.ui.tab_tiles.climate.order),['a','b']);
+  for (const c of [a,b]) { c.ui.page = 'climate'; c.tabEdit = 'climate'; c.openDraft('climate'); }
+  a.editTabTile('climate','up','b',['a','b','c']); b.editTabTile('climate','up','c',['a','b','c']);
+  a.finishDraft(); await settle(a,b); b.finishDraft(); assert.match(b.draftBar(),/draft-mine/);
+  b.finishDraft(true); await settle(a,b); assert.deepEqual(plain(ha.value.ui.tab_tiles.climate.order),['a','c','b']);
 });
 test('Drop target names a neighbour and a side',()=>{
   const {run} = loadCard(), at = (x,y,key = 'a',wide = false) => plain(run(`tileDropTarget({left:0,top:0,right:300,bottom:200},${JSON.stringify(wide

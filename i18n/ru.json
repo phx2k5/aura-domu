@@ -1960,7 +1960,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Это расположение изменили и на другом устройстве.",
     "Zastosuj moje zmiany": "Применить мои изменения",
     "Zachowaj tamte zmiany": "Оставить другие изменения",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Нет связи с Home Assistant. Черновик остаётся открытым."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Нет связи с Home Assistant. Черновик остаётся открытым.",
+    "Zmień encję: {n}": "Изменить сущность: {n}"
   },
   "demo": {
     "Sufit": "Потолочный свет",

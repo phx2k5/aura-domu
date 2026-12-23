@@ -1957,7 +1957,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Diese Anordnung wurde auch auf einem anderen Gerät geändert.",
     "Zastosuj moje zmiany": "Meine Änderung übernehmen",
     "Zachowaj tamte zmiany": "Andere behalten",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Keine Verbindung zu Home Assistant. Der Entwurf bleibt offen."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Keine Verbindung zu Home Assistant. Der Entwurf bleibt offen.",
+    "Zmień encję: {n}": "Entität ändern: {n}"
   },
   "demo": {
     "Sufit": "Deckenlicht",

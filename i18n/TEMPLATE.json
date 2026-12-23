@@ -1930,6 +1930,7 @@
     "Ten układ zmieniono też na innym urządzeniu.": "This layout was also changed on another device.",
     "Zastosuj moje zmiany": "Apply my changes",
     "Zachowaj tamte zmiany": "Keep the other changes",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "No connection to Home Assistant. The draft stays open."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "No connection to Home Assistant. The draft stays open.",
+    "Zmień encję: {n}": "Change entity: {n}"
   }
 }

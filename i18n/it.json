@@ -1957,7 +1957,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Questo layout è stato modificato anche su un altro dispositivo.",
     "Zastosuj moje zmiany": "Applica le mie modifiche",
     "Zachowaj tamte zmiany": "Mantieni le altre modifiche",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Nessuna connessione a Home Assistant. La bozza resta aperta."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Nessuna connessione a Home Assistant. La bozza resta aperta.",
+    "Zmień encję: {n}": "Cambia entità: {n}"
   },
   "demo": {
     "Sufit": "Plafoniera",

@@ -1957,7 +1957,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Cette disposition a aussi été modifiée sur un autre appareil.",
     "Zastosuj moje zmiany": "Appliquer mes modifications",
     "Zachowaj tamte zmiany": "Garder les autres modifications",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Pas de connexion à Home Assistant. Le brouillon reste ouvert."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Pas de connexion à Home Assistant. Le brouillon reste ouvert.",
+    "Zmień encję: {n}": "Changer d’entité: {n}"
   },
   "demo": {
     "Sufit": "Plafonnier",

@@ -875,8 +875,8 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .tile-edit-item[data-drop^=row]::after{left:0;right:0;height:4px}
 .tile-edit-item[data-drop=column-before]::after{left:-9px}.tile-edit-item[data-drop=column-after]::after{right:-9px}
 .tile-edit-item[data-drop=row-before]::after{top:-9px}.tile-edit-item[data-drop=row-after]::after{bottom:-9px}
-#home-draft:empty{display:none}
-#home-draft{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4;margin:16px 0 0}
+#draft-slot:empty{display:none}
+#draft-slot{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4;margin:16px 0 0}
 .draft-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:var(--base);box-shadow:var(--raised)}
 .draft-bar p{flex:1 1 180px;margin:0;font-size:13px}
 .draft-bar .draft-space{flex:1}
@@ -2552,7 +2552,7 @@ const EN = {
   'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Pokaż mapę':'Show map','Mapa ładuje się przez Home Assistant z OpenStreetMap.':'The map loads through Home Assistant from OpenStreetMap.','Mapa wymaga Home Assistant 2026.9 lub nowszego.':'The map needs Home Assistant 2026.9 or newer.','Mapa jest chwilowo niedostępna.':'The map is not available right now.','Uruchom':'Run','Adres':'Address','Od kiedy':'Since',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
   'Przeciągnij kafelki za uchwyt albo użyj strzałek. Zmiany zapisuje dopiero „Zakończ”.':'Drag tiles by the handle or use the arrows. Changes are saved only when you tap Done.',
-  'Cofnij':'Undo','Ponów':'Redo','Odrzuć':'Discard','Edytuj dalej':'Continue editing','Masz niezapisany szkic układu.':'You have an unsaved layout draft.',
+  'Zmień encję: {n}':'Change entity: {n}','Cofnij':'Undo','Ponów':'Redo','Odrzuć':'Discard','Edytuj dalej':'Continue editing','Masz niezapisany szkic układu.':'You have an unsaved layout draft.',
   'Ten układ zmieniono też na innym urządzeniu.':'This layout was also changed on another device.','Zastosuj moje zmiany':'Apply my changes','Zachowaj tamte zmiany':'Keep the other changes',
   'Brak połączenia z Home Assistant. Szkic pozostaje otwarty.':'No connection to Home Assistant. The draft stays open.',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
@@ -2572,7 +2572,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-d9c3c53a270bbfbc.json","checksum":"d9c3c53a270bbfbc5c1fab54b34985c09c3549842bacb1f3f797bdcae7d7ce13"},{"code":"cs","name":"Čeština","filename":"language-cs-b8918732546ed509.json","checksum":"b8918732546ed509149090d647f217e811101c0878767c8ac6fafe2b8946cef3"},{"code":"da","name":"Dansk","filename":"language-da-9ab3bd58682bedaa.json","checksum":"9ab3bd58682bedaa2b6d8de12d6c4fd3942639ab6a7d6abdbc62060fe892fbf4"},{"code":"de","name":"Deutsch","filename":"language-de-5dbdcdd21a8f3195.json","checksum":"5dbdcdd21a8f3195eeafc5ba4c73dfa53c0c08c9ba86ff8fe2336ede1093f341"},{"code":"el","name":"Ελληνικά","filename":"language-el-9fad17dde4002d02.json","checksum":"9fad17dde4002d020596d8abf3cffc7c51d7b8b5d65bae767060367818b20a7d"},{"code":"es","name":"Español","filename":"language-es-11d4e7b45a62cbf8.json","checksum":"11d4e7b45a62cbf81eb324058a3706c20c924a23adab629f0b3b825031d5d399"},{"code":"fr","name":"Français","filename":"language-fr-ebe9832367d5c599.json","checksum":"ebe9832367d5c5990ead4432b57b25014fb6b0b4930cc8fda9cf77ea01cf7c4c"},{"code":"hu","name":"Magyar","filename":"language-hu-784c393d6f4809a4.json","checksum":"784c393d6f4809a4b4f844cae2fbde3a0588b93a288b898689b0477e90717415"},{"code":"it","name":"Italiano","filename":"language-it-78ae13b632e717af.json","checksum":"78ae13b632e717af3211421446725b67b8828bb08293aa3326bd439d7c3cd4ab"},{"code":"nl","name":"Nederlands","filename":"language-nl-149f8f1e86e11d42.json","checksum":"149f8f1e86e11d421cf18099bc7baa126c5850c10ff6e092144f2be5ad6a398a"},{"code":"pt","name":"Português","filename":"language-pt-94c1a4f145ceaa9f.json","checksum":"94c1a4f145ceaa9fd06f2d2b68f178a27b5d4bba3b028b6c47eeb670ffe9ca20"},{"code":"ro","name":"Română","filename":"language-ro-1ecbacd4ddd60990.json","checksum":"1ecbacd4ddd6099028353783e0c58b6fc961dfbcf7fd295a9b1caa9848f4780b"},{"code":"ru","name":"Русский","filename":"language-ru-29814f2903d9579d.json","checksum":"29814f2903d9579d77c5685c5a2cbf70290284bbe38d2f489025607ca716596e"},{"code":"sk","name":"Slovenčina","filename":"language-sk-9ad433350d3127c5.json","checksum":"9ad433350d3127c5f9fc64569be33527e6f9c97e2e416920c0e99daa2b683f2d"},{"code":"sv","name":"Svenska","filename":"language-sv-67630e865d5317a7.json","checksum":"67630e865d5317a75485a520e667c5c9c95cea58168ac84bb39007962d7d67ac"},{"code":"th","name":"ไทย","filename":"language-th-3ab16baa9e51250f.json","checksum":"3ab16baa9e51250f776f791cae62525db1666c9a088088fc5bceebf1853c968f"},{"code":"uk","name":"Українська","filename":"language-uk-051ecdf1bf31d6bc.json","checksum":"051ecdf1bf31d6bcf4d6eadf90d0e3f1a8f10e1919797381ebd21f2b493d7a13"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-94125221799e265e.json","checksum":"94125221799e265e9184e326911070ee2399d3d76f9eb3512699f9c9e5166942"},{"code":"cs","name":"Čeština","filename":"language-cs-e662364d8acbf54c.json","checksum":"e662364d8acbf54c9278c521b64079f501ebf2eaf1c846a337bdda9813d92060"},{"code":"da","name":"Dansk","filename":"language-da-c3310266f390f506.json","checksum":"c3310266f390f506e281c1e5fb88630724dd9d7574dfd75fbb1e2d570484c7c6"},{"code":"de","name":"Deutsch","filename":"language-de-cd3229a447aaebfc.json","checksum":"cd3229a447aaebfc496d189df862389ff1f2cecb845ce7eaabdb8eec18fdb30d"},{"code":"el","name":"Ελληνικά","filename":"language-el-6f3e0eff51406076.json","checksum":"6f3e0eff5140607673cd7356b03fa6b72e2f1e60c3e61b9731fb6d320e276462"},{"code":"es","name":"Español","filename":"language-es-986c0e9664f0d783.json","checksum":"986c0e9664f0d78322611b97041682cc3f911f8f10b4cac81d36b78c123cd7a3"},{"code":"fr","name":"Français","filename":"language-fr-560a29cfd6c9819c.json","checksum":"560a29cfd6c9819c765a86c3c35340a174e98e76364762b9fdbbd74f8e5d9358"},{"code":"hu","name":"Magyar","filename":"language-hu-13d42f5240595fce.json","checksum":"13d42f5240595fce64fb3f4231a78832376d56b2c0fb608d54ccad10dddb62e1"},{"code":"it","name":"Italiano","filename":"language-it-309b616a60516f68.json","checksum":"309b616a60516f6893b4306a73308d6e97bbced10bd58867179d018b32dfed88"},{"code":"nl","name":"Nederlands","filename":"language-nl-dd46a704097df97a.json","checksum":"dd46a704097df97ae7f326c264dcf7752143c062f6cddd43efebacdba79b3bcd"},{"code":"pt","name":"Português","filename":"language-pt-38ef6fe8947b0e12.json","checksum":"38ef6fe8947b0e122986f66fcd02489b1c5b5117df8cd31c3b34f5753f6d83e4"},{"code":"ro","name":"Română","filename":"language-ro-ddc98a1a8654d356.json","checksum":"ddc98a1a8654d356b7283b5a7599da773f4795e40ffb0c13b4b99283814a0de4"},{"code":"ru","name":"Русский","filename":"language-ru-ade9b2199c86a946.json","checksum":"ade9b2199c86a9464fb15d91546eaa0384705b59c58fb052094b9a11ee105006"},{"code":"sk","name":"Slovenčina","filename":"language-sk-ecde4dcaab6d4705.json","checksum":"ecde4dcaab6d4705982f10f708b911ff9bee028e520bb8a6e2edef326c4355e7"},{"code":"sv","name":"Svenska","filename":"language-sv-5edc98682963989b.json","checksum":"5edc98682963989ba70daec4e7391a838eca2e03ee79312e00726254e98f606a"},{"code":"th","name":"ไทย","filename":"language-th-34ecfc1d70db5a8e.json","checksum":"34ecfc1d70db5a8eb3395d1eb6684f768d3eb89231c2d87b0b84d2dcdac6d856"},{"code":"uk","name":"Українська","filename":"language-uk-a1477956f6292134.json","checksum":"a1477956f62921343fb4deba2a3ed83503b5c3138dd76dfcb4dedef4f428734a"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3339,8 +3339,10 @@ const setTabTiles = (prefs,tab,entry) => {
   if (entry) all[tab] = entry; else delete all[tab];
   if (Object.keys(all).length) prefs.ui.tab_tiles = all; else delete prefs.ui.tab_tiles;
 };
-// Tabs where Customise works on a draft until it is finished or cancelled.
-const DRAFT_TABS = ['home'], DRAFT_STEPS = 50;
+// Customise works on a draft: the changes wait as the same entries that a save would send, until Done or Cancel.
+const DRAFT_STEPS = 50;
+const layoutScope = key => roomGridScope(key) ? `room:${roomGridScope(key)[2]}` : key;
+const sameChanges = (a,b) => samePref([...a],[...b]);
 // The drop place is named by a neighbour and a side. Rectangles are measured once, when the drag starts.
 const tileDropTarget = (board,items,key,x,y) => {
   const own = items.find(i=>i.key === key), inside = (r,m = 0) => x >= r.left - m && x <= r.right + m && y >= r.top - m && y <= r.bottom + m;
@@ -5272,7 +5274,7 @@ class AuraDomu extends HTMLElement {
   editTabTile(tab,act,key,groupKeys = [],step = 1,actionOptions = {}) {
     if (!tabKeyOk(tab)) return;
     const scoped = Boolean(roomGridScope(tab)), grid = scoped && this.activeRoomGrid(tab);
-    if (scoped && (!grid || !['up','down','hide','show'].includes(act))) return;
+    if (scoped && (!grid || !['up','down','hide','show','place'].includes(act))) return;
     const baseHome = tab === 'home' ? this.homeCards() : null;
     const own = OWN_TABS.includes(tab);
     if (own && (!this.ownTabs()[tab] || !this.canEditOwnTabs())) return;
@@ -5292,6 +5294,7 @@ class AuraDomu extends HTMLElement {
     }
     // #191: with headers the tiles move through the groups (a tile at the edge goes to the next group)
     if ((own || grid) && (act === 'up' || act === 'down') && this.tabCustom(tab).sep.length) { this.ownSepEdit(tab,act === 'up' ? 'prev' : 'next',key,null,step); return; }
+    if ((own || grid) && act === 'place' && this.tabCustom(tab).sep.length) { this.ownSepEdit(tab,'place',key,actionOptions); return; }
     const edit = q=>{
       // own tabs keep their tiles inside their own entry (section `own`), the built-in tabs in ui.tab_tiles
       const all = own ? (q.own[tab]?.tiles ? {[tab]:q.own[tab].tiles} : {}) : isObj(q.ui.tab_tiles) ? {...q.ui.tab_tiles} : {};
@@ -5343,6 +5346,11 @@ class AuraDomu extends HTMLElement {
           if (!entry.hide.includes(key)) entry.hide.push(key);
           entry.show = entry.show.filter(x=>x !== key);
         }
+      } else if (act === 'swap') {
+        const from = key.slice(4), {to} = actionOptions, at = entry.add.indexOf(from);
+        if (at < 0 || entry.add.includes(to) || !/^[a-z0-9_]+\.[a-z0-9_]+$/.test(to)) return;
+        entry.add[at] = to;
+        for (const list of [entry.order,entry.hide,entry.show]) if (list.includes(key)) list[list.indexOf(key)] = `ent:${to}`;
       } else if (act === 'show') {
         entry.hide = entry.hide.filter(x=>x !== key);
         const defOff = baseHome && baseHome.some(c=>c.key === key && !c.on);
@@ -5370,78 +5378,97 @@ class AuraDomu extends HTMLElement {
     })) return;
     if (own) this.ownSave(edit); else this.setPrefs(edit);
   }
-  // Customise on Home edits a draft: nothing reaches HA before Done. An unfinished draft waits in this browser.
+  // Customise edits a draft: nothing reaches HA before Done. An unfinished draft waits in this browser, one per page.
+  pageScope() { return this.ui.page === 'room' ? `room:${this.ui.area}` : this.ui.page; }
+  editScope() {
+    const on = this.ui.page === 'room' ? this.editMode : this.tabEdit === this.ui.page || this.ui.page === 'security' && this.secEdit;
+    return on ? this.pageScope() : null;
+  }
+  scopeShared(scope) { return Boolean(this.sharedArea(OWN_TABS.includes(scope) ? 'customTabs' : ['home','security'].includes(scope) ? scope : 'none')); }
   activeDraft() {
-    const d = this.layoutDraft;
-    return d && this.tabEdit === d.tab && this.ui.page === d.tab ? d : null;
+    const scope = this.layoutDrafts?.size ? this.editScope() : null;
+    return scope && this.layoutDrafts.get(scope) || null;
   }
-  draftKey() { return `${this.localKey()}:draft`; }
-  loadDraft() {
+  draftKey() { return `${this.localKey()}:drafts`; }
+  loadDrafts() {
+    const drafts = new Map();
     try {
-      const d = JSON.parse(localStorage.getItem(this.draftKey()) || 'null');
-      if (!isObj(d) || !DRAFT_TABS.includes(d.tab)) return null;
-      const clean = x => cleanTabTileEntry(x);
-      return {tab:d.tab,before:clean(d.before),start:clean(d.start),entry:clean(d.entry),conflict:d.conflict === true,undo:[],redo:[]};
-    } catch { return null; }
-  }
-  keepDraft() {
-    const d = this.layoutDraft;
-    try {
-      if (d && this.draftChanged(d)) localStorage.setItem(this.draftKey(),JSON.stringify({tab:d.tab,before:d.before,start:d.start,entry:d.entry,conflict:d.conflict}));
-      else localStorage.removeItem(this.draftKey());
+      for (const [scope,d] of JSON.parse(localStorage.getItem(this.draftKey()) || '[]')) if (tabKeyOk(scope) && Array.isArray(d?.changes))
+        drafts.set(scope,{scope,changes:new Map(d.changes.filter(x=>Array.isArray(x) && x.length === 2).map(([k,v])=>[String(k),v === null ? undefined : v])),conflict:d.conflict === true,undo:[],redo:[]});
     } catch {}
+    return drafts;
   }
-  draftChanged(d) { return d.conflict || !samePref(d.entry,d.start); }
-  openDraft(tab) {
-    const store = this.ensureStore();
-    if (this.layoutDraft) return;
-    const start = this.prefs().ui.tab_tiles?.[tab];
-    this.layoutDraft = {tab,before:store.user.ui.tab_tiles?.[tab],start,entry:start,conflict:false,undo:[],redo:[]};
+  keepDrafts() {
+    const list = [...this.layoutDrafts].filter(([,d])=>this.draftChanged(d)).map(([scope,d])=>[scope,{changes:[...d.changes].map(([k,v])=>[k,v === undefined ? null : v]),conflict:d.conflict}]);
+    try { if (list.length) localStorage.setItem(this.draftKey(),JSON.stringify(list)); else localStorage.removeItem(this.draftKey()); } catch {}
   }
-  closeDraft() {
+  draftChanged(d) { return d.conflict || d.changes.size > 0; }
+  openDraft(scope) {
+    this.ensureStore();
+    if (!this.layoutDrafts.has(scope) && !this.scopeShared(scope)) this.layoutDrafts.set(scope,{scope,changes:new Map(),conflict:false,undo:[],redo:[]});
+  }
+  closeEdit(scope) {
     this.cancelTileDrag();
-    if (this.tabEdit === this.layoutDraft?.tab) this.tabEdit = null;
-    this.layoutDraft = null;
-    this.keepDraft(); this.invalidate(); this.queue();
+    if (this.editScope() !== scope) return;
+    if (this.ui.page === 'room') this.editMode = false;
+    this.secEdit = false; this.tabEdit = null;
   }
-  draftStep(entry) {
-    const d = this.layoutDraft;
-    if (samePref(d.entry,entry)) return;
-    d.undo = [...d.undo,d.entry].slice(-DRAFT_STEPS); d.redo = [];
-    d.entry = entry;
-    this.keepDraft();
+  closeDraft(scope = this.pageScope()) {
+    this.closeEdit(scope);
+    this.layoutDrafts.delete(scope);
+    this.keepDrafts(); this.prefsCache = null; this.invalidate(); this.queue();
+  }
+  // the gear: opens Customise with a draft, or finishes the open one
+  toggleDraft(scope,on) {
+    if (this.activeDraft()) { this.finishDraft(); return; }
+    on(!this.editScope());
+    if (this.editScope()) this.openDraft(scope);
+    this.queue();
+  }
+  setDraft(d,changes) {
+    if (sameChanges(d.changes,changes)) return;
+    d.undo = [...d.undo,d.changes].slice(-DRAFT_STEPS); d.redo = [];
+    d.changes = changes;
+    this.keepDrafts();
   }
   draftHistory(from,to) {
     const d = this.activeDraft();
     if (!d?.[from].length) return;
-    d[to].push(d.entry);
-    d.entry = d[from].pop();
-    this.keepDraft(); this.invalidate(); this.queue();
+    d[to].push(d.changes);
+    d.changes = d[from].pop();
+    this.keepDrafts(); this.invalidate(); this.queue();
+  }
+  // the user's settings as shown: saved ones with the open draft on top
+  layoutUser() {
+    const {user} = this.ensureStore(), d = this.activeDraft();
+    if (!d?.changes.size) return user;
+    if (d.over !== user || d.shown !== d.changes) Object.assign(d,{over:user,shown:d.changes,user:this.applyDirty(normPrefs(structuredClone(user)),d.changes,null,true)});
+    return d.user;
   }
   finishDraft(mine = false) {
-    const d = this.layoutDraft;
+    const d = this.layoutDrafts.get(this.pageScope());
     if (!d) return;
-    if (!this.draftChanged(d) || this.sharedArea('home')) { this.closeDraft(); return; }
+    if (!this.draftChanged(d) || this.scopeShared(d.scope)) { this.closeDraft(); return; }
     if (this._hass?.connected === false) { this.toast(T('Brak połączenia z Home Assistant. Szkic pozostaje otwarty.')); return; }
-    const result = tabTilesChange(this.ensureStore().user.ui.tab_tiles?.[d.tab],d.before,d.entry,mine);
-    if (result.conflict) { d.conflict = true; this.keepDraft(); this.queue(); return; }
+    const conflicts = [], next = this.applyDirty(normPrefs(structuredClone(this.ensureStore().user)),d.changes,conflicts,mine);
+    if (conflicts.length) { d.conflict = true; this.keepDrafts(); this.queue(); return; }
     this.closeDraft();
-    this.setPrefs(q=>setTabTiles(q,d.tab,result.tab));
+    this.setPrefs(()=>next);
   }
-  // the same tab was saved elsewhere in the meantime: our version becomes a draft again and waits for a decision
-  reopenDraft(tab,edit) {
-    const before = edit.before ?? undefined, entry = edit.after ?? undefined;
-    if (this.layoutDraft) Object.assign(this.layoutDraft,{before,conflict:true});
-    else this.layoutDraft = {tab,before,start:before,entry,conflict:true,undo:[],redo:[]};
-    this.keepDraft();
+  // the same tab was saved elsewhere in the meantime: our change becomes a draft again and waits for a decision
+  reopenDraft(key,edit) {
+    const scope = layoutScope(key.split('\u0000')[1]), d = this.layoutDrafts.get(scope), kept = d?.changes.get(key);
+    const changes = new Map(d?.changes || []).set(key,kept ? {...kept,before:edit.before} : edit);
+    if (d) Object.assign(d,{changes,conflict:true}); else this.layoutDrafts.set(scope,{scope,changes,conflict:true,undo:[],redo:[]});
+    this.keepDrafts();
   }
   draftBar() {
-    const d = this.layoutDraft;
-    if (!d || this.sharedArea('home')) return '';
+    const d = this.layoutDrafts?.get(this.pageScope());
+    if (!d || this.scopeShared(d.scope)) return '';
     const btn = (act,text)=>`<button class="mini" data-act="${act}">${escapeHTML(T(text))}</button>`;
     const bar = body=>`<div class="draft-bar" role="group" aria-label="${escapeHTML(T('Dostosuj'))}">${body}</div>`;
     if (d.conflict) return bar(`<p role="status">${escapeHTML(T('Ten układ zmieniono też na innym urządzeniu.'))}</p>${btn('draft-mine','Zastosuj moje zmiany')}${btn('draft-cancel','Zachowaj tamte zmiany')}`);
-    if (!this.activeDraft()) return this.draftChanged(d) ? bar(`<p role="status">${escapeHTML(T('Masz niezapisany szkic układu.'))}</p>${btn('draft-resume','Edytuj dalej')}${btn('draft-cancel','Odrzuć')}`) : '';
+    if (d !== this.activeDraft()) return this.draftChanged(d) ? bar(`<p role="status">${escapeHTML(T('Masz niezapisany szkic układu.'))}</p>${btn('draft-resume','Edytuj dalej')}${btn('draft-cancel','Odrzuć')}`) : '';
     const step = (act,text,sign,off)=>`<button class="round" data-act="${act}" aria-label="${escapeHTML(T(text))}" title="${escapeHTML(T(text))}" ${off ? 'disabled' : ''}>${sign}</button>`;
     return bar(`${step('draft-undo','Cofnij','↶',!d.undo.length)}${step('draft-redo','Ponów','↷',!d.redo.length)}<span class="draft-space"></span>${btn('draft-cancel','Anuluj')}${btn('draft-done','Zakończ')}`);
   }
@@ -5452,7 +5479,7 @@ class AuraDomu extends HTMLElement {
     const node = grip.closest('.tile-edit-item');
     let order;
     try { order = JSON.parse(grip.dataset.order); } catch { return; }
-    this.tileDrag = {grip,node,grid:node.parentElement,key:grip.dataset.val,order,pointer:ev.pointerId,x0:ev.clientX,y0:ev.clientY,x:ev.clientX,y:ev.clientY,moved:false,target:null};
+    this.tileDrag = {grip,node,tab:grip.dataset.tab,key:grip.dataset.val,order,pointer:ev.pointerId,x0:ev.clientX,y0:ev.clientY,x:ev.clientX,y:ev.clientY,moved:false,target:null};
     grip.setPointerCapture?.(ev.pointerId);
     const stop = this.dragEvents = new AbortController(), on = (target,types,fn,options)=>types.forEach(type=>target.addEventListener(type,fn,{...options,signal:stop.signal}));
     const mine = e => e.pointerId === this.tileDrag?.pointer;
@@ -5470,8 +5497,9 @@ class AuraDomu extends HTMLElement {
       if (Math.hypot(g.x - g.x0,g.y - g.y0) < 6) return;
       g.moved = true;
       const box = n => { const {left,top,right,bottom} = n.getBoundingClientRect(); return {left,top,right,bottom}; };
-      g.board = box(g.grid);
-      g.items = [...g.grid.children].map(n=>({n,key:n.querySelector(':scope > .tile-edit-bar > .tile-grip')?.dataset.val,...box(n)})).filter(i=>i.key);
+      g.items = [...this.root.querySelectorAll('.tile-grip')].filter(b=>b.dataset.tab === g.tab && b.dataset.order === g.grip.dataset.order && b.offsetParent)
+        .map(b=>{ const n = b.closest('.tile-edit-item'); return {n,key:b.dataset.val,...box(n)}; });
+      g.board = g.items.reduce((a,r)=>({left:Math.min(a.left,r.left),top:Math.min(a.top,r.top),right:Math.max(a.right,r.right),bottom:Math.max(a.bottom,r.bottom)}));
       g.scroller = this.captureScrollPositions().filter(([el])=>el === document.scrollingElement || /auto|scroll/.test(getComputedStyle(el).overflowY)).find(([el])=>el.scrollHeight > el.clientHeight)?.[0];
       g.scroll = g.scroller?.scrollTop || 0;
       g.node.dataset.dragging = '';
@@ -5508,7 +5536,7 @@ class AuraDomu extends HTMLElement {
     this.tileDrag = null;
     g.node.style.transform = '';
     delete g.node.dataset.dragging;
-    if (apply && target) this.editTabTile('home','place',g.key,g.order,1,target);
+    if (apply && target) this.editTabTile(g.tab,'place',g.key,g.order,1,target);
     if (this.heldBack && !this.pressed) { this.heldBack = false; this.queue(); }
   }
   cancelTileDrag() { this.endTileDrag(false); }
@@ -5910,7 +5938,7 @@ class AuraDomu extends HTMLElement {
       });
       return {ok:true,id};
     }
-    const shared = this.sharedArea('customTabs'), user = !shared && this.ensureStore().user;
+    const shared = this.sharedArea('customTabs'), user = !shared && this.layoutUser();
     const next = {...(shared || user.own)[tab]};
     if (tiles) next.tiles = tiles; else delete next.tiles;
     const value = shared ? {...this.activeSharedDraft().sections,customTabs:{...shared,[tab]:next}}
@@ -6002,6 +6030,11 @@ class AuraDomu extends HTMLElement {
         list.splice(i,1);
         if (d < 0) groups[to].keys.push(key); else groups[to].keys.unshift(key);
       }
+    } else if (act === 'place') {
+      const to = groups.findIndex(g=>g.keys.includes(val?.anchor));
+      if (ti < 0 || to < 0 || key === val.anchor || !shown(ti) || !shown(to)) return false;
+      groups[ti].keys = groups[ti].keys.filter(k=>k !== key);
+      groups[to].keys.splice(groups[to].keys.indexOf(val.anchor) + (val.after ? 1 : 0),0,key);
     } else if (act === 'move-to') {
       const to = val ? groups.findIndex(g=>g.sep?.id === val) : 0;
       if (ti < 0 || to < 0 || to === ti || !shown(ti) || !shown(to)) return false;
@@ -6094,9 +6127,10 @@ class AuraDomu extends HTMLElement {
       <button class="round" data-act="tab-tile-row-down" data-tab="${t}" data-val="${k}" data-order="${grp}" aria-label="${dnLbl}" ${index === total - 1 ? 'disabled' : ''}>▼</button>` : ''}`;
     const sharedEntity = item.custom && OWN_TABS.includes(tab) && this.sharedArea('customTabs');
     const removeLabel = escapeHTML(T('Usuń: {n}',{n:item.label}));
-    return `<div class="tile-edit-item${cls}">${item.html}<div class="tile-edit-bar">${total > 1 && DRAFT_TABS.includes(tab) ? `<button class="tile-grip" tabindex="-1" aria-hidden="true" data-val="${k}" data-order="${grp}"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.8"/><circle cx="15" cy="5" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="19" r="1.8"/><circle cx="15" cy="19" r="1.8"/></svg></button>` : ''}<span>${escapeHTML(item.label)}</span>
+    return `<div class="tile-edit-item${cls}">${item.html}<div class="tile-edit-bar">${total > 1 ? `<button class="tile-grip" tabindex="-1" aria-hidden="true" data-tab="${t}" data-val="${k}" data-order="${grp}"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.8"/><circle cx="15" cy="5" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="19" r="1.8"/><circle cx="15" cy="19" r="1.8"/></svg></button>` : ''}<span>${escapeHTML(item.label)}</span>
       ${arrows}${item.action ? `<button class="mini" data-act="sec-action-edit" data-id="${escapeHTML(item.key.slice(4))}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Edytuj'))}</button>` : item.custom && item.key.startsWith('ent:') ? `
-      <button class="mini" data-act="edit" data-id="${escapeHTML(item.key.slice(4))}"${OWN_TABS.includes(tab) ? ` data-tab="${t}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(T('Chipy: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Chipy'))}</button>` : ''}${moveTo ? `
+      <button class="mini" data-act="edit" data-id="${escapeHTML(item.key.slice(4))}"${OWN_TABS.includes(tab) ? ` data-tab="${t}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(T('Chipy: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Chipy'))}</button>${item.key.startsWith(`ent:${VIRTUAL_TILE}`) ? '' : `
+      <button class="mini" data-act="tab-tile-swap" data-tab="${t}" data-val="${k}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Zmień encję: {n}',{n:item.label}))}">${escapeHTML(T('Zmień encję'))}</button>`}` : ''}${moveTo ? `
       <button class="mini" data-act="own-sep-moveto" data-tab="${t}" data-val="${k}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Przenieś: {n}',{n:item.label}))}">${escapeHTML(T('Przenieś do…'))}</button>` : ''}
       ${item.special && item.editable ? `<button class="mini" data-act="special-edit" data-tab="${t}" data-val="${k}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.label}))}">${escapeHTML(T('Edytuj'))}</button>` : ''}
       ${item.special ? `<button class="mini" data-act="special-remove" data-tab="${t}" data-val="${k}" aria-label="${escapeHTML(T('Usuń: {n}',{n:item.label}))}">${escapeHTML(T('Usuń'))}</button>` : ''}
@@ -6452,7 +6486,7 @@ class AuraDomu extends HTMLElement {
     // nie przy edycji pulpitu, w ukrytej karcie, przy alarmie na ekranie ani przy kamerze po dzwonku (zatrzymałby obraz na żywo)
     if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority || this.bellCameraOpen())) { this.saverOn = false; this.saverKey = null; this.armSaver(); return; }
     if (on) { this.stopLiveCameras(true); this.stopHomeCameras(); }
-    if (on && this.activeDraft()) { this.cancelTileDrag(); this.tabEdit = null; this.queue(); }
+    if (on && this.activeDraft()) { this.closeEdit(this.editScope()); this.invalidate(); this.queue(); }
     else if (this.saverOn && ['security','home'].includes(this.ui.page)) this.queue();
     this.saverOn = Boolean(on);
     if (!on) this.saverKey = null;
@@ -6677,7 +6711,7 @@ class AuraDomu extends HTMLElement {
         <div class="stage-foot"><span id="stage-weather" class="weather"></span><button data-act="power" class="quiet" hidden>${T('Pobór prądu')}</button><button data-act="close-event" class="quiet" hidden>${T('Zamknij podgląd')}</button></div><button class="close-x" data-act="close-event" aria-label="${T('Zamknij podgląd zdarzenia')}">×</button><span class="signal-progress" aria-hidden="true" hidden></span></div>
         <div class="presets" id="presets" role="group" aria-label="${T('Sceny')}" hidden></div>
         <section class="section" id="notices" aria-labelledby="notices-heading" hidden><div class="section-head"><h2 id="notices-heading">${T('Komunikaty')}</h2><span class="notice-clear-slot"></span></div><div class="notice-list" aria-live="polite"></div></section>
-        <section class="section" aria-labelledby="now-heading"><div class="section-head"><h2 id="now-heading">${T('Teraz')}</h2><button class="mini cog" data-act="tab-edit" data-val="home" aria-pressed="false" aria-label="${escapeHTML(T('Dostosuj'))}" title="${escapeHTML(T('Dostosuj'))}">${icon('settings')}</button></div><div id="home-edit"></div><div class="overview"></div><div id="home-draft"></div></section>
+        <section class="section" aria-labelledby="now-heading"><div class="section-head"><h2 id="now-heading">${T('Teraz')}</h2><button class="mini cog" data-act="tab-edit" data-val="home" aria-pressed="false" aria-label="${escapeHTML(T('Dostosuj'))}" title="${escapeHTML(T('Dostosuj'))}">${icon('settings')}</button></div><div id="home-edit"></div><div class="overview"></div></section>
         <section class="section" id="home-rooms-sec"></section>
         <section class="section" id="activity" hidden><div class="section-head"><h2>${T('Ostatnie zdarzenia')}</h2></div><div class="activity"></div></section>
       </section>
@@ -6697,7 +6731,7 @@ class AuraDomu extends HTMLElement {
       <section id="football" class="inner" hidden data-hero-size="${this.pageHeroSize('football')}">${this.pageHeroHeading('football','Piłka nożna')}<div class="heat-top" id="football-pills"></div><div id="football-body"></div></section>
       ${OWN_TABS.map(k=>`<section id="${k}" class="inner own-tab" hidden data-hero-size="${this.pageHeroSize(k)}">${this.pageHeroHeading(k,'Własna zakładka')}<div id="${k}-hero"></div><div id="${k}-body"></div></section>`).join('')}
       <section id="settings" class="inner" hidden data-hero-size="${this.pageHeroSize('settings')}">${this.pageHeroHeading('settings','Ustawienia')}${pageScene('settings')}<div class="settings-search" role="search"><label>${icon('search')}<input class="ed-input set-search" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(T('Szukaj w ustawieniach…'))}" aria-label="${escapeHTML(T('Szukaj w ustawieniach…'))}"></label><button type="button" class="mini" data-act="settings-fold-all" aria-controls="settings-body">${T('Rozwiń wszystko')}</button><p class="note-line set-empty" aria-live="polite" hidden><span>${T('Nie ma takiego ustawienia.')}</span><button class="mini" data-act="set-search-devices">${icon('device')}${T('Szukaj wśród urządzeń')}</button></p></div><div id="settings-body"></div></section>
-      <div class="nav-scrim" hidden></div><section class="voice-pop" aria-label="${T('Asystent głosowy')}" hidden><button class="round pop-x" data-act="voice-stop" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button><div class="pop-head"><span class="pop-ico vp-ico">${icon('mic')}</span><div><h2>${T('Asystent głosowy')}</h2><p class="ed-sub vp-phase"></p></div></div><p class="vp-heard" hidden></p><div class="pop-state vp-reply" aria-live="polite"></div></section><div class="toast" role="status" hidden></div><dialog class="aura-dialog" aria-label="Aura"></dialog><dialog class="pick-dialog" aria-labelledby="pick-title"></dialog><dialog class="ring-dialog"></dialog><dialog class="demo-dialog"><h2></h2><p></p><form method="dialog"><button class="quiet">${T('Zamknij')}</button></form></dialog>
+      <div id="draft-slot"></div><div class="nav-scrim" hidden></div><section class="voice-pop" aria-label="${T('Asystent głosowy')}" hidden><button class="round pop-x" data-act="voice-stop" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button><div class="pop-head"><span class="pop-ico vp-ico">${icon('mic')}</span><div><h2>${T('Asystent głosowy')}</h2><p class="ed-sub vp-phase"></p></div></div><p class="vp-heard" hidden></p><div class="pop-state vp-reply" aria-live="polite"></div></section><div class="toast" role="status" hidden></div><dialog class="aura-dialog" aria-label="Aura"></dialog><dialog class="pick-dialog" aria-labelledby="pick-title"></dialog><dialog class="ring-dialog"></dialog><dialog class="demo-dialog"><h2></h2><p></p><form method="dialog"><button class="quiet">${T('Zamknij')}</button></form></dialog>
     </main><div class="saver" hidden></div>`;
     this.root = this.shadowRoot.querySelector('main');
     this.root.addEventListener('error', ev => {
@@ -7019,7 +7053,7 @@ class AuraDomu extends HTMLElement {
     if (this.heldBack) { this.heldBack = false; setTimeout(()=>this.queue(),0); }
   }
   holdsPress(container) {
-    if (this.tileDrag && container.contains(this.tileDrag.grid)) return true;
+    if (this.tileDrag && container.contains(this.tileDrag.node)) return true;
     const p = this.pressed;
     return Boolean(p && p.el.isConnected && container.contains(p.el) && Date.now() - p.at < 10000);
   }
@@ -7533,6 +7567,13 @@ class AuraDomu extends HTMLElement {
       }
       return {title:T('Dodaj kafelek'),value:'',search:true,options:opts};
     }
+    if (kind === 'tab_swap') {
+      const cut = id.lastIndexOf('|'), tab = id.slice(0,cut), old = id.slice(cut + 1);
+      if (!this.tabCustom(tab).add.includes(old)) return null;
+      const p = this.pickOptions('tab_add',tab);
+      return {...p,title:T('Zmień encję'),options:p.options.filter(([key])=>!key.startsWith('special:') && !key.startsWith(VIRTUAL_TILE)),
+        apply:to=>this.editTabTile(tab,'swap',`ent:${old}`,[],1,{to})};
+    }
     if (kind === 'room_notice' && this.ui.page === 'room' && String(this.ui.area) === id && this.editMode) {
       const {rooms,rows} = this.getModel();
       if (!rooms.some(room=>String(room.id) === id)) return null;
@@ -7657,7 +7698,7 @@ class AuraDomu extends HTMLElement {
     if (pick.kind === 'security_action' && val) {
       this.editTabTile('security','action',val);
       if (this.ui.page === 'settings' && this.tabVisible('security')) {
-        this.secEdit = true;
+        this.secEdit = true; this.openDraft('security');
         this.navigate('security');
       }
     }
@@ -8661,7 +8702,7 @@ class AuraDomu extends HTMLElement {
     if (!id && (!SPECIAL_TILE_CREATION_ENABLED || (own && this.tabEdit !== tab && tc.add.length))) return;
     const kind = expected ? expected.type : type, editor = specialTileType(kind)?.editor;
     if (!editor) return;
-    if (!tab.startsWith('room:')) this.tabEdit = tab;
+    if (!tab.startsWith('room:')) { this.tabEdit = tab; this.openDraft(tab); }
     const draft = structuredClone(expected ? expected.options : editor.defaults);
     this.openEditor({type:'special',tab,id,kind,draft,expected:expected && structuredClone(expected),account:this.localKey()});
   }
@@ -8806,7 +8847,7 @@ class AuraDomu extends HTMLElement {
         }
         this.$('.aura-dialog').close();
         this.toast(T('Zapisano'));
-        if (isNew) { this.tabEdit = key; this.navigate(key); }
+        if (isNew) { this.tabEdit = key; this.openDraft(key); this.navigate(key); }
       }
       if (act === 'ed-owntab-del') {
         const confirmation = this.localKey() + JSON.stringify(this.ownTabs()[ed.key]);
@@ -9155,7 +9196,7 @@ class AuraDomu extends HTMLElement {
     };
     const listed = new Set(this.hiddenByRoom?.get(String(room.id)) || []);
     const hidden = this.getModel().rows.filter(r=>r.hidden && (listed.has(r.id) || String(E[r.id]?.room ?? r.room) === String(room.id)));
-    return `<div class="edit-tools"><p class="edit-hint">${T('Stuknij urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. Zmiany działają tylko w Aura domu.')}</p>
+    return `<div class="edit-tools"><p class="edit-hint">${T('Stuknij urządzenie, aby je ukryć, zmienić nazwę, kategorię albo pokój. Zmiany działają tylko w Aura domu.')}${this.activeDraft() ? ` ${T('Przeciągnij kafelki za uchwyt albo użyj strzałek. Zmiany zapisuje dopiero „Zakończ”.')}` : ''}</p>
       <div class="device-actions">${sensor('temperature','Czujnik temperatury','thermo')}${sensor('humidity','Czujnik wilgotności','water')}${sensor('room_notice','Wskaźnik na kafelku pokoju','bell')}<button class="mini" data-act="tab-add" data-val="${escapeHTML(tabKey)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${hasCustom ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tabKey)}">${icon('arrow')}${escapeHTML(T('Przywróć domyślne'))}</button>` : ''}</div>
       ${this.canManageVirtual() ? `<div class="device-actions"><button class="mini" data-act="virtual-new" data-val="${escapeHTML(room.id)}" aria-haspopup="dialog">+ ${T('Dodaj wirtualne urządzenie')}</button></div>` : ''}
       ${hidden.length ? `<p class="note-line">${T('Ukryte w tym pokoju')}</p><div class="device-actions">${hidden.map(r=>`<button class="mini" data-act="edit" data-id="${escapeHTML(r.id)}">${icon('power')}${escapeHTML(this.labelFor(r))}</button>`).join('')}</div>` : ''}
@@ -11454,7 +11495,12 @@ class AuraDomu extends HTMLElement {
     const {page} = this.ui;
     if (page !== 'room') this.editMode = false;
     if (page !== this.tabEdit) this.tabEdit = null;
-    if (this.layoutDraft && !this.activeDraft()) { this.cancelTileDrag(); if (!this.draftChanged(this.layoutDraft)) this.layoutDraft = null; }
+    if (this.layoutDrafts) {
+      const active = this.editScope();
+      if (page === 'room' && active) this.openDraft(active);   // moving on to the next room keeps Customise open
+      if (!active) this.cancelTileDrag();
+      for (const [scope,d] of this.layoutDrafts) if (scope !== active && !this.draftChanged(d)) this.layoutDrafts.delete(scope);
+    }
     this.root?.querySelectorAll?.('details.page-hero-tools').forEach(d=>{
       const k = d.closest?.('[data-hero-size]')?.id;
       if (k && tabKeyOk(k)) d.open = this.tabEdit === k;
@@ -11540,6 +11586,7 @@ class AuraDomu extends HTMLElement {
     if (page !== 'security') this.stopLiveCameras();
     if (page !== 'home') this.stopHomeCameras();
     if (this.player) this.renderPlayer();
+    this.setHTML('#draft-slot',this.draftBar());
     if (this.enterSection && !this.playEnter) return;
     const named = rooms.filter(room=>room.id !== '__unassigned');
     if (page === 'home') {
@@ -11559,7 +11606,6 @@ class AuraDomu extends HTMLElement {
       // #200: sekcja „Teraz” znika tylko wtedy, gdy nie ma czego pokazać ani przywrócić; trybik zostaje, gdy wszystko ukryto
       const homeHiddenAll = [...(this.homeHidden || []),...roomsBlock.hidden];
       this.$('.overview').parentElement.hidden = !this.overviewCount && !homeEditing && !homeHiddenAll.length;
-      this.setHTML('#home-draft',this.draftBar());
       this.setHTML('#home-edit',homeEditing ? this.tabEditTools('home',homeHiddenAll) : !this.overviewCount && homeHiddenAll.length ? `<p class="note-line home-all-hidden">${escapeHTML(T('Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.'))}</p>` : '');
       const presets = this.presets(rows);
       this.$('#presets').hidden = !presets;
@@ -15636,7 +15682,7 @@ class AuraDomu extends HTMLElement {
     const sc = this.tabCustom('security'), hasSecAdd = Boolean(sc.add.length || sc.order.length || sc.hide.length || sc.noarea), secLabel = escapeHTML(T(editing ? 'Zakończ' : 'Dostosuj'));
     const secBtn = this.$('#security [data-act="sec-edit"]');
     if (secBtn?.setAttribute) { secBtn.setAttribute('aria-pressed',String(editing)); secBtn.setAttribute('aria-label',secLabel); secBtn.title = secLabel; }
-    const tools = editing ? `<article class="tile wide-tile sec-edit"><span class="label">${icon('shield')}${T('Sekcje ochrony')}</span><div class="card-body"><p class="note-line">${T(this.sharedArea('security') ? 'Wspólna konfiguracja pulpitu' : 'Kolejność jest zapisana na koncie HA, a widoczność sekcji na tym urządzeniu.')}</p><div class="card-list">${secRows}</div>${this.sectionReset('security')}
+    const tools = editing ? `<article class="tile wide-tile sec-edit"><span class="label">${icon('shield')}${T('Sekcje ochrony')}</span><div class="card-body"><p class="note-line">${T(this.sharedArea('security') ? 'Wspólna konfiguracja pulpitu' : 'Kolejność jest zapisana na koncie HA, a widoczność sekcji na tym urządzeniu.')}${this.activeDraft() ? ` ${T('Przeciągnij kafelki za uchwyt albo użyj strzałek. Zmiany zapisuje dopiero „Zakończ”.')}` : ''}</p><div class="card-list">${secRows}</div>${this.sectionReset('security')}
         <p class="note-line">${T('Obrazek na górze')}</p><div class="modes">${[['large','Duży','sun'],['small','Mały','more'],['hidden','Ukryty','power']].map(([k,l,g])=>`<button class="preset" data-act="sec-hero" data-mode="${k}" aria-pressed="${heroSize === k}">${icon(g)}${T(l)}</button>`).join('')}</div>
         <p class="note-line">${T('Kamery na żywo')}</p><div class="modes">${['off','on'].map(k=>`<button class="preset" data-act="cam-live" data-mode="${k}" aria-pressed="${live === (k === 'on')}">${icon(k === 'on' ? 'spark' : 'power')}${T(k === 'on' ? 'Włączone' : 'Wyłączone')}</button>`).join('')}</div>
         <p class="note-line">${T('Obraz na żywo zużywa więcej danych. Działa tylko, gdy ta zakładka jest otwarta.')}</p>
@@ -19753,11 +19799,11 @@ class AuraDomu extends HTMLElement {
     } catch {}
   }
   ensureStore() {
-    if (this.store && this.storeFor !== this.localKey()) { this.prefsUndo = false; this.screenUndo = null; this.store = null; this.prefsDirty = new Map(); this.prefsCache = null; this.cancelTileDrag(); this.layoutDraft = null; this.dropPrefsWork(); }
+    if (this.store && this.storeFor !== this.localKey()) { this.prefsUndo = false; this.screenUndo = null; this.store = null; this.prefsDirty = new Map(); this.prefsCache = null; this.cancelTileDrag(); this.layoutDrafts = null; this.dropPrefsWork(); }
     if (!this.store) {
       this.storeFor = this.localKey();
       this.store = {user:this.localPrefs(),system:normPrefs(null),status:'local'};
-      this.layoutDraft = this.loadDraft();
+      this.layoutDrafts = this.loadDrafts();
       try { this.prefsDirty = new Map(['dirty','dirty-layout'].flatMap(slot=>JSON.parse(localStorage.getItem(`${this.localKey()}:${slot}`) || '[]') || []).filter(x=>Array.isArray(x) && x.length === 2).map(([k,v])=>[String(k),v === null ? undefined : v])); } catch { this.prefsDirty = new Map(); }
     }
     return this.store;
@@ -19781,7 +19827,7 @@ class AuraDomu extends HTMLElement {
       const [sec,id,f] = k.split('\u0000');
       if (sec === 'own-backup') continue;
       if (sec === 'tab-edit') {
-        const current = value?.ui?.tab_tiles?.[id], result = tabTilesChange(current,v?.before,v?.after,!DRAFT_TABS.includes(id));
+        const current = value?.ui?.tab_tiles?.[id], result = tabTilesChange(current,v?.before,v?.after);
         if (result.conflict || !samePref(current,result.tab)) lost.push([k,v]);
         continue;
       }
@@ -19821,18 +19867,20 @@ class AuraDomu extends HTMLElement {
     if (!this.prefsTimer) this.prefsTimer = setTimeout(()=>void this.savePrefs(),300);
     this.invalidate(); this.queue();
   }
-  applyDirty(value,dirty,conflicts) {
+  // mine: our tabs win over a different change of the same field
+  applyDirty(value,dirty,conflicts,mine = false) {
     for (const [k,v] of dirty) {
       const [sec,id,f] = k.split('\u0000');
       if (sec === 'tab-edit') {
         if (!tabKeyOk(id) || !isObj(v) || !Object.hasOwn(v,'before') || !Object.hasOwn(v,'after')) continue;
-        const result = tabTilesChange(value.ui.tab_tiles?.[id],v.before,v.after,!DRAFT_TABS.includes(id));
+        const result = tabTilesChange(value.ui.tab_tiles?.[id],v.before,v.after,mine);
         if (result.conflict) conflicts?.push(id); else setTabTiles(value,id,result.tab);
         continue;
       }
       if (sec === 'own-edit' && OWN_TABS.includes(id)) {
         if (!isObj(v) || !Object.hasOwn(v,'before') || !Object.hasOwn(v,'after')) continue;
-        const result = ownTabChange(value.own[id],v?.before ?? undefined,v?.after ?? undefined);
+        let result = ownTabChange(value.own[id],v?.before ?? undefined,v?.after ?? undefined);
+        if (result.conflict && mine) result = isObj(value.own[id]) && isObj(v.after) ? tabTilesChange(value.own[id],v.before,v.after,true) : {tab:v.after ?? undefined};
         if (result.conflict) conflicts?.push(id);
         else if (result.tab === undefined) delete value.own[id];
         else value.own[id] = result.tab;
@@ -19926,34 +19974,31 @@ class AuraDomu extends HTMLElement {
     this.invalidate(); this.queue();
   }
   prefs() {
-    const s = this.ensureStore(), saved = this.prefsCache ||= mergePrefs(s.system,s.user), d = this.activeDraft();
-    if (!d) return saved;
-    if (d.saved !== saved || d.shown !== d.entry) {
-      const view = {...saved,ui:{...saved.ui}};
-      setTabTiles(view,d.tab,d.entry);
-      Object.assign(d,{saved,shown:d.entry,view});
-    }
+    const s = this.ensureStore(), user = this.layoutUser();
+    if (user === s.user) return this.prefsCache ||= mergePrefs(s.system,user);
+    const d = this.activeDraft();
+    if (d.from !== user || d.home !== s.system) Object.assign(d,{from:user,home:s.system,view:mergePrefs(s.system,user)});
     return d.view;
   }
   // zmiana ustawień użytkownika: od razu w karcie i w przeglądarce, do HA z krótkim opóźnieniem (seria kliknięć = jeden zapis)
   setPrefs(change,replace = false) {
     const store = this.ensureStore();
-    const before = store.user, next = normPrefs(JSON.parse(JSON.stringify(store.user)));
-    const draft = !replace && this.activeDraft();
-    if (draft) setTabTiles(next,draft.tab,draft.entry);
-    const changed = normPrefs(change(next) || next);
+    const draft = !replace && this.activeDraft(), before = draft ? this.layoutUser() : store.user;
+    const next = normPrefs(JSON.parse(JSON.stringify(before))), after = normPrefs(change(next) || next);
     if (draft) {
-      this.draftStep(changed.ui.tab_tiles?.[draft.tab]);
-      setTabTiles(changed,draft.tab,before.ui.tab_tiles?.[draft.tab]);
-      const same = (a = {},b = {},deep) => [...new Set([...Object.keys(a),...Object.keys(b)])].every(k=>deep && k === 'tab_tiles' ? same(a[k],b[k]) : samePref(a[k],b[k]));
-      if (PREF_SECTIONS.every(sec=>same(before[sec],changed[sec],sec === 'ui'))) { this.invalidate(); this.queue(); return; }
-    }
-    store.user = changed;
+      const changes = this.trackChanges(before,after,new Map(draft.changes)), now = new Map();
+      // the language can be changed from the header while a page is edited: not part of its layout
+      for (const k of ['ui\u0000language\u0000']) if (changes.has(k)) { now.set(k,changes.get(k)); changes.delete(k); }
+      this.setDraft(draft,changes);
+      if (!now.size) { this.invalidate(); this.queue(); return; }
+      store.user = this.applyDirty(normPrefs(structuredClone(store.user)),now);
+      this.prefsDirty = new Map([...(this.prefsDirty || []),...now]);
+    } else store.user = after;
     // zmienione klucze (sekcja + encja/pokój) — przy zapisie nakładane na najnowszą wersję z HA, więc zmiany z innego
     // urządzenia zrobione w międzyczasie nie giną; wczytanie kopii zastępuje całość
     this.prefsDirty ||= new Map();
     if (replace) {
-      this.layoutDraft = null; this.keepDraft();
+      this.layoutDrafts.clear(); this.keepDrafts();
       this.prefsReplace = true;
       this.prefsDirty.clear();
       this.prefsDirty.set('own-backup',{before:specialLayouts(before),after:store.user});
@@ -19963,32 +20008,37 @@ class AuraDomu extends HTMLElement {
       this.prefsDirty.set('own-backup',{...backup,after:store.user});
     }
     // starszy zapis może nie mieć nowej sekcji (np. „ui” z 0.18.9): traktujemy ją jak pustą
-    if (!replace) for (const sec of PREF_SECTIONS) for (const k of new Set([...Object.keys(before[sec] || {}),...Object.keys(store.user[sec] || {})])) {
-      const a = before[sec]?.[k], b = store.user[sec]?.[k];
-      if (JSON.stringify(a) === JSON.stringify(b)) continue;
-      if (sec === 'ui' && k === 'tab_tiles') {
-        for (const tab of new Set([...Object.keys(a || {}),...Object.keys(b || {})])) {
-          if (samePref(a?.[tab],b?.[tab])) continue;
-          const key = `tab-edit\u0000${tab}`, pending = this.prefsDirty.get(key), base = pending ? pending.before ?? undefined : a?.[tab];
-          if (samePref(base,b?.[tab])) this.prefsDirty.delete(key);
-          else this.prefsDirty.set(key,{before:base ?? null,after:b?.[tab] ?? null});
-        }
-      } else if (sec === 'own' && OWN_TABS.includes(k)) {
-        const key = 'own-edit\u0000' + k;
-        const pending = this.prefsDirty.get(key);
-        const base = pending && !ownTabChange(a,pending.before ?? undefined,pending.after ?? undefined).conflict ? pending.before : a;
-        this.prefsDirty.delete('own\u0000' + k + '\u0000');
-        if (samePref(base ?? undefined,b)) this.prefsDirty.delete(key);
-        else this.prefsDirty.set(key,{before:base ?? null,after:b ?? null});
-      } else if (FIELD_SECTIONS.includes(sec) && (isObj(a) || a === undefined) && (isObj(b) || b === undefined)) {
-        for (const f of new Set([...Object.keys(a || {}),...Object.keys(b || {})])) if (JSON.stringify(a?.[f]) !== JSON.stringify(b?.[f])) this.prefsDirty.set(`${sec}\u0000${k}\u0000${f}`,b?.[f]);
-      } else this.prefsDirty.set(`${sec}\u0000${k}\u0000`,b);
-    }
+    if (!replace && !draft) this.trackChanges(before,store.user,this.prefsDirty);
     this.prefsCache = null;
     this.mirrorPrefs();
     clearTimeout(this.prefsTimer);
     this.prefsTimer = setTimeout(()=>void this.savePrefs(),600);
     this.invalidate(); this.queue();
+  }
+  // every changed key as an entry for the save: section, id and field, tabs with their state before and after
+  trackChanges(before,after,dirty) {
+    for (const sec of PREF_SECTIONS) for (const k of new Set([...Object.keys(before[sec] || {}),...Object.keys(after[sec] || {})])) {
+      const a = before[sec]?.[k], b = after[sec]?.[k];
+      if (JSON.stringify(a) === JSON.stringify(b)) continue;
+      if (sec === 'ui' && k === 'tab_tiles') {
+        for (const tab of new Set([...Object.keys(a || {}),...Object.keys(b || {})])) {
+          if (samePref(a?.[tab],b?.[tab])) continue;
+          const key = `tab-edit\u0000${tab}`, pending = dirty.get(key), base = pending ? pending.before ?? undefined : a?.[tab];
+          if (samePref(base,b?.[tab])) dirty.delete(key);
+          else dirty.set(key,{before:base ?? null,after:b?.[tab] ?? null});
+        }
+      } else if (sec === 'own' && OWN_TABS.includes(k)) {
+        const key = 'own-edit\u0000' + k;
+        const pending = dirty.get(key);
+        const base = pending && !ownTabChange(a,pending.before ?? undefined,pending.after ?? undefined).conflict ? pending.before : a;
+        dirty.delete('own\u0000' + k + '\u0000');
+        if (samePref(base ?? undefined,b)) dirty.delete(key);
+        else dirty.set(key,{before:base ?? null,after:b ?? null});
+      } else if (FIELD_SECTIONS.includes(sec) && (isObj(a) || a === undefined) && (isObj(b) || b === undefined)) {
+        for (const f of new Set([...Object.keys(a || {}),...Object.keys(b || {})])) if (JSON.stringify(a?.[f]) !== JSON.stringify(b?.[f])) dirty.set(`${sec}\u0000${k}\u0000${f}`,b?.[f]);
+      } else dirty.set(`${sec}\u0000${k}\u0000`,b);
+    }
+    return dirty;
   }
   async savePrefs() {
     clearTimeout(this.prefsTimer); this.prefsTimer = null;
@@ -20017,10 +20067,12 @@ class AuraDomu extends HTMLElement {
       const valueBeforeWrite = replace
         ? normPrefs(backup?.after ?? store.user)
         : latest == null ? normPrefs(store.user) : this.applyDirty(normPrefs(latest),dirty,conflicts);
-      for (const tab of DRAFT_TABS) if (conflicts.includes(tab)) {
+      for (const tab of [...conflicts]) {
+        const key = `tab-edit\u0000${tab}`;
+        if (!dirty.has(key)) continue;
         conflicts.splice(conflicts.indexOf(tab),1);
-        this.reopenDraft(tab,dirty.get(`tab-edit\u0000${tab}`));
-        dirty.delete(`tab-edit\u0000${tab}`);
+        this.reopenDraft(key,dirty.get(key));
+        dirty.delete(key);
         this.toast(T('Ten układ zmieniono też na innym urządzeniu.'));
       }
       if (conflicts.length || replace && !samePref(backup?.before ?? OWN_TABS.map(()=>null),specialLayouts(latest))) {
@@ -20352,7 +20404,7 @@ class AuraDomu extends HTMLElement {
       const details = heroSum.parentElement, key = details?.closest?.('[data-hero-size]')?.id || details?.closest?.('section.inner')?.id;
       const open = !details?.open;
       if (details) details.open = open;
-      if (key && tabKeyOk(key)) { this.tabEdit = open ? key : null; this.queue(); }
+      if (key && tabKeyOk(key)) this.toggleDraft(key,()=>{ this.tabEdit = open ? key : null; });
       return;
     }
     const button = ev.target.closest('button') || ev.target.closest('.tile-link[data-act="menu-link"]') || this.hitDuringEnter(ev);
@@ -20514,24 +20566,28 @@ class AuraDomu extends HTMLElement {
     if (act === 'prefs-file') this.$('.prefs-file-in')?.click();
     if (act === 'ha-backup') this.openHaPage('/config/backup');
     if (act === 'prefs-undo') this.undoImport();
-    if (act === 'edit-mode') { this.editMode = !this.editMode; this.queue(); }
+    if (act === 'edit-mode') this.toggleDraft(this.pageScope(),on=>{ this.editMode = on; });
     if (act === 'tab-edit' && tabKeyOk(button.dataset.val)) {
       if (button.dataset.val === 'home' && this.sharedArea('home') && !this.activeSharedDraft() ||
           OWN_TABS.includes(button.dataset.val) && !this.canEditOwnTabs()) {
         this.toast(T('Ustawia administrator pulpitu')); return;
       }
-      if (DRAFT_TABS.includes(button.dataset.val) && !this.sharedArea('home')) {
-        if (this.activeDraft()) { this.finishDraft(); return; }
-        this.openDraft(button.dataset.val);
-      }
-      this.tabEdit = this.tabEdit === button.dataset.val ? null : button.dataset.val; this.queue(); return; }
-    if (act === 'draft-resume' && this.layoutDraft) { this.tabEdit = this.layoutDraft.tab; this.queue(); return; }
+      const tab = button.dataset.val;
+      this.toggleDraft(tab,on=>{ this.tabEdit = on ? tab : null; }); return; }
+    if (act === 'draft-resume') {
+      if (this.ui.page === 'room') this.editMode = true; else if (this.ui.page === 'security') this.secEdit = true; else this.tabEdit = this.ui.page;
+      this.invalidate(); this.queue(); return;
+    }
     if (act === 'draft-undo') { this.draftHistory('undo','redo'); return; }
     if (act === 'draft-redo') { this.draftHistory('redo','undo'); return; }
     if (act === 'draft-done' || act === 'draft-mine') { this.finishDraft(act === 'draft-mine'); return; }
     if (act === 'draft-cancel') { this.closeDraft(); return; }
     if (act === 'tab-add' && tabKeyOk(button.dataset.val)) {
       if (!OWN_TABS.includes(button.dataset.val) || this.canEditOwnTabs()) this.openPicker('tab_add',button.dataset.val);
+      return;
+    }
+    if (act === 'tab-tile-swap' && tabKeyOk(button.dataset.tab) && button.dataset.val?.startsWith('ent:')) {
+      if (!OWN_TABS.includes(button.dataset.tab) || this.canEditOwnTabs()) this.openPicker('tab_swap',`${button.dataset.tab}|${button.dataset.val.slice(4)}`);
       return;
     }
     if (act === 'tab-tile-remove' && button.dataset.val?.startsWith('ent:') && (OWN_TABS.includes(button.dataset.tab) ||
@@ -20767,8 +20823,7 @@ class AuraDomu extends HTMLElement {
     }
     if (act === 'sec-edit') {
       if (this.lockArm?.startsWith('sec-action:')) { this.lockArm = null; clearTimeout(this.lockArmTimer); }
-      this.secEdit = !this.secEdit;
-      this.queue();
+      this.toggleDraft('security',on=>{ this.secEdit = on; });
     }
     if (act === 'sec-jump') this.secJump(button.dataset.val);
     if (act === 'sport' && ['f1','football','both','none'].includes(button.dataset.mode)) this.setSport(button.dataset.mode);

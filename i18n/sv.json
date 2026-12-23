@@ -1922,7 +1922,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Layouten har också ändrats på en annan enhet.",
     "Zastosuj moje zmiany": "Använd mina ändringar",
     "Zachowaj tamte zmiany": "Behåll de andra ändringarna",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Ingen anslutning till Home Assistant. Utkastet förblir öppet."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Ingen anslutning till Home Assistant. Utkastet förblir öppet.",
+    "Zmień encję: {n}": "Byt entitet: {n}"
   },
   "countries": {
     "Australia": "Australien",

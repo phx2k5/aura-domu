@@ -1957,7 +1957,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Esta disposição também foi alterada noutro dispositivo.",
     "Zastosuj moje zmiany": "Aplicar as minhas alterações",
     "Zachowaj tamte zmiany": "Manter as outras alterações",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Sem ligação ao Home Assistant. O rascunho continua aberto."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Sem ligação ao Home Assistant. O rascunho continua aberto.",
+    "Zmień encję: {n}": "Alterar entidade: {n}"
   },
   "demo": {
     "Sufit": "Luz do teto",

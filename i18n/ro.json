@@ -1958,7 +1958,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Acest aranjament a fost modificat și pe alt dispozitiv.",
     "Zastosuj moje zmiany": "Aplică modificările mele",
     "Zachowaj tamte zmiany": "Păstrează celelalte modificări",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Fără conexiune la Home Assistant. Schița rămâne deschisă."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Fără conexiune la Home Assistant. Schița rămâne deschisă.",
+    "Zmień encję: {n}": "Schimbă entitatea: {n}"
   },
   "demo": {
     "Sufit": "Plafonieră",

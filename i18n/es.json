@@ -1957,7 +1957,8 @@
     "Ten układ zmieniono też na innym urządzeniu.": "Este diseño también se ha cambiado en otro dispositivo.",
     "Zastosuj moje zmiany": "Aplicar mis cambios",
     "Zachowaj tamte zmiany": "Conservar los otros cambios",
-    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Sin conexión con Home Assistant. El borrador sigue abierto."
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Sin conexión con Home Assistant. El borrador sigue abierto.",
+    "Zmień encję: {n}": "Cambiar entidad: {n}"
   },
   "demo": {
     "Sufit": "Luz del techo",
