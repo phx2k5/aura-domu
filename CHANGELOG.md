@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.19.105
+
+- PL: **Energia na żywo w nagłówku (PR #414):** nagłówek zakładki Energia pokazuje teraz Twój dom z panelami, baterią, samochodem i siecią, z aktualnymi wartościami i kierunkiem przepływu. Rysowane jest tylko to, co masz. Domy bez paneli, baterii, samochodu i mierzonych urządzeń widzą dotychczasowy obrazek.
+- EN: **Live energy in the header (PR #414):** the header of the Energy tab now shows your home with its solar panels, battery, car and grid, with current values and the direction of the flow. Only what you have is drawn. Homes without solar, battery, car or measured devices keep the previous picture.
+- PL: **Diagram przepływu energii można wyłączyć:** Ustawienia → Czujniki energii → Diagram przepływu energii. Domyślnie jest widoczny.
+- EN: **The energy flow diagram can be turned off:** Settings → Energy sensors → Energy flow diagram. It is visible by default.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.104
+
+- PL: **Pogoda na wąskich telefonach:** godzina zachodu słońca i inne wartości nie rozpadają się już na pojedyncze litery. Gdy brakuje miejsca, przechodzą w całości pod nazwę. Ikony w nagłówkach tych kafelków nie są już spłaszczone na większości telefonów.
+- EN: **Weather on narrow phones:** the sunset time and other values no longer break into single letters. When there is no room, they move below their name in one piece. The icons in these tile headers are no longer squeezed on most phones.
+- PL: **Własne ikony sprzętów (#372):** pralka, suszarka, zmywarka, ekspres do kawy i odkurzacz mają teraz różne ikony na kartach i w powiadomieniach o końcu programu.
+- EN: **Own appliance icons (#372):** the washer, dryer, dishwasher, coffee machine and robot vacuum now have different icons on their cards and in the "finished" notices.
+- PL: **Budowanie na GitHubie (#398):** naprawiony automat, który robi zrzuty ekranu i sprawdza pliki wydania.
+- EN: **Builds on GitHub (#398):** fixed the workflow that takes the screenshots and checks the release files.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.103
+
+- PL: **Kamery Arlo na żywo (#405):** okno kamery, także po dzwonku, pokazuje obraz na żywo z odtwarzacza Home Assistant zamiast ostatniego nagrania. Dla innych kamer możesz to włączyć w ustawieniach kamery; domyślnie działają jak dotąd.
+- EN: **Arlo cameras live (#405):** the camera window, also after a doorbell press, shows the live picture from the Home Assistant player instead of the last recording. You can turn this on for other cameras in the camera's settings; by default they work as before.
+- PL: **Statystyki ładowania auta (#371):** czujniki energii, kosztu i liczby ładowań wybierzesz teraz w Ustawienia → Energia, osobno dla każdego auta, bez YAML. Dotychczasowy YAML działa dalej.
+- EN: **Car charging statistics (#371):** you can now choose the energy, cost and session sensors in Settings → Energy, separately for each car, without YAML. Existing YAML keeps working.
+- PL: **Nowy rysunek Pogody (PR #404):** stacja pogodowa, duże słońce, księżyc albo chmura, termometr z prawdziwą temperaturą i kompas z kierunkiem wiatru.
+- EN: **New Weather drawing (PR #404):** a weather station, a large sun, moon or cloud, a thermometer with the real temperature and a compass with the wind direction.
+- PL: **Nowy rysunek pompy ciepła (PR #408):** jednostka zewnętrzna, dom z grzejnikiem, COP i temperatura termostatu na zakładce Ogrzewanie.
+- EN: **New heat pump drawing (PR #408):** the outdoor unit, a house with a radiator, COP and the thermostat temperature on the Heating tab.
+- PL: **Bezpieczniejsze budowanie (#398):** narzędzia na GitHubie mają stałe, sprawdzone wersje.
+- EN: **Safer builds (#398):** the tools used on GitHub now have fixed, checked versions.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
+## 0.19.102
+
+- PL: **Dzwonek Arlo (#405, PR #411):** naciśnięcie dzwonka z integracji Aarlo („Ding”) otwiera kamerę, także po zmianie nazwy czujnika.
+- EN: **Arlo doorbell (#405, PR #411):** pressing a doorbell from the Aarlo integration ("Ding") opens the camera, also when the sensor has another name.
+- PL: **Okno światła (PR #410):** suwak jasności nie wystaje już z prawej strony.
+- EN: **Light window (PR #410):** the brightness slider no longer sticks out on the right.
+- PL: **Szczegóły w Home Assistant (PR #409):** w oknach urządzeń to teraz zębatka obok × w prawym górnym rogu.
+- EN: **Details in Home Assistant (PR #409):** in the device windows this is now a gear next to the × in the top-right corner.
+- PL: **Wybór ikony (PR #406):** ikona jest widoczna obok swojej nazwy, więc łatwiej ją znaleźć.
+- EN: **Choosing an icon (PR #406):** each icon is shown next to its name, so it is easier to find.
+- PL: **Zakupy i Zadania (PR #407):** × do zamknięcia jest zawsze widoczny u góry okna. W Ustawienia → Dom i domownicy możesz ukryć kupione i zrobione pozycje; domyślnie są widoczne jak dotąd.
+- EN: **Shopping and Tasks (PR #407):** the × to close always stays at the top of the window. In Settings → Home and household you can hide bought and done items; by default they are shown as before.
+- PL: Dziękuję wszystkim za sugestie, tłumaczenia i zgłoszenia!
+- EN: Thank you all for your suggestions, translations and reports!
+
 ## 0.19.101
 
 - PL: **Czcionka bez Google (#397):** Inter Tight jest teraz w wydaniu i wczytuje się z Twojego Home Assistanta. Aura nie łączy się z Google Fonts, a wygląd się nie zmienia.

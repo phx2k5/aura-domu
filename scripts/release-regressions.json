@@ -673,6 +673,35 @@
     ],
     "0.19.101 gate, door and garage buttons on a camera #392": [
       "camera-gates-392.test.mjs"
+    ],
+    "0.19.102 Arlo ding #405, gear and slider in device windows, icon pickers, Shopping and Tasks window, release workflows": [
+      "doorbell-camera.test.mjs",
+      "device-popup.test.mjs",
+      "picker.test.mjs",
+      "todo-close-hide-done.test.mjs",
+      "release-workflows.test.mjs"
+    ],
+    "0.19.103 Arlo live player #405, charging sensors in Settings #371, Weather and heat pump drawings, pinned workflow tools #398": [
+      "camera-live-player-405.test.mjs",
+      "ev-charge-settings-371.test.mjs",
+      "ev-charge-stats-371.test.mjs",
+      "security-camera-68.test.mjs",
+      "weather-header-scene.test.mjs",
+      "heat-pump-art.test.mjs",
+      "heat-pump.test.mjs",
+      "release-workflows.test.mjs"
+    ],
+    "0.19.104 Weather rows on narrow phones, appliance icons #372, Screenshots workflow YAML #398": [
+      "weather-narrow-rows.test.mjs",
+      "appliance-icons-372.test.mjs",
+      "release-workflows.test.mjs"
+    ],
+    "0.19.105 Live Energy header drawing (PR 414), switch for the energy flow diagram": [
+      "energy-header-live.test.mjs",
+      "energy-flow-diagram-off.test.mjs",
+      "energy.test.mjs",
+      "energy-hero.test.mjs",
+      "i18n.test.mjs"
     ]
   },
   "translationKeys": [
@@ -900,6 +929,15 @@
     "Wybierz dni tygodnia.",
     "Ciepło będzie: {r}.",
     "Godziny w Harmonogramie ktoś zmienił w Home Assistant. Zapis z Aury zastąpi te zmiany.",
-    "Przyciski przy kamerze"
+    "Przyciski przy kamerze",
+    "Ukrywaj kupione",
+    "Ukrywaj zrobione",
+    "Pokaż kupione",
+    "Pokaż zrobione",
+    "Okres statystyk",
+    "Obraz na żywo z odtwarzacza Home Assistant",
+    "Łączę z kamerą…",
+    "Diagram przepływu energii",
+    "Rysunek pod nagłówkiem zakładki Energia. Te same wartości są na kafelkach."
   ]
 }
