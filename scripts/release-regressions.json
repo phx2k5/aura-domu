@@ -696,6 +696,18 @@
       "appliance-icons-372.test.mjs",
       "release-workflows.test.mjs"
     ],
+    "0.19.107 arrows that move a camera (413, 392)": [
+      "camera-move-413.test.mjs"
+    ],
+    "0.19.107 scenes on the room page, Hue scenes through the Hue room (416)": [
+      "light-scenes-416.test.mjs"
+    ],
+    "0.19.106 scenes in the light window (416), Live label (413), narrow headings, header labels (PR 415)": [
+      "light-scenes-416.test.mjs",
+      "camera-live-player-405.test.mjs",
+      "block-head-narrow.test.mjs",
+      "hero-label-align.test.mjs"
+    ],
     "0.19.105 Live Energy header drawing (PR 414), switch for the energy flow diagram": [
       "energy-header-live.test.mjs",
       "energy-flow-diagram-off.test.mjs",
@@ -906,6 +918,11 @@
     "Stacja jakości powietrza",
     "Druga stacja powietrza",
     "Pokaż obecność w pokojach",
+    "Pokaż sceny na stronach pokoi",
+    "Ruch kamery",
+    "Pozycja startowa",
+    "Przybliż",
+    "Oddal",
     "Tylko obecność",
     "Rozwiń wszystko",
     "Zwiń wszystko",
