@@ -1947,7 +1947,17 @@
     "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Sensores já prontos do Home Assistant para as estatísticas de carregamento no separador Energia. Os campos vazios ficam ocultos. Guardado na sua conta HA.",
     "Obraz na żywo z odtwarzacza Home Assistant": "Imagem em direto do leitor do Home Assistant",
     "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Ative quando a janela da câmara mostra a última gravação em vez da imagem em direto. Automático: apenas câmaras Arlo.",
-    "Łączę z kamerą…": "A ligar à câmara…"
+    "Łączę z kamerą…": "A ligar à câmara…",
+    "Przeciągnij kafelki za uchwyt albo użyj strzałek. Zmiany zapisuje dopiero „Zakończ”.": "Arraste os mosaicos pela pega ou use as setas. As alterações só são guardadas com «Concluir».",
+    "Cofnij": "Anular",
+    "Ponów": "Refazer",
+    "Odrzuć": "Descartar",
+    "Edytuj dalej": "Continuar a editar",
+    "Masz niezapisany szkic układu.": "Tem um rascunho da disposição por guardar.",
+    "Ten układ zmieniono też na innym urządzeniu.": "Esta disposição também foi alterada noutro dispositivo.",
+    "Zastosuj moje zmiany": "Aplicar as minhas alterações",
+    "Zachowaj tamte zmiany": "Manter as outras alterações",
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Sem ligação ao Home Assistant. O rascunho continua aberto."
   },
   "demo": {
     "Sufit": "Luz do teto",

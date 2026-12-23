@@ -1920,6 +1920,16 @@
     "Odczuwalna": "Feels like",
     "Porywy wiatru": "Wind gusts",
     "Ukryj niedostępne wiersze": "Hide unavailable rows",
-    "Wybierz": "Choose"
+    "Wybierz": "Choose",
+    "Przeciągnij kafelki za uchwyt albo użyj strzałek. Zmiany zapisuje dopiero „Zakończ”.": "Drag tiles by the handle or use the arrows. Changes are saved only when you tap Done.",
+    "Cofnij": "Undo",
+    "Ponów": "Redo",
+    "Odrzuć": "Discard",
+    "Edytuj dalej": "Continue editing",
+    "Masz niezapisany szkic układu.": "You have an unsaved layout draft.",
+    "Ten układ zmieniono też na innym urządzeniu.": "This layout was also changed on another device.",
+    "Zastosuj moje zmiany": "Apply my changes",
+    "Zachowaj tamte zmiany": "Keep the other changes",
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "No connection to Home Assistant. The draft stays open."
   }
 }

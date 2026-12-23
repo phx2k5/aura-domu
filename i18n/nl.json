@@ -1947,7 +1947,17 @@
     "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Kant-en-klare sensoren uit Home Assistant voor de laadstatistieken op het tabblad Energie. Lege velden worden verborgen. Opgeslagen in je HA-account.",
     "Obraz na żywo z odtwarzacza Home Assistant": "Livebeeld van de Home Assistant-speler",
     "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Zet aan als het cameravenster de laatste opname toont in plaats van livebeeld. Automatisch: alleen Arlo-camera’s.",
-    "Łączę z kamerą…": "Verbinden met de camera…"
+    "Łączę z kamerą…": "Verbinden met de camera…",
+    "Przeciągnij kafelki za uchwyt albo użyj strzałek. Zmiany zapisuje dopiero „Zakończ”.": "Sleep tegels aan de greep of gebruik de pijlen. Wijzigingen worden pas opgeslagen met ‘Klaar’.",
+    "Cofnij": "Ongedaan maken",
+    "Ponów": "Opnieuw",
+    "Odrzuć": "Verwerpen",
+    "Edytuj dalej": "Verder bewerken",
+    "Masz niezapisany szkic układu.": "Je hebt een niet-opgeslagen concept van de indeling.",
+    "Ten układ zmieniono też na innym urządzeniu.": "Deze indeling is ook op een ander apparaat gewijzigd.",
+    "Zastosuj moje zmiany": "Mijn wijzigingen toepassen",
+    "Zachowaj tamte zmiany": "De andere wijzigingen behouden",
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Geen verbinding met Home Assistant. Het concept blijft open."
   },
   "demo": {
     "Sufit": "Plafondlamp",

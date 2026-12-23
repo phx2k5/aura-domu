@@ -1951,7 +1951,17 @@
     "Gotowe czujniki z Home Assistant do statystyk ładowania na zakładce Energia. Puste pola są ukryte. Zapis: Twoje konto HA.": "Hotové senzory z Home Assistantu pro statistiky nabíjení na kartě Energie. Prázdná pole jsou skrytá. Uloženo ve vašem účtu HA.",
     "Obraz na żywo z odtwarzacza Home Assistant": "Živý obraz z přehrávače Home Assistant",
     "Włącz, gdy okno kamery pokazuje ostatnie nagranie zamiast obrazu na żywo. Automatycznie: tylko kamery Arlo.": "Zapněte, když okno kamery ukazuje poslední záznam místo živého obrazu. Automaticky: pouze kamery Arlo.",
-    "Łączę z kamerą…": "Připojování ke kameře…"
+    "Łączę z kamerą…": "Připojování ke kameře…",
+    "Przeciągnij kafelki za uchwyt albo użyj strzałek. Zmiany zapisuje dopiero „Zakończ”.": "Přetáhněte dlaždice za úchyt nebo použijte šipky. Změny se uloží až po klepnutí na „Hotovo“.",
+    "Cofnij": "Zpět",
+    "Ponów": "Znovu",
+    "Odrzuć": "Zahodit",
+    "Edytuj dalej": "Pokračovat v úpravách",
+    "Masz niezapisany szkic układu.": "Máte neuložený koncept rozložení.",
+    "Ten układ zmieniono też na innym urządzeniu.": "Toto rozložení bylo změněno i na jiném zařízení.",
+    "Zastosuj moje zmiany": "Použít moje změny",
+    "Zachowaj tamte zmiany": "Ponechat druhé změny",
+    "Brak połączenia z Home Assistant. Szkic pozostaje otwarty.": "Bez připojení k Home Assistant. Koncept zůstává otevřený."
   },
   "demo": {
     "Sufit": "Stropní světlo",

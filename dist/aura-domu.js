@@ -866,6 +866,20 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .tile-edit-bar{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 8px;border-radius:14px;background:var(--concave);box-shadow:var(--sunken-sm)}
 .tile-edit-bar span{flex:1;min-width:60px;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tile-edit-bar .round{width:28px;height:28px;font-size:11.5px}
+.tile-edit-bar .tile-grip{width:44px;height:44px;margin:-8px 0 -8px -8px;padding:0;border:0;background:none;box-shadow:none;color:var(--muted);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;display:grid;place-items:center}
+.tile-grip svg{width:18px;height:18px}
+.tile-edit-item{position:relative}
+.tile-edit-item[data-dragging]{z-index:3;opacity:.75;pointer-events:none;will-change:transform}
+.tile-edit-item[data-drop]::after{content:'';position:absolute;border-radius:3px;background:var(--accent);pointer-events:none}
+.tile-edit-item[data-drop^=column]::after{top:0;bottom:0;width:4px}
+.tile-edit-item[data-drop^=row]::after{left:0;right:0;height:4px}
+.tile-edit-item[data-drop=column-before]::after{left:-9px}.tile-edit-item[data-drop=column-after]::after{right:-9px}
+.tile-edit-item[data-drop=row-before]::after{top:-9px}.tile-edit-item[data-drop=row-after]::after{bottom:-9px}
+#home-draft:empty{display:none}
+#home-draft{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4;margin:16px 0 0}
+.draft-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:var(--base);box-shadow:var(--raised)}
+.draft-bar p{flex:1 1 180px;margin:0;font-size:13px}
+.draft-bar .draft-space{flex:1}
 .tile-edit-bar .mini{min-height:28px;padding:0 9px;font-size:11.5px}
 .tile-custom{cursor:pointer}
 .tile-custom .value{font-size:clamp(21px,2.4vw,30px);overflow-wrap:anywhere}
@@ -2537,6 +2551,10 @@ const EN = {
   'Ostatnia zmiana':'Last changed','Urządzenie jest niedostępne.':'The device is unavailable.',
   'Brak położenia z GPS.':'No GPS location.','Ostatnia lokalizacja':'Location updated','Dokładność':'Accuracy','Otwórz mapę':'Open map','Pokaż mapę':'Show map','Mapa ładuje się przez Home Assistant z OpenStreetMap.':'The map loads through Home Assistant from OpenStreetMap.','Mapa wymaga Home Assistant 2026.9 lub nowszego.':'The map needs Home Assistant 2026.9 or newer.','Mapa jest chwilowo niedostępna.':'The map is not available right now.','Uruchom':'Run','Adres':'Address','Od kiedy':'Since',
   'Dodaj kafelek':'Add tile','Ukryte kafelki':'Hidden tiles','Dodatkowe kafelki':'Extra tiles','Ukryj':'Hide',
+  'Przeciągnij kafelki za uchwyt albo użyj strzałek. Zmiany zapisuje dopiero „Zakończ”.':'Drag tiles by the handle or use the arrows. Changes are saved only when you tap Done.',
+  'Cofnij':'Undo','Ponów':'Redo','Odrzuć':'Discard','Edytuj dalej':'Continue editing','Masz niezapisany szkic układu.':'You have an unsaved layout draft.',
+  'Ten układ zmieniono też na innym urządzeniu.':'This layout was also changed on another device.','Zastosuj moje zmiany':'Apply my changes','Zachowaj tamte zmiany':'Keep the other changes',
+  'Brak połączenia z Home Assistant. Szkic pozostaje otwarty.':'No connection to Home Assistant. The draft stays open.',
   'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.':'Move with arrows, hide or add a custom tile. Saved to your HA account.',
   'Baterie':'Batteries','Tylko gdy słabe':'Only when low','Zawsze (wszystkie)':'Always (all)','Próg słabej baterii':'Low battery threshold',
   'Poniżej {n}% · wszystkie urządzenia z baterią':'Below {n}% · all battery devices',
@@ -2554,7 +2572,7 @@ const EN = {
 };
 // The build supplies the language catalog and keeps the translation dictionaries separate.
 const I18N = {};
-const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-58612a8fa5953655.json","checksum":"58612a8fa59536559d485400451abc254efaa738bab89cf893e40ac6edb53a8d"},{"code":"cs","name":"Čeština","filename":"language-cs-5515e0b7213dc356.json","checksum":"5515e0b7213dc3569e53f3f45d5919324173358e1d69b2caa1f42416e15bdd98"},{"code":"da","name":"Dansk","filename":"language-da-b482c0a92987c60a.json","checksum":"b482c0a92987c60a553568c1e22d807b4ed84810ef66ac49b87ba9472313f9b8"},{"code":"de","name":"Deutsch","filename":"language-de-b6649fc37587fbb2.json","checksum":"b6649fc37587fbb261bc8529fb4fbf1d87a6b5dbc2d9c42e5db2b1a6e3b1122d"},{"code":"el","name":"Ελληνικά","filename":"language-el-f011f480043dd58f.json","checksum":"f011f480043dd58fe6107ad57f76e915ffb2cfe5fd21cdcd0488e8ec8155ebbf"},{"code":"es","name":"Español","filename":"language-es-c4547f5730e1906e.json","checksum":"c4547f5730e1906e24bffcbbf0a5f608e04237ffcccd678a985bf99bbe3f5ca7"},{"code":"fr","name":"Français","filename":"language-fr-4eb108a0c8e7b661.json","checksum":"4eb108a0c8e7b661c63de32e0ea88ee5d0c0afa1a9b02cab04660ddc7b1dca2a"},{"code":"hu","name":"Magyar","filename":"language-hu-b3cd8699cbc615f0.json","checksum":"b3cd8699cbc615f09b218fd6d87dfac6b1efe0ce9e7b40dd03f83b98385ec01f"},{"code":"it","name":"Italiano","filename":"language-it-1cb2e8c3133b9d54.json","checksum":"1cb2e8c3133b9d544d7cfd5c35959c11cf516f44998af677a583aa2e1c9a5a1a"},{"code":"nl","name":"Nederlands","filename":"language-nl-a704343c4bcb8fc3.json","checksum":"a704343c4bcb8fc3b1d22e9b46fef6c3d66be130c43581697837563b7cce7b6e"},{"code":"pt","name":"Português","filename":"language-pt-3fde503d4740e226.json","checksum":"3fde503d4740e2266bf0d21188dbcb487f9d55dd1af5844e56f797f9ef8a771e"},{"code":"ro","name":"Română","filename":"language-ro-9f8f6902bdfbca01.json","checksum":"9f8f6902bdfbca01291214050e4f84f35ffedc25d2042704a5ec009c410e84d0"},{"code":"ru","name":"Русский","filename":"language-ru-08673c06ccfe454f.json","checksum":"08673c06ccfe454fdd9fb0e64a41c647bddaf1425606c33fa5d3e58356bf8454"},{"code":"sk","name":"Slovenčina","filename":"language-sk-417ac50b8abf3a09.json","checksum":"417ac50b8abf3a09b53de42f706c4ca5ebf06060cec60587046b7f9c8c430ba0"},{"code":"sv","name":"Svenska","filename":"language-sv-b8958510238ad1ab.json","checksum":"b8958510238ad1ab651474a8fb8f59ce6a0e91d6716bf562af72822c4454be4d"},{"code":"th","name":"ไทย","filename":"language-th-52c820c0339358c8.json","checksum":"52c820c0339358c8ed156836bc8a87802a96915275aedf943508cd110a0037df"},{"code":"uk","name":"Українська","filename":"language-uk-834cedd5ecf244c6.json","checksum":"834cedd5ecf244c67b2db6484f237facffed4ebb411121d3813d51eca57f9f39"}];
+const LANGUAGE_CATALOG = [{"code":"pl","name":"Polski","filename":null,"checksum":null},{"code":"en","name":"English","filename":null,"checksum":null},{"code":"bg","name":"Български","filename":"language-bg-d9c3c53a270bbfbc.json","checksum":"d9c3c53a270bbfbc5c1fab54b34985c09c3549842bacb1f3f797bdcae7d7ce13"},{"code":"cs","name":"Čeština","filename":"language-cs-b8918732546ed509.json","checksum":"b8918732546ed509149090d647f217e811101c0878767c8ac6fafe2b8946cef3"},{"code":"da","name":"Dansk","filename":"language-da-9ab3bd58682bedaa.json","checksum":"9ab3bd58682bedaa2b6d8de12d6c4fd3942639ab6a7d6abdbc62060fe892fbf4"},{"code":"de","name":"Deutsch","filename":"language-de-5dbdcdd21a8f3195.json","checksum":"5dbdcdd21a8f3195eeafc5ba4c73dfa53c0c08c9ba86ff8fe2336ede1093f341"},{"code":"el","name":"Ελληνικά","filename":"language-el-9fad17dde4002d02.json","checksum":"9fad17dde4002d020596d8abf3cffc7c51d7b8b5d65bae767060367818b20a7d"},{"code":"es","name":"Español","filename":"language-es-11d4e7b45a62cbf8.json","checksum":"11d4e7b45a62cbf81eb324058a3706c20c924a23adab629f0b3b825031d5d399"},{"code":"fr","name":"Français","filename":"language-fr-ebe9832367d5c599.json","checksum":"ebe9832367d5c5990ead4432b57b25014fb6b0b4930cc8fda9cf77ea01cf7c4c"},{"code":"hu","name":"Magyar","filename":"language-hu-784c393d6f4809a4.json","checksum":"784c393d6f4809a4b4f844cae2fbde3a0588b93a288b898689b0477e90717415"},{"code":"it","name":"Italiano","filename":"language-it-78ae13b632e717af.json","checksum":"78ae13b632e717af3211421446725b67b8828bb08293aa3326bd439d7c3cd4ab"},{"code":"nl","name":"Nederlands","filename":"language-nl-149f8f1e86e11d42.json","checksum":"149f8f1e86e11d421cf18099bc7baa126c5850c10ff6e092144f2be5ad6a398a"},{"code":"pt","name":"Português","filename":"language-pt-94c1a4f145ceaa9f.json","checksum":"94c1a4f145ceaa9fd06f2d2b68f178a27b5d4bba3b028b6c47eeb670ffe9ca20"},{"code":"ro","name":"Română","filename":"language-ro-1ecbacd4ddd60990.json","checksum":"1ecbacd4ddd6099028353783e0c58b6fc961dfbcf7fd295a9b1caa9848f4780b"},{"code":"ru","name":"Русский","filename":"language-ru-29814f2903d9579d.json","checksum":"29814f2903d9579d77c5685c5a2cbf70290284bbe38d2f489025607ca716596e"},{"code":"sk","name":"Slovenčina","filename":"language-sk-9ad433350d3127c5.json","checksum":"9ad433350d3127c5f9fc64569be33527e6f9c97e2e416920c0e99daa2b683f2d"},{"code":"sv","name":"Svenska","filename":"language-sv-67630e865d5317a7.json","checksum":"67630e865d5317a75485a520e667c5c9c95cea58168ac84bb39007962d7d67ac"},{"code":"th","name":"ไทย","filename":"language-th-3ab16baa9e51250f.json","checksum":"3ab16baa9e51250f776f791cae62525db1666c9a088088fc5bceebf1853c968f"},{"code":"uk","name":"Українська","filename":"language-uk-051ecdf1bf31d6bc.json","checksum":"051ecdf1bf31d6bcf4d6eadf90d0e3f1a8f10e1919797381ebd21f2b493d7a13"}];
 const LANGUAGE_BATTERY_LABELS = [{"Bateria":"Батерия","Stan":"Статус"},{"Bateria":"Baterie","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"Batterie","Stan":"Status"},{"Bateria":"Μπαταρία","Stan":"Κατάσταση"},{"Bateria":"Batería","Stan":"Estado"},{"Bateria":"Batterie","Stan":"État"},{"Bateria":"Akkumulátor","Stan":"Állapot"},{"Bateria":"Batteria","Stan":"Stato"},{"Bateria":"Batterij","Stan":"Status"},{"Bateria":"Bateria","Stan":"Estado"},{"Bateria":"Baterie","Stan":"Stare"},{"Bateria":"Батарея","Stan":"Состояние"},{"Bateria":"Batéria","Stan":"Stav"},{"Bateria":"Batteri","Stan":"Status"},{"Bateria":"แบตเตอรี่","Stan":"สถานะ"},{"Bateria":"Батарея","Stan":"Стан"}];
 const LANG_LOCALE = {pl:'pl-PL',en:'en-GB'};
 const langCodes = () => LANGUAGE_CATALOG?.map(entry=>entry.code) || ['pl','en',...Object.keys(I18N)];
@@ -3302,6 +3320,38 @@ const ownTabChange = (current,before,after) => {
   return {tab};
 };
 const FIELD_SECTIONS = ['entities','rooms'];
+// Built-in tabs are compared one by one, so two devices editing different tabs keep both changes. `force` lets our
+// fields win when the same field changed on both.
+const tabTilesChange = (current,before,after,force = false) => {
+  const from = before ?? {}, to = after ?? {}, tab = {...current};
+  if (!force) {
+    const result = ownTabChange(current ?? {},from,to);
+    return result.conflict ? result : {tab:Object.keys(result.tab).length ? result.tab : undefined};
+  }
+  for (const key of new Set([...Object.keys(from),...Object.keys(to)])) {
+    if (samePref(from[key],to[key])) continue;
+    if (Object.hasOwn(to,key)) tab[key] = to[key]; else delete tab[key];
+  }
+  return {tab:Object.keys(tab).length ? tab : undefined};
+};
+const setTabTiles = (prefs,tab,entry) => {
+  const all = {...prefs.ui.tab_tiles};
+  if (entry) all[tab] = entry; else delete all[tab];
+  if (Object.keys(all).length) prefs.ui.tab_tiles = all; else delete prefs.ui.tab_tiles;
+};
+// Tabs where Customise works on a draft until it is finished or cancelled.
+const DRAFT_TABS = ['home'], DRAFT_STEPS = 50;
+// The drop place is named by a neighbour and a side. Rectangles are measured once, when the drag starts.
+const tileDropTarget = (board,items,key,x,y) => {
+  const own = items.find(i=>i.key === key), inside = (r,m = 0) => x >= r.left - m && x <= r.right + m && y >= r.top - m && y <= r.bottom + m;
+  if (!own || !inside(board,24) || inside(own)) return null;
+  const distance = r => Math.hypot(Math.max(r.left - x,0,x - r.right),Math.max(r.top - y,0,y - r.bottom));
+  const near = items.filter(i=>i !== own).reduce((best,r)=>!best || distance(r) < distance(best) ? r : best,null);
+  if (!near) return null;
+  const stacked = near.right - near.left > (board.right - board.left) * .75;
+  const after = y > near.bottom || y >= near.top && (stacked ? y > (near.top + near.bottom) / 2 : x > (near.left + near.right) / 2);
+  return items[items.indexOf(near) + (after ? 1 : -1)] === own ? null : {anchor:near.key,after,stacked};
+};
 const prefsCount = p => PREF_SECTIONS.reduce((n,k)=>n + Object.keys(p?.[k] || {}).length,0);
 // pojazdy: integracje samochodowe i producenci aut; encje auta nie trafiają do pokoi, rolet, ochrony ani temperatury domu
 const VEHICLE_PLATFORMS = /^(tesla_fleet|teslemetry|tessie|tesla_custom|bmw_connected_drive|mercedes_me|mbapi2020|volvo|volvooncall|kia_uvo|hyundai_kia_connect|renault|myskoda|skodaconnect|volkswagencarnet|volkswagen_we_connect_id|audiconnect|polestar_api|fordpass|toyota|nissan_leaf|psa_car_controller|stellantis_vehicles|mg_saic|byd|rivian|smartcar|porscheconnect|jlrincontrol|subaru|mazda)$/;
@@ -5031,6 +5081,7 @@ class AuraDomu extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.cancelTileDrag();
     delete this._pendingTemplates;
     this.communityClose?.();
     this.cancelHassRender();
@@ -5260,6 +5311,14 @@ class AuraDomu extends HTMLElement {
       if (cur.special) entry.special = cur.special;
       if (cur.titles) entry.titles = {...cur.titles};
       if (security && cur.actions) entry.actions = {...cur.actions};
+      // keys of other groups keep their places in the saved order
+      const placeKeys = list => {
+        const set = new Set(list), merged = [];
+        let idx = 0;
+        for (const k of entry.order) merged.push(set.has(k) ? list[idx++] : k);
+        while (idx < list.length) merged.push(list[idx++]);
+        entry.order = merged;
+      };
       if (act === 'noarea') {
         if (entry.noarea) delete entry.noarea; else entry.noarea = true;
       } else if (act === 'noforecast') {
@@ -5293,13 +5352,12 @@ class AuraDomu extends HTMLElement {
         const j = d > 1 ? Math.max(0,Math.min(list.length - 1,act === 'up' ? i - d : i + d)) : act === 'up' ? i - 1 : i + 1;
         if (i < 0 || j < 0 || j >= list.length || j === i) return;
         [list[i],list[j]] = [list[j],list[i]];
-        const set = new Set(list), slots = [];
-        for (const k of entry.order) if (set.has(k) && !slots.includes(k)) slots.push(k);
-        const merged = [];
-        let idx = 0;
-        for (const k of entry.order) merged.push(set.has(k) ? list[idx++] : k);
-        while (idx < list.length) merged.push(list[idx++]);
-        entry.order = merged;
+        placeKeys(list);
+      } else if (act === 'place' && Array.isArray(groupKeys)) {
+        const list = groupKeys.filter(x=>typeof x === 'string' && x !== key), at = list.indexOf(actionOptions.anchor);
+        if (at < 0 || !groupKeys.includes(key)) return;
+        list.splice(at + (actionOptions.after ? 1 : 0),0,key);
+        placeKeys(list);
       }
       const cleaned = cleanTabTileEntry(entry,security,own);
       if (cleaned) all[tab] = cleaned; else delete all[tab];
@@ -5312,6 +5370,148 @@ class AuraDomu extends HTMLElement {
     })) return;
     if (own) this.ownSave(edit); else this.setPrefs(edit);
   }
+  // Customise on Home edits a draft: nothing reaches HA before Done. An unfinished draft waits in this browser.
+  activeDraft() {
+    const d = this.layoutDraft;
+    return d && this.tabEdit === d.tab && this.ui.page === d.tab ? d : null;
+  }
+  draftKey() { return `${this.localKey()}:draft`; }
+  loadDraft() {
+    try {
+      const d = JSON.parse(localStorage.getItem(this.draftKey()) || 'null');
+      if (!isObj(d) || !DRAFT_TABS.includes(d.tab)) return null;
+      const clean = x => cleanTabTileEntry(x);
+      return {tab:d.tab,before:clean(d.before),start:clean(d.start),entry:clean(d.entry),conflict:d.conflict === true,undo:[],redo:[]};
+    } catch { return null; }
+  }
+  keepDraft() {
+    const d = this.layoutDraft;
+    try {
+      if (d && this.draftChanged(d)) localStorage.setItem(this.draftKey(),JSON.stringify({tab:d.tab,before:d.before,start:d.start,entry:d.entry,conflict:d.conflict}));
+      else localStorage.removeItem(this.draftKey());
+    } catch {}
+  }
+  draftChanged(d) { return d.conflict || !samePref(d.entry,d.start); }
+  openDraft(tab) {
+    const store = this.ensureStore();
+    if (this.layoutDraft) return;
+    const start = this.prefs().ui.tab_tiles?.[tab];
+    this.layoutDraft = {tab,before:store.user.ui.tab_tiles?.[tab],start,entry:start,conflict:false,undo:[],redo:[]};
+  }
+  closeDraft() {
+    this.cancelTileDrag();
+    if (this.tabEdit === this.layoutDraft?.tab) this.tabEdit = null;
+    this.layoutDraft = null;
+    this.keepDraft(); this.invalidate(); this.queue();
+  }
+  draftStep(entry) {
+    const d = this.layoutDraft;
+    if (samePref(d.entry,entry)) return;
+    d.undo = [...d.undo,d.entry].slice(-DRAFT_STEPS); d.redo = [];
+    d.entry = entry;
+    this.keepDraft();
+  }
+  draftHistory(from,to) {
+    const d = this.activeDraft();
+    if (!d?.[from].length) return;
+    d[to].push(d.entry);
+    d.entry = d[from].pop();
+    this.keepDraft(); this.invalidate(); this.queue();
+  }
+  finishDraft(mine = false) {
+    const d = this.layoutDraft;
+    if (!d) return;
+    if (!this.draftChanged(d) || this.sharedArea('home')) { this.closeDraft(); return; }
+    if (this._hass?.connected === false) { this.toast(T('Brak połączenia z Home Assistant. Szkic pozostaje otwarty.')); return; }
+    const result = tabTilesChange(this.ensureStore().user.ui.tab_tiles?.[d.tab],d.before,d.entry,mine);
+    if (result.conflict) { d.conflict = true; this.keepDraft(); this.queue(); return; }
+    this.closeDraft();
+    this.setPrefs(q=>setTabTiles(q,d.tab,result.tab));
+  }
+  // the same tab was saved elsewhere in the meantime: our version becomes a draft again and waits for a decision
+  reopenDraft(tab,edit) {
+    const before = edit.before ?? undefined, entry = edit.after ?? undefined;
+    if (this.layoutDraft) Object.assign(this.layoutDraft,{before,conflict:true});
+    else this.layoutDraft = {tab,before,start:before,entry,conflict:true,undo:[],redo:[]};
+    this.keepDraft();
+  }
+  draftBar() {
+    const d = this.layoutDraft;
+    if (!d || this.sharedArea('home')) return '';
+    const btn = (act,text)=>`<button class="mini" data-act="${act}">${escapeHTML(T(text))}</button>`;
+    const bar = body=>`<div class="draft-bar" role="group" aria-label="${escapeHTML(T('Dostosuj'))}">${body}</div>`;
+    if (d.conflict) return bar(`<p role="status">${escapeHTML(T('Ten układ zmieniono też na innym urządzeniu.'))}</p>${btn('draft-mine','Zastosuj moje zmiany')}${btn('draft-cancel','Zachowaj tamte zmiany')}`);
+    if (!this.activeDraft()) return this.draftChanged(d) ? bar(`<p role="status">${escapeHTML(T('Masz niezapisany szkic układu.'))}</p>${btn('draft-resume','Edytuj dalej')}${btn('draft-cancel','Odrzuć')}`) : '';
+    const step = (act,text,sign,off)=>`<button class="round" data-act="${act}" aria-label="${escapeHTML(T(text))}" title="${escapeHTML(T(text))}" ${off ? 'disabled' : ''}>${sign}</button>`;
+    return bar(`${step('draft-undo','Cofnij','↶',!d.undo.length)}${step('draft-redo','Ponów','↷',!d.redo.length)}<span class="draft-space"></span>${btn('draft-cancel','Anuluj')}${btn('draft-done','Zakończ')}`);
+  }
+  // dragging a tile by its handle: only transforms change until the drop, the order is written once
+  startTileDrag(ev) {
+    const grip = ev.target?.closest?.('.tile-grip');
+    if (!grip || this.tileDrag || ev.button !== 0 || ev.isPrimary === false) return;
+    const node = grip.closest('.tile-edit-item');
+    let order;
+    try { order = JSON.parse(grip.dataset.order); } catch { return; }
+    this.tileDrag = {grip,node,grid:node.parentElement,key:grip.dataset.val,order,pointer:ev.pointerId,x0:ev.clientX,y0:ev.clientY,x:ev.clientX,y:ev.clientY,moved:false,target:null};
+    grip.setPointerCapture?.(ev.pointerId);
+    const stop = this.dragEvents = new AbortController(), on = (target,types,fn,options)=>types.forEach(type=>target.addEventListener(type,fn,{...options,signal:stop.signal}));
+    const mine = e => e.pointerId === this.tileDrag?.pointer;
+    on(window,['pointermove'],e=>{ if (mine(e)) this.moveTileDrag(e); },{passive:true});
+    on(window,['pointerup'],e=>{ if (mine(e)) this.endTileDrag(true); });
+    on(window,['pointercancel'],e=>{ if (mine(e)) this.cancelTileDrag(); });
+    on(window,['blur','resize'],()=>this.cancelTileDrag());
+    on(document,['visibilitychange'],()=>this.cancelTileDrag());
+    on(window,['keydown'],e=>{ if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.cancelTileDrag(); } },{capture:true});
+  }
+  moveTileDrag(ev) {
+    const g = this.tileDrag;
+    g.x = ev.clientX; g.y = ev.clientY;
+    if (!g.moved) {
+      if (Math.hypot(g.x - g.x0,g.y - g.y0) < 6) return;
+      g.moved = true;
+      const box = n => { const {left,top,right,bottom} = n.getBoundingClientRect(); return {left,top,right,bottom}; };
+      g.board = box(g.grid);
+      g.items = [...g.grid.children].map(n=>({n,key:n.querySelector(':scope > .tile-edit-bar > .tile-grip')?.dataset.val,...box(n)})).filter(i=>i.key);
+      g.scroller = this.captureScrollPositions().filter(([el])=>el === document.scrollingElement || /auto|scroll/.test(getComputedStyle(el).overflowY)).find(([el])=>el.scrollHeight > el.clientHeight)?.[0];
+      g.scroll = g.scroller?.scrollTop || 0;
+      g.node.dataset.dragging = '';
+    }
+    g.frame ??= requestAnimationFrame(()=>this.drawTileDrag());
+  }
+  drawTileDrag() {
+    const g = this.tileDrag;
+    if (!g) return;
+    g.frame = null;
+    if (!g.node.isConnected) { this.cancelTileDrag(); return; }
+    const step = g.y < 64 ? -10 : g.y > innerHeight - 64 ? 10 : 0, top = g.scroller?.scrollTop || 0;
+    if (step && g.scroller) g.scroller.scrollTop += step;
+    const scrolled = (g.scroller?.scrollTop || 0) - g.scroll;
+    g.node.style.transform = `translate(${g.x - g.x0}px,${g.y - g.y0 + scrolled}px)`;
+    this.markTileDrop(tileDropTarget(g.board,g.items,g.key,g.x,g.y + scrolled));
+    if (g.scroller && g.scroller.scrollTop !== top) g.frame = requestAnimationFrame(()=>this.drawTileDrag());
+  }
+  markTileDrop(target) {
+    const g = this.tileDrag, node = t => g.items.find(i=>i.key === t.anchor).n;
+    if (g.target?.anchor === target?.anchor && g.target?.after === target?.after) return;
+    if (g.target) delete node(g.target).dataset.drop;
+    if (target) node(target).dataset.drop = `${target.stacked ? 'row' : 'column'}-${target.after ? 'after' : 'before'}`;
+    g.target = target;
+  }
+  endTileDrag(apply) {
+    const g = this.tileDrag;
+    if (!g) return;
+    if (g.moved && apply) { cancelAnimationFrame(g.frame); this.drawTileDrag(); }
+    const {target} = g;
+    if (g.moved) this.markTileDrop(null);
+    cancelAnimationFrame(g.frame);
+    this.dragEvents.abort();
+    this.tileDrag = null;
+    g.node.style.transform = '';
+    delete g.node.dataset.dragging;
+    if (apply && target) this.editTabTile('home','place',g.key,g.order,1,target);
+    if (this.heldBack && !this.pressed) { this.heldBack = false; this.queue(); }
+  }
+  cancelTileDrag() { this.endTileDrag(false); }
   tabGridItems(tab,items,cls,{includeAdd = false,editing = this.tabEdit === tab} = {}) {
     const {visible,hidden} = this.resolveTabGroup(tab,items,{includeAdd});
     const keys = visible.map(x=>x.key);
@@ -5872,7 +6072,7 @@ class AuraDomu extends HTMLElement {
     const resetLabel = tab === 'home' ? T('Przywróć układ kafelków') : OWN_TABS.includes(tab) ? T('Wyczyść zakładkę') : T('Przywróć domyślne');
     const tc = this.tabCustom(tab), hasCustom = Boolean(tc.order.length || tc.hide.length || tc.show.length || tc.add.length || tc.noarea || tc.noforecast || (tc.titles && Object.keys(tc.titles).length));
     const fcBtn = tab === 'home' && this.config?.home_forecast !== false ? `<button class="mini" data-act="tab-forecast" data-val="home" aria-pressed="${this.homeForecastOn()}">${icon('weather')}${escapeHTML(T('Prognoza na 5 dni'))}</button>` : '';
-    return `<div class="edit-tools"><p class="edit-hint">${escapeHTML(T(OWN_TABS.includes(tab) && this.sharedArea('customTabs') ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.'))}</p>
+    return `<div class="edit-tools"><p class="edit-hint">${escapeHTML(T(OWN_TABS.includes(tab) && this.sharedArea('customTabs') ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : this.activeDraft() ? 'Przeciągnij kafelki za uchwyt albo użyj strzałek. Zmiany zapisuje dopiero „Zakończ”.' : 'Przesuwaj strzałkami, ukrywaj albo dodaj własny kafelek. Zapis: Twoje konto HA.'))}</p>
       <div class="device-actions"><button class="mini" data-act="tab-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj kafelek'))}</button>${OWN_TABS.includes(tab) && tc.sep.length < 20 ? `<button class="mini" data-act="own-sep-add" data-val="${escapeHTML(tab)}" aria-haspopup="dialog">+ ${escapeHTML(T('Dodaj nagłówek'))}</button>` : ''}${fcBtn}${this.sectionReset(tab)}${tc.add.length && !OWN_TABS.includes(tab) ? `<button class="mini" data-act="tab-area" data-val="${escapeHTML(tab)}" aria-pressed="${!tc.noarea}">${icon('rooms')}${escapeHTML(T(tc.noarea ? 'Pokaż nazwy obszarów' : 'Ukryj nazwy obszarów'))}</button>` : ''}${(tc.special || hasCustom && !OWN_TABS.includes(tab)) ? `<button class="mini" data-act="tab-reset" data-val="${escapeHTML(tab)}">${icon('arrow')}${escapeHTML(resetLabel)}</button>` : ''}<button class="mini" data-act="tab-edit" data-val="${escapeHTML(tab)}">${escapeHTML(T('Zakończ'))}</button></div>
       ${this.hiddenTileTools(tab,hiddenItems)}</div>`;
   }
@@ -5894,7 +6094,7 @@ class AuraDomu extends HTMLElement {
       <button class="round" data-act="tab-tile-row-down" data-tab="${t}" data-val="${k}" data-order="${grp}" aria-label="${dnLbl}" ${index === total - 1 ? 'disabled' : ''}>▼</button>` : ''}`;
     const sharedEntity = item.custom && OWN_TABS.includes(tab) && this.sharedArea('customTabs');
     const removeLabel = escapeHTML(T('Usuń: {n}',{n:item.label}));
-    return `<div class="tile-edit-item${cls}">${item.html}<div class="tile-edit-bar"><span>${escapeHTML(item.label)}</span>
+    return `<div class="tile-edit-item${cls}">${item.html}<div class="tile-edit-bar">${total > 1 && DRAFT_TABS.includes(tab) ? `<button class="tile-grip" tabindex="-1" aria-hidden="true" data-val="${k}" data-order="${grp}"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.8"/><circle cx="15" cy="5" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="19" r="1.8"/><circle cx="15" cy="19" r="1.8"/></svg></button>` : ''}<span>${escapeHTML(item.label)}</span>
       ${arrows}${item.action ? `<button class="mini" data-act="sec-action-edit" data-id="${escapeHTML(item.key.slice(4))}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Edytuj'))}</button>` : item.custom && item.key.startsWith('ent:') ? `
       <button class="mini" data-act="edit" data-id="${escapeHTML(item.key.slice(4))}"${OWN_TABS.includes(tab) ? ` data-tab="${t}"` : ''} aria-haspopup="dialog" aria-label="${escapeHTML(T('Chipy: {n}',{n:item.label}))}">${icon('settings')}${escapeHTML(T('Chipy'))}</button>` : ''}${moveTo ? `
       <button class="mini" data-act="own-sep-moveto" data-tab="${t}" data-val="${k}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Przenieś: {n}',{n:item.label}))}">${escapeHTML(T('Przenieś do…'))}</button>` : ''}
@@ -6252,6 +6452,7 @@ class AuraDomu extends HTMLElement {
     // nie przy edycji pulpitu, w ukrytej karcie, przy alarmie na ekranie ani przy kamerze po dzwonku (zatrzymałby obraz na żywo)
     if (on && (!el || !this.isConnected || document.hidden || this.haEditing() || this.ui.event?.priority || this.bellCameraOpen())) { this.saverOn = false; this.saverKey = null; this.armSaver(); return; }
     if (on) { this.stopLiveCameras(true); this.stopHomeCameras(); }
+    if (on && this.activeDraft()) { this.cancelTileDrag(); this.tabEdit = null; this.queue(); }
     else if (this.saverOn && ['security','home'].includes(this.ui.page)) this.queue();
     this.saverOn = Boolean(on);
     if (!on) this.saverKey = null;
@@ -6476,7 +6677,7 @@ class AuraDomu extends HTMLElement {
         <div class="stage-foot"><span id="stage-weather" class="weather"></span><button data-act="power" class="quiet" hidden>${T('Pobór prądu')}</button><button data-act="close-event" class="quiet" hidden>${T('Zamknij podgląd')}</button></div><button class="close-x" data-act="close-event" aria-label="${T('Zamknij podgląd zdarzenia')}">×</button><span class="signal-progress" aria-hidden="true" hidden></span></div>
         <div class="presets" id="presets" role="group" aria-label="${T('Sceny')}" hidden></div>
         <section class="section" id="notices" aria-labelledby="notices-heading" hidden><div class="section-head"><h2 id="notices-heading">${T('Komunikaty')}</h2><span class="notice-clear-slot"></span></div><div class="notice-list" aria-live="polite"></div></section>
-        <section class="section" aria-labelledby="now-heading"><div class="section-head"><h2 id="now-heading">${T('Teraz')}</h2><button class="mini cog" data-act="tab-edit" data-val="home" aria-pressed="false" aria-label="${escapeHTML(T('Dostosuj'))}" title="${escapeHTML(T('Dostosuj'))}">${icon('settings')}</button></div><div id="home-edit"></div><div class="overview"></div></section>
+        <section class="section" aria-labelledby="now-heading"><div class="section-head"><h2 id="now-heading">${T('Teraz')}</h2><button class="mini cog" data-act="tab-edit" data-val="home" aria-pressed="false" aria-label="${escapeHTML(T('Dostosuj'))}" title="${escapeHTML(T('Dostosuj'))}">${icon('settings')}</button></div><div id="home-edit"></div><div class="overview"></div><div id="home-draft"></div></section>
         <section class="section" id="home-rooms-sec"></section>
         <section class="section" id="activity" hidden><div class="section-head"><h2>${T('Ostatnie zdarzenia')}</h2></div><div class="activity"></div></section>
       </section>
@@ -6615,6 +6816,7 @@ class AuraDomu extends HTMLElement {
     ring.addEventListener('pointerdown', ev => { if (this.ring && ev.isPrimary) this.ring.ready = true; });
     ring.addEventListener('keydown', ev => this.ringKey(ev));
     this.root.addEventListener('pointerdown', ev => this.ringDown(ev));
+    this.root.addEventListener('pointerdown', ev => this.startTileDrag(ev));
     this.root.addEventListener('contextmenu', ev => {
       const btn = ev.target.closest?.('[data-ring]');
       if (!btn && !ev.target.closest?.('.ring-dialog')) return;
@@ -6817,6 +7019,7 @@ class AuraDomu extends HTMLElement {
     if (this.heldBack) { this.heldBack = false; setTimeout(()=>this.queue(),0); }
   }
   holdsPress(container) {
+    if (this.tileDrag && container.contains(this.tileDrag.grid)) return true;
     const p = this.pressed;
     return Boolean(p && p.el.isConnected && container.contains(p.el) && Date.now() - p.at < 10000);
   }
@@ -11251,6 +11454,7 @@ class AuraDomu extends HTMLElement {
     const {page} = this.ui;
     if (page !== 'room') this.editMode = false;
     if (page !== this.tabEdit) this.tabEdit = null;
+    if (this.layoutDraft && !this.activeDraft()) { this.cancelTileDrag(); if (!this.draftChanged(this.layoutDraft)) this.layoutDraft = null; }
     this.root?.querySelectorAll?.('details.page-hero-tools').forEach(d=>{
       const k = d.closest?.('[data-hero-size]')?.id;
       if (k && tabKeyOk(k)) d.open = this.tabEdit === k;
@@ -11355,6 +11559,7 @@ class AuraDomu extends HTMLElement {
       // #200: sekcja „Teraz” znika tylko wtedy, gdy nie ma czego pokazać ani przywrócić; trybik zostaje, gdy wszystko ukryto
       const homeHiddenAll = [...(this.homeHidden || []),...roomsBlock.hidden];
       this.$('.overview').parentElement.hidden = !this.overviewCount && !homeEditing && !homeHiddenAll.length;
+      this.setHTML('#home-draft',this.draftBar());
       this.setHTML('#home-edit',homeEditing ? this.tabEditTools('home',homeHiddenAll) : !this.overviewCount && homeHiddenAll.length ? `<p class="note-line home-all-hidden">${escapeHTML(T('Wszystkie kafelki są ukryte. Stuknij trybik, aby je pokazać.'))}</p>` : '');
       const presets = this.presets(rows);
       this.$('#presets').hidden = !presets;
@@ -19540,15 +19745,20 @@ class AuraDomu extends HTMLElement {
     try {
       localStorage.setItem(`${this.localKey()}:prefs`,JSON.stringify(this.store.user));
       const d = [...new Map([...(this.prefsInflight || []),...(this.prefsDirty || [])])].map(([k,v])=>[k,v === undefined ? null : v]);
-      if (d.length) localStorage.setItem(`${this.localKey()}:dirty`,JSON.stringify(d)); else localStorage.removeItem(`${this.localKey()}:dirty`);
+      // changes per tab wait in their own slot: an older Aura drops entries it does not know
+      const layout = d.filter(([k])=>k.startsWith('tab-edit\u0000'));
+      for (const [slot,list] of [['dirty',d.filter(x=>!layout.includes(x))],['dirty-layout',layout]]) {
+        if (list.length) localStorage.setItem(`${this.localKey()}:${slot}`,JSON.stringify(list)); else localStorage.removeItem(`${this.localKey()}:${slot}`);
+      }
     } catch {}
   }
   ensureStore() {
-    if (this.store && this.storeFor !== this.localKey()) { this.prefsUndo = false; this.screenUndo = null; this.store = null; this.prefsDirty = new Map(); this.prefsCache = null; this.dropPrefsWork(); }
+    if (this.store && this.storeFor !== this.localKey()) { this.prefsUndo = false; this.screenUndo = null; this.store = null; this.prefsDirty = new Map(); this.prefsCache = null; this.cancelTileDrag(); this.layoutDraft = null; this.dropPrefsWork(); }
     if (!this.store) {
       this.storeFor = this.localKey();
       this.store = {user:this.localPrefs(),system:normPrefs(null),status:'local'};
-      try { this.prefsDirty = new Map((JSON.parse(localStorage.getItem(`${this.localKey()}:dirty`) || '[]') || []).filter(x=>Array.isArray(x) && x.length === 2).map(([k,v])=>[String(k),v === null ? undefined : v])); } catch { this.prefsDirty = new Map(); }
+      this.layoutDraft = this.loadDraft();
+      try { this.prefsDirty = new Map(['dirty','dirty-layout'].flatMap(slot=>JSON.parse(localStorage.getItem(`${this.localKey()}:${slot}`) || '[]') || []).filter(x=>Array.isArray(x) && x.length === 2).map(([k,v])=>[String(k),v === null ? undefined : v])); } catch { this.prefsDirty = new Map(); }
     }
     return this.store;
   }
@@ -19570,6 +19780,11 @@ class AuraDomu extends HTMLElement {
     for (const [k,v] of dirty || []) {
       const [sec,id,f] = k.split('\u0000');
       if (sec === 'own-backup') continue;
+      if (sec === 'tab-edit') {
+        const current = value?.ui?.tab_tiles?.[id], result = tabTilesChange(current,v?.before,v?.after,!DRAFT_TABS.includes(id));
+        if (result.conflict || !samePref(current,result.tab)) lost.push([k,v]);
+        continue;
+      }
       if (sec === 'own-edit') {
         const current = cleanOwnTab(value?.own?.[id]);
         const result = ownTabChange(current,v?.before ?? undefined,v?.after ?? undefined);
@@ -19609,6 +19824,12 @@ class AuraDomu extends HTMLElement {
   applyDirty(value,dirty,conflicts) {
     for (const [k,v] of dirty) {
       const [sec,id,f] = k.split('\u0000');
+      if (sec === 'tab-edit') {
+        if (!tabKeyOk(id) || !isObj(v) || !Object.hasOwn(v,'before') || !Object.hasOwn(v,'after')) continue;
+        const result = tabTilesChange(value.ui.tab_tiles?.[id],v.before,v.after,!DRAFT_TABS.includes(id));
+        if (result.conflict) conflicts?.push(id); else setTabTiles(value,id,result.tab);
+        continue;
+      }
       if (sec === 'own-edit' && OWN_TABS.includes(id)) {
         if (!isObj(v) || !Object.hasOwn(v,'before') || !Object.hasOwn(v,'after')) continue;
         const result = ownTabChange(value.own[id],v?.before ?? undefined,v?.after ?? undefined);
@@ -19704,16 +19925,35 @@ class AuraDomu extends HTMLElement {
     if (scope === 'user') this.applyLang();
     this.invalidate(); this.queue();
   }
-  prefs() { const s = this.ensureStore(); return this.prefsCache ||= mergePrefs(s.system,s.user); }
+  prefs() {
+    const s = this.ensureStore(), saved = this.prefsCache ||= mergePrefs(s.system,s.user), d = this.activeDraft();
+    if (!d) return saved;
+    if (d.saved !== saved || d.shown !== d.entry) {
+      const view = {...saved,ui:{...saved.ui}};
+      setTabTiles(view,d.tab,d.entry);
+      Object.assign(d,{saved,shown:d.entry,view});
+    }
+    return d.view;
+  }
   // zmiana ustawień użytkownika: od razu w karcie i w przeglądarce, do HA z krótkim opóźnieniem (seria kliknięć = jeden zapis)
   setPrefs(change,replace = false) {
     const store = this.ensureStore();
     const before = store.user, next = normPrefs(JSON.parse(JSON.stringify(store.user)));
-    store.user = normPrefs(change(next) || next);
+    const draft = !replace && this.activeDraft();
+    if (draft) setTabTiles(next,draft.tab,draft.entry);
+    const changed = normPrefs(change(next) || next);
+    if (draft) {
+      this.draftStep(changed.ui.tab_tiles?.[draft.tab]);
+      setTabTiles(changed,draft.tab,before.ui.tab_tiles?.[draft.tab]);
+      const same = (a = {},b = {},deep) => [...new Set([...Object.keys(a),...Object.keys(b)])].every(k=>deep && k === 'tab_tiles' ? same(a[k],b[k]) : samePref(a[k],b[k]));
+      if (PREF_SECTIONS.every(sec=>same(before[sec],changed[sec],sec === 'ui'))) { this.invalidate(); this.queue(); return; }
+    }
+    store.user = changed;
     // zmienione klucze (sekcja + encja/pokój) — przy zapisie nakładane na najnowszą wersję z HA, więc zmiany z innego
     // urządzenia zrobione w międzyczasie nie giną; wczytanie kopii zastępuje całość
     this.prefsDirty ||= new Map();
     if (replace) {
+      this.layoutDraft = null; this.keepDraft();
       this.prefsReplace = true;
       this.prefsDirty.clear();
       this.prefsDirty.set('own-backup',{before:specialLayouts(before),after:store.user});
@@ -19726,7 +19966,14 @@ class AuraDomu extends HTMLElement {
     if (!replace) for (const sec of PREF_SECTIONS) for (const k of new Set([...Object.keys(before[sec] || {}),...Object.keys(store.user[sec] || {})])) {
       const a = before[sec]?.[k], b = store.user[sec]?.[k];
       if (JSON.stringify(a) === JSON.stringify(b)) continue;
-      if (sec === 'own' && OWN_TABS.includes(k)) {
+      if (sec === 'ui' && k === 'tab_tiles') {
+        for (const tab of new Set([...Object.keys(a || {}),...Object.keys(b || {})])) {
+          if (samePref(a?.[tab],b?.[tab])) continue;
+          const key = `tab-edit\u0000${tab}`, pending = this.prefsDirty.get(key), base = pending ? pending.before ?? undefined : a?.[tab];
+          if (samePref(base,b?.[tab])) this.prefsDirty.delete(key);
+          else this.prefsDirty.set(key,{before:base ?? null,after:b?.[tab] ?? null});
+        }
+      } else if (sec === 'own' && OWN_TABS.includes(k)) {
         const key = 'own-edit\u0000' + k;
         const pending = this.prefsDirty.get(key);
         const base = pending && !ownTabChange(a,pending.before ?? undefined,pending.after ?? undefined).conflict ? pending.before : a;
@@ -19770,6 +20017,12 @@ class AuraDomu extends HTMLElement {
       const valueBeforeWrite = replace
         ? normPrefs(backup?.after ?? store.user)
         : latest == null ? normPrefs(store.user) : this.applyDirty(normPrefs(latest),dirty,conflicts);
+      for (const tab of DRAFT_TABS) if (conflicts.includes(tab)) {
+        conflicts.splice(conflicts.indexOf(tab),1);
+        this.reopenDraft(tab,dirty.get(`tab-edit\u0000${tab}`));
+        dirty.delete(`tab-edit\u0000${tab}`);
+        this.toast(T('Ten układ zmieniono też na innym urządzeniu.'));
+      }
       if (conflicts.length || replace && !samePref(backup?.before ?? OWN_TABS.map(()=>null),specialLayouts(latest))) {
         for (const [k,v] of dirty) if (!this.prefsDirty.has(k)) this.prefsDirty.set(k,v);
         store.user = replace ? current : this.applyDirty(current,this.prefsDirty);
@@ -20267,7 +20520,16 @@ class AuraDomu extends HTMLElement {
           OWN_TABS.includes(button.dataset.val) && !this.canEditOwnTabs()) {
         this.toast(T('Ustawia administrator pulpitu')); return;
       }
+      if (DRAFT_TABS.includes(button.dataset.val) && !this.sharedArea('home')) {
+        if (this.activeDraft()) { this.finishDraft(); return; }
+        this.openDraft(button.dataset.val);
+      }
       this.tabEdit = this.tabEdit === button.dataset.val ? null : button.dataset.val; this.queue(); return; }
+    if (act === 'draft-resume' && this.layoutDraft) { this.tabEdit = this.layoutDraft.tab; this.queue(); return; }
+    if (act === 'draft-undo') { this.draftHistory('undo','redo'); return; }
+    if (act === 'draft-redo') { this.draftHistory('redo','undo'); return; }
+    if (act === 'draft-done' || act === 'draft-mine') { this.finishDraft(act === 'draft-mine'); return; }
+    if (act === 'draft-cancel') { this.closeDraft(); return; }
     if (act === 'tab-add' && tabKeyOk(button.dataset.val)) {
       if (!OWN_TABS.includes(button.dataset.val) || this.canEditOwnTabs()) this.openPicker('tab_add',button.dataset.val);
       return;
@@ -20922,7 +21184,7 @@ class AuraDomu extends HTMLElement {
     if (!next.length) return userAction;
     next.sort((a,b)=>b.at-a.at);
     this.events = [...next,...this.events].slice(0,24);
-    if (next.some(event=>event.priority)) this.closeRing();
+    if (next.some(event=>event.priority)) { this.closeRing(); this.cancelTileDrag(); }
     // dzwonek i alarm zamykają wygaszacz na każdej zakładce
     if (this.saverOn && next.some(event=>event.priority || event.kind === 'bell')) this.wake();
     // dzwonek bez alarmu: podgląd kamery przy drzwiach
