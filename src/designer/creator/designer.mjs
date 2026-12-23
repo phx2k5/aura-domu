@@ -405,7 +405,7 @@ export async function mountDesigner({root,card,context,t,language,catalog,tabPar
       const variant = shown.theme?.variant || 'landscape';
       frame.dataset.variant = variant;
       hero.node.style.setProperty('--orb',theme?.accent || '#f0a080');
-      hero.node.style.setProperty('--hero-fill',theme?.surface || '#f5f3ee');
+      frame.style.setProperty('--hero-fill',theme?.surface || '#f5f3ee');
       hero.node.style.setProperty('--hero-text',theme?.text || '#1d1d1b');
       hero.update(placements().map(p=>p.entityId));
       for (const choice of styles.children) choice.setAttribute('aria-pressed',String(choice.dataset.variant===variant));

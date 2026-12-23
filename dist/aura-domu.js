@@ -870,7 +870,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .tile-pick svg{width:17px;height:17px;fill:none}.tile-grip svg{fill:currentColor}
 .tile-pick[aria-pressed=true]{color:var(--accent)}
 .tile-grip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.tile-edit-item>.tile>.label{padding-inline-end:44px}
+.tile-edit-item>.tile>.label{padding-inline-end:44px}.tile-edit-item .label>svg{flex:none}
 .tile-edit-item .arrow,.tile-edit-item>.entity .toggle{visibility:hidden}
 .tile-edit-item>.entity{align-content:center}.tile-edit-item:has(>.entity)>.tile-pick{top:14px}
 .tile-edit-item[data-picked]>:first-child{outline:2.5px solid var(--accent);outline-offset:3px}
@@ -5515,6 +5515,7 @@ class AuraDomu extends HTMLElement {
   }
   // dragging a tile by its handle: only transforms change until the drop, the order is written once
   startTileDrag(ev) {
+    this.skipPick = false;
     const grip = ev.target?.closest?.('.tile-grip');
     if (!grip || this.tileDrag || ev.button !== 0 || ev.isPrimary === false) return;
     const node = grip.closest('.tile-edit-item');
@@ -5536,7 +5537,7 @@ class AuraDomu extends HTMLElement {
     g.x = ev.clientX; g.y = ev.clientY;
     if (!g.moved) {
       if (Math.hypot(g.x - g.x0,g.y - g.y0) < 6) return;
-      g.moved = true;
+      g.moved = this.skipPick = true;   // the click that follows a drag does not pick the tile
       const box = n => { const {left,top,right,bottom} = n.getBoundingClientRect(); return {left,top,right,bottom}; };
       g.items = [...this.root.querySelectorAll('.tile-grip')].filter(b=>b.dataset.tab === g.tab && b.dataset.order === g.grip.dataset.order && b.offsetParent)
         .map(b=>{ const n = b.closest('.tile-edit-item'); return {n,key:b.dataset.val,...box(n)}; });
@@ -20459,7 +20460,7 @@ class AuraDomu extends HTMLElement {
       if (slot && !virtualEdit && !ev.target.closest?.('.tile-edit-bar')) {
         ev.preventDefault(); ev.stopPropagation();
         const pick = slot.querySelector?.('.tile-pick')?.dataset;
-        if (pick) this.pickTile(pick.tab,pick.val,ev.detail === 0);
+        if (pick && !this.skipPick) this.pickTile(pick.tab,pick.val,ev.detail === 0);
         return;
       }
     }

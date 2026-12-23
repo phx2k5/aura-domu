@@ -58,10 +58,10 @@ export const studioCSS = `
   .ad-brand span {font-weight:400;color:var(--secondary-text-color)}
   ${panel} .ad .ad-save {background:var(--ui-main);color:var(--ui-on-main);border-color:transparent}
   .ad-main {flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
-  .ad-preview {min-height:0;overflow:auto;padding:10px clamp(10px,3vw,48px) 32px;background:radial-gradient(#27303c .8px,transparent 1px) 0 0/18px 18px}
+  .ad-preview {min-height:0;overflow:auto;padding:10px clamp(10px,3vw,48px) 32px;background:radial-gradient(var(--line) .8px,transparent 1px) 0 0/18px 18px}
   .ad-preview>.device-actions {justify-content:center;margin-bottom:10px}
   .ad-preview>p {margin:4px 0;text-align:center}
-  .ad-frame {max-width:760px;margin:0 auto;border:1px solid #2c3950;border-radius:22px;overflow:hidden;background:var(--preview-base)}
+  .ad-frame {max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--preview-base)}
   .ad-hero {position:relative;min-height:140px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 24px 14px;color:#fff;text-shadow:0 1px 8px #0009;isolation:isolate}
   .ad-hero>img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:-2}
   .ad-hero::after {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#061522b0,transparent 65%)}
@@ -85,7 +85,7 @@ export const studioCSS = `
   ${panel} .ad .ad-looks button[aria-pressed=true] {border-color:var(--ink);color:#fff}
   ${panel} .ad .ad-accents {display:flex;flex-wrap:wrap;gap:10px}
   ${panel} .ad .ad-accents button {width:40px;height:40px;border-radius:50%;padding:0;border:3px solid var(--card-background-color)}
-  ${panel} .ad .ad-accents button[aria-pressed=true] {outline:2px solid #fff}
+  ${panel} .ad .ad-accents button[aria-pressed=true] {outline:2px solid var(--primary-text-color)}
   .ad-hero :is(time,.ad-greet,.ad-orb,.ad-chips) {display:none}
   [data-variant=aura]>.ad-hero {min-height:178px;justify-content:center;text-shadow:none;margin:10px 10px 0;border-radius:18px;background:linear-gradient(120deg,#20242d,#2c2224);padding:16px 130px 16px 18px}
   [data-variant=aura]>.ad-hero :is(img,small,strong),[data-variant=clear]>.ad-hero :is(img,small,strong),[data-variant=wall]>.ad-hero :is(img,strong) {display:none}
@@ -93,6 +93,8 @@ export const studioCSS = `
   [data-variant=aura]>.ad-hero time {display:block;font-size:44px;font-weight:300;letter-spacing:-2px;line-height:1.05}
   [data-variant=aura]>.ad-hero .ad-greet {display:block;font-size:15px}
   [data-variant=aura]>.ad-hero .ad-chips {display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  [data-variant=aura] {background:var(--hero-fill,#1f232c)}
+  .design-tile .entity-icon {background:color-mix(in srgb,currentColor 12%,transparent)}
   .ad-chips span {padding:4px 10px;border-radius:99px;background:#ffffff14;font-size:12px}
   [data-variant=aura]>.ad-hero .ad-orb {display:block;position:absolute;right:22px;top:50%;translate:0 -50%;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--orb,#f0a080) 45%,#3a2a2c);box-shadow:0 0 0 20px color-mix(in srgb,var(--orb,#f0a080) 28%,transparent)}
   [data-variant=clear] {border-color:#d8d5cc}
@@ -111,7 +113,7 @@ export const studioCSS = `
   .ad-gallery {box-sizing:border-box;height:100%;overflow:auto;padding:16px;display:grid;gap:18px;align-content:start;justify-content:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),390px))}
   .ad-gallery>:is(h2,p,details,.ad-mine) {grid-column:1/-1;margin:0}
   .ad-gallery .ad-mine {display:grid;gap:12px;min-width:0}
-  .ad-gallery .ad-mine>.device-actions {border:1px solid #ffffff20;background:var(--card-background-color);border-radius:16px;padding:12px}
+  .ad-gallery .ad-mine>.device-actions {border:1px solid var(--line);background:var(--card-background-color);border-radius:16px;padding:12px}
   .ad-gallery .ad-mine strong {width:100%;font-size:16px}
   .ad-gallery .ad-mine .device-actions button {flex:1 0 auto;max-width:100%;text-align:center}
   .ad-gallery .ad-mine .device-actions>span {width:100%;color:var(--secondary-text-color)}
@@ -121,7 +123,7 @@ export const studioCSS = `
   .ad-gallery input {max-width:100%;min-width:0}
   .ad-gallery .ad-card>details {margin-top:auto}
   .ad-card>div:first-child {cursor:pointer}
-  .ad-gallery .ad-card details details summary {background:transparent;color:#9be2d2}
+  .ad-gallery .ad-card details details summary {background:transparent;color:var(--ink)}
   .ad-gallery .ad-card .device-actions button:first-child {flex-basis:100%}
   .ad-gallery .ad-mine>details .device-actions {margin:10px 0}
   .ad-gallery .ad-mine {max-width:760px;width:100%;margin-inline:auto}
@@ -142,17 +144,17 @@ export const studioCSS = `
   .ad-gallery .ad-card .device-actions button {text-align:center;justify-content:center}
   .ad-gallery .ad-card .device-actions button:first-child {background:var(--ui-main);color:var(--ui-on-main)}
   .ad-gallery .ad-card summary {overflow-wrap:anywhere}
-  .ad-gallery .ad-card details[open]>summary {background:#253843;color:#9be2d2}
+  .ad-gallery .ad-card details[open]>summary {background:var(--ui-pressed);color:var(--ink)}
   .ad-gallery .ad-mine:only-of-type {min-width:0}
   .ad-card {display:flex;flex-direction:column;gap:6px}
-  .ad-thumb {height:330px;overflow:hidden;border:1px solid #2c3950;border-radius:20px;background:var(--thumb);color:var(--thumb-text);pointer-events:none}
+  .ad-thumb {height:330px;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--thumb);color:var(--thumb-text);pointer-events:none}
   .ad-thumb>.ad-frame {max-width:none;zoom:.75;border:0;border-radius:0;background:var(--thumb)}
   .ad-thumb .design-grid {padding:0}
   .ad-thumb .ad-board {padding:12px}
   .ad-card h3 {margin:4px 0 0;font-size:18px}
   .ad-card p {margin:0;color:var(--secondary-text-color)}
   ${panel} .ad .ad-card>button {background:var(--ui-main);color:var(--ui-on-main);border:0;min-height:48px;font-size:15px}
-  ${panel} .ad .ad-quick~* .ad-accents button,${panel} .ad .ad-accents button {box-shadow:0 0 0 1px #ffffff45}
+  ${panel} .ad .ad-quick~* .ad-accents button,${panel} .ad .ad-accents button {box-shadow:0 0 0 1px var(--line)}
   .ad-styles {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
   .ad-quick {display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
   ${panel} .ad .ad-quick button {flex:1;min-height:48px;font-size:14px;white-space:nowrap}
@@ -180,7 +182,7 @@ export const studioCSS = `
     .ad-panel>h3,.ad-preview>.device-actions,.ad-panel h4 {display:none}
     ${panel} .ad .ad-tabs {order:9;position:sticky;bottom:0;z-index:2;background:var(--card-background-color);margin:8px -14px 0;padding:6px 8px;border-top:1px solid var(--line);border-bottom:0}
     ${panel} .ad .ad-tabs button {border-radius:12px;border:0;min-height:48px}
-    ${panel} .ad .ad-tabs button[aria-pressed=true] {background-color:#183735}
+    ${panel} .ad .ad-tabs button[aria-pressed=true] {background-color:var(--ui-pressed)}
     ${panel} .ad .ad-accents {justify-content:space-between;flex-wrap:nowrap}
     ${panel} .ad .ad-looks {display:flex}
     ${panel} .ad .ad-looks button,${panel} .ad .ad-looks button:first-child {flex:1;min-width:0;height:54px;font-size:0;padding:0;background-position:68% 40%!important}

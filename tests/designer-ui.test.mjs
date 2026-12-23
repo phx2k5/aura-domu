@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
-import {tokens,uiCSS} from '../src/designer/foundation/ui.mjs';
+import {themes,tokens,uiCSS} from '../src/designer/foundation/ui.mjs';
 import {studioCSS} from '../src/designer/creator/look.mjs';
 import {controls} from '../src/designer/creator/controls.mjs';
 
@@ -13,8 +13,20 @@ test('Template screens share one set of values and define every value they use',
   for (const css of [uiCSS,studioCSS])
     for (const [,name] of css.matchAll(/var\((--ui-[a-z-]+)\)/g)) assert.ok(tokens[name],name);
   const controls = studioCSS.split('\n').filter(l=>!/data-variant|\.ad-hero|\.ad-thumb/.test(l)).join('\n');
-  for (const value of ['--ink','--ui-main','--ui-on-main','--secondary-text-color','--soft'].map(k=>tokens[k]))
+  for (const value of Object.values(themes).flatMap(set=>['--ink','--ui-main','--secondary-text-color'].map(k=>set[k])))
     assert.ok(!controls.includes(value),value);
+});
+
+test('Light and dark define the same values and stay readable',()=>{
+  assert.deepEqual(Object.keys(themes.light),Object.keys(themes.dark));
+  for (const [name,set] of Object.entries(themes)) for (const [text,backs] of [
+    ['--primary-text-color',['--ui-back','--card-background-color','--soft']],['--secondary-text-color',['--ui-back','--card-background-color']],
+    ['--ink',['--ui-back','--card-background-color','--ui-pressed']],['--ui-on-main',['--ui-main']]
+  ]) for (const back of backs) {
+    const c = [set[text],set[back]].map(x=>x.slice(1).match(/../g).map(h=>parseInt(h,16)).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4))
+      .map(([r,g,b])=>.2126*r+.7152*g+.0722*b).sort((a,b)=>b-a);
+    assert.ok((c[0]+.05)/(c[1]+.05) >= 4.5,`${name} ${text} on ${back}`);
+  }
 });
 
 test('Files, device rows and delete questions have one implementation',()=>{

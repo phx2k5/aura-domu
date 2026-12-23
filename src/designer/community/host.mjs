@@ -14,6 +14,7 @@ export function openCommunity(card,language,options) {
   dialog.style.cssText = 'box-sizing:border-box;width:min(760px,94vw);max-height:88dvh;overflow:auto;border:none;border-radius:22px;padding:20px;background:var(--card-background-color,Canvas);color:var(--primary-text-color,CanvasText);box-shadow:0 12px 64px #0004'
   const style = doc.createElement('style')
   dialog.className='template-modal'
+  dialog.dataset.theme = card.resolveTheme()
   style.textContent=`
     .template-modal {scroll-padding-block:10px;overflow-wrap:anywhere;text-align:start}
     .template-modal :is(fieldset,input,textarea,select,button,legend) {box-sizing:border-box;min-width:0;max-width:100%}

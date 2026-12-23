@@ -1,3 +1,4 @@
+import {themeCSS} from '../foundation/ui.mjs'
 import * as api from '../foundation/index.mjs'
 import {controls} from '../creator/controls.mjs'
 import {categories,compatible,prepare,search,maxFile} from './catalog.mjs'
@@ -61,37 +62,37 @@ export function mountLibrary({root,context,storage,base,aura,openImport,fetcher,
   const heading = el('h2',t('community'))
   const nav = el('div',null,{className:'device-actions community-nav'})
   const panelDialog = 'dialog.template-modal:has(>.community)'
-  const style = el('style',`
+  const style = el('style',`${themeCSS(panelDialog)}
     ${panelDialog} {width:min(1120px,100vw)!important;max-width:100vw!important;height:100dvh;max-height:100dvh!important;margin:auto!important;padding:16px!important;border-radius:0!important;
-      --card-background-color:#181d26;--primary-text-color:#eef3fa;--secondary-text-color:#9aa6b8;background:#0e1219!important;color:#eef3fa!important;color-scheme:dark;font:14px/1.45 system-ui,sans-serif}
-    ${panelDialog}>button {position:absolute;top:14px;right:14px;z-index:2;background:#222a37;color:#eef3fa;border:1px solid #2a3140;border-radius:11px}
+      background:var(--ui-back)!important;color:var(--primary-text-color)!important;font-size:14px;line-height:1.45}
+    ${panelDialog}>button {position:absolute;top:14px;right:14px;z-index:2;background:var(--soft);color:var(--primary-text-color);border:1px solid var(--line);border-radius:11px}
     .community {overflow-wrap:anywhere;text-align:start}
     .community h2 {margin:6px 0 14px;font-size:22px;letter-spacing:-.5px;padding-inline-end:110px}
     .community h3 {margin:0;font-size:19px}
-    .community button {min-height:44px;margin:0;padding:8px 15px;border:1px solid #2a3140;border-radius:12px;background:#222a37;color:#eef3fa;font:600 14px system-ui,sans-serif;white-space:normal}
+    .community button {min-height:44px;margin:0;padding:8px 15px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--primary-text-color);font-weight:600;font-size:14px;white-space:normal}
     .community button:disabled {opacity:.45}
-    .community [aria-pressed=true] {background:#183735;color:#73ead1;border-color:#73ead166}
-    .community .community-primary {background:#77e6ce;color:#0a302c;border-color:transparent;flex:1;min-height:48px;font-size:15px}
+    .community [aria-pressed=true] {background:var(--ui-pressed);color:var(--ink);border-color:var(--ui-focus)}
+    .community .community-primary {background:var(--ui-main);color:var(--ui-on-main);border-color:transparent;flex:1;min-height:48px;font-size:15px}
     .community .device-actions {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-    .community .community-nav {background:#181d26;border-radius:15px;padding:4px;gap:4px}
-    .community .community-nav button {flex:1;border:0;background:none;color:#9aa6b8;padding:6px 8px;font-size:13px}
-    .community .community-nav button[aria-pressed=true] {background:#183735;color:#73ead1}
+    .community .community-nav {background:var(--card-background-color);border-radius:15px;padding:4px;gap:4px}
+    .community .community-nav button {flex:1;border:0;background:none;color:var(--secondary-text-color);padding:6px 8px;font-size:13px}
+    .community .community-nav button[aria-pressed=true] {background:var(--ui-pressed);color:var(--ink)}
     .community label {display:block;min-width:0;margin:8px 0;font-size:13px;font-weight:600}
-    .community .ed-input {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;margin-top:4px;padding:8px 12px;border:1px solid #2a3140;border-radius:12px;background:#181d26;color:#eef3fa;font-size:15px}
-    .community summary {cursor:pointer;color:#9aa6b8;padding:8px 0;font-weight:600;font-size:13px}
+    .community .ed-input {display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card-background-color);color:var(--primary-text-color);font-size:15px}
+    .community summary {cursor:pointer;color:var(--secondary-text-color);padding:8px 0;font-weight:600;font-size:13px}
     .community .community-cards {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:26px;margin-top:14px}
     .community .community-item {display:flex;flex-direction:column;gap:8px;min-width:0;background:none!important;border:0!important;padding:0!important}
-    .community small {color:#9aa6b8}
-    .community-preview {border:1px solid #2c3950;border-radius:20px;overflow:hidden;background:var(--surface)}
+    .community small {color:var(--secondary-text-color)}
+    .community-preview {border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}
     .community .community-filters {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:14px 0 6px}
     .community .community-filters input {margin:0}
-    .community .community-filters summary {padding:12px 15px;border-radius:12px;background:#222a37;color:#eef3fa}
+    .community .community-filters summary {padding:12px 15px;border-radius:12px;background:var(--soft);color:var(--primary-text-color)}
     .community .community-filters details[open] {grid-column:1/-1}
     .community .community-filters:has(details[open]) input {grid-column:1/-1}
     .community .community-info {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
     .community .community-info details[open] {flex:1}
     .community .community-info summary {text-align:end}
-    .community .community-info small {color:#b4bfd0;opacity:1}
+    .community .community-info small {color:var(--secondary-text-color);opacity:1}
     .community .community-item .community-primary {justify-content:center;text-align:center;display:flex;align-items:center}
     .community-hero {position:relative;height:112px;background:#152039}
     .community-hero img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 36%}
@@ -139,10 +140,10 @@ export function mountLibrary({root,context,storage,base,aura,openImport,fetcher,
       .community-preview[data-count="1"] .community-hero {height:260px}
       .community-preview[data-room=bedroom] .community-hero {height:94px}
     }
-    .community .community-filters input::placeholder {color:#b4bfd0}
+    .community .community-filters input::placeholder {color:var(--secondary-text-color)}
     .community pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:12rem;overflow:auto}
     .community p {margin:10px 0}
-    .community .community-foot {margin-top:26px;color:#9aa6b8;font-size:12px}
+    .community .community-foot {margin-top:26px;color:var(--secondary-text-color);font-size:12px}
     .community [role=status] {font-weight:600}
   `)
   root.classList.add('community')

@@ -2,21 +2,37 @@
 // here once. Template previews keep their own colours and never read these values.
 export const panel = 'dialog[data-designer]';
 
-export const tokens = {
-  '--card-background-color':'#181d26', '--primary-text-color':'#eef3fa', '--secondary-text-color':'#9aa6b8',
-  '--paper':'#202734', '--line':'#2a3140', '--soft':'#222a37', '--convex':'#1d2533', '--preview-base':'#111825',
-  '--ink':'#73ead1', '--brand':'#73ead1', '--on':'#0b2b28',
-  '--ui-back':'#0e1219', '--ui-raised':'#2b3344', '--ui-pressed':'#183735', '--ui-focus':'#73ead166',
-  '--ui-main':'#77e6ce', '--ui-on-main':'#0a302c', '--ui-radius':'11px', '--ui-touch':'44px'
+// Light and dark follow the theme Aura shows, with Aura's own colours.
+export const themes = {
+  light:{
+    '--card-background-color':'#f6f8fa', '--primary-text-color':'#20252a', '--secondary-text-color':'#59636b',
+    '--paper':'#ffffff', '--line':'#cdd4dc', '--soft':'#f3f5f8', '--convex':'#f6f8fa', '--preview-base':'#dfe4ea',
+    '--ink':'#9d4935', '--brand':'#9d4935', '--on':'#ffffff',
+    '--ui-back':'#e8ebef', '--ui-raised':'#ffffff', '--ui-pressed':'#fbe6dc', '--ui-focus':'#9d493566',
+    '--ui-main':'#9d4935', '--ui-on-main':'#ffffff'
+  },
+  dark:{
+    '--card-background-color':'#1d222a', '--primary-text-color':'#eef0f2', '--secondary-text-color':'#a8b1b5',
+    '--paper':'#242932', '--line':'#343b46', '--soft':'#242932', '--convex':'#242932', '--preview-base':'#191d24',
+    '--ink':'#f6ab8e', '--brand':'#f6ab8e', '--on':'#2a140c',
+    '--ui-back':'#15181e', '--ui-raised':'#313844', '--ui-pressed':'#412e2c', '--ui-focus':'#f6ab8e66',
+    '--ui-main':'#f6ab8e', '--ui-on-main':'#2a140c'
+  }
 };
+const sizes = {'--ui-radius':'11px', '--ui-touch':'44px'};
+export const tokens = {...themes.light,...sizes};
 
-export const uiCSS = `
-  ${panel} {${Object.entries(tokens).map(([key,value])=>key+':'+value).join(';')};
-    width:100vw!important;max-width:100vw!important;height:100vh;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border-radius:0!important;overflow:hidden!important;
-    color-scheme:dark;background:var(--ui-back);color:var(--primary-text-color);font:14px/1.45 system-ui,sans-serif}
+const values = set => Object.entries(set).map(([key,value])=>key+':'+value).join(';');
+export const themeCSS = selector => `
+  ${selector} {${values(tokens)};color-scheme:light}
+  ${selector}[data-theme=dark] {${values(themes.dark)};color-scheme:dark}`;
+
+export const uiCSS = `${themeCSS(panel)}
+  ${panel} {width:100vw!important;max-width:100vw!important;height:100vh;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border-radius:0!important;overflow:hidden!important;
+    background:var(--ui-back)!important;color:var(--primary-text-color);font-size:14px;line-height:1.45}
   ${panel}>button {position:fixed;top:12px;right:12px;float:none;margin:0;z-index:3}
   ${panel}>div {height:100%}
-  ${panel} button {min-height:40px;margin:0;padding:8px 13px;border:1px solid var(--line);border-radius:var(--ui-radius);background:var(--soft);box-shadow:none;color:inherit;font:600 13px system-ui,sans-serif}
+  ${panel} button {min-height:40px;margin:0;padding:8px 13px;border:1px solid var(--line);border-radius:var(--ui-radius);background:var(--soft);box-shadow:none;color:inherit;font-weight:600;font-size:13px}
   ${panel} button:disabled {opacity:.4}
   ${panel} button[aria-pressed=true] {background-color:var(--ui-pressed);color:var(--ink);border-color:var(--ui-focus)}
   ${panel} :is(button,summary,input,select,textarea):focus-visible {outline:2px solid var(--ink);outline-offset:2px}
