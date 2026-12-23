@@ -4,7 +4,7 @@ import {personalScope,sameScope} from '../creator/source.mjs';
 import {createTransfer} from './index.mjs';
 
 // One controller per open dialog. The caller routes only template-input picks.
-export function templateDialog({root,card,context,t,language,loadDesigner,normalize,close,storage=localStorage}) {
+export function templateDialog({root,card,context,t,language,catalog,loadDesigner,normalize,close,storage=localStorage}) {
   const scope = personalScope(card);
   const initial = {...context()};
   function valid() {
@@ -49,29 +49,39 @@ export function templateDialog({root,card,context,t,language,loadDesigner,normal
       done.focus();
     }});
   let designer;
-  async function openDesigner(launch) {
-    const {mountDesigner} = await loadDesigner();
-    if (!valid() || !root.contains(launch)) return;
-    const controller = await mountDesigner({...options,language,context,back(){
-      designer?.close();
-      designer = null;
-      if (valid()) creator.open();
-    }});
-    if (!valid() || !root.contains(launch)) return controller.close();
-    designer = controller;
-    await designer.open();
+  async function openLibrary(design) {
+    const launch = root.ownerDocument.createElement('p');
+    launch.textContent = design ? 'Aura Designer' : t('library');
+    root.replaceChildren(launch);
+    try {
+      const {mountDesigner} = await loadDesigner();
+      if (!valid() || !root.contains(launch)) return;
+      const controller = await mountDesigner({...options,language,context,
+        catalog,tabItems:creator.tabItems,openTab:transfer.openDocument});
+      if (!valid() || !root.contains(launch)) return controller.close();
+      designer = controller;
+      await designer.open(design);
+    } catch {
+      if (!valid() || !root.contains(launch)) return;
+      launch.textContent = t('failure');
+      root.append(...creator.tabItems());
+    }
   }
   const creator = createCreator({...options,close:dismiss,useTemplate:transfer.openDocument,
-    openDesigner:loadDesigner && openDesigner,
+    returnToLibrary:loadDesigner && (()=>designer ? designer.open(false) : openLibrary(false)),
     exportTemplate:transfer.download,openFile:transfer.openFile});
   return {
-    open(){ if (valid()) creator.open(); else dismiss(); },
+    open(design=false){
+      if (!valid()) return dismiss();
+      if (loadDesigner) return openLibrary(design);
+      creator.open();
+    },
     capture(...args){ if (valid()) creator.capture(...args); else dismiss(); },
     openImport(text){
       if (!valid()) throw Object.assign(new Error('context'),{code:'context'});
       transfer.openImport(text);
     },
-    pickerOptions:id=>valid() ? (designer || transfer).pickerOptions(id) : null,
+    pickerOptions:id=>valid() ? (designer?.pickerOptions(id) ?? transfer.pickerOptions(id)) : null,
     // The Designer asks first when closing would drop unsaved changes.
     holdClose:()=>valid() && !!designer?.hold(close),
     refreshContext(){

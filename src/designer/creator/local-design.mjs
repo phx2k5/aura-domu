@@ -40,7 +40,7 @@ export async function openLocalDesigns(card, context) {
     return current;
   }
   return {
-    list:store.list,
+    list:store.list, remove:store.remove,
     importText:text=>replace(text,null,null),
     async open(id) {
       check();
@@ -62,6 +62,13 @@ export async function openLocalDesigns(card, context) {
       check(request);
       entry = saved;
       return saved.id;
+    },
+    async prepareImage(file) {
+      check();
+      const request = generation;
+      const image = await store.prepareImage(file);
+      check(request);
+      return image;
     },
     async setImage(file) {
       check();

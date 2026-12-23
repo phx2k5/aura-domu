@@ -90,12 +90,12 @@ export function bindPreview({simple, advanced, details, compare, editor, undo, r
 
   function mode(expanded) {
     details.hidden = !expanded;
-    simple.setAttribute('aria-pressed', String(!expanded));
-    advanced.setAttribute('aria-pressed', String(expanded));
+    simple?.setAttribute('aria-pressed', String(!expanded));
+    advanced.setAttribute(simple ? 'aria-pressed' : 'aria-expanded', String(expanded));
   }
   mode(false);
-  simple.addEventListener('click', () => mode(false), options);
-  advanced.addEventListener('click', () => mode(true), options);
+  simple?.addEventListener('click', () => mode(false), options);
+  advanced.addEventListener('click', () => mode(!!simple || details.hidden), options);
 
   // The comparison toggle stays outside the inert editor.
   compare.setAttribute('aria-pressed', 'false');

@@ -3,7 +3,7 @@ import {controls,preview} from './controls.mjs';
 import {categories,icons,heroes,sections,roles,placeholder,placement,fromTab,
   personalScope,sameScope,canUsePersonalTabs} from './source.mjs';
 
-export function createCreator({root,card,store,t,useTemplate,exportTemplate,openFile,openDesigner,close}) {
+export function createCreator({root,card,store,t,useTemplate,exportTemplate,openFile,returnToLibrary,close}) {
   const {element:el,button,field,select,show} = controls(root,t);
   const scope = personalScope(card);
   const error = el('p', '', {role:'alert'});
@@ -21,6 +21,10 @@ export function createCreator({root,card,store,t,useTemplate,exportTemplate,open
   const act = (key,fn,disabled) => button(key,guard(fn),disabled);
 
   function list() {
+    if (returnToLibrary) return returnToLibrary();
+    show(heading('templates'),...tabItems());
+  }
+  function tabItems(openCopy) {
     const rows = store.list().map(entry=>{
       const row = el('div',null,{className:'device-actions'});
       row.append(el('strong',entry.name),el('span',t(entry.document.tab.role)),
@@ -28,6 +32,11 @@ export function createCreator({root,card,store,t,useTemplate,exportTemplate,open
         act('copy',()=>edit(entry.document,null,[],entry.name)),
         act('delete',()=>show(heading('confirmDelete'),el('p',entry.name),error,
           act('delete',()=>{store.remove(entry.id,entry.revision);list();}),act('cancel',list))));
+      if (openCopy) {
+        const design = el('button','Aura Designer',{type:'button'});
+        design.onclick = ()=>openCopy(entry);
+        row.append(design);
+      }
       if (useTemplate) row.append(act('use',()=>useTemplate(structuredClone(entry.document))));
       if (exportTemplate) row.append(act('export',()=>exportTemplate(entry.document)));
       return row;
@@ -38,24 +47,22 @@ export function createCreator({root,card,store,t,useTemplate,exportTemplate,open
     });
     const actions = [act('new',()=>edit({kind:'aura-domu-tab-template',v:1,
       tab:{role:'room',icon:'spark',hero:'none'},inputs:[],layout:{mode:'auto',items:[]}}))];
+    const sources = [];
     if (canUsePersonalTabs(card)) for (const [key,tab] of Object.entries(card.ownTabs(true))) {
       const row = el('div',null,{className:'device-actions'});
       row.append(el('b',tab.name || key),act('fromTab',()=>capture(key)),
         act('fromTile',()=>chooseTile(key)));
-      actions.push(row);
-    }
-    if (openDesigner && canUsePersonalTabs(card)) {
-      const launch = el('button','Aura Designer',{type:'button',className:'mini'});
-      launch.onclick = guard(async()=>{
-        launch.disabled = true;
-        try { await openDesigner(launch); }
-        catch { if (root.contains(launch)) error.textContent = t('failure'); }
-        finally { launch.disabled = false; }
-      });
-      actions.push(launch);
+      sources.push(row);
     }
     if (openFile) actions.push(act('import',openFile));
-    show(heading('templates'),error,...actions,field('search',search),...rows,act('close',close));
+    if (sources.length) {
+      if (openCopy) {
+        const capture = el('details');
+        capture.append(el('summary',t('fromTab')+' / '+t('fromTile')),...sources);
+        actions.push(capture);
+      } else actions.push(...sources);
+    }
+    return [error,...actions,...(rows.length ? [field('search',search)] : []),...rows];
   }
 
   function chooseTile(key) {
@@ -179,5 +186,5 @@ export function createCreator({root,card,store,t,useTemplate,exportTemplate,open
     }
     render();
   }
-  return {open:guard(list),capture:guard(capture),edit:guard(doc=>edit(validateTemplate(doc)))};
+  return {tabItems,open:guard(list),capture:guard(capture),edit:guard(doc=>edit(validateTemplate(doc)))};
 }

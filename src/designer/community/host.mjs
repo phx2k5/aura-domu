@@ -59,11 +59,13 @@ export function openCommunity(card,language,options) {
   card.shadowRoot.append(dialog)
   try {
     if (options.personal) {
-      dialog.setAttribute('aria-label',options.labels('templates'))
-      transfer=templateDialog({root,card,context,t:options.labels,language,loadDesigner:options.loadDesigner,normalize:options.normalize,close})
+      dialog.setAttribute('aria-label',options.design ? 'Aura Designer' : options.labels('library'))
+      transfer=templateDialog({root,card,context,t:options.labels,language,
+        catalog:options.base ? ()=>{close();openCommunity(card,language,{...options,personal:false})} : null,
+        loadDesigner:options.loadDesigner,normalize:options.normalize,close})
       card.communityTransfer=transfer
       dialog.showModal()
-      transfer.open()
+      transfer.open(options.design)
       return
     }
     view = mountLibrary({...options,language,root,storage:localStorage,context,
