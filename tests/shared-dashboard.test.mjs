@@ -646,3 +646,107 @@ test('a disconnect after sending a restored snapshot stops verification without 
   assert.equal(messages[1].value.enabled,false);
   assert.deepEqual(messages[1].value.sections,snapshot(beta).sections);
 });
+
+const shortcuts = [
+  {name:'Music',path:'/music-assistant',icon:'mdi:music'},
+  {name:'Plan',path:'/lovelace/plan',icon:'/local/plan.png'},
+];
+
+function linkAction(card,act,val = '0') {
+  const button = {dataset:{act:'menu-link-'+act,val},closest:sel=>sel === 'button' ? button : null};
+  card.click({target:button,preventDefault(){},stopPropagation(){}});
+}
+
+test('shared menu shortcuts survive personal import, publication and backup without changing either account',async ()=>{
+  const {card,messages} = await editorSetup();
+  card.toast = () => {};
+  card.gotPrefs('user',{ui:{menu_links:shortcuts}});
+  await card.sharedDashboardAction('shared-edit');
+  await card.sharedDashboardAction('shared-area','navigation');
+  await card.sharedDashboardAction('shared-import');
+  assert.deepEqual(plain(card.activeSharedDraft().sections.navigation).menu_links,shortcuts);
+  linkAction(card,'down');
+  const reordered = [...shortcuts].reverse();
+  assert.deepEqual(plain(card.menuLinks()),reordered);
+  await card.sharedDashboardAction('shared-enabled');
+  await card.sharedDashboardAction('shared-save');
+  const reader = await editorSetup({admin:false});
+  reader.card.toast = () => {};
+  reader.card.gotPrefs('user',{ui:{menu_links:[shortcuts[0]]}});
+  reader.publish(messages[1].value);
+  linkAction(reader.card,'del');
+  assert.deepEqual(plain(reader.card.menuLinks()),reordered);
+  assert.deepEqual(reader.messages,[]);
+  const backup = card.sharedDashboardBackupText();
+  assert.deepEqual(JSON.parse(backup).sections.navigation.menu_links,reordered);
+  await card.sharedDashboardAction('shared-edit');
+  linkAction(card,'del');
+  assert.deepEqual(plain(card.menuLinks()),[shortcuts[0]]);
+  await card.readSharedDashboardFile(sharedBackupFile(backup));
+  await card.sharedDashboardAction('shared-restore-confirm',alpha);
+  assert.deepEqual(plain(card.menuLinks()),reordered);
+  await card.sharedDashboardAction('shared-save');
+  reader.publish(messages[4].value);
+  assert.deepEqual(plain(reader.card.menuLinks()),[shortcuts[0]]);
+  assert.deepEqual(plain(card.menuLinks()),shortcuts);
+});
+
+test('legacy navigation keeps personal links and an empty shared list falls back to YAML',async ()=>{
+  const {card,publish} = await editorSetup();
+  card.toast = () => {};
+  card.config.menu_links = [shortcuts[1]];
+  card.gotPrefs('user',{ui:{menu_links:[shortcuts[0]]}});
+  const saved = snapshot(alpha);
+  publish(saved);
+  assert.deepEqual(plain(card.menuLinks()),[shortcuts[0]]);
+  assert.equal(card.menuLinkEditor().editable,true);
+  await card.sharedDashboardAction('shared-edit');
+  assert.deepEqual(plain(card.menuLinkEditor().links),[]);
+  card.openEditor = ed=>{ card.editing = ed; };
+  card.$ = sel=>sel === '.aura-dialog' ? {close(){}} : null;
+  linkAction(card,'new');
+  Object.assign(card.editing,shortcuts[0]);
+  card.editorAction('ed-menulink-save');
+  assert.deepEqual(plain(card.activeSharedDraft().sections.navigation.menu_links),[shortcuts[0]]);
+  linkAction(card,'edit');
+  card.editing.name = 'Radio';
+  card.editorAction('ed-menulink-save');
+  assert.equal(card.menuLinks()[0].name,'Radio');
+  linkAction(card,'edit');
+  card.editorAction('ed-menulink-del');
+  assert.deepEqual(plain(card.menuLinks()),[shortcuts[1]]);
+  await card.sharedDashboardAction('shared-save');
+  assert.deepEqual(JSON.parse(card.sharedDashboardBackupText()).sections.navigation.menu_links,[]);
+  assert.equal(card.menuLinkEditor().editable,false);
+  assert.deepEqual(plain(card.menuLinks()),[shortcuts[1]]);
+  publish(saved);
+  assert.deepEqual(plain(card.menuLinks()),[shortcuts[0]]);
+});
+
+test('a menu dialog cannot write personal links after losing the shared draft',async ()=>{
+  const {card,messages} = await editorSetup();
+  card.gotPrefs('user',{ui:{menu_links:shortcuts}});
+  await card.sharedDashboardAction('shared-edit');
+  await card.sharedDashboardAction('shared-area','navigation');
+  await card.sharedDashboardAction('shared-import');
+  card.openEditor = ed=>{ card.editing = ed; };
+  linkAction(card,'edit');
+  card._hass.user.is_admin = false;
+  card.editorAction('ed-menulink-del');
+  assert.deepEqual(plain(card.menuLinks()),shortcuts);
+  assert.deepEqual(messages,[]);
+});
+
+test('invalid shared shortcuts cannot replace a draft through a backup',async ()=>{
+  const {card,messages} = await editorSetup();
+  card.toast = () => {};
+  await card.sharedDashboardAction('shared-edit');
+  const link = shortcuts[0];
+  for (const menu_links of [null,{},Array(9).fill(link),[null],[{...link,extra:true}],[{...link,name:' '}],
+    [{...link,icon:'../image'}],...['https://example.org','//example.org','/\\example.org','/a b'].map(path=>[{...link,path}])]) {
+    await card.readSharedDashboardFile(sharedBackupFile(sharedBackup({navigation:{menu_links}})));
+    assert.ok(!card.activeSharedDraft().restore);
+    assert.deepEqual(plain(card.activeSharedDraft().sections),{});
+  }
+  assert.deepEqual(messages,[]);
+});

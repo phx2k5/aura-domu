@@ -4336,11 +4336,17 @@ const sharedProjection = (entry,fields) => Object.fromEntries(Object.entries(ent
 
 const sharedEntityFields = {hidden:sharedFlag,name:n=>PREF_FIELD.name(n) && sharedText(n,60),room:sharedRoomId};
 const sharedRoomFields = {hidden:sharedFlag,pos:PREF_FIELD.pos};
+const sharedMenuLink = link => {
+  const clean = cleanMenuLink(link);
+  return clean && Object.keys(link).length === 3 && clean.name === link.name && clean.icon === link.icon &&
+    clean.path === link.path && !link.path.startsWith('//') && !/[\\\u007f]/.test(link.path) && sharedText(link.name,24);
+};
 const sharedSections = {
   entities:v=>sharedEntries(v,5000,(id,value)=>sharedEntityId(id) && screenFields(value,sharedEntityFields)),
   rooms:v=>sharedEntries(v,60,(id,value)=>sharedRoomId(id) && screenFields(value,sharedRoomFields)),
   home:v=>screenFields(v,{cards:screenObjects.cards,rooms:r=>sharedList(r,60,sharedRoomId),pins:screenObjects.mediapins,tiles:sharedTiles}),
   navigation:v=>screenFields(v,{
+    menu_links:links=>Array.isArray(links) && links.length <= MENU_LINK_MAX && links.every(sharedMenuLink),
     order:ids=>sharedList(ids,Object.keys(tabNames).length + 1,id=>id === 'home' || typeof id === 'string' && Object.hasOwn(tabNames,id)),
     hidden:flags=>screenFlags(flags,Object.keys(tabNames)),
     names:names=>sharedEntries(names,Object.keys(tabNames).length,(id,name)=>Object.hasOwn(tabNames,id) && sharedText(name,24) && Boolean(name.trim())),
@@ -8233,21 +8239,15 @@ class AuraDomu extends HTMLElement {
           keep();
           const item = cleanMenuLink({name:ed.name,path:ed.path,icon:ed.icon});
           if (!item) { this.toast(T(!ed.name ? 'Wpisz nazwę skrótu.' : 'Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.')); return; }
-          this.setPrefs(q=>{
-            const list = [...(cleanMenuLinks(q.ui.menu_links) || [])];
+          if (!this.editMenuLinks(list=>{
             if (ed.index >= 0 && ed.index < list.length) list[ed.index] = item;
             else if (list.length < MENU_LINK_MAX) list.push(item);
-            if (list.length) q.ui.menu_links = list; else delete q.ui.menu_links;
-          });
+          },ed.navigation)) return;
           this.$('.aura-dialog').close();
           this.toast(T('Zapisano'));
         }
         if (act === 'ed-menulink-del' && ed.index >= 0) {
-          this.setPrefs(q=>{
-            const list = [...(cleanMenuLinks(q.ui.menu_links) || [])];
-            list.splice(ed.index,1);
-            if (list.length) q.ui.menu_links = list; else delete q.ui.menu_links;
-          });
+          if (!this.editMenuLinks(list=>list.splice(ed.index,1),ed.navigation)) return;
           this.$('.aura-dialog').close();
           this.toast(T('Usunięto'));
         }
@@ -8458,7 +8458,7 @@ class AuraDomu extends HTMLElement {
           <form class="tab-name-form"><input class="ed-input own-tab-name" maxlength="24" value="${escapeHTML(ed.name || '')}" placeholder="${escapeHTML(T('Np. Music Assistant'))}" autocomplete="off" aria-label="${escapeHTML(T('Nazwa skrótu'))}">
           <input class="ed-input menu-link-path" maxlength="160" value="${escapeHTML(ed.path || '')}" placeholder="/lovelace/0" autocomplete="off" spellcheck="false" aria-label="${escapeHTML(T('Ścieżka w Home Assistant'))}"></form>
           ${iconPickerHTML}
-          <p class="note-line">${escapeHTML(T('Zapis: Twoje konto HA, wszystkie urządzenia.'))}</p>${foot(`${isNew ? '' : `<button class="mini" data-act="ed-menulink-del">${escapeHTML(T('Usuń'))}</button>`}<button class="mini" data-act="ed-menulink-save">${escapeHTML(T(isNew ? 'Utwórz' : 'Zapisz'))}</button>`)}`);
+          <p class="note-line">${escapeHTML(T(ed.navigation ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Zapis: Twoje konto HA, wszystkie urządzenia.'))}</p>${foot(`${isNew ? '' : `<button class="mini" data-act="ed-menulink-del">${escapeHTML(T('Usuń'))}</button>`}<button class="mini" data-act="ed-menulink-save">${escapeHTML(T(isNew ? 'Utwórz' : 'Zapisz'))}</button>`)}`);
         this.filterOwnIcons();
         return;
       }
@@ -11294,11 +11294,32 @@ class AuraDomu extends HTMLElement {
     });
   }
 
-  // własna nazwa zakładki z Ustawień (konto HA), np. „Ciepło” zamiast „Klimat”; bez niej nazwa z tłumaczenia
+  // Older navigation snapshots have no shortcuts. An explicit empty list falls back to YAML.
   menuLinks() {
-    const ui = cleanMenuLinks(this.uiPrefs().menu_links);
+    const ui = this.sharedArea('navigation')?.menu_links ?? cleanMenuLinks(this.uiPrefs().menu_links);
     return ui?.length ? ui : cleanMenuLinks(this.config?.menu_links) || [];
   }
+  menuLinkEditor() {
+    const draft = this.activeSharedDraft(), navigation = draft?.sections.navigation;
+    if (navigation) return {navigation,links:navigation.menu_links || [],editable:!draft.saving && !draft.status && !draft.backupRead && !draft.restore};
+    const shared = this.sharedArea('navigation')?.menu_links;
+    return {links:shared || cleanMenuLinks(this.uiPrefs().menu_links) || [],editable:!shared && !(draft?.base?.enabled && draft.base.sections.navigation?.menu_links)};
+  }
+  editMenuLinks(change,navigation) {
+    const state = this.menuLinkEditor();
+    if (!state.editable || navigation !== state.navigation) return false;
+    const links = [...state.links];
+    change(links);
+    if (navigation) {
+      this.editSharedArea('navigation',nav=>{ nav.menu_links = links; });
+      return this.sharedArea('navigation')?.menu_links === links;
+    }
+    this.setPrefs(q=>{
+      if (links.length) q.ui.menu_links = links; else delete q.ui.menu_links;
+    });
+    return true;
+  }
+  // własna nazwa zakładki z Ustawień (konto HA), np. „Ciepło” zamiast „Klimat”; bez niej nazwa z tłumaczenia
   tabLabel(key) {
     if (OWN_TABS.includes(key)) return this.ownTabs()[key]?.name || T('Własna zakładka');
     const own = this.tabNamePrefs()[key];
@@ -18360,16 +18381,16 @@ class AuraDomu extends HTMLElement {
         <button class="round" data-act="tab-up" data-val="${key}" aria-label="${escapeHTML(T('Przesuń wyżej: {n}',{n:T(name)}))}" ${i === 0 || own && !canEditOwn ? 'disabled' : ''}>▲</button><button class="round" data-act="tab-down" data-val="${key}" aria-label="${escapeHTML(T('Przesuń niżej: {n}',{n:T(name)}))}" ${i === order.length - 1 || own && !canEditOwn ? 'disabled' : ''}>▼</button>
         <button class="toggle" data-act="tab-toggle" data-tab="${key}" aria-pressed="${on}" aria-label="${T(on ? 'Ukryj zakładkę {n}' : 'Pokaż zakładkę {n}',{n:escapeHTML(T(name))})}" ${!avail || own && !canEditOwn ? 'disabled' : ''}>${icon('power')}</button></div>`;
     }).join('');
-    const menuLinks = cleanMenuLinks(this.uiPrefs().menu_links) || [], cfgLinks = !menuLinks.length ? cleanMenuLinks(this.config?.menu_links) || [] : [];
-    const linkRows = (menuLinks.length ? menuLinks : cfgLinks).map((item,i,list)=>`<div class="f1-row">${ownIcon(item.icon)}<div><b>${escapeHTML(item.name)}</b><small>${escapeHTML(item.path)}</small></div>
-      ${menuLinks.length ? `<button class="round" data-act="menu-link-edit" data-val="${i}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.name}))}" title="${escapeHTML(T('Edytuj'))}">${icon('tune')}</button>
+    const {links:menuLinks,navigation:linkDraft,editable:canEditLinks} = this.menuLinkEditor();
+    const linkRows = (menuLinks.length ? menuLinks : cleanMenuLinks(this.config?.menu_links) || []).map((item,i,list)=>`<div class="f1-row">${ownIcon(item.icon)}<div><b>${escapeHTML(item.name)}</b><small>${escapeHTML(item.path)}</small></div>
+      ${canEditLinks && menuLinks.length ? `<button class="round" data-act="menu-link-edit" data-val="${i}" aria-haspopup="dialog" aria-label="${escapeHTML(T('Edytuj: {n}',{n:item.name}))}" title="${escapeHTML(T('Edytuj'))}">${icon('tune')}</button>
       <button class="round" data-act="menu-link-up" data-val="${i}" aria-label="${escapeHTML(T('Przesuń wyżej: {n}',{n:item.name}))}" ${i === 0 ? 'disabled' : ''}>▲</button>
       <button class="round" data-act="menu-link-down" data-val="${i}" aria-label="${escapeHTML(T('Przesuń niżej: {n}',{n:item.name}))}" ${i === list.length - 1 ? 'disabled' : ''}>▼</button>
       <button class="round" data-act="menu-link-del" data-val="${i}" aria-label="${escapeHTML(T('Usuń: {n}',{n:item.name}))}">×</button>` : ''}</div>`).join('');
     const tabs = `<article class="tile wide-tile"><span class="label">${icon('rooms')}${T('Zakładki w menu')}</span><div class="card-body"><p class="note-line">${T(this.sharedArea('navigation') ? 'Ustawia administrator pulpitu' : 'Wybierz, które zakładki mają być widoczne na tym urządzeniu. Wybór zapamiętuje przeglądarka, jak motyw. Domyślny układ dla wszystkich urządzeń ustawisz w konfiguracji karty. Dom i Ustawienia są zawsze widoczne.')}</p><div class="tab-toggles">${toggles}</div>
       <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Własne zakładki'))}</p><p class="note-line">${escapeHTML(T(this.sharedArea('customTabs') ? canEditOwn ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : 'Ustawia administrator pulpitu' :
         'Pusta zakładka z własną nazwą i ikoną. Kafelki dodasz kołem zębatym na tej zakładce. Zapis: Twoje konto HA. Najwyżej {n}.',{n:OWN_TABS.length}))}</p><div class="device-actions"><button class="mini" data-act="own-tab-new" aria-haspopup="dialog" ${canEditOwn && ownFree.length ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj zakładkę'))}</button></div></div>
-      <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Skróty do innych pulpitów HA'))}</p><p class="note-line">${escapeHTML(T('Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.'))}</p>${linkRows ? `<div class="card-list">${linkRows}</div>` : ''}<div class="device-actions"><button class="mini" data-act="menu-link-new" aria-haspopup="dialog" ${menuLinks.length < MENU_LINK_MAX ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj skrót'))}</button></div></div></div></article>`;
+      <div class="ui-pref own-tab-pref"><p>${escapeHTML(T('Skróty do innych pulpitów HA'))}</p><p class="note-line">${escapeHTML(T(linkDraft ? 'Podgląd tylko w tej sesji. Użyj zwykłych ustawień.' : !canEditLinks ? 'Ustawia administrator pulpitu' : 'Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.'))}</p>${linkRows ? `<div class="card-list">${linkRows}</div>` : ''}<div class="device-actions"><button class="mini" data-act="menu-link-new" aria-haspopup="dialog" ${canEditLinks && menuLinks.length < MENU_LINK_MAX ? '' : 'disabled'}>+ ${escapeHTML(T('Dodaj skrót'))}</button></div></div></div></article>`;
     const homeList = this.homeCards(), noCovers = !this.coverSummary(), noBins = !this.tabAvailable('bins');
     const homeRows = homeList.map(({key,on},i)=>{
       const [glyph] = HOME_CARDS[key], label = this.cardLabel(key), name = escapeHTML(label);
@@ -18849,6 +18870,7 @@ class AuraDomu extends HTMLElement {
     if (sections.navigation) {
       const standard = (entries,valid)=>Object.fromEntries(Object.entries(entries || {}).filter(([key,value])=>standardTab(key) && valid(value)));
       sections.navigation = {order:this.tabOrder(true).filter(standardTab),hidden:standard(this.tabPrefs(),sharedFlag),
+        menu_links:cleanMenuLinks(ui.menu_links) || [],
         names:standard(ui.tab_names,name=>sharedText(name,24) && Boolean(name.trim()))};
     }
     const personal = this.prefs();
@@ -19893,30 +19915,21 @@ class AuraDomu extends HTMLElement {
     if (act === 'tab-toggle') this.toggleTab(button.dataset.tab);
     if (act === 'tab-up' || act === 'tab-down') this.moveTab(act,button.dataset.val);
     if (act === 'menu-link' && menuLinkPathOk(button.dataset.path)) { this.navOpen = false; this.openHaPage(button.dataset.path); return; }
-    if (act === 'menu-link-new') { if (this.menuLinks().length < MENU_LINK_MAX) this.openEditor({type:'menulink',index:-1,name:'',path:'',icon:'spark'}); return; }
-    if (act === 'menu-link-edit') {
-      const i = Number(button.dataset.val), item = (cleanMenuLinks(this.uiPrefs().menu_links) || [])[i];
-      if (item) this.openEditor({type:'menulink',index:i,name:item.name,path:item.path,icon:item.icon});
-      return;
-    }
-    if (act === 'menu-link-up' || act === 'menu-link-down') {
-      const i = Number(button.dataset.val), j = act === 'menu-link-up' ? i - 1 : i + 1;
-      this.setPrefs(q=>{
-        const list = [...(cleanMenuLinks(q.ui.menu_links) || [])];
-        if (i < 0 || j < 0 || i >= list.length || j >= list.length) return;
-        [list[i],list[j]] = [list[j],list[i]];
-        q.ui.menu_links = list;
-      });
-      return;
-    }
-    if (act === 'menu-link-del') {
-      const i = Number(button.dataset.val);
-      this.setPrefs(q=>{
-        const list = [...(cleanMenuLinks(q.ui.menu_links) || [])];
-        if (i < 0 || i >= list.length) return;
-        list.splice(i,1);
-        if (list.length) q.ui.menu_links = list; else delete q.ui.menu_links;
-      });
+    if (act?.startsWith('menu-link-')) {
+      const {links,navigation,editable} = this.menuLinkEditor();
+      if (!editable) return;
+      if (act === 'menu-link-new') {
+        if (links.length < MENU_LINK_MAX) this.openEditor({type:'menulink',navigation,index:-1,name:'',path:'',icon:'spark'});
+        return;
+      }
+      const i = Number(button.dataset.val), item = links[i];
+      if (!item) return;
+      if (act === 'menu-link-edit') this.openEditor({type:'menulink',navigation,index:i,name:item.name,path:item.path,icon:item.icon});
+      if (act === 'menu-link-del') this.editMenuLinks(list=>list.splice(i,1),navigation);
+      if (act === 'menu-link-up' || act === 'menu-link-down') {
+        const j = act === 'menu-link-up' ? i - 1 : i + 1;
+        if (links[j]) this.editMenuLinks(list=>{ [list[i],list[j]] = [list[j],list[i]]; },navigation);
+      }
       return;
     }
     if (act === 'own-tab-new') { const key = OWN_TABS.find(k=>!this.ownTabs()[k]); if (key && this.canEditOwnTabs()) this.openEditor({type:'owntab',key,icon:'spark',hero:'rooms'}); return; }
