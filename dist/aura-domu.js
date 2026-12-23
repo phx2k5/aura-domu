@@ -9051,7 +9051,7 @@ class AuraDomu extends HTMLElement {
           if (ed.heroTextMode !== undefined) t.hero_text_mode = ed.heroTextMode;
           if (ed.heroText !== undefined) t.hero_text = ed.heroText;
           q.own[key] = t;
-        })) return;
+        },isNew)) return;
         if (isNew && !this.sharedArea('customTabs')) {
           // a slot deleted earlier may still be hidden on this screen: a new tab is always visible
           const prefs = this.tabPrefs();
@@ -10228,7 +10228,8 @@ class AuraDomu extends HTMLElement {
     if (draft?.sections.customTabs) return !draft.saving && !draft.status && !draft.backupRead && !draft.restore;
     return !this.sharedArea('customTabs') && !(draft?.base?.enabled && draft.base.sections.customTabs);
   }
-  ownSave(change) {
+  // direct: a new tab belongs to the account at once, also while another page is being edited as a draft
+  ownSave(change,direct = false) {
     if (!this.canEditOwnTabs()) { this.toast(T('Ustawia administrator pulpitu')); return false; }
     const shared = this.sharedArea('customTabs');
     if (shared) {
@@ -10247,7 +10248,7 @@ class AuraDomu extends HTMLElement {
       if (!legacy) return;
       delete q.ui.own_tabs;
       if (isObj(q.ui.tab_tiles)) { const t = {...q.ui.tab_tiles}; for (const k of OWN_TABS) delete t[k]; if (Object.keys(t).length) q.ui.tab_tiles = t; else delete q.ui.tab_tiles; }
-    });
+    },false,direct);
     if (legacy) for (const k of OWN_TABS) this.prefsDirty.set(`own\u0000${k}\u0000`,store.user.own[k]);
     return true;
   }
@@ -20191,9 +20192,9 @@ class AuraDomu extends HTMLElement {
     return d.view;
   }
   // zmiana ustawień użytkownika: od razu w karcie i w przeglądarce, do HA z krótkim opóźnieniem (seria kliknięć = jeden zapis)
-  setPrefs(change,replace = false) {
+  setPrefs(change,replace = false,direct = false) {
     const store = this.ensureStore();
-    const draft = !replace && this.activeDraft(), before = draft ? this.layoutUser() : store.user;
+    const draft = !replace && !direct && this.activeDraft(), before = draft ? this.layoutUser() : store.user;
     const next = normPrefs(JSON.parse(JSON.stringify(before))), after = normPrefs(change(next) || next);
     if (draft) {
       const changes = this.trackChanges(before,after,new Map(draft.changes)), now = new Map();

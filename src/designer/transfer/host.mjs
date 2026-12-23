@@ -44,6 +44,7 @@ export function templateDialog({root,card,context,t,language,online,loadDesigner
         if (!sameScope(card,scope) || !card.canEditOwnTabs() || card.sharedArea('customTabs') ||
           !card.ownTabs(true)[target]) return;
         card.tabEdit=target;
+        card.openDraft?.(target);
         card.navigate(target);
       };
       root.append(title,revert,done);

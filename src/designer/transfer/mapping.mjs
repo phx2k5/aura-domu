@@ -97,7 +97,7 @@ export function mapping(card, source, area = '', translate = key=>key) {
     const ok = card.ownSave(q=>{
       if (q.own[target]) fail('slotConflict');
       q.own[target] = clean;
-    });
+    },true);
     if (!ok) fail('saveFailed');
     choices.cancel();
     function visibility(value) {
@@ -112,7 +112,7 @@ export function mapping(card, source, area = '', translate = key=>key) {
       if (!card.ownSave(q=>{
         if (!equivalent(q.own[target],JSON.parse(snapshot))) fail('changed');
         delete q.own[target];
-      })) fail('saveFailed');
+      },true)) fail('saveFailed');
       if (card.tabPrefs()[target] === false) return visibility(before);
       return true;
     }};

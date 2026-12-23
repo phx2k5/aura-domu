@@ -1,7 +1,7 @@
 // Customise on Home: draft, undo, conflict between two devices and changes waiting for a connection.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {loadCard} from './harness.mjs';
+import {cardWith,loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 
 const plain = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
@@ -203,4 +203,16 @@ test('The order from Customise wins over the order of this device until it is re
   card.editCards('card-up','lights'); assert.equal(card.homeCardState()[0].key,'climate');
   card.editTabTile('home','reset',''); assert.equal(card.homeCardState()[0].key,'security'); agree(card);
   card.editCards('card-down','security'); assert.equal(card.homeCardState()[1].key,'security'); agree(card);
+});
+
+test('Customise: a new tab made while another page is edited belongs to the account, not to that draft', () => {
+  const c = cardWith(makeHass({entities:[{id:'light.lamp',name:'Lamp',state:'on'}]}),{});
+  c.queue = c.invalidate = () => {};
+  c.ui.page = 'climate';
+  c.openDraft('climate'); c.tabEdit = 'climate';
+  assert.equal(c.ownSave(q=>{ q.own.own1 = {name:'New',icon:'spark',hero:'none'}; },true),true);
+  assert.equal(c.layoutDrafts.get('climate').changes.size,0);
+  c.tabEdit = null; c.ui.page = 'home';
+  assert.equal(c.ownTabs(true).own1?.name,'New');
+  clearTimeout(c.prefsTimer);
 });
