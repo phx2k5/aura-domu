@@ -1967,7 +1967,10 @@
     "Usuń wygląd szablonu": "Ta bort mallens utseende",
     "Zakres czasu": "Tidsperiod",
     "Zaprojektuj własną zakładkę": "Designa en egen flik",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Färger, färdiga utseenden och rutstil för hela din Aura, med förhandsvisning."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Färger, färdiga utseenden och rutstil för hela din Aura, med förhandsvisning.",
+    "Włącz dźwięk kamery": "Slå på kamerans ljud",
+    "Wycisz kamerę": "Stäng av kamerans ljud",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Kamerans ljud fungerar också bara med den här spelaren."
   },
   "countries": {
     "Australia": "Australien",

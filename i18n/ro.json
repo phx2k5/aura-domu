@@ -2003,7 +2003,10 @@
     "Usuń wygląd szablonu": "Elimină aspectul șablonului",
     "Zakres czasu": "Interval de timp",
     "Zaprojektuj własną zakładkę": "Creează o filă proprie",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Culori, aspecte gata făcute și stilul plăcilor pentru toată Aura, cu previzualizare."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Culori, aspecte gata făcute și stilul plăcilor pentru toată Aura, cu previzualizare.",
+    "Włącz dźwięk kamery": "Pornește sunetul camerei",
+    "Wycisz kamerę": "Oprește sunetul camerei",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Și sunetul camerei funcționează doar cu acest player."
   },
   "demo": {
     "Sufit": "Plafonieră",

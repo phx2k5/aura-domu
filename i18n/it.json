@@ -2002,7 +2002,10 @@
     "Usuń wygląd szablonu": "Rimuovi lo stile del modello",
     "Zakres czasu": "Periodo",
     "Zaprojektuj własną zakładkę": "Crea una scheda tua",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Colori, stili pronti e stile dei riquadri per tutta la tua Aura, con anteprima."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Colori, stili pronti e stile dei riquadri per tutta la tua Aura, con anteprima.",
+    "Włącz dźwięk kamery": "Attiva l’audio della telecamera",
+    "Wycisz kamerę": "Disattiva l’audio della telecamera",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Anche l’audio della telecamera funziona solo con questo lettore."
   },
   "demo": {
     "Sufit": "Plafoniera",

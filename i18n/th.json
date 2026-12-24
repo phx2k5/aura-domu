@@ -2002,7 +2002,10 @@
     "Usuń wygląd szablonu": "ลบรูปแบบของเทมเพลต",
     "Zakres czasu": "ช่วงเวลา",
     "Zaprojektuj własną zakładkę": "ออกแบบแท็บของคุณเอง",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "สี รูปลักษณ์สำเร็จรูป และสไตล์การ์ดสำหรับ Aura ทั้งหมด พร้อมตัวอย่าง"
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "สี รูปลักษณ์สำเร็จรูป และสไตล์การ์ดสำหรับ Aura ทั้งหมด พร้อมตัวอย่าง",
+    "Włącz dźwięk kamery": "เปิดเสียงกล้อง",
+    "Wycisz kamerę": "ปิดเสียงกล้อง",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "เสียงของกล้องก็ใช้ได้เฉพาะกับเครื่องเล่นนี้เท่านั้น"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

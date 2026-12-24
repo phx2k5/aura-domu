@@ -2002,7 +2002,10 @@
     "Usuń wygląd szablonu": "Remover o estilo do modelo",
     "Zakres czasu": "Período",
     "Zaprojektuj własną zakładkę": "Criar um separador próprio",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Cores, estilos prontos e estilo dos mosaicos para toda a sua Aura, com pré-visualização."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Cores, estilos prontos e estilo dos mosaicos para toda a sua Aura, com pré-visualização.",
+    "Włącz dźwięk kamery": "Ligar o som da câmara",
+    "Wycisz kamerę": "Silenciar a câmara",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "O som da câmara também só funciona com este leitor."
   },
   "demo": {
     "Sufit": "Luz do teto",

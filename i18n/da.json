@@ -2002,7 +2002,10 @@
     "Usuń wygląd szablonu": "Fjern skabelonens udseende",
     "Zakres czasu": "Tidsrum",
     "Zaprojektuj własną zakładkę": "Design din egen fane",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Farver, færdige udseender og flisestil til hele din Aura, med forhåndsvisning."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Farver, færdige udseender og flisestil til hele din Aura, med forhåndsvisning.",
+    "Włącz dźwięk kamery": "Slå kameraets lyd til",
+    "Wycisz kamerę": "Slå kameraets lyd fra",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Kameraets lyd virker også kun med denne afspiller."
   },
   "demo": {
     "Sufit": "Loftlys",

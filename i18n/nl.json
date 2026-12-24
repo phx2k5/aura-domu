@@ -2002,7 +2002,10 @@
     "Usuń wygląd szablonu": "Stijl van sjabloon verwijderen",
     "Zakres czasu": "Periode",
     "Zaprojektuj własną zakładkę": "Eigen tabblad ontwerpen",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Kleuren, kant-en-klare stijlen en tegelstijl voor je hele Aura, met voorbeeld."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Kleuren, kant-en-klare stijlen en tegelstijl voor je hele Aura, met voorbeeld.",
+    "Włącz dźwięk kamery": "Camerageluid inschakelen",
+    "Wycisz kamerę": "Camera dempen",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Ook het camerageluid werkt alleen met deze speler."
   },
   "demo": {
     "Sufit": "Plafondlamp",
