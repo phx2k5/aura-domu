@@ -84,15 +84,15 @@ const read = (state,live) => {
 };
 const percent = lv => `<span class="p-number"><span data-live>${lv}</span><small>%</small></span>`;
 
-export function levelOf({id = '',state,attrs = {}}) {
+export function levelOf({id = '',state,attrs = {},kind}) {
   const n = v => v == null || v === '' || !Number.isFinite(Number(v)) ? null : Math.max(0,Math.min(100,Math.round(Number(v))));
-  if (id.startsWith('light.')) return state === 'on' ? n((attrs.brightness ?? 255)/2.55) : 0;
+  if (id.startsWith('light.') || kind === 'light') return state === 'on' ? n((attrs.brightness ?? 255)/2.55) : 0;
   if (id.startsWith('cover.') || id.startsWith('valve.')) return n(attrs.current_position) ?? ({open:100,closed:0})[state] ?? null;
   return null;
 }
 export function pictureOf(row,more = {}) {
   const domain = row.id.split('.')[0];
-  return domain === 'light' ? 'light' : domain === 'climate' ? 'climate' : domain === 'media_player' ? 'media' : domain === 'cover' && more.shade ? 'shade'
+  return domain === 'light' || row.kind === 'light' ? 'light' : domain === 'climate' ? 'climate' : domain === 'media_player' ? 'media' : domain === 'cover' && more.shade ? 'shade'
     : domain === 'sensor' && ['temperature','humidity'].includes(row.attrs?.device_class) ? 'curve' : 'unit';
 }
 const toneIndex = {curve:0,light:1,shade:2,climate:3};

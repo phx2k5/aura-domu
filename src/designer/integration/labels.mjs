@@ -43,7 +43,7 @@ const importActions = {
   uk:['Відкрити файл','Перевірити вставлений текст','Зберегти локальну копію'],
   th:['เปิดไฟล์','ตรวจสอบข้อความที่วาง','บันทึกสำเนาในอุปกรณ์']
 }
-export const native={edit:'Edytuj',copy:'Kopiuj',save:'Zapisz',up:'W górę',down:'W dół',back:'Wstecz',saved:'Zapisano',customise:'Dostosuj',overview:'Przegląd',hidden:'Ukryte',icon:'Ikona',name:'Nazwa',select:'Wybierz',offline:'Brak połączenia',rooms:'Pokoje',temperature:'Temperatura',humidity:'Wilgotność',motion:'Ruch',lighting:'Światła',media:'Multimedia',none:'Brak'}
+export const native={edit:'Edytuj',copy:'Kopiuj',save:'Zapisz',up:'W górę',down:'W dół',back:'Wstecz',saved:'Zapisano',customise:'Dostosuj',overview:'Przegląd',hidden:'Ukryte',icon:'Ikona',name:'Nazwa',select:'Wybierz',offline:'Brak połączenia',rooms:'Pokoje',temperature:'Temperatura',humidity:'Wilgotność',motion:'Ruch',lighting:'Światła',media:'Multimedia',none:'Brak',unstyle:'Usuń wygląd szablonu'}
 export const locales=Object.keys(rows)
 const libraryNames={"en":"Templates","de":"Vorlagen","pl":"Szablony","fr":"Modèles","es":"Plantillas","it":"Modelli","pt":"Modelos","nl":"Sjablonen","sv":"Mallar","da":"Skabeloner","cs":"Šablony","sk":"Šablóny","ro":"Șabloane","hu":"Sablonok","bg":"Шаблони","el":"Πρότυπα","ru":"Шаблоны","uk":"Шаблони","th":"แม่แบบ"}
 export function labels(lang,T) {

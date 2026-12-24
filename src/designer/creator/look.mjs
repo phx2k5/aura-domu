@@ -118,6 +118,7 @@ dialog .kit .kt :disabled{opacity:1}
   [data-variant=wall] .design-tile>article {aspect-ratio:1;width:100%;max-width:240px;margin:auto;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent,#c8ff3d) 70%,transparent);justify-content:center;text-align:center;box-shadow:none}
   .ad-gallery {box-sizing:border-box;height:100%;overflow:auto;padding:16px;display:grid;gap:18px;align-content:start;justify-content:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),390px))}
   .ad-gallery>:is(h2,p,details,.ad-mine) {grid-column:1/-1;margin:0}
+  .ad-gallery>.ad-off {grid-column:1/-1;border:1px solid var(--line);background:var(--card-background-color);border-radius:16px;padding:8px 14px}
   .ad-gallery>.ad-online {grid-column:1/-1;display:grid;gap:10px;justify-items:start;border-top:1px solid var(--line);padding-top:18px}
   .ad-online>* {margin:0}
   .ad-online>input {width:100%;max-width:390px;box-sizing:border-box;min-height:46px;background:var(--soft);color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px}

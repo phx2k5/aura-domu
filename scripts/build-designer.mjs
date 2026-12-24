@@ -14,7 +14,7 @@ mkdirSync(dist, {recursive:true});
 const entries = {
   templates: "export {canUsePersonalTabs} from './creator/source.mjs';export {openCommunity} from './community/host.mjs';export {labels} from './integration/labels.mjs'",
   looks: "export {artURL, looks} from './creator/art.mjs'",
-  kit: "export {validateKit, fontFaces, kitTile, kitPage} from './kit/kit.mjs';export {kitCSS} from './kit/css.mjs'",
+  kit: "export {validateKit, fontFaces, kitTile, kitPage} from './kit/kit.mjs';export {kitCSS} from './kit/css.mjs';export {pageCSS} from './kit/page.mjs'",
   designer: "export {mountDesigner} from './creator/designer.mjs'"
 };
 for (const [name, input] of Object.entries(entries)) {

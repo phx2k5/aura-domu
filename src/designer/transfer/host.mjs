@@ -46,6 +46,14 @@ export function templateDialog({root,card,context,t,language,online,loadDesigner
         }]]);
     }});
   let designer;
+  // The look of a template for every page. It stands at once and can be taken back.
+  function applyStyle(style,scene) {
+    if (!valid()) return dismiss();
+    const undo = card.useStyle(style,scene);
+    if (!undo) throw Error('style');
+    dismiss();
+    card.toast(style ? style.name+' · '+t('saved') : t('saved'),[[t('undo'),()=>{ if (sameScope(card,scope)) undo(); }]]);
+  }
   async function openLibrary() {
     const launch = root.ownerDocument.createElement('p');
     launch.textContent = t('library');
@@ -54,7 +62,7 @@ export function templateDialog({root,card,context,t,language,online,loadDesigner
       const {mountDesigner} = await loadDesigner();
       if (!valid() || !root.contains(launch)) return;
       const controller = await mountDesigner({...options,language,context,
-        online,tabParts:creator.parts,openTab:transfer.openDocument,applyTab:transfer.apply,openText:transfer.openImport});
+        online,tabParts:creator.parts,openTab:transfer.openDocument,applyTab:transfer.apply,applyStyle,openText:transfer.openImport});
       if (!valid() || !root.contains(launch)) return controller.close();
       designer = controller;
       await (start === 'designer' ? designer.start() : designer.open());

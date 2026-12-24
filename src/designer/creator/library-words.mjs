@@ -42,8 +42,31 @@ const server = {
   uk:'Більше з aura-domu.org|Показати шаблони|Буде виконано запит до {host}. Сервер побачить вашу IP-адресу та адресу вашого Home Assistant. Пристрої й налаштування не передаються.|Офіційний|Лише кольори|Лише розміщення',
   th:'เพิ่มเติมจาก aura-domu.org|แสดงแม่แบบ|จะเชื่อมต่อกับ {host} เซิร์ฟเวอร์จะเห็นที่อยู่ IP ของคุณและที่อยู่ของ Home Assistant อุปกรณ์และการตั้งค่าจะไม่ถูกส่ง|ทางการ|สีเท่านั้น|การจัดวางเท่านั้น',
 };
+// A template that gives the whole dashboard its look.
+const whole = {
+  en:'Use for the whole dashboard|The look applies to every page, the menu and the background. Your tabs and devices stay as they are.',
+  de:'Für das ganze Dashboard|Der Stil gilt für alle Seiten, das Menü und den Hintergrund. Deine Tabs und Geräte bleiben, wie sie sind.',
+  pl:'Użyj w całym pulpicie|Wygląd obejmuje wszystkie strony, menu i tło. Twoje zakładki i urządzenia zostają bez zmian.',
+  fr:'Utiliser pour tout le tableau de bord|Le style s’applique à toutes les pages, au menu et au fond. Vos onglets et appareils restent tels quels.',
+  es:'Usar en todo el panel|El estilo se aplica a todas las páginas, al menú y al fondo. Tus pestañas y dispositivos no cambian.',
+  it:'Usa per tutta la dashboard|Lo stile vale per tutte le pagine, il menu e lo sfondo. Schede e dispositivi restano come sono.',
+  pt:'Usar em todo o painel|O estilo aplica-se a todas as páginas, ao menu e ao fundo. Os seus separadores e dispositivos ficam iguais.',
+  nl:'Voor het hele dashboard gebruiken|De stijl geldt voor alle pagina’s, het menu en de achtergrond. Je tabbladen en apparaten blijven zoals ze zijn.',
+  sv:'Använd för hela panelen|Utseendet gäller alla sidor, menyn och bakgrunden. Dina flikar och enheter förblir som de är.',
+  da:'Brug til hele dashboardet|Udseendet gælder alle sider, menuen og baggrunden. Dine faner og enheder forbliver, som de er.',
+  cs:'Použít pro celý panel|Vzhled platí pro všechny stránky, nabídku i pozadí. Vaše záložky a zařízení zůstanou beze změny.',
+  sk:'Použiť pre celý panel|Vzhľad platí pre všetky stránky, ponuku aj pozadie. Vaše záložky a zariadenia zostanú bez zmeny.',
+  ro:'Folosește pentru tot panoul|Aspectul se aplică tuturor paginilor, meniului și fundalului. Filele și dispozitivele tale rămân neschimbate.',
+  hu:'Használat az egész irányítópulton|A kinézet minden oldalra, a menüre és a háttérre is érvényes. A lapjaid és eszközeid változatlanok maradnak.',
+  bg:'Използване за цялото табло|Видът важи за всички страници, менюто и фона. Вашите раздели и устройства остават същите.',
+  el:'Χρήση σε όλο τον πίνακα|Η εμφάνιση ισχύει για όλες τις σελίδες, το μενού και το φόντο. Οι καρτέλες και οι συσκευές σας μένουν ως έχουν.',
+  ru:'Применить ко всей панели|Вид действует для всех страниц, меню и фона. Ваши вкладки и устройства останутся без изменений.',
+  uk:'Застосувати до всієї панелі|Вигляд діє для всіх сторінок, меню й тла. Ваші вкладки та пристрої залишаться без змін.',
+  th:'ใช้กับแดชบอร์ดทั้งหมด|รูปแบบนี้ใช้กับทุกหน้า เมนู และพื้นหลัง แท็บและอุปกรณ์ของคุณยังคงเหมือนเดิม'
+};
 export function libraryWords(lang) {
   const [editDesign,tabOnly,tabNote,empty,download,discover,form,stored,tabLook] = (rows[lang] || rows.en).split('|');
   const [online,load,contact,official,themeOnly,layoutOnly] = (server[lang] || server.en).split('|');
-  return {editDesign,tabOnly,tabNote,empty,download,discover,form,stored,tabLook,online,load,contact,official,themeOnly,layoutOnly};
+  const [everywhere,styleNote] = (whole[lang] || whole.en).split('|');
+  return {everywhere,styleNote,editDesign,tabOnly,tabNote,empty,download,discover,form,stored,tabLook,online,load,contact,official,themeOnly,layoutOnly};
 }

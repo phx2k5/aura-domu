@@ -468,6 +468,12 @@ async function localize() {
 }
 await localize();
 setInterval(localize, 400);
+// strona pod kartą w kolorach wyglądu z szablonu
+setInterval(() => {
+  const box = el.shadowRoot?.querySelector('.aura');
+  const styled = box?.hasAttribute('data-styled');
+  document.body.style.background = styled ? getComputedStyle(box).getPropertyValue('--base') : '';
+}, 400);
 window.auraDemo = {el, update};
 </script>
 </body>

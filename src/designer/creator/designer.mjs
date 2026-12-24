@@ -17,7 +17,7 @@ import {kitDesign, kitStyles, kitText} from '../kit/styles.mjs';
 import {tabOf} from '../kit/tab.mjs';
 import {bindGestures, columnsFor, layoutCSS, neighbour, profileFor, resizeBy, setSize} from './layout.mjs';
 
-export async function mountDesigner({root,card,context,t,language,online,tabParts,openTab,applyTab,openText,valid}) {
+export async function mountDesigner({root,card,context,t,language,online,tabParts,openTab,applyTab,applyStyle,openText,valid}) {
   const local = await openLocalDesigns(card,context);
   const label = designWords(language,t);
   const {element:el,button,field,show,saveFile,removeButton,deviceRow} = controls(root,label);
@@ -82,6 +82,13 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
       }
     });
   };
+  // The look of a design for the whole dashboard: the drawn tiles of a kit, or the two colours of an older one.
+  const useStyle = (doc,title) => {
+    const {theme} = doc, {surface,text,accent} = theme?.tokens || {};
+    if (!theme || !applyStyle) return null;
+    const scene = looks.indexOf(lookOf(doc))-1;
+    return ()=>applyStyle(theme.kit ? {name:title(),tokens:kitTheme(theme).tokens,kit:theme.kit} : {name:title(),tint:surface,accent,text},scene);
+  };
   const words = {...lookWords(language),...libraryWords(language)};
   const download = document => saveFile(serializeDesign(document),'aura-design.json');
   async function list(next=section) {
@@ -113,8 +120,8 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
     const mine = el('div',null,{className:'ad-mine'}), entries = [...saved.rows];
     for (const row of rows) {
       const line = el('div',null,{className:'device-actions'});
-      const apply = applyTab && useTab(row.document,()=>row.name,()=>'');
-      line.append(el('strong',row.name),...(apply ? [el('button',words.tabOnly,{type:'button',onclick:run(apply)})] : []),button('edit',run(async()=>edit(await local.open(row.id),row.name))),
+      const style = useStyle(row.document,()=>row.name), apply = style || applyTab && useTab(row.document,()=>row.name,()=>'');
+      line.append(el('strong',row.name),...(apply ? [el('button',style ? words.everywhere : words.tabOnly,{type:'button',onclick:run(apply)})] : []),button('edit',run(async()=>edit(await local.open(row.id),row.name))),
         button('export',run(()=>download(row.document))),
         removeButton(line,row.name,run(async()=>{await local.remove(row.id,row.revision);await list();})));
       entries.unshift(line);
@@ -262,7 +269,9 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
     options.append(field('name',name),controls);
     // The page is one tap away. Who wants to pick the devices first finds that under the options.
     const tab = applyTab && useTab(doc,title,()=>room.value);
-    const take = tab && el('button',words.tabOnly,{type:'button',className:'ad-take',onclick:run(tab)});
+    const style = useStyle(doc,title), first = style || tab;
+    const take = first && el('button',style ? words.everywhere : words.tabOnly,{type:'button',className:'ad-take',onclick:run(first)});
+    if (tab && style) controls.append(el('button',words.tabOnly,{type:'button',onclick:run(tab)}));
     if (tab) controls.append(button('mapping',run(useTab(doc,title,()=>room.value,openTab))));
     options.ontoggle = ()=>{
       if (!options.open) return;
@@ -270,10 +279,16 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
       options.scrollIntoView({block:'nearest'});
     };
     preview.onclick = ()=>{ if (take) take.click(); else options.open=!options.open; };
-    item.append(preview,el('h3',template.name),el('p',template.text),...(tab && !doc.theme?.kit && doc.theme ? [el('p',words.tabNote)] : []),...(take ? [take] : []),options);
+    item.append(preview,el('h3',template.name),el('p',template.text),...(style && !doc.theme.kit && template.text !== words.themeOnly ? [el('p',words.themeOnly)] : []),...(take ? [take] : []),options);
     return item;
   }
   function gallery(shell) {
+    shell.append(el('p',words.styleNote));
+    if (applyStyle && card.lookPrefs().style) {
+      const off = el('div',null,{className:'device-actions ad-off'});
+      off.append(el('strong',card.lookPrefs().style.name),button('unstyle',run(()=>applyStyle(null))));
+      shell.append(off);
+    }
     for (const template of templates)
       shell.append(templateCard({name:template.name,text:words.texts[template.variant],doc:templateDesign(template)}));
     for (const style of kitStyles) {

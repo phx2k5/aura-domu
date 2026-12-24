@@ -51,10 +51,15 @@ export function kitHead({kit},{title,time,date}) {
   if (!kit.head || kit.head === 'none') return '';
   return `<header class="kit-head" data-head="${kit.head}"><div class="kit-say"><h2 class="kit-title">${esc(title)}</h2><span class="kit-date">${esc(date)}</span></div><time data-kit-clock>${esc(time)}</time></header>`;
 }
-export function kitOpen({kit,tokens},{lang} = {}) {
+// Everything the style sheet needs to know, as custom properties.
+export function kitVars({kit,tokens}) {
   const font = key=>fontNames[kit[key] || 'aura']+",'Inter Tight',system-ui,sans-serif";
   const vars = {base:kit.base,ink:inkOn(kit.base,tokens.text),box:tokens.surface,accent:tokens.accent,gap:(kit.gap ?? 14)+'px',radius:(kit.radius ?? 20)+'px',title:font('title'),font:font('text')};
   (kit.tones || []).forEach((t,i)=>{ vars['tone'+i] = t; });
+  return vars;
+}
+export function kitOpen(theme,{lang} = {}) {
+  const {kit} = theme, vars = kitVars(theme);
   return `<div class="kit"${lang ? ` lang="${esc(lang)}"` : ''} data-flow="${kit.flow}" data-pattern="${kit.pattern || 'none'}" data-form="${kit.form}" style="${esc(Object.entries(vars).map(([k,v])=>`--k-${k}:${v}`).join(';'))}">`;
 }
 // `sections` and `scenes` are markup made by Aura. With a side bar the first section stands beside the clock.
