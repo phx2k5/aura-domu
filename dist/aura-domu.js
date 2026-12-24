@@ -5574,7 +5574,7 @@ class AuraDomu extends HTMLElement {
     const look = this.lookPrefs(), scene = look.style ? look.style.scene : look.all?.scene, art = scene && this.lookArt?.[scene];
     if (scene && !this.lookArt) {
       this.lookArt = {};
-      import('./looks.js').then(({artURL,looks})=>{
+      import('./looks.js?v=c46349316e8b0d06').then(({artURL,looks})=>{
         this.lookArt = Object.fromEntries(LOOK_SCENES.map((k,i)=>[k,artURL(looks[i + 1])])); this.queue();
       }).catch(()=>{});
     }
@@ -5979,7 +5979,7 @@ class AuraDomu extends HTMLElement {
     if (this.kitModule === null) return null;
     if (this.kitModule === undefined) {
       this.kitModule = false;
-      import('./kit.js').then(mod=>{ this.kitModule = mod; }).catch(()=>{ this.kitModule = null; }).finally(()=>this.queue());
+      import('./kit.js?v=7bbbd038706a587e').then(mod=>{ this.kitModule = mod.pageCSS ? mod : null; }).catch(()=>{ this.kitModule = null; }).finally(()=>this.queue());
     }
     if (!this.kitModule) return wait ? {loading:true} : null;
     try { this.kitModule.validateKit(look.kit); } catch { return null; }
@@ -21448,12 +21448,12 @@ class AuraDomu extends HTMLElement {
       const connection = this._hass?.connection
       if (!user || !connection || this._hass.connected === false) { this.toast(T('Brak połączenia z Home Assistantem')); return }
       this._pendingTemplates = pending
-      Promise.all([import('./templates.js'), this.languageTask]).then(([{openCommunity,labels,canUsePersonalTabs}])=>{
+      Promise.all([import('./templates.js?v=e4dd5204b4e0a3ac'), this.languageTask]).then(([{openCommunity,labels,canUsePersonalTabs}])=>{
         if (this._pendingTemplates !== pending || !this.isConnected || connection !== this._hass?.connection ||
             user !== this._hass?.user?.id || path !== location.pathname ||
             !canUsePersonalTabs(this)) return
         openCommunity(this,LANG,{base:'https://templates.aura-domu.org/v2/',labels:labels(LANG,T),
-          normalize:cleanOwnTab,aura:'0.19.108',start:button.dataset.start,loadDesigner:()=>import('./designer.js')})
+          normalize:cleanOwnTab,aura:'0.19.108',start:button.dataset.start,loadDesigner:()=>import('./designer.js?v=a5064ff2631eb2f7')})
       }).catch(()=>{if(this._pendingTemplates===pending) this.toast(T('Błąd'))})
         .finally(()=>{if(this._pendingTemplates===pending) delete this._pendingTemplates})
       return
