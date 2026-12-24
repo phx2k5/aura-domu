@@ -92,13 +92,13 @@ export function levelOf({id = '',state,attrs = {},kind}) {
 }
 export function pictureOf(row,more = {}) {
   const domain = row.id.split('.')[0];
-  return domain === 'light' || row.kind === 'light' ? 'light' : domain === 'climate' ? 'climate' : domain === 'media_player' ? 'media' : domain === 'cover' && more.shade ? 'shade'
+  return domain === 'light' || row.kind === 'light' || more.lamp ? 'light' : domain === 'climate' ? 'climate' : domain === 'media_player' ? 'media' : domain === 'cover' && more.shade ? 'shade'
     : domain === 'sensor' && ['temperature','humidity'].includes(row.attrs?.device_class) ? 'curve' : 'unit';
 }
 const toneIndex = {curve:0,light:1,shade:2,climate:3};
 
 export function panelTile({kit,tokens},{row,name,state,icon = '',toggle = '',extra = '',dim = '',chips = '',open,on = false,off = false,warn = false,more = {}},own = {}) {
-  const glass = kit.form === 'glass', kind = pictureOf(row,more), lv = off ? null : levelOf(row), tones = kit.tones || [];
+  const glass = kit.form === 'glass', kind = pictureOf(row,more), lv = off ? null : levelOf(kind === 'light' ? {...row,kind} : row), tones = kit.tones || [];
   const ground = own.surface || tokens.surface, text = inkOn(ground,own.text || tokens.text);
   const fresh = row.id.startsWith('lock.') ? row.state === 'locked' : row.attrs?.device_class ? !warn : null;
   const tone = own.accent || (glass ? tokens.text : kind === 'media' ? text : kind !== 'unit' ? tones[toneIndex[kind]] : fresh ? tones[0] : fresh === false ? tones[3] : on ? tones[2] : null) || text;
@@ -136,4 +136,26 @@ export function panelTile({kit,tokens},{row,name,state,icon = '',toggle = '',ext
   }
   const glassOn = glass && kind === 'light' && on && !off && !own.surface;
   return `<article class="entity kt" data-pic="${kind}" data-on="${on}" data-off="${off}" data-warn="${warn && !off}"${more.pair ? ' data-pair' : ''}${glassOn ? ' data-bright' : ''}${own.surface ? ' data-solid' : ''}${own.span > 1 && !(kind === 'media' && own.span === 2) ? ` data-span="${Math.min(3,own.span)}"` : ''}${own.rows > 1 ? ' data-rows="2"' : ''} style="--ground:${ground};--text:${text};--tone:${glass && !own.surface ? tone : inkOn(ground,tone,3)};--lv:${lv ?? (on ? 100 : 0)}">${body}</article>`;
+}
+
+// Drawings for Aura's own tiles, so that every page shows the pictures of the look. The tiles keep their buttons.
+export function pageArt({kit},kind,data) {
+  const glass = kit.form === 'glass', pic = inside => `<span class="p-pic" aria-hidden="true">${inside}</span>`;
+  const window = level => `<span class="p-window" style="--lv:${Math.round(level)}"><img src="${hills}" alt=""><i class="p-slats"></i></span>`;
+  if (kind === 'dial') return dial('d'+data.page+String(data.id).replace(/\W/g,'_'),data.part && Math.max(.02,data.part));
+  if (kind === 'lamp') {
+    const id = String(data.id), stand = [...id].reduce((n,c)=>n + c.charCodeAt(0),0) % 2 === 1;
+    return glass ? '' : pic(fixture('r'+data.page+id.replace(/\W/g,'_')+(data.on ? 1 : 0),stand,data.on));
+  }
+  if (kind === 'window') return glass ? '' : pic(window(data.level));
+  if (kind === 'blind') {
+    const {word,rest} = splitState(data.state);
+    return `${glass ? '' : pic(window(data.off ? 0 : data.level))}<span class="p-text">${data.exact ? percent(Math.round(data.level))+`<span class="p-note">${esc(word || rest)}</span>` : read(data.state)}</span>`;
+  }
+  if (kind === 'player') {
+    city ||= skyline();
+    const img = `<img src="${esc(glass && data.art || city)}" alt="">`, song = data.title ? `<span class="p-text"><span class="p-song">${esc(data.title)}</span>${data.artist ? `<span class="p-note">${esc(data.artist)}</span>` : ''}</span>` : '';
+    return `${glass ? '' : pic(img)}<span class="p-now">${glass ? `<span class="p-sleeve" aria-hidden="true">${img}</span>` : ''}${song}</span><span class="p-eq" aria-hidden="true" data-play="${data.playing}"><i></i><i></i><i></i><i></i><i></i></span>`;
+  }
+  return '';
 }

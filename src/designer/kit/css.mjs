@@ -63,8 +63,8 @@ export const kitCSS = `
 /* light */
 .kit [data-pic=light]{min-height:190px;padding-bottom:4px;gap:0}
 .kit [data-pic=light] .p-pic::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 81% 17%,#f8a6424d,transparent 61%)}
-.kit [data-pic=light] :is(.p-halo,.p-pic::before){opacity:calc(.38 + var(--lv)*.006)}
-.kit [data-pic=light]:not([data-on=true]) :is(.p-halo,.p-pic::before){opacity:0}
+.kit [data-pic=light] .p-halo,.kit [data-pic=light] .p-pic::before{opacity:calc(.38 + var(--lv)*.006)}
+.kit [data-pic=light]:not([data-on=true]) .p-halo,.kit [data-pic=light]:not([data-on=true]) .p-pic::before{opacity:0}
 .kit .p-lamp{position:absolute;inset-block-start:0;inset-inline-end:0;width:48%;height:62%}
 .kit [data-pic=light] .entity-main{justify-content:flex-end;padding-top:62px}
 .kit [data-pic=light].kt .toggle{position:absolute;inset-block-start:var(--pad);inset-inline-start:var(--pad)}

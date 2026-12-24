@@ -5599,6 +5599,11 @@ class AuraDomu extends HTMLElement {
     put(next);
     return ()=>put(before);
   }
+  // a drawing of the template's look for one of Aura's own tiles
+  kitArt(kind,data,fallback = '') {
+    const style = this.lookPrefs().style;
+    return style?.kit && this.kitReady(style) ? this.kitModule.pageArt(style,kind,{...data,page:this.ui.page}) : fallback;
+  }
   stylePainter() {
     const style = this.lookPrefs().style;
     if (!style?.kit || !this.kitReady(style)) return null;
@@ -5979,7 +5984,7 @@ class AuraDomu extends HTMLElement {
     if (this.kitModule === null) return null;
     if (this.kitModule === undefined) {
       this.kitModule = false;
-      import('./kit.js?v=7bbbd038706a587e').then(mod=>{ this.kitModule = mod.pageCSS ? mod : null; }).catch(()=>{ this.kitModule = null; }).finally(()=>this.queue());
+      import('./kit.js?v=4f00a80827392bd9').then(mod=>{ this.kitModule = mod.pageCSS ? mod : null; }).catch(()=>{ this.kitModule = null; }).finally(()=>this.queue());
     }
     if (!this.kitModule) return wait ? {loading:true} : null;
     try { this.kitModule.validateKit(look.kit); } catch { return null; }
@@ -8268,7 +8273,8 @@ class AuraDomu extends HTMLElement {
     const pinLabel = escapeHTML(T(pinned ? 'Przypięte' : 'Przypnij do Domu'));
     const title = editing ? `<span class="entity-name">${name}</span>`
       : `<button class="entity-name media-open" data-act="media-open" data-id="${id}" aria-haspopup="dialog">${name}${icon('arrow')}</button>`;
-    return `<article class="media-card" data-playing="${playing}" data-on="${on}"><div class="media-head"><span class="entity-icon">${icon(MEDIA_GLYPH[m.type])}</span><span class="media-text">${title}<span class="entity-state">${escapeHTML(this.stateText(row))}</span>
+    const scene = this.kitArt('player',{playing,art:on && safePic(row.attrs.entity_picture),title:row.attrs.media_title,artist:row.attrs.media_artist});
+    return `<article class="media-card" data-playing="${playing}" data-on="${on}">${scene}<div class="media-head"><span class="entity-icon">${icon(MEDIA_GLYPH[m.type])}</span><span class="media-text">${title}<span class="entity-state">${escapeHTML(this.stateText(row))}</span>
       ${manage ? `<button class="media-kind" data-act="media-kind" data-id="${id}" aria-haspopup="dialog">${T(m.manual ? 'Wybrano' : 'Wykryto')}: <b>${escapeHTML(T(MEDIA_LABEL[m.type]))}</b></button>` : ''}</span>
       ${manage ? `<button class="mini media-pin" data-act="media-pin" data-id="${id}" aria-pressed="${pinned}" aria-label="${pinLabel}" title="${pinLabel}" ${!pinned && pins.length >= MEDIA_PINS ? 'disabled' : ''}>${icon('pin')}</button>` : ''}</div>
       ${manage || !editing ? `<div class="media-ctl">${controls}</div>` : ''}</article>`;
@@ -11116,7 +11122,7 @@ class AuraDomu extends HTMLElement {
       const lightsBody = `<span class="value">${lights.some(available) ? lightsOnLabel(lightsOn.length) : '—'}</span><small>${T('{n} w pokojach',{n:plN(lights.length,'światło','światła','świateł')})}</small>
         ${roomsOn.length ? `<div class="tags">${roomsOn.slice(0,4).map(name=>`<span class="tag">${escapeHTML(this.displayText(name))}</span>`).join('')}</div>` : ''}
         ${lightsOn.length ? `<button class="mini" data-act="all-off" ${this.pending.has('all-off') ? 'disabled' : ''}>${icon('power')}${T('Zgaś wszystkie')}</button>` : ''}`;
-      return this.card('lights',lightsOn.length > 0,lightsBody,drawing('light'),true);
+      return this.card('lights',lightsOn.length > 0,lightsBody,this.kitArt('lamp',{id:'home',on:lightsOn.length > 0},drawing('light')),true);
     };
     const energyCard = () => {
       const priceId = this.config?.price_entity || this.config?.energy_page?.el_rate;
@@ -11198,7 +11204,7 @@ class AuraDomu extends HTMLElement {
       const shadesOpen = cs.list.filter(r=>r.state !== 'closed').length;
       const coversBody = `<span class="value">${escapeHTML(cs.text.split(' · ').slice(1).join(' · ') || '—')}</span><small>${escapeHTML(T('{x} z {n}',{x:plN(shadesOpen,'otwarta','otwarte','otwartych'),n:cs.list.length}))}</small>
         <div class="device-actions"><button class="mini" data-act="covers" data-cmd="open_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▲ ${T('Otwórz')}</button><button class="mini" data-act="covers" data-cmd="close_cover" ${this.pending.has('covers') ? 'disabled' : ''}>▼ ${T('Zamknij')}</button></div>`;
-      return this.card('covers',shadesOpen > 0,coversBody,drawing('blinds'),true);
+      return this.card('covers',shadesOpen > 0,coversBody,this.kitArt('window',{level:cs.list.reduce((n,r)=>n + (r.attrs.current_position ?? (r.state === 'closed' ? 0 : 100)),0) / cs.list.length},drawing('blinds')),true);
     };
     const footballTeam = this.tabVisible('football') && this.sportHomeTeam();
     const todoLists = this.todoLists(), taskLists = this.taskLists();
@@ -11365,16 +11371,17 @@ class AuraDomu extends HTMLElement {
     const midText = off ? T('wyłączone') : noTarget ? (range ? `${T('cel')} ${range}` : stl(row.state)) : `${T('cel')} ${format(target,'°')}`;
     const action = stateLabels[a.hvac_action] ? stl(a.hvac_action) : stl(row.state);
     const id = escapeHTML(row.id);
-    return `<div class="climate-row">
-      <button class="round" data-act="temp" data-step="-1" data-id="${id}" aria-label="${T('Obniż temperaturę')}" ${off || noTarget ? 'disabled' : ''}>−</button>
-      <div class="dial"><svg viewBox="0 0 118 100" fill="none" stroke-linecap="round" aria-hidden="true">
+    const art = this.kitArt('dial',{id:row.id,part:off || noTarget ? 0 : f(target)},`<svg viewBox="0 0 118 100" fill="none" stroke-linecap="round" aria-hidden="true">
         <defs><linearGradient id="dial-heat" x1="0" x2="1" gradientTransform="rotate(-135 .5 .5)"><stop offset="0" stop-color="#7aa7e0"/><stop offset=".55" stop-color="#e9a56b"/><stop offset="1" stop-color="#e9643f"/></linearGradient></defs>
         <circle cx="59" cy="59" r="48" class="trk" stroke-width="8" stroke-dasharray="${len.toFixed(1)} 999" transform="rotate(135 59 59)"/>
         <circle cx="59" cy="59" r="48" class="val" stroke="url(#dial-heat)" stroke-width="8" stroke-dasharray="${len.toFixed(1)} 999" stroke-dashoffset="${(len * (1 - f(current))).toFixed(1)}" transform="rotate(135 59 59)"/>
         ${off || noTarget ? '' : `<circle cx="107" cy="59" r="6" class="knob" style="transform:rotate(${(135 + f(target) * 270).toFixed(1)}deg)"/>`}
-      </svg><div class="mid"><b>${format(current,'°')}</b><span>${escapeHTML(midText)}</span></div></div>
+      </svg>`);
+    return `<div class="climate-row">
+      <button class="round" data-act="temp" data-step="-1" data-id="${id}" aria-label="${T('Obniż temperaturę')}" ${off || noTarget ? 'disabled' : ''}>−</button>
+      <div class="dial">${art}<div class="mid"><b>${format(current,'°')}</b><span>${escapeHTML(midText)}</span></div></div>
       <button class="round" data-act="temp" data-step="1" data-id="${id}" aria-label="${T('Podwyższ temperaturę')}" ${off || noTarget ? 'disabled' : ''}>+</button>
-    </div><small>${escapeHTML(this.labelFor(row))} · ${escapeHTML(action)}</small>`;
+    </div><small>${this.lookPrefs().style?.kit ? '' : `${escapeHTML(this.labelFor(row))} · `}${escapeHTML(action)}</small>`;
   }
   climateCompactBody(row) {
     if (!row) return `<span class="value">—</span><small>${T('Brak termostatu')}</small>`;
@@ -11523,7 +11530,8 @@ class AuraDomu extends HTMLElement {
       ? escapeHTML(String(sensor.attrs.friendly_name || '').trim() || sensor.name) : '';
     const noticeChip = noticeLabel ? `<span class="state-chip room-notice" title="${noticeLabel}">${icon('bell')}<span>${noticeLabel}</span></span>` : '';
     const roomLabel = [`${T('Otwórz')}: ${name}`,presenceLabel,noticeLabel].filter(Boolean).join(' · ');
-    const inner = `<span class="label">${icon(glyph)}${name}</span><span class="room-info">${presenceChip}<span class="value">${escapeHTML(text)}${target != null ? `<small class="room-target"><span class="sep"> · </span>${escapeHTML(T('cel'))} ${escapeHTML(format(target,'°'))}</small>` : ''}</span>${noticeChip}${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${drawing(roomTileArt(room.name,glyph),true)}`;
+    const drawn = drawing(roomTileArt(room.name,glyph),true), art = lights.length ? this.kitArt('lamp',{id:room.id,on:on > 0},drawn) : drawn;
+    const inner = `<span class="label">${icon(glyph)}${name}</span><span class="room-info">${presenceChip}<span class="value">${escapeHTML(text)}${target != null ? `<small class="room-target"><span class="sep"> · </span>${escapeHTML(T('cel'))} ${escapeHTML(format(target,'°'))}</small>` : ''}</span>${noticeChip}${note ? `<span class="note">${escapeHTML(note)}</span>` : ''}</span>${art}`;
     // przy żarówce (przytrzymanie = menu świateł) pasek nie powtarza przycisku świateł
     const stripKinds = lights.length ? kinds.filter(k=>k !== 'light') : kinds;
     const strip = stripKinds.length ? `<div class="ring-strip">${stripKinds.map(kind=>`<button data-act="ring" data-ring="${kind}" data-id="${id}" data-on="${this.ringOn(kind,room)}" aria-haspopup="dialog" aria-label="${T('Szybkie menu')} · ${T(RING[kind].label)}: ${name}">${icon(RING[kind].glyph)}</button>`).join('')}</div>` : '';
@@ -12448,7 +12456,7 @@ class AuraDomu extends HTMLElement {
     const toggle = canToggle ? `<button class="toggle" data-act="toggle" data-id="${id}" aria-label="${T('Zasilanie')} · ${label}" aria-pressed="${row.state === 'on'}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button>` : '';
     const dim = dimmable ? `<input class="dim" type="range" min="1" max="100" value="${Math.round(row.attrs.brightness / 2.55)}" data-id="${id}" aria-label="${T('Jasność')} · ${label}">` : '';
     const paint = this.kitPaint?.tile || this.stylePainter();
-    if (paint) return paint({more:this.kitMore(row,item),row,name:item.name ? this.displayText(item.name) : this.labelFor(row),state:item.state || this.stateText(row),icon:icon(glyph),toggle,extra,dim,chips:item.chips || '',open:item.open,on:isOn,off,warn:Boolean(warn)});
+    if (paint) return paint({more:{...this.kitMore(row,item),lamp:item.glyph === 'light' && ['light','switch','input_boolean'].includes(row.domain)},row,name:item.name ? this.displayText(item.name) : this.labelFor(row),state:item.state || this.stateText(row),icon:icon(glyph),toggle,extra,dim,chips:item.chips || '',open:item.open,on:isOn,off,warn:Boolean(warn)});
     return `<article class="entity${dimmable ? ' has-dim' : ''}${levels ? ' has-levels' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}" data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="details" data-id="${item.open ? escapeHTML(item.open) : id}" title="${id}">
       <span class="entity-icon">${icon(glyph)}</span><span class="entity-text"><span class="entity-name">${label}</span><span class="entity-state">${escapeHTML(item.state || this.stateText(row))}</span>${item.chips || ''}</span></button>
       ${extra}${toggle}
@@ -14083,13 +14091,14 @@ class AuraDomu extends HTMLElement {
     const drop = !on ? 0 : unsure ? 50 : Math.round(100 - pos), shutterH = drop ? Math.max(10,drop) : 0;
     const openGlow = !on ? '0.08' : (0.12 + 0.88 * (unsure ? 50 : pos) / 100).toFixed(2);
     const art = `<div class="blind-art" aria-hidden="true"><div class="blind-casing"></div><div class="blind-well"><div class="blind-glass"></div><div class="blind-glow" style="--open-glow:${openGlow}"></div><svg viewBox="0 0 120 66" fill="none" stroke-linecap="round"><path class="sheen" d="M18 64 50 4h12L30 64Zm28 0 28-56h6L52 64Z"/><path class="horizon" d="M8 53q24-11 49-3t55-2"/></svg>${shutterH ? `<div class="blind-shutter${unsure ? ' unsure' : ''}" style="--drop:${shutterH}%"><div class="blind-slats"></div><div class="blind-bar"></div></div>` : ''}${shutterH && shutterH < 88 ? `<div class="blind-bead" style="--drop:${shutterH}%"></div>` : ''}</div><div class="blind-sill"></div></div>`;
+    const picture = this.kitArt('blind',{level:pos,off:!on,exact:known && on,state:this.stateText(row)},`${art}<span class="value">${escapeHTML(this.stateText(row))}</span>`);
     const b = (cmd,label,txt,ok = true) => `<button class="round" data-act="cover" data-cmd="${cmd}" data-id="${id}" aria-label="${escapeHTML(T(label))}" ${!on || !ok || this.pending.has(`${row.id}:${cmd}`) ? 'disabled' : ''}>${txt}</button>`;
     const slider = can(4) && on ? `<input class="cover-pos" type="range" min="0" max="100" step="5" value="${Math.round(pos)}" style="--pos:${Math.round(pos)}" data-id="${id}" aria-label="${escapeHTML(T('Pozycja'))} · ${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}">` : '<span style="flex:1"></span>';
     const presets = can(4) && on ? this.coverPresets(row.id) : [];
     const presetRow = presets.length ? `<div class="blind-presets">${presets.map(p=>{ const armed = this.lockArm === `${row.id}:preset:${p}`; return `<button class="mini${known && Math.round(pos) === p ? ' on' : ''}${armed ? ' arm' : ''}" data-act="cover-preset" data-id="${id}" data-val="${p}" aria-label="${escapeHTML(armed ? T('Stuknij ponownie') : `${T('Pozycja')} ${p}%`)}" ${this.pending.has(`${row.id}:set_cover_position`) ? 'disabled' : ''}>${armed ? escapeHTML(T('Stuknij ponownie')) : `${p}%`}</button>`; }).join('')}</div>` : '';
     const moving = ['opening','closing'].includes(row.state);
     return `<article class="tile blind${on && pos > 0 ? ' active' : ''}${moving ? ' moving' : ''}${on ? '' : ' off'}"><span class="label">${icon('blinds')}<span>${escapeHTML(item.name ? this.displayText(item.name) : this.labelFor(row))}${room ? `<small>${escapeHTML(room)}</small>` : ''}</span></span>
-      <div class="card-body">${art}<span class="value">${escapeHTML(this.stateText(row))}</span><div class="blind-ctl${can(4) && on ? ' has-slider' : ''}">${slider}${can(1) ? b('open_cover','Otwórz','▲',!(row.state === 'open' && pos >= 100)) : ''}${can(8) ? b('stop_cover','Zatrzymaj','■',moving || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij','▼',row.state !== 'closed') : ''}</div>${presetRow}</div></article>`;
+      <div class="card-body">${picture}<div class="blind-ctl${can(4) && on ? ' has-slider' : ''}">${slider}${can(1) ? b('open_cover','Otwórz','▲',!(row.state === 'open' && pos >= 100)) : ''}${can(8) ? b('stop_cover','Zatrzymaj','■',moving || !can(1) || !can(2)) : ''}${can(2) ? b('close_cover','Zamknij','▼',row.state !== 'closed') : ''}</div>${presetRow}</div></article>`;
   }
   renderCovers() {
     const cs = this.coverSummary();
@@ -21453,7 +21462,7 @@ class AuraDomu extends HTMLElement {
             user !== this._hass?.user?.id || path !== location.pathname ||
             !canUsePersonalTabs(this)) return
         openCommunity(this,LANG,{base:'https://templates.aura-domu.org/v2/',labels:labels(LANG,T),
-          normalize:cleanOwnTab,aura:'0.19.108',start:button.dataset.start,loadDesigner:()=>import('./designer.js?v=a5064ff2631eb2f7')})
+          normalize:cleanOwnTab,aura:'0.19.108',start:button.dataset.start,loadDesigner:()=>import('./designer.js?v=00bb50f929922905')})
       }).catch(()=>{if(this._pendingTemplates===pending) this.toast(T('Błąd'))})
         .finally(()=>{if(this._pendingTemplates===pending) delete this._pendingTemplates})
       return

@@ -5,6 +5,7 @@ import {loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 import {kitDesign,kitStyles} from '../src/designer/kit/styles.mjs';
 import {pageCSS} from '../src/designer/kit/page.mjs';
+import {pageArt} from '../src/designer/kit/panel.mjs';
 
 const plain = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
 const tick = ms => new Promise(r=>setTimeout(r,ms));
@@ -86,5 +87,15 @@ test('The drawn tiles stay inside the card',()=>{
     const css = pageCSS(style);
     assert.ok(css.includes('.aura[data-form]'));
     assert.doesNotMatch(css,/@import|https?:|<|(^|})\s*(body|html|:root|\*)\s*[{,]/);
+  }
+});
+
+test('Every rule stays inside the look and the drawings carry no foreign markup',()=>{
+  for (const style of styles) {
+    const flat = pageCSS(style).replace(/url\([^)]*\)/g,'');
+    for (const line of flat.split('\n')) if (/^[.#~\w]/.test(line) && line.includes('{')) assert.ok(line.startsWith('.aura[data-form'),line.slice(0,80));
+    for (const [kind,data] of [['dial',{id:'climate.a"<b>',part:.5}],['lamp',{id:'"><b>',on:true}],['window',{level:40}],['blind',{level:40,state:'<b>',exact:false}],['player',{playing:true,title:'<b>',artist:'<b>',art:'"><b>'}]]) {
+      assert.ok(!pageArt(style,kind,{...data,page:'home'}).includes('<b>'),kind);
+    }
   }
 });
