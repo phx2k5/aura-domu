@@ -62,6 +62,19 @@ test('Undo returns to the earlier look, removing it to the own colours',async()=
   assert.deepEqual(ha.value.look.all,{tint:'#d58585'});
 });
 
+test('Changing and removing a saved look reaches Home Assistant',async()=>{
+  const ha = fakeHA(), card = await device(ha), clear = {name:'Clear',tint:'#f5f3ee',accent:'#2f6f5e'};
+  card.useStyle(styles[0]); await saved(card);
+  card.useStyle(clear); await saved(card);
+  assert.deepEqual(plain(ha.value.look.style),clear);
+  card.useStyle(styles[1]); await saved(card);
+  assert.deepEqual(Object.keys(ha.value.look.style).sort(),['kit','name','tokens']);
+  card.useStyle(null); await saved(card);
+  assert.equal(ha.value.look.style,undefined);
+  assert.equal(card.lookPrefs().style,undefined);
+  assert.deepEqual(ha.value.look.all,{tint:'#d58585'});
+});
+
 test('Only known colours and shapes are accepted',async()=>{
   const card = await device(fakeHA());
   for (const bad of [{name:'x'},{name:'x',tint:'red',accent:'#ffffff'},{...styles[0],tokens:{...styles[0].tokens,surface:'url(x)'}},{...styles[0],kit:{...styles[0].kit,base:'#fff;}'}}]) assert.equal(card.useStyle(bad),null);

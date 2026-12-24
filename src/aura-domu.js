@@ -5978,7 +5978,7 @@ class AuraDomu extends HTMLElement {
     if (this.kitModule === null) return null;
     if (this.kitModule === undefined) {
       this.kitModule = false;
-      import('./kit.js').then(mod=>{ this.kitModule = mod; }).catch(()=>{ this.kitModule = null; }).finally(()=>this.queue());
+      import('./kit.js').then(mod=>{ this.kitModule = mod.pageCSS ? mod : null; }).catch(()=>{ this.kitModule = null; }).finally(()=>this.queue());
     }
     if (!this.kitModule) return wait ? {loading:true} : null;
     try { this.kitModule.validateKit(look.kit); } catch { return null; }

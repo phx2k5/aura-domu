@@ -95,7 +95,9 @@ async function verify(cwd,expected) {
   }
   const assets = languageAssets?.(code,dictionaries);
   if (assets) verifyLanguageFiles(cwd,assets);
-  assert(read(cwd,'dist/aura-domu.js') === (assets?.code ?? inject(code,dictionaries)),'dist differs from the build input');
+  const moduleBuild = path.join(cwd,'scripts/modules.mjs'), built = assets?.code ?? inject(code,dictionaries);
+  const {moduleVersions} = fs.existsSync(moduleBuild) ? await import(pathToFileURL(moduleBuild).href) : {moduleVersions:x=>x};
+  assert(read(cwd,'dist/aura-domu.js') === moduleVersions(built,cwd),'dist differs from the build input');
   const english = englishStrings(src);
   for (const locale of ['de','ro']) {
     assert(dictionaries[locale], 'Missing required locale: '+locale);

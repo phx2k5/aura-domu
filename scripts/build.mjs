@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {languageAssets, languages} from './i18n.mjs';
 import {headerImages} from './header-images.mjs';
 import {fontFiles} from './fonts.mjs';
+import {moduleVersions} from './modules.mjs';
 
 const src = fs.readFileSync('src/aura-domu.js', 'utf8');
 const version = (src.match(/· v(\d+\.\d+\.\d+)/) || [])[1];
@@ -40,7 +41,7 @@ fs.writeFileSync('dist/languages.json', assets.manifest);
 for (const name of fs.readdirSync(languageDir)) {
   if (/^language-[a-z0-9-]+-[a-f0-9]{16}\.json$/.test(name) && !assets.files.has(name)) fs.unlinkSync(languageDir + '/' + name);
 }
-const out = assets.code;
+const out = moduleVersions(assets.code);
 fs.writeFileSync('dist/aura-domu.js', dev ? out.replace(`%c v${version} '`, `%c v${version}-dev.${stamp} '`) : out);
 // demo: adres pliku karty z numerem wersji, żeby GitHub Pages nie podawał starej kopii z pamięci podręcznej
 const demo = 'demo/index.html';
