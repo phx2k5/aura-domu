@@ -5,6 +5,7 @@ import {loadCard} from './harness.mjs';
 import {makeHass} from './fixtures.mjs';
 import {kitDesign,kitStyles} from '../src/designer/kit/styles.mjs';
 import {pageCSS} from '../src/designer/kit/page.mjs';
+import {studioCSS,templates} from '../src/designer/creator/look.mjs';
 import {pageArt} from '../src/designer/kit/panel.mjs';
 
 const plain = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
@@ -98,4 +99,18 @@ test('Every rule stays inside the look and the drawings carry no foreign markup'
       assert.ok(!pageArt(style,kind,{...data,page:'home'}).includes('<b>'),kind);
     }
   }
+});
+
+test('The built-in templates bring their boxes to every page',async()=>{
+  const ha = fakeHA(), card = await device(ha);
+  for (const {variant,name,surface,accent} of templates) {
+    assert.ok(card.useStyle({name,tint:surface,accent,variant})); await saved(card);
+    assert.equal(ha.value.look.style.variant,variant);
+  }
+  card.useStyle({name:'x',tint:'#141414',accent:'#c8ff3d',variant:'round'});
+  assert.equal(card.lookPrefs().style.variant,undefined);
+});
+
+test('The cards of the gallery share one height',()=>{
+  assert.doesNotMatch(studioCSS,/ad-thumb\.ad-kit \{[^}]*[^-]height/);
 });

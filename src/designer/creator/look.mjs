@@ -115,7 +115,10 @@ dialog .kit .kt :disabled{opacity:1}
   [data-variant=wall]>.ad-hero {min-height:0;align-items:center;text-shadow:none;background:#000;padding:22px 12px 6px}
   [data-variant=wall]>.ad-hero time {display:block;order:-1;font-size:clamp(68px,16vw,112px);font-weight:200;letter-spacing:-4px;line-height:1}
   [data-variant=wall] .design-group>.design-grid {grid-template-columns:repeat(var(--design-columns,2),minmax(0,1fr))}
-  [data-variant=wall] .design-tile>article {aspect-ratio:1;width:100%;max-width:240px;margin:auto;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent,#c8ff3d) 70%,transparent);justify-content:center;text-align:center;box-shadow:none}
+  .ad-frame[data-variant=wall]:not(.kit) .design-tile>article {aspect-ratio:1;width:100%;max-width:240px;margin:auto;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent,#c8ff3d) 70%,transparent);justify-content:center;text-align:center;box-shadow:none}
+  ${panel} .ad-frame[data-variant=wall]:not(.kit) .design-tile>.entity {flex-flow:column nowrap;gap:10px;padding:12px}
+  ${panel} .ad-frame[data-variant=wall]:not(.kit) .design-tile>.entity .entity-main {flex:none!important;flex-direction:column;width:100%;padding:0!important;text-align:center}
+  .ad-frame[data-variant=wall]:not(.kit) .design-tile>.entity .dim {flex:none;width:62%;margin:0}
   .ad-gallery {box-sizing:border-box;height:100%;overflow:auto;padding:16px;display:grid;gap:18px;align-content:start;justify-content:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),390px))}
   .ad-gallery>:is(h2,p,details,.ad-mine) {grid-column:1/-1;margin:0}
   .ad-gallery>.ad-off {grid-column:1/-1;border:1px solid var(--line);background:var(--card-background-color);border-radius:16px;padding:8px 14px}
@@ -163,8 +166,8 @@ dialog .kit .kt :disabled{opacity:1}
   .ad-thumb>.ad-frame {max-width:none;zoom:.75;border:0;border-radius:0;background:var(--thumb)}
   .ad-thumb .design-grid {padding:0}
   .ad-thumb .ad-board {padding:12px}
-  .ad-thumb.ad-kit {height:430px;container-type:inline-size}
-  .ad-thumb.ad-kit>.kit {zoom:.72;min-height:600px}
+  .ad-thumb.ad-kit {container-type:inline-size}
+  .ad-thumb.ad-kit>.kit {zoom:.6;min-height:560px}
   .ad-frame.kit {padding:18px}
   .ad-frame.kit>div {border-radius:0!important;overflow:visible!important}
   .ad-frame.kit .ad-board,.ad-frame.kit>div>div {background:none!important;color:inherit!important;padding:0!important}

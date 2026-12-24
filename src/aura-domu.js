@@ -3324,12 +3324,131 @@ const lookVars = (dark,{tint,accent = dark ? '#f6ab8e' : '#9d4935'},tile = false
   const [h,s] = hexHSL(accent), wash = hslHex(h,Math.min(s,dark ? .3 : .75),dark ? .2 : .92), on = [ground['--base'],ground['--high'],ground['--low'],wash];
   return {...out,'--accent':readableOn(accent,on,dark,4.5),'--hot':readableOn(accent,on.slice(0,3),dark,3),'--wash':wash,'--tint':hslHex(h,Math.min(s,dark ? .4 : .75),dark ? .32 : .84)};
 };
+// The boxes, type and heads of the four built-in templates on every page. The first letters name the templates a rule is for
+// (a = aura, l = landscape, c = clear, w = wall, * = all), '|' separates selectors.
+const STYLE_FORMS = ['aura','landscape','clear','wall'];
+const formRules = text => text.trim().split(/\n+/).map(line=>{
+  const [,who,sel,css] = line.match(/^(\S+) ([^{]+)(\{.*)$/), forms = STYLE_FORMS.filter(f=>who === '*' || who.includes(f[0]));
+  const scope = `.aura[data-variant]:is(${forms.map(f=>`[data-variant=${f}]`).join(',')})`;
+  return sel.split('|').map(x=>x === '&' ? scope : `${scope} ${x.replace(/(::[\w-]+)?$/,':not(.template-modal *)$1')}`).join(',') + css;
+}).join('\n');
+const CALM_STAGE = '.stage[data-awake=false]:not([data-voice])';
+const FORM_CSS = formRules(`
+al &{--card-radius:18px}
+w &{--card-radius:34px}
+c &{--card-radius:0px;--serif:Georgia,'Times New Roman',serif;font-family:var(--serif)}
+c button|input|select{font-family:inherit}
+* .tile|.entity|.media-card{border-radius:var(--card-radius);transform:none}
+* .tile::before|.tile::after{display:none}
+* .tile .arrow{opacity:0}
+* .tile .arrow:focus-visible{opacity:1}
+alw .tile|.entity|.media-card{border-color:var(--edge);box-shadow:none}
+l .tile|.entity|.media-card{box-shadow:0 8px 22px #0003}
+* .label{gap:11px;max-width:100%;font-size:14.5px;font-weight:650;letter-spacing:-.01em;line-height:1.25}
+* .room .label{flex-direction:column;align-items:flex-start;gap:9px;overflow-wrap:anywhere}
+* .tile .label>svg:first-child|.entity-icon{box-sizing:border-box;flex:none;width:38px;height:38px;padding:9px;border:0;border-radius:11px;box-shadow:none;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+* .entity .entity-icon svg|.media-card .entity-icon svg{width:20px;height:20px}
+* .entity:not([data-on=true],[data-warn=true]) .entity-icon{color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}
+* .tile .tile-art|.tile .drawing{display:none}
+* .entity-name{font-weight:650}
+alw .tile.active:not([data-tint],.cam)|.entity[data-on=true]:not([data-tint],[data-warn=true])|.media-card[data-playing=true]:not([data-tint]){background:color-mix(in srgb,var(--accent) 9%,var(--high))}
+* .blind .value{font-size:23px}
+al .value|.big-value{font-weight:600;letter-spacing:-.04em}
+al .section-head h2|.block-head h2{font-weight:650;letter-spacing:-.035em}
+al .section-head h2{font-size:24px}
+l .page-title|.headline{font-weight:700;letter-spacing:-.045em}
+
+a .stage|.page-scene|.sec-hero|.room-banner{border-radius:18px;box-shadow:none;border:1px solid var(--edge);background:linear-gradient(120deg,var(--high),color-mix(in srgb,var(--hot) 13%,var(--base)))}
+a .stage .headline{font-size:clamp(22px,2.6vw,32px)}
+
+l .stage{border-radius:18px;box-shadow:none}
+l .page-scene|.sec-hero:not(.weather-now)|.room-banner{position:relative;display:flex;align-items:flex-end;min-height:clamp(170px,20vw,240px);border:0;border-radius:18px;box-shadow:none;background:linear-gradient(90deg,color-mix(in srgb,var(--base) 78%,transparent),transparent 72%),var(--form-scene,none) center 42%/cover,var(--high)}
+l .page-scene .wx-scene|.sec-hero .wx-scene|.room-banner .tile-art{display:none}
+l .room-banner{display:block;padding-block:26px}
+l .date{font-weight:700;letter-spacing:.13em;color:var(--ink)}
+l .page-scene .page-scene-value|.sec-hero .sec-big{font-size:clamp(30px,4vw,46px);font-weight:700;letter-spacing:-.045em}
+
+cw .page-scene|.sec-hero|.room-banner{display:block;min-height:0;margin:0 0 10px;border:0;border-radius:0;overflow:visible;background:none;box-shadow:none}
+cw .page-scene .wx-scene|.sec-hero .wx-scene|.room-banner .tile-art{display:none}
+cw .page-scene .wx-copy|.sec-hero .wx-copy{padding:8px 0 10px}
+cw .room-banner{padding:8px 60px 8px 0}
+cw ${CALM_STAGE}{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;min-height:0;padding:16px 0 8px;border-radius:0;overflow:visible;background:none;box-shadow:none}
+cw .stage .date::before|.page-scene .date::before|.sec-hero .date::before|${CALM_STAGE}::before{display:none}
+cw ${CALM_STAGE} .stage-copy{flex:1 1 100%;padding:0}
+cw ${CALM_STAGE} .headline{max-width:none}
+cw ${CALM_STAGE} .orb-zone{order:0;flex:none;min-height:0;width:52px;height:52px;margin:0}
+cw ${CALM_STAGE} .orb-zone>:not(.orb){display:none}
+cw ${CALM_STAGE} .orb{width:44px}
+cw ${CALM_STAGE} .stage-foot{position:static;order:1;flex:1 1 260px;min-height:44px;margin:0;border:0}
+cw ${CALM_STAGE} .stage-notices{flex:1 1 280px;order:2}
+
+c ${CALM_STAGE} .stage-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px}
+c ${CALM_STAGE} .headline{grid-area:1/1;margin:0;font:400 clamp(34px,4.6vw,54px)/1.12 var(--serif);letter-spacing:-.03em}
+c ${CALM_STAGE} .date{grid-area:2/1}
+c ${CALM_STAGE} .clock{grid-area:1/2/3/3;align-self:center;margin:0;font:400 clamp(38px,4.6vw,56px)/1 var(--serif);letter-spacing:-.04em}
+c ${CALM_STAGE} #summary{grid-column:1/-1;margin-top:8px}
+c .date{font-size:15px;letter-spacing:0;text-transform:none}
+c .page-title|.page-scene .page-scene-value|.sec-hero .sec-big|.value|.big-value|.wx-temp{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
+c .section-head h2|.block-head h2{font:400 26px/1.2 var(--serif);letter-spacing:-.02em}
+c .state-chip{padding-inline:0;margin-inline-end:8px;border:0;background:none;box-shadow:none;font-size:14px}
+c .tile:not([data-tint],.cam)|.entity:not([data-tint])|.media-card:not([data-tint]){border:0;border-bottom:1px solid var(--rule);background:none;box-shadow:none}
+c .tile:not([data-tint],.cam)|.media-card:not([data-tint]){padding:18px 4px}
+c .entity|.media-card{border-radius:0}
+c .label|.entity-name{font-size:16px;font-weight:700;letter-spacing:0}
+c .entity-state|.tile small|.note{font-size:14px}
+c .entity-grid|.media-grid|.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:0 44px}
+c .overview|.rooms{gap:0 44px}
+c .overview .tile{min-height:170px}
+c .tile.room{min-height:96px}
+c .cards .tile{min-height:0}
+c .nav|.nav button[aria-current]{border-radius:0;background:none;box-shadow:none}
+c .nav button[aria-current]{color:var(--accent);text-decoration:underline;text-underline-offset:7px}
+c .preset|.mini|.quiet{border-radius:8px;box-shadow:none}
+
+w .tile{padding:22px}
+w .label|.entity-name{font-size:15px}
+w .value|.big-value|.dial .mid b{font-size:clamp(28px,3vw,40px);font-weight:250;letter-spacing:-.05em}
+w .room .value|.blind .value{font-size:22px;font-weight:400;letter-spacing:-.03em}
+w .tile:not([data-tint]).active|.media-card[data-playing=true]:not([data-tint]){border-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+w .section-head h2|.block-head h2{font-weight:300}
+w ${CALM_STAGE} .stage-copy>*{align-self:center;margin-inline:auto}
+w ${CALM_STAGE} .stage-copy{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+w ${CALM_STAGE} .clock{order:-1;margin:0;font-size:clamp(92px,19vw,220px);font-weight:200;letter-spacing:-.06em;line-height:.95}
+w ${CALM_STAGE} .date{justify-content:center;font-size:14px;font-weight:700;letter-spacing:.13em;color:var(--ink)}
+w ${CALM_STAGE} .headline{margin:4px 0;font-size:22px;font-weight:400;letter-spacing:-.02em}
+w ${CALM_STAGE} #summary .chips|.presets{justify-content:center}
+w .page-scene .page-scene-value|.sec-hero .sec-big{font-size:clamp(60px,9vw,112px);font-weight:200;letter-spacing:-.06em;line-height:1}
+w .page-title{font-weight:250}
+w .preset|.mini|.quiet|.state-chip{border-radius:99px}
+w .entity-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:18px}
+w .entity .entity-main:focus-visible{border-radius:14px}
+w .entity:not(:has(.lock-btns),.has-levels){position:relative;box-sizing:border-box;flex-flow:column nowrap;justify-content:center;gap:4px;width:100%;max-width:236px;aspect-ratio:1;margin-inline:auto;padding:16px 24px;border:2px solid var(--edge);border-radius:50%;text-align:center}
+w .entity:not(:has(.lock-btns),.has-levels)[data-on=true]{border-color:color-mix(in srgb,var(--accent) 75%,transparent)}
+w .entity:not(:has(.lock-btns),.has-levels) .entity-main{flex:none;flex-direction:column;justify-content:center;gap:6px;width:100%;min-width:0;padding:0;text-align:center}
+w .entity:not(:has(.lock-btns),.has-levels) .entity-text{width:100%;text-align:center}
+w .entity:not(:has(.lock-btns),.has-levels) .entity-name{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+w .entity:not(:has(.lock-btns),.has-levels) .toggle{margin:0}
+w .entity:not(:has(.lock-btns),.has-levels) .dim{flex:none;width:62%;margin:0}
+w .entity:not(:has(.lock-btns),.has-levels):is(.has-dim,:has(.entity-extra)){gap:2px;padding-block:12px}
+w .entity:not(:has(.lock-btns),.has-levels):is(.has-dim,:has(.entity-extra)) .entity-icon{width:30px;height:30px;padding:6px}
+w .entity:not(:has(.lock-btns),.has-levels) .entity-extra{justify-content:center;margin:0;padding:0}
+`) + `@media(max-width:600px){${formRules(`
+* .tile .label{gap:8px;font-size:13px}
+* .tile .label>svg:first-child{width:32px;height:32px;padding:7px}
+* .room .value{font-size:17px}
+w .tile{padding:16px}
+w .entity-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
+w .entity:not(:has(.lock-btns),.has-levels){padding:10px 16px}
+w .entity .entity-name{font-size:13px;line-height:1.15}
+w .entity .entity-icon{width:30px;height:30px;padding:6px}
+w .entity .toggle{width:38px;height:38px}
+`)}}`;
 // The look of a template for the whole dashboard. `kit` is the drawn kind, the other one brings two colours.
 const cleanStyle = v => {
   if (!isObj(v)) return undefined;
   const name = typeof v.name === 'string' && !/[\u0000-\u001f]/.test(v.name) && v.name.trim().slice(0,80) || 'Aura', kit = v.kit && cleanTabKit({tokens:v.tokens,kit:v.kit});
   if (v.kit) return kit && ['surface','text','accent'].every(k=>isHex(kit.tokens[k])) && isHex(kit.kit.base) ? {name,...kit} : undefined;
-  return isHex(v.tint) && isHex(v.accent) ? {name,tint:v.tint.toLowerCase(),accent:v.accent.toLowerCase(),...(LOOK_SCENES.includes(v.scene) && {scene:v.scene})} : undefined;
+  return isHex(v.tint) && isHex(v.accent) ? {name,tint:v.tint.toLowerCase(),accent:v.accent.toLowerCase(),...(LOOK_SCENES.includes(v.scene) && {scene:v.scene}),...(STYLE_FORMS.includes(v.variant) && {variant:v.variant})} : undefined;
 };
 const styleTheme = style => !style ? null : hexHSL(style.kit ? style.kit.base : style.tint)[2] < .5 ? 'dark' : 'light';
 const styleCSS = ({tokens:{surface,text,accent},kit}) => {
@@ -3346,6 +3465,12 @@ const styleCSS = ({tokens:{surface,text,accent},kit}) => {
     + `.aura :is(dialog:not(.ring-dialog),.voice-pop,.toast,.tip){background:linear-gradient(115deg,#ffffff0a,transparent),${surface}}`
     + (glass ? `.aura :is(.stage,.weather-hero){background:linear-gradient(115deg,${tone(0,60)},${tone(1,45)} 60%,${tone(2,70)})}` : '');
 };
+// The exact ground of a built-in template. Shades worked out from the colour stay for text and accent.
+const formLook = ({tint,variant}) => {
+  const [h,s,l] = hexHSL(tint), dark = l < .5, wall = variant === 'wall', up = hslHex(h,s,Math.min(1,l + (dark ? .035 : .03)));
+  return `.aura[data-variant][data-theme]{--base:${wall ? '#000000' : tint};--high:${up};--low:${wall ? tint : hslHex(h,s,Math.max(0,l - .03))};--edge:${dark ? '#ffffff24' : '#00000018'};--rule:${dark ? '#ffffff2b' : '#00000022'};--glint:transparent;--lift:transparent;--drop:#0004;--inset:transparent;`
+    + `${NO_SHADOW}--sunken:inset 0 0 0 1px var(--edge);--sunken-sm:inset 0 0 0 1px var(--edge);--convex:linear-gradient(${wall ? `${tint},${tint}` : `${up},${up}`});--concave:linear-gradient(var(--low),var(--low))}`;
+};
 const GRADIENTS = '--convex:linear-gradient(145deg,var(--high),var(--low));--concave:linear-gradient(145deg,var(--low),var(--high));';
 const NO_SHADOW = ['--raised','--raised-sm','--raised-xs'].map(k=>`${k}:0 0 0 0 transparent;`).join('');
 const lookCSS = (look,scene = '') => {
@@ -3353,11 +3478,12 @@ const lookCSS = (look,scene = '') => {
   const both = (sel,fn,more)=>rule(`.aura:not([data-theme=dark])${sel}`,fn(false),more) + rule(`.aura[data-theme=dark]${sel}`,fn(true),more);
   // a template decides between light and dark itself
   const fixed = style ? '.aura :is(.top-right .theme,[data-act=theme-mode]){display:none}' : '';
-  let css = fixed + (style?.kit ? styleCSS(style) : all.tint || all.accent ? both('',dark=>lookVars(dark,all)) : '');
-  if (all.style) {
+  let css = fixed + (style?.kit ? styleCSS(style) : all.tint || all.accent ? both('',dark=>lookVars(dark,all)) : '') + (style?.variant ? formLook(style) + FORM_CSS : '');
+  if (all.style && !style?.variant) {
     css += `.aura{${NO_SHADOW}--sunken:inset 0 0 0 1px var(--edge);--sunken-sm:inset 0 0 0 1px var(--edge)}` + both('',dark=>({'--edge':all.style === 'line' ? dark ? '#ffffff3d' : '#0000002e' : dark ? '#ffffff12' : '#00000014'}));
     css += all.style === 'line' ? '.aura{--convex:linear-gradient(var(--base),var(--base));--concave:linear-gradient(var(--low),var(--low))}' : '.aura{--convex:linear-gradient(var(--high),var(--high));--concave:linear-gradient(var(--low),var(--low))}';
   }
+  if (scene && style?.variant) css += `.aura{--form-scene:url("${scene}")}`;
   if (scene) css += `.aura{--look-from:95%;--look-to:52%}.aura[data-theme=dark]{--look-from:86%;--look-to:26%}.stage{background:linear-gradient(90deg,color-mix(in srgb,var(--base) var(--look-from),transparent) 30%,color-mix(in srgb,var(--base) var(--look-to),transparent)),url("${scene}") center 40%/cover}.orb-caption:not(:empty){width:fit-content;margin-inline:auto;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--base) 88%,transparent)}`;
   const flat = all.style ? '--convex:linear-gradient(var(--high),var(--high));--concave:linear-gradient(var(--low),var(--low));' : GRADIENTS;
   for (const hex of new Set(Object.entries(look || {}).filter(([k])=>k.startsWith('tile:')).map(([,v])=>v)))
@@ -5580,6 +5706,7 @@ class AuraDomu extends HTMLElement {
     const css = Object.keys(look).length ? lookCSS(look,art || '') : '', style = look.style?.kit ? look.style : null, drawn = style && this.kitReady(style);
     this.root.toggleAttribute('data-styled',Boolean(look.style));
     if (drawn) this.root.dataset.form = style.kit.form; else delete this.root.dataset.form;
+    if (look.style?.variant) this.root.dataset.variant = look.style.variant; else delete this.root.dataset.variant;
     const tiles = this.shadowRoot.querySelector('#style'), rules = drawn ? this.kitModule.pageCSS(style) : '';
     if (tiles && this.styleShown !== rules) tiles.textContent = this.styleShown = rules;
     if (css === this.lookShown) return;

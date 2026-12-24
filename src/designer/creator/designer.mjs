@@ -87,7 +87,7 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
     const {theme} = doc, {surface,text,accent} = theme?.tokens || {};
     if (!theme || !applyStyle) return null;
     const scene = looks.indexOf(lookOf(doc))-1;
-    return ()=>applyStyle(theme.kit ? {name:title(),tokens:kitTheme(theme).tokens,kit:theme.kit} : {name:title(),tint:surface,accent,text},scene);
+    return ()=>applyStyle(theme.kit ? {name:title(),tokens:kitTheme(theme).tokens,kit:theme.kit} : {name:title(),tint:surface,accent,text,variant:theme.variant || 'landscape'},scene);
   };
   const words = {...lookWords(language),...libraryWords(language)};
   const download = document => saveFile(serializeDesign(document),'aura-design.json');
@@ -279,7 +279,7 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
       options.scrollIntoView({block:'nearest'});
     };
     preview.onclick = ()=>{ if (take) take.click(); else options.open=!options.open; };
-    item.append(preview,el('h3',template.name),el('p',template.text),...(style && !doc.theme.kit && template.text !== words.themeOnly ? [el('p',words.themeOnly)] : []),...(take ? [take] : []),options);
+    item.append(preview,el('h3',template.name),el('p',template.text),...(take ? [take] : []),options);
     return item;
   }
   function gallery(shell) {
@@ -300,7 +300,7 @@ export async function mountDesigner({root,card,context,t,language,online,tabPart
   function serverTemplates(shell) {
     remote ??= library(online);
     const box = el('section',null,{className:'ad-online'}), status = el('p','',{role:'status'});
-    const facts = {theme:words.themeOnly,layout:words.layoutOnly,complete:''};
+    const facts = {theme:'',layout:words.layoutOnly,complete:''};
     let shown = [];
     const clear = ()=>{ for (const node of shown) node.remove(); shown = []; };
     async function fill(slot,entry,name) {

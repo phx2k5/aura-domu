@@ -22,25 +22,25 @@ const rows = {
 };
 // The template server. {host} stands for its address.
 const server = {
-  en:'More from aura-domu.org|Show templates|This contacts {host}. The server sees your IP address and the address of your Home Assistant. Your devices and settings are not sent.|Official|Colours only|Arrangement only',
-  de:'Mehr von aura-domu.org|Vorlagen anzeigen|Dabei wird {host} aufgerufen. Der Server sieht deine IP-Adresse und die Adresse deines Home Assistant. Geräte und Einstellungen werden nicht übertragen.|Offiziell|Nur Farben|Nur Anordnung',
-  pl:'Więcej z aura-domu.org|Pokaż szablony|Nastąpi połączenie z {host}. Serwer zobaczy Twój adres IP i adres Twojego Home Assistanta. Urządzenia i ustawienia nie są wysyłane.|Oficjalne|Tylko kolory|Tylko układ',
-  fr:'Plus sur aura-domu.org|Afficher les modèles|Cette action contacte {host}. Le serveur voit votre adresse IP et l’adresse de votre Home Assistant. Vos appareils et réglages ne sont pas envoyés.|Officiel|Couleurs seulement|Disposition seulement',
-  es:'Más en aura-domu.org|Mostrar plantillas|Se conecta con {host}. El servidor ve tu dirección IP y la dirección de tu Home Assistant. Tus dispositivos y ajustes no se envían.|Oficial|Solo colores|Solo distribución',
-  it:'Altro da aura-domu.org|Mostra modelli|Contatta {host}. Il server vede il tuo indirizzo IP e l’indirizzo del tuo Home Assistant. Dispositivi e impostazioni non vengono inviati.|Ufficiale|Solo colori|Solo disposizione',
-  pt:'Mais em aura-domu.org|Mostrar modelos|Contacta {host}. O servidor vê o seu endereço IP e o endereço do seu Home Assistant. Dispositivos e definições não são enviados.|Oficial|Apenas cores|Apenas disposição',
-  nl:'Meer van aura-domu.org|Sjablonen tonen|Dit maakt verbinding met {host}. De server ziet je IP-adres en het adres van je Home Assistant. Apparaten en instellingen worden niet verzonden.|Officieel|Alleen kleuren|Alleen indeling',
-  sv:'Mer från aura-domu.org|Visa mallar|Detta kontaktar {host}. Servern ser din IP-adress och adressen till din Home Assistant. Enheter och inställningar skickas inte.|Officiell|Endast färger|Endast layout',
-  da:'Mere fra aura-domu.org|Vis skabeloner|Dette kontakter {host}. Serveren ser din IP-adresse og adressen på din Home Assistant. Enheder og indstillinger sendes ikke.|Officiel|Kun farver|Kun layout',
-  cs:'Více z aura-domu.org|Zobrazit šablony|Dojde ke spojení s {host}. Server uvidí vaši IP adresu a adresu vašeho Home Assistanta. Zařízení a nastavení se neodesílají.|Oficiální|Pouze barvy|Pouze rozložení',
-  sk:'Viac z aura-domu.org|Zobraziť šablóny|Nadviaže sa spojenie s {host}. Server uvidí vašu IP adresu a adresu vášho Home Assistanta. Zariadenia a nastavenia sa neodosielajú.|Oficiálne|Iba farby|Iba rozloženie',
-  ro:'Mai multe de la aura-domu.org|Arată șabloanele|Se contactează {host}. Serverul vede adresa ta IP și adresa Home Assistant. Dispozitivele și setările nu sunt trimise.|Oficial|Doar culori|Doar aranjare',
-  hu:'Továbbiak az aura-domu.org oldalról|Sablonok megjelenítése|Ez kapcsolatba lép ezzel: {host}. A szerver látja az IP-címedet és a Home Assistant címét. Az eszközöket és beállításokat nem küldjük el.|Hivatalos|Csak színek|Csak elrendezés',
-  bg:'Още от aura-domu.org|Показване на шаблоните|Осъществява се връзка с {host}. Сървърът вижда вашия IP адрес и адреса на вашия Home Assistant. Устройствата и настройките не се изпращат.|Официален|Само цветове|Само подредба',
-  el:'Περισσότερα από το aura-domu.org|Εμφάνιση προτύπων|Γίνεται σύνδεση με {host}. Ο διακομιστής βλέπει τη διεύθυνση IP σας και τη διεύθυνση του Home Assistant. Συσκευές και ρυθμίσεις δεν αποστέλλονται.|Επίσημο|Μόνο χρώματα|Μόνο διάταξη',
-  ru:'Ещё с aura-domu.org|Показать шаблоны|Будет выполнен запрос к {host}. Сервер увидит ваш IP-адрес и адрес вашего Home Assistant. Устройства и настройки не передаются.|Официальный|Только цвета|Только раскладка',
-  uk:'Більше з aura-domu.org|Показати шаблони|Буде виконано запит до {host}. Сервер побачить вашу IP-адресу та адресу вашого Home Assistant. Пристрої й налаштування не передаються.|Офіційний|Лише кольори|Лише розміщення',
-  th:'เพิ่มเติมจาก aura-domu.org|แสดงแม่แบบ|จะเชื่อมต่อกับ {host} เซิร์ฟเวอร์จะเห็นที่อยู่ IP ของคุณและที่อยู่ของ Home Assistant อุปกรณ์และการตั้งค่าจะไม่ถูกส่ง|ทางการ|สีเท่านั้น|การจัดวางเท่านั้น',
+  en:'More from aura-domu.org|Show templates|This contacts {host}. The server sees your IP address and the address of your Home Assistant. Your devices and settings are not sent.|Official|Arrangement only',
+  de:'Mehr von aura-domu.org|Vorlagen anzeigen|Dabei wird {host} aufgerufen. Der Server sieht deine IP-Adresse und die Adresse deines Home Assistant. Geräte und Einstellungen werden nicht übertragen.|Offiziell|Nur Anordnung',
+  pl:'Więcej z aura-domu.org|Pokaż szablony|Nastąpi połączenie z {host}. Serwer zobaczy Twój adres IP i adres Twojego Home Assistanta. Urządzenia i ustawienia nie są wysyłane.|Oficjalne|Tylko układ',
+  fr:'Plus sur aura-domu.org|Afficher les modèles|Cette action contacte {host}. Le serveur voit votre adresse IP et l’adresse de votre Home Assistant. Vos appareils et réglages ne sont pas envoyés.|Officiel|Disposition seulement',
+  es:'Más en aura-domu.org|Mostrar plantillas|Se conecta con {host}. El servidor ve tu dirección IP y la dirección de tu Home Assistant. Tus dispositivos y ajustes no se envían.|Oficial|Solo distribución',
+  it:'Altro da aura-domu.org|Mostra modelli|Contatta {host}. Il server vede il tuo indirizzo IP e l’indirizzo del tuo Home Assistant. Dispositivi e impostazioni non vengono inviati.|Ufficiale|Solo disposizione',
+  pt:'Mais em aura-domu.org|Mostrar modelos|Contacta {host}. O servidor vê o seu endereço IP e o endereço do seu Home Assistant. Dispositivos e definições não são enviados.|Oficial|Apenas disposição',
+  nl:'Meer van aura-domu.org|Sjablonen tonen|Dit maakt verbinding met {host}. De server ziet je IP-adres en het adres van je Home Assistant. Apparaten en instellingen worden niet verzonden.|Officieel|Alleen indeling',
+  sv:'Mer från aura-domu.org|Visa mallar|Detta kontaktar {host}. Servern ser din IP-adress och adressen till din Home Assistant. Enheter och inställningar skickas inte.|Officiell|Endast layout',
+  da:'Mere fra aura-domu.org|Vis skabeloner|Dette kontakter {host}. Serveren ser din IP-adresse og adressen på din Home Assistant. Enheder og indstillinger sendes ikke.|Officiel|Kun layout',
+  cs:'Více z aura-domu.org|Zobrazit šablony|Dojde ke spojení s {host}. Server uvidí vaši IP adresu a adresu vašeho Home Assistanta. Zařízení a nastavení se neodesílají.|Oficiální|Pouze rozložení',
+  sk:'Viac z aura-domu.org|Zobraziť šablóny|Nadviaže sa spojenie s {host}. Server uvidí vašu IP adresu a adresu vášho Home Assistanta. Zariadenia a nastavenia sa neodosielajú.|Oficiálne|Iba rozloženie',
+  ro:'Mai multe de la aura-domu.org|Arată șabloanele|Se contactează {host}. Serverul vede adresa ta IP și adresa Home Assistant. Dispozitivele și setările nu sunt trimise.|Oficial|Doar aranjare',
+  hu:'Továbbiak az aura-domu.org oldalról|Sablonok megjelenítése|Ez kapcsolatba lép ezzel: {host}. A szerver látja az IP-címedet és a Home Assistant címét. Az eszközöket és beállításokat nem küldjük el.|Hivatalos|Csak elrendezés',
+  bg:'Още от aura-domu.org|Показване на шаблоните|Осъществява се връзка с {host}. Сървърът вижда вашия IP адрес и адреса на вашия Home Assistant. Устройствата и настройките не се изпращат.|Официален|Само подредба',
+  el:'Περισσότερα από το aura-domu.org|Εμφάνιση προτύπων|Γίνεται σύνδεση με {host}. Ο διακομιστής βλέπει τη διεύθυνση IP σας και τη διεύθυνση του Home Assistant. Συσκευές και ρυθμίσεις δεν αποστέλλονται.|Επίσημο|Μόνο διάταξη',
+  ru:'Ещё с aura-domu.org|Показать шаблоны|Будет выполнен запрос к {host}. Сервер увидит ваш IP-адрес и адрес вашего Home Assistant. Устройства и настройки не передаются.|Официальный|Только раскладка',
+  uk:'Більше з aura-domu.org|Показати шаблони|Буде виконано запит до {host}. Сервер побачить вашу IP-адресу та адресу вашого Home Assistant. Пристрої й налаштування не передаються.|Офіційний|Лише розміщення',
+  th:'เพิ่มเติมจาก aura-domu.org|แสดงแม่แบบ|จะเชื่อมต่อกับ {host} เซิร์ฟเวอร์จะเห็นที่อยู่ IP ของคุณและที่อยู่ของ Home Assistant อุปกรณ์และการตั้งค่าจะไม่ถูกส่ง|ทางการ|การจัดวางเท่านั้น',
 };
 // A template that gives the whole dashboard its look.
 const whole = {
@@ -66,7 +66,7 @@ const whole = {
 };
 export function libraryWords(lang) {
   const [editDesign,tabOnly,tabNote,empty,download,discover,form,stored,tabLook] = (rows[lang] || rows.en).split('|');
-  const [online,load,contact,official,themeOnly,layoutOnly] = (server[lang] || server.en).split('|');
+  const [online,load,contact,official,layoutOnly] = (server[lang] || server.en).split('|');
   const [everywhere,styleNote] = (whole[lang] || whole.en).split('|');
-  return {everywhere,styleNote,editDesign,tabOnly,tabNote,empty,download,discover,form,stored,tabLook,online,load,contact,official,themeOnly,layoutOnly};
+  return {everywhere,styleNote,editDesign,tabOnly,tabNote,empty,download,discover,form,stored,tabLook,online,load,contact,official,layoutOnly};
 }

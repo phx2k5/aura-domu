@@ -105,3 +105,15 @@ test('Look: text and accent stay readable for every colour in both themes', () =
     assert.ok(hexContrast(v['--accent'], v['--wash']) >= 4.5, `wash ${at}`);
   }
 });
+
+test('the four built-in templates change the boxes, stay readable and leave the gallery alone', () => {
+  for (const [variant,tint,accent] of [['aura','#1f232c','#f0a080'],['landscape','#182c49','#67e8d0'],['clear','#f5f3ee','#2f6f5e'],['wall','#141414','#c8ff3d']]) {
+    const css = lookCSS({style:{name:'x',tint,accent,variant}});
+    assert.match(css,new RegExp(`--base:${variant === 'wall' ? '#000000' : tint}`));
+    for (const line of css.split('\n').filter(l=>/^\.aura\[data-variant\]:is/.test(l) && !/^[^ ]+\{/.test(l)))
+      for (const one of line.slice(0,line.indexOf('{')).split(/,(?=\.aura)/)) assert.match(one,/:not\(\.template-modal \*\)/);
+    const vars = lookVars(variant !== 'clear',{tint,accent});
+    for (const ground of [tint,variant === 'wall' ? '#000000' : tint]) for (const k of ['--ink','--muted','--accent']) assert.ok(hexContrast(vars[k],ground) >= 4.5,`${variant} ${k} ${hexContrast(vars[k],ground)}`);
+  }
+  assert.doesNotMatch(lookCSS({style:{name:'x',tint:'#1f232c',accent:'#f0a080'}}),/data-variant/);
+});
