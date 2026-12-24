@@ -3325,12 +3325,36 @@ const lookVars = (dark,{tint,accent = dark ? '#f6ab8e' : '#9d4935'},tile = false
   const [h,s] = hexHSL(accent), wash = hslHex(h,Math.min(s,dark ? .3 : .75),dark ? .2 : .92), on = [ground['--base'],ground['--high'],ground['--low'],wash];
   return {...out,'--accent':readableOn(accent,on,dark,4.5),'--hot':readableOn(accent,on.slice(0,3),dark,3),'--wash':wash,'--tint':hslHex(h,Math.min(s,dark ? .4 : .75),dark ? .32 : .84)};
 };
+// The look of a template for the whole dashboard. `kit` is the drawn kind, the other one brings two colours.
+const cleanStyle = v => {
+  if (!isObj(v)) return undefined;
+  const name = typeof v.name === 'string' && !/[\u0000-\u001f]/.test(v.name) && v.name.trim().slice(0,80) || 'Aura', kit = v.kit && cleanTabKit({tokens:v.tokens,kit:v.kit});
+  if (v.kit) return kit && ['surface','text','accent'].every(k=>isHex(kit.tokens[k])) && isHex(kit.kit.base) ? {name,...kit} : undefined;
+  return isHex(v.tint) && isHex(v.accent) ? {name,tint:v.tint.toLowerCase(),accent:v.accent.toLowerCase(),...(LOOK_SCENES.includes(v.scene) && {scene:v.scene})} : undefined;
+};
+const styleTheme = style => !style ? null : hexHSL(style.kit ? style.kit.base : style.tint)[2] < .5 ? 'dark' : 'light';
+const styleCSS = ({tokens:{surface,text,accent},kit}) => {
+  const dark = hexHSL(kit.base)[2] < .5, glass = kit.form === 'glass', tones = (kit.tones || []).filter(isHex), tone = (i,share) => tones[i] ? share ? `color-mix(in srgb,${tones[i]} ${share}%,${kit.base})` : tones[i] : kit.base;
+  const mix = (share,on = surface) => `color-mix(in srgb,${text} ${share}%,${on})`, clear = share => `color-mix(in srgb,${surface} ${share}%,transparent)`;
+  const main = readableOn(accent,[kit.base,surface,...(glass ? tones.slice(0,3) : [])],dark,4.5);
+  const page = kit.pattern === 'dusk' ? `radial-gradient(ellipse at 68% 0%,color-mix(in srgb,${kit.base} 72%,#4a6a9c),transparent 62%) top/100% 900px no-repeat,${kit.base}`
+    : kit.pattern === 'aurora' ? `radial-gradient(ellipse at 100% 0%,${tone(5,72)} 0%,${tone(4,72)} 24%,transparent 58%) top/100% 1100px no-repeat,radial-gradient(ellipse at 20% 100%,${tone(6,55)} 0%,transparent 62%) bottom/100% 900px no-repeat,linear-gradient(130deg,${tone(0)},${tone(1,75)} 45%,${tone(2)})` : kit.base;
+  return `.aura[data-styled][data-theme]{--base:${kit.base};--high:${mix(7)};--low:${glass ? mix(3) : surface};--ink:${text};--muted:${mix(glass ? 88 : 70)};--symbol:${mix(55)};--accent:${main};--hot:${accent};--wash:color-mix(in srgb,${accent} 20%,${surface});--tint:color-mix(in srgb,${accent} 45%,${surface});`
+    + `--edge:${dark ? '#ffffff14' : '#00000014'};--glint:transparent;--lift:transparent;--drop:#0004;--inset:transparent;${NO_SHADOW}--sunken:inset 0 0 0 1px var(--edge);--sunken-sm:inset 0 0 0 1px var(--edge);`
+    + `--convex:linear-gradient(115deg,#ffffff0a,transparent),${glass ? clear(46) : surface};--concave:linear-gradient(${glass ? '#0003,#0003' : `${mix(5)},${mix(3)}`});--card-radius:${Number.isInteger(kit.radius) ? kit.radius : 20}px;background:${page}}`
+    + `.aura :is(.tile,.entity,.stage,.weather-hero,.room-banner,.status-banner){border-radius:var(--card-radius)}`
+    // what lies above the page is never see-through
+    + `.aura :is(dialog:not(.ring-dialog),.voice-pop,.toast,.tip){background:linear-gradient(115deg,#ffffff0a,transparent),${surface}}`
+    + (glass ? `.aura :is(.stage,.weather-hero){background:linear-gradient(115deg,${tone(0,60)},${tone(1,45)} 60%,${tone(2,70)})}` : '');
+};
 const GRADIENTS = '--convex:linear-gradient(145deg,var(--high),var(--low));--concave:linear-gradient(145deg,var(--low),var(--high));';
 const NO_SHADOW = ['--raised','--raised-sm','--raised-xs'].map(k=>`${k}:0 0 0 0 transparent;`).join('');
 const lookCSS = (look,scene = '') => {
-  const all = look?.all || {}, rule = (sel,vars,more = '')=>`${sel}{${Object.entries(vars).map(([k,v])=>`${k}:${v};`).join('')}${more}}`;
+  const style = look?.style, all = style?.kit ? {} : style ? {style:look.all?.style,...style} : look?.all || {}, rule = (sel,vars,more = '')=>`${sel}{${Object.entries(vars).map(([k,v])=>`${k}:${v};`).join('')}${more}}`;
   const both = (sel,fn,more)=>rule(`.aura:not([data-theme=dark])${sel}`,fn(false),more) + rule(`.aura[data-theme=dark]${sel}`,fn(true),more);
-  let css = all.tint || all.accent ? both('',dark=>lookVars(dark,all)) : '';
+  // a template decides between light and dark itself
+  const fixed = style ? '.aura :is(.top-right .theme,[data-act=theme-mode]){display:none}' : '';
+  let css = fixed + (style?.kit ? styleCSS(style) : all.tint || all.accent ? both('',dark=>lookVars(dark,all)) : '');
   if (all.style) {
     css += `.aura{${NO_SHADOW}--sunken:inset 0 0 0 1px var(--edge);--sunken-sm:inset 0 0 0 1px var(--edge)}` + both('',dark=>({'--edge':all.style === 'line' ? dark ? '#ffffff3d' : '#0000002e' : dark ? '#ffffff12' : '#00000014'}));
     css += all.style === 'line' ? '.aura{--convex:linear-gradient(var(--base),var(--base));--concave:linear-gradient(var(--low),var(--low))}' : '.aura{--convex:linear-gradient(var(--high),var(--high));--concave:linear-gradient(var(--low),var(--low))}';
@@ -3381,7 +3405,7 @@ const PREF_CLEAN = {
     : prim(v) ? v : undefined,
   own:(id,v)=>/^own\d{1,2}$/.test(id) ? cleanOwnTab(v) : undefined,
   // own colours: 'all' for the whole dashboard, 'tile:<tab>|<key>' for one tile
-  look:(id,v)=>id === 'all' ? cleanLook(v) : /^tile:[^|]{1,80}\|[^\u0000-\u001f]{1,300}$/.test(id) && isHex(v) ? v.toLowerCase() : undefined,
+  look:(id,v)=>id === 'all' ? cleanLook(v) : id === 'style' ? cleanStyle(v) : /^tile:[^|]{1,80}\|[^\u0000-\u001f]{1,300}$/.test(id) && isHex(v) ? v.toLowerCase() : undefined,
 };
 const normPrefs = value => {
   const out = isObj(value) ? {...value} : {};
@@ -5547,20 +5571,43 @@ class AuraDomu extends HTMLElement {
   }
   // Aura Designer: the colours sit in one small style sheet, so nothing changes while no look is chosen
   applyLook() {
-    const look = this.lookPrefs(), scene = look.all?.scene, art = scene && this.lookArt?.[scene];
+    const look = this.lookPrefs(), scene = look.style ? look.style.scene : look.all?.scene, art = scene && this.lookArt?.[scene];
     if (scene && !this.lookArt) {
       this.lookArt = {};
       import('./looks.js').then(({artURL,looks})=>{
         this.lookArt = Object.fromEntries(LOOK_SCENES.map((k,i)=>[k,artURL(looks[i + 1])])); this.queue();
       }).catch(()=>{});
     }
-    const css = Object.keys(look).length ? lookCSS(look,art || '') : '';
+    const css = Object.keys(look).length ? lookCSS(look,art || '') : '', style = look.style?.kit ? look.style : null, drawn = style && this.kitReady(style);
+    this.root.toggleAttribute('data-styled',Boolean(look.style));
+    if (drawn) this.root.dataset.form = style.kit.form; else delete this.root.dataset.form;
+    const tiles = this.shadowRoot.querySelector('#style'), rules = drawn ? this.kitModule.pageCSS(style) : '';
+    if (tiles && this.styleShown !== rules) tiles.textContent = this.styleShown = rules;
     if (css === this.lookShown) return;
     const node = this.shadowRoot.querySelector('#look');
     if (!node) return;
     node.textContent = this.lookShown = css;
   }
   lookPrefs() { return this.prefs().look || {}; }
+  // A template gives the whole dashboard its look. Colours chosen earlier stay stored and return when the look is removed.
+  useStyle(style,scene = -1) {
+    const before = this.lookPrefs().style, next = style && cleanStyle({...style,...(LOOK_SCENES[scene] && {scene:LOOK_SCENES[scene]})});
+    if (style && !next) return null;
+    const put = value => this.setPrefs(q=>{ q.look = {...q.look}; if (value) q.look.style = value; else delete q.look.style; },false,true);
+    const scope = this.pageScope(), draft = this.activeDraft();
+    if (draft && !this.draftChanged(draft)) this.closeDraft(scope);
+    put(next);
+    return ()=>put(before);
+  }
+  stylePainter() {
+    const style = this.lookPrefs().style;
+    if (!style?.kit || !this.kitReady(style)) return null;
+    // the same lamp keeps its picture on every page
+    return data=>{
+      const {id} = data.row, turn = [...id].reduce((n,c)=>n + c.charCodeAt(0),0);
+      return this.kitModule.kitTile(style,{...data,more:{...data.more,uid:'s' + this.ui.page,turn}},{});
+    };
+  }
   editLook(change) {
     if (this.activeDraft()) this.setPrefs(q=>{ q.look.all = {...q.look.all}; change(q.look.all,q.look); });
   }
@@ -5578,6 +5625,8 @@ class AuraDomu extends HTMLElement {
   }
   lookPanel() {
     const look = this.lookPrefs(), all = look.all || {}, row = (label,html)=>`<div class="look-row" role="group" aria-label="${escapeHTML(T(label))}"><small>${escapeHTML(T(label))}</small>${html}</div>`;
+    if (look.style) return `<div class="look-panel"><div class="look-head"><b>Aura Designer</b><button class="round" data-act="look-close" aria-label="${escapeHTML(T('Zamknij'))}" title="${escapeHTML(T('Zamknij'))}">${icon('cross')}</button></div>
+      <p>${escapeHTML(look.style.name)}</p><div class="device-actions">${this.templatesButton()}<button class="mini" data-act="look-style-off">${icon('arrow')}${escapeHTML(T('Usuń wygląd szablonu'))}</button></div></div>`;
     const now = Object.keys(LOOKS).find(k=>LOOKS[k].tint === all.tint && LOOKS[k].accent === all.accent);
     const cards = Object.entries(LOOKS).map(([k,{name,art}])=>`<button class="look-card" data-act="look-ready" data-val="${k}" aria-pressed="${k === now}"${art ? ` style="--art:linear-gradient(${art[0]},${art[1]} 58%,${art[2]} 60%)"` : ''}>${escapeHTML(T(name))}</button>`).join('');
     const style = all.style || 'soft';
@@ -5923,13 +5972,16 @@ class AuraDomu extends HTMLElement {
   }
   // The module with the kit is loaded when a tab with a template look is opened for the first time.
   ownKit(tab) {
-    const look = this.ownTabs()[tab]?.kit;
-    if (!look || this.kitModule === null) return null;
+    const own = this.ownTabs()[tab]?.kit, style = this.lookPrefs().style, look = own && style?.kit ? {tokens:style.tokens,kit:style.kit,...(own.tiles && {tiles:own.tiles})} : own;
+    return look ? this.kitReady(look,true) : null;
+  }
+  kitReady(look,wait = false) {
+    if (this.kitModule === null) return null;
     if (this.kitModule === undefined) {
       this.kitModule = false;
       import('./kit.js').then(mod=>{ this.kitModule = mod; }).catch(()=>{ this.kitModule = null; }).finally(()=>this.queue());
     }
-    if (!this.kitModule) return {loading:true};
+    if (!this.kitModule) return wait ? {loading:true} : null;
     try { this.kitModule.validateKit(look.kit); } catch { return null; }
     const {kitCSS,fontFaces} = this.kitModule, node = this.shadowRoot.querySelector('#kit');
     if (node && !node.textContent) node.textContent = kitCSS;
@@ -7061,12 +7113,13 @@ class AuraDomu extends HTMLElement {
   }
 
   mount() {
+    this.lookShown = this.styleShown = undefined;
     this.communityClose?.();
     this.closePlayer();
     this.navLinksSig = null;
     this.navOrder = null;
     this.revealedTab = null;
-    this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><style id="look"></style><style id="kit"></style><main class="aura" data-theme="${this.resolveTheme()}">
+    this.shadowRoot.innerHTML = `<style>${AURA_CSS}</style><style id="look"></style><style id="kit"></style><style id="style"></style><main class="aura" data-theme="${this.resolveTheme()}">
       <div class="top-sentinel" aria-hidden="true"></div><header class="top"><button class="brand" data-go="home" aria-label="${T('Dom')}"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
         <circle cx="24" cy="27" r="6.5" fill="var(--hot)"/>
         <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -12394,7 +12447,7 @@ class AuraDomu extends HTMLElement {
     const off = !available(row), levels = row.domain === 'light' && !ro ? this.lightLevelsHTML(row) : '';
     const toggle = canToggle ? `<button class="toggle" data-act="toggle" data-id="${id}" aria-label="${T('Zasilanie')} · ${label}" aria-pressed="${row.state === 'on'}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button>` : '';
     const dim = dimmable ? `<input class="dim" type="range" min="1" max="100" value="${Math.round(row.attrs.brightness / 2.55)}" data-id="${id}" aria-label="${T('Jasność')} · ${label}">` : '';
-    const paint = this.kitPaint?.tile;
+    const paint = this.kitPaint?.tile || this.stylePainter();
     if (paint) return paint({more:this.kitMore(row,item),row,name:item.name ? this.displayText(item.name) : this.labelFor(row),state:item.state || this.stateText(row),icon:icon(glyph),toggle,extra,dim,chips:item.chips || '',open:item.open,on:isOn,off,warn:Boolean(warn)});
     return `<article class="entity${dimmable ? ' has-dim' : ''}${levels ? ' has-levels' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}" data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="details" data-id="${item.open ? escapeHTML(item.open) : id}" title="${id}">
       <span class="entity-icon">${icon(glyph)}</span><span class="entity-text"><span class="entity-name">${label}</span><span class="entity-state">${escapeHTML(item.state || this.stateText(row))}</span>${item.chips || ''}</span></button>
@@ -18332,6 +18385,8 @@ class AuraDomu extends HTMLElement {
   }
   // motyw: ręczny (jasny/ciemny) albo automatyczny wg wschodu i zachodu słońca (encja sun.sun z lokalizacji HA; bez niej 7–19)
   resolveTheme() {
+    const fixed = this._hass && styleTheme(this.lookPrefs().style);
+    if (fixed) return fixed;
     if (this.themeMode !== 'auto') {
       try { localStorage.setItem('aura-domu:theme-resolved',this.themeMode); } catch {}
       return this.themeMode;
@@ -19679,7 +19734,7 @@ class AuraDomu extends HTMLElement {
     const navBtn = (key,label,glyph) => `<button class="preset" data-act="nav-mode" data-mode="${key}" aria-pressed="${navNow === key}">${icon(glyph)}${T(label)}</button>`;
     const animNow = this.animMode();
     this.renderPageScene('settings','Wygląd Aury',T('Ten ekran'),'',[
-      ['sun',T({light:'Jasny',dark:'Ciemny',auto:'Automatyczny'}[this.themeMode] || 'Automatyczny')],
+      ['sun',this.lookPrefs().style?.name || T({light:'Jasny',dark:'Ciemny',auto:'Automatyczny'}[this.themeMode] || 'Automatyczny')],
       ['rooms',T({top:'Górne',side:'Boczne',bottom:'Dolne'}[navNow])]
     ]);
     const anim = (key,label,glyph) => `<button class="preset" data-act="anim-mode" data-mode="${key}" aria-pressed="${animNow === key}">${icon(glyph)}${T(label)}</button>`;
@@ -19915,7 +19970,7 @@ class AuraDomu extends HTMLElement {
     const energyCount = ENERGY_ORDER.reduce((n,key)=>{ const own = strList(E[key]); return n + (own.length || (fromHA[key] || []).filter(Boolean).length); },0);
     const changedDevs = rows.filter(r=>isObj(this.layoutPrefs('entities')[r.id])).length, hiddenDevs = rows.filter(r=>r.hidden).length;
     const states = {
-      appearance:[T({light:'Jasny',dark:'Ciemny',auto:'Automatyczny'}[this.themeMode] || 'Automatyczny'),langNow,`${T('Menu')}: ${T({top:'Górne',side:'Boczne',bottom:'Dolne'}[navNow])}`],
+      appearance:[this.lookPrefs().style?.name || T({light:'Jasny',dark:'Ciemny',auto:'Automatyczny'}[this.themeMode] || 'Automatyczny'),langNow,`${T('Menu')}: ${T({top:'Górne',side:'Boczne',bottom:'Dolne'}[navNow])}`],
       home:[`${T('Karty na Domu')}: ${homeOn}/${homeList.length}`,roomList.length && `${T('Pokoje')}: ${roomsOn}/${roomList.length}`],
       energy:[`${T('Czujniki energii')}: ${energyCount}`],
       devices:[`${T('Zmienione')}: ${changedDevs}`,`${T('Ukryte')}: ${hiddenDevs}`],
@@ -21242,6 +21297,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'look-scene') {
       this.editLook(all=>{ all.scene = button.dataset.mode === 'on' ? all.scene || LOOK_SCENES.find(k=>LOOKS[k].tint === all.tint) || LOOK_SCENES[0] : undefined; }); return;
     }
+    if (act === 'look-style-off') { this.useStyle(null); return; }
     if (act === 'look-reset') { if (this.activeDraft()) this.setPrefs(q=>{ q.look = {}; }); return; }
     if (act === 'tile-tint-open') { this.tintOpen = !this.tintOpen; this.invalidate(); this.queue(); return; }
     if (act === 'tile-tint') { this.setLookColour(button.dataset,button.dataset.colour); return; }
