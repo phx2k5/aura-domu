@@ -2002,7 +2002,10 @@
     "Usuń wygląd szablonu": "Αφαίρεση εμφάνισης προτύπου",
     "Zakres czasu": "Χρονικό διάστημα",
     "Zaprojektuj własną zakładkę": "Σχεδιάστε δική σας καρτέλα",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Χρώματα, έτοιμες εμφανίσεις και στυλ πλακιδίων για όλο το Aura, με προεπισκόπηση."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Χρώματα, έτοιμες εμφανίσεις και στυλ πλακιδίων για όλο το Aura, με προεπισκόπηση.",
+    "Włącz dźwięk kamery": "Ενεργοποίηση ήχου κάμερας",
+    "Wycisz kamerę": "Σίγαση κάμερας",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Και ο ήχος της κάμερας λειτουργεί μόνο με αυτό το πρόγραμμα αναπαραγωγής."
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

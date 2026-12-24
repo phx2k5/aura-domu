@@ -2006,7 +2006,10 @@
     "Usuń wygląd szablonu": "Odebrat vzhled šablony",
     "Zakres czasu": "Časové období",
     "Zaprojektuj własną zakładkę": "Navrhnout vlastní kartu",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Barvy, hotové vzhledy a styl dlaždic pro celou Auru, s náhledem."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Barvy, hotové vzhledy a styl dlaždic pro celou Auru, s náhledem.",
+    "Włącz dźwięk kamery": "Zapnout zvuk kamery",
+    "Wycisz kamerę": "Ztlumit kameru",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Také zvuk kamery funguje jen s tímto přehrávačem."
   },
   "demo": {
     "Sufit": "Stropní světlo",

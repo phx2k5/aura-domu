@@ -2002,7 +2002,10 @@
     "Usuń wygląd szablonu": "A sablon kinézetének eltávolítása",
     "Zakres czasu": "Időszak",
     "Zaprojektuj własną zakładkę": "Saját lap tervezése",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Színek, kész megjelenések és csempestílus az egész Aurához, előnézettel."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Színek, kész megjelenések és csempestílus az egész Aurához, előnézettel.",
+    "Włącz dźwięk kamery": "Kamera hangjának bekapcsolása",
+    "Wycisz kamerę": "Kamera némítása",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "A kamera hangja is csak ezzel a lejátszóval működik."
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

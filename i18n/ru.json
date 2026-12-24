@@ -2005,7 +2005,10 @@
     "Usuń wygląd szablonu": "Убрать вид шаблона",
     "Zakres czasu": "Период времени",
     "Zaprojektuj własną zakładkę": "Создать свою вкладку",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Цвета, готовые стили и вид плиток для всей Aura, с предпросмотром."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Цвета, готовые стили и вид плиток для всей Aura, с предпросмотром.",
+    "Włącz dźwięk kamery": "Включить звук камеры",
+    "Wycisz kamerę": "Выключить звук камеры",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Звук камеры тоже работает только с этим плеером."
   },
   "demo": {
     "Sufit": "Потолочный свет",

@@ -2002,7 +2002,10 @@
     "Usuń wygląd szablonu": "Премахване на вида от шаблона",
     "Zakres czasu": "Период",
     "Zaprojektuj własną zakładkę": "Създай собствен раздел",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Цветове, готови стилове и вид на плочките за цялата Aura, с преглед."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Цветове, готови стилове и вид на плочките за цялата Aura, с преглед.",
+    "Włącz dźwięk kamery": "Включи звука на камерата",
+    "Wycisz kamerę": "Изключи звука на камерата",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Звукът на камерата също работи само с този плейър."
   },
   "demo": {
     "Sufit": "Таван",

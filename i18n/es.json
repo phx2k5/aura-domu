@@ -2002,7 +2002,10 @@
     "Usuń wygląd szablonu": "Quitar el estilo de la plantilla",
     "Zakres czasu": "Periodo",
     "Zaprojektuj własną zakładkę": "Diseñar una pestaña propia",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Colores, estilos listos y estilo de las tarjetas para toda tu Aura, con vista previa."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Colores, estilos listos y estilo de las tarjetas para toda tu Aura, con vista previa.",
+    "Włącz dźwięk kamery": "Activar el sonido de la cámara",
+    "Wycisz kamerę": "Silenciar la cámara",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "El sonido de la cámara también funciona solo con este reproductor."
   },
   "demo": {
     "Sufit": "Luz del techo",

@@ -2002,7 +2002,10 @@
     "Usuń wygląd szablonu": "Retirer le style du modèle",
     "Zakres czasu": "Période",
     "Zaprojektuj własną zakładkę": "Créer son propre onglet",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Couleurs, styles prêts à l’emploi et style des tuiles pour toute votre Aura, avec aperçu."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Couleurs, styles prêts à l’emploi et style des tuiles pour toute votre Aura, avec aperçu.",
+    "Włącz dźwięk kamery": "Activer le son de la caméra",
+    "Wycisz kamerę": "Couper le son de la caméra",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Le son de la caméra ne fonctionne lui aussi qu’avec ce lecteur."
   },
   "demo": {
     "Sufit": "Plafonnier",

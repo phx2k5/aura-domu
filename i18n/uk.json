@@ -2006,7 +2006,10 @@
     "Usuń wygląd szablonu": "Прибрати вигляд шаблону",
     "Zakres czasu": "Період часу",
     "Zaprojektuj własną zakładkę": "Створити власну вкладку",
-    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Кольори, готові стилі та вигляд плиток для всієї Aura, з попереднім переглядом."
+    "Kolory, gotowe wyglądy i styl kafelków dla całej Aury, z podglądem.": "Кольори, готові стилі та вигляд плиток для всієї Aura, з попереднім переглядом.",
+    "Włącz dźwięk kamery": "Увімкнути звук камери",
+    "Wycisz kamerę": "Вимкнути звук камери",
+    "Dźwięk kamery też działa tylko z tym odtwarzaczem.": "Звук камери також працює лише з цим програвачем."
   },
   "demo": {
     "Sufit": "Стельове світло",
