@@ -84,3 +84,27 @@ test('#368 duplicate tiles share a request and late responses cannot cross accou
   await new Promise(r=>setImmediate(r));
   assert.equal(entries.size,0);
 });
+
+test('history tile stays wide in the Rooms overview with fewer than two floors', t => {
+  const {card,run} = setup();
+  card.queue = card.toast = () => {};
+  card.config.rooms = [{id:'living',name:'Living',floor:'Ground'}, {id:'bed',name:'Bedroom',floor:'Ground'}];
+  card.ui.page = 'rooms';
+  card.tabEdit = 'rooms';
+  t.after(() => clearTimeout(card.prefsTimer));
+  card.setPrefs(q=>{ q.ui.tab_tiles = {rooms:{special:{[id]:{type:'history',options}}}}; });
+  const rooms = card.getModel().rooms;
+  const css = run('AURA_CSS');
+  const editing = card.floorGroups(rooms).html;
+  assert.match(editing, /^<div class="rooms">/);
+  assert.match(editing, /<div class="tile-edit-item wide"[^>]*><article class="tile wide-tile history-tile"/);
+  assert.match(css, /\.tile-edit-item\.wide[^{}]*\{grid-column:1 \/ -1\}/);
+  card.tabEdit = null;
+  const saved = card.floorGroups(rooms).html;
+  assert.match(saved, /^<div class="rooms">/);
+  assert.match(saved, /<article class="tile wide-tile history-tile"/);
+  assert.doesNotMatch(saved, /class="tile-edit-item/);
+  assert.match(css, /\.rooms > \.history-tile\{grid-column:1 \/ -1\}/);
+  const split = rooms.map((room,i)=>({...room,cfg:{...room.cfg,floor:i === 0 ? 'Ground' : 'Upper'}}));
+  assert.match(card.floorGroups(split).html, /<div class="cards"><article class="tile wide-tile history-tile"/);
+});
