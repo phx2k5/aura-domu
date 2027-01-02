@@ -3786,21 +3786,28 @@ function agendaTileType(type) {
   const title = T(tasks ? 'Zadania' : 'Nadchodzące wydarzenia');
   return {
     type,
+    // a list tile also belongs on Home (and any tab): one tile per shopping/chores list, named by hand
+    ...(tasks ? {anyTab:true} : {}),
     clean(o) {
-      const ids = o.entities;
-      if (Object.keys(o).length !== 1 || !Array.isArray(ids) || !ids.length || ids.length > 10 ||
-          !ids.every(id=>sharedEntityId(id) && id.startsWith(domain+'.'))) return null;
-      return {entities:[...new Set(ids)]};
+      const ids = o.entities, name = tasks ? o.name : undefined;
+      if (Object.keys(o).some(k=>k !== 'entities' && !(tasks && k === 'name')) ||
+          !Array.isArray(ids) || !ids.length || ids.length > 10 ||
+          !ids.every(id=>sharedEntityId(id) && id.startsWith(domain+'.')) ||
+          (name !== undefined && !sharedText(name,64))) return null;
+      const out = {entities:[...new Set(ids)]};
+      if (name?.trim()) out.name = name.trim();
+      return out;
     },
-    label:()=>title,
-    render({entities},ctx) {
-      const html = tasks ? this.scopedTasks(entities,ctx) : this.scopedEvents(entities);
+    label:(o,card)=>o.name || (tasks && o.entities?.length === 1 && card?.row?.(o.entities[0])
+      ? card.labelFor(card.row(o.entities[0])) : title),
+    render({entities,name},ctx) {
+      const html = tasks ? this.scopedTasks(entities,ctx,name) : this.scopedEvents(entities);
       return {html};
     },
     editor:{
-      title,defaults:{entities:[]},
+      title,defaults:tasks ? {entities:[],name:''} : {entities:[]},...(tasks ? {missing:{name:''}} : {}),
       available:card=>card.getModel().rows.some(r=>r.domain === domain && !r.hidden),
-      render:(draft,pick)=>pick('entities'),
+      render:(draft,pick)=>(tasks ? `<label class="note-line">${escapeHTML(T('Nazwa'))}<input class="ed-input" name="name" maxlength="64" value="${escapeHTML(draft.name || '')}" autocomplete="off"></label>` : '') + pick('entities'),
       picker:field=>field === 'entities' ? {title:T(tasks ? 'Listy zadań' : 'Kalendarze'),max:10,accept:r=>r.domain === domain} : null
     }
   };
@@ -5839,7 +5846,7 @@ const sharedTiles = (value,own = false) => {
     }) && Object.hasOwn(item,'id') && Object.hasOwn(item,'name')) && new Set(v.map(item=>item.id)).size === v.length;
   }
   layout.special = v => sharedEntries(v,30,(id,item)=>specialId(id) && screenFields(item,{
-    type:t=>t === 'history' || (own && ['parcels','departures','media','events','tasks'].includes(t)),options:isObj,
+    type:t=>['history','tasks'].includes(t) || (own && ['parcels','departures','media','events'].includes(t)),options:isObj,
   }) && Boolean(cleanSpecialTile(item)));
   if (!screenFields(value,layout)) return false;
   if ((value.add?.length || 0) + Object.keys(value.special || {}).length > 30) return false;
@@ -13245,8 +13252,8 @@ class AuraDomu extends HTMLElement {
     const roomOf = id => this.getModel().roomsCfg.find(room=>['lights','climate','media','sensors','cameras','covers'].some(k=>listOf(room[k]).some(x=>x.entity === id)));
     return [...new Set(rows.map((r,i)=>{ const room = count.get(label[i]) > 1 ? roomOf(r.id) : null; return room?.name ? `${label[i]} · ${this.displayText(room.name)}` : label[i]; }))];
   }
-  card(group,active,body,artwork,clickable,ownGlyph = '',target = group) {
-    const glyph = ownGlyph || groups[group].glyph, label = escapeHTML(this.cardLabel(group));
+  card(group,active,body,artwork,clickable,ownGlyph = '',target = group,labelOverride = '') {
+    const glyph = ownGlyph || groups[group].glyph, label = escapeHTML(labelOverride || this.cardLabel(group));
     const arrow = target ? `<button class="arrow" data-group="${escapeHTML(target)}" aria-label="${T('Pokaż')}: ${label}">${icon('arrow')}</button>` : '';
     return `<article class="tile card${active ? ' active' : ''}"${clickable && target ? ` data-card="${escapeHTML(target)}"` : ''}><span class="label">${icon(glyph)}${label}</span>${arrow}<div class="card-body">${body}</div>${artwork}</article>`;
   }
@@ -20318,16 +20325,16 @@ class AuraDomu extends HTMLElement {
     return d.at != null ? `${day} · ${this.time(d.at)}` : day;
   }
   // pozycje listy z HA; odświeżane, gdy zmieni się stan listy (liczba otwartych pozycji) albo po naszej zmianie
-  agendaPlaceholder(group,text) {
-    return this.card(group,false,`<small>${escapeHTML(text)}</small>`,'',false,'',null);
+  agendaPlaceholder(group,text,label = '') {
+    return this.card(group,false,`<small>${escapeHTML(text)}</small>`,'',false,'',null,label);
   }
-  scopedTasks(ids,{tab,id}) {
+  scopedTasks(ids,{tab,id},name = '') {
     const lists = ids.filter(entity=>this.agendaSourceAvailable(entity) && this.row(entity)?.domain === 'todo');
-    if (!lists.length || !this._hass?.callWS) return this.agendaPlaceholder('tasks',T('Brak odczytu'));
+    if (!lists.length || !this._hass?.callWS) return this.agendaPlaceholder('tasks',T('Brak odczytu'),name);
     for (const entity of lists) this.todoItems(entity);
     const readable = lists.filter(entity=>!this.todoCache?.get(entity)?.error);
-    if (!readable.length) return this.agendaPlaceholder('tasks',T('Brak odczytu'));
-    return this.taskHomeCard(readable,`tasks:${tab}:${id}`);
+    if (!readable.length) return this.agendaPlaceholder('tasks',T('Brak odczytu'),name);
+    return this.taskHomeCard(readable,`tasks:${encodeURIComponent(tab)}:${id}`,name);
   }
   todoStore() {
     if (!this.agendaSessionMatches(this.todoSession)) {
@@ -20384,7 +20391,7 @@ class AuraDomu extends HTMLElement {
   taskOrder(items) {
     return items.map((x,i)=>({x,i,d:this.todoDue(x.due)})).sort((a,b)=>(a.d ? 0 : 1) - (b.d ? 0 : 1) || (a.d && b.d ? (a.d.day - b.d.day) || ((a.d.at ?? -Infinity) - (b.d.at ?? -Infinity)) : 0) || a.i - b.i);
   }
-  taskHomeCard(lists = this.taskLists(),target = 'tasks') {
+  taskHomeCard(lists = this.taskLists(),target = 'tasks',name = '') {
     if (!lists.length) return '';
     const open = this.taskOrder(lists.flatMap(id=>this.todoItems(id).filter(x=>!x.done)));
     const count = lists.reduce((n,id)=>{ const v = Number(this.row(id)?.state); return n + (Number.isFinite(v) ? v : 0); },0);
@@ -20392,8 +20399,16 @@ class AuraDomu extends HTMLElement {
     const value = count ? plN(count,'zadanie','zadania','zadań') : T('Wszystko zrobione');
     const when = [over && T('{n} po terminie',{n:over}),today && T('{n} na dziś',{n:today})].filter(Boolean).join(' · ');
     const first = open.slice(0,3).map(o=>o.x.summary).join(', ') + (open.length > 3 ? '…' : '');
-    const note = when || first || (lists.length > 1 ? T('{n} listy',{n:lists.length}) : this.labelFor(this.row(lists[0])));
-    return this.card('tasks',count > 0,`<span class="value">${escapeHTML(value)}</span><small${over ? ' class="task-late"' : ''}>${escapeHTML(note)}</small>`,drawing('tasks'),true,'',target);
+    // a custom tile says which list it is even with items on it: a hand-written name wins,
+    // one list names the tile itself, and the subtitle repeats the list name(s) beside the
+    // preview; the built-in Home card (target 'tasks') keeps its title and subtitle as before
+    const custom = target !== 'tasks', names = lists.map(id=>this.labelFor(this.row(id)));
+    const title = name || (custom && lists.length === 1 ? names[0] : '');
+    const detail = when || first;
+    const note = !custom ? detail || (lists.length > 1 ? T('{n} listy',{n:lists.length}) : names[0])
+      : title && lists.length === 1 && !name ? detail || names[0]
+      : [names.join(' · '),detail].filter(Boolean).join(' — ') || T('{n} listy',{n:lists.length});
+    return this.card('tasks',count > 0,`<span class="value">${escapeHTML(value)}</span><small${over ? ' class="task-late"' : ''}>${escapeHTML(note)}</small>`,drawing('tasks'),true,'',target,title);
   }
   openTodo(mode = 'shopping',scope = null) {
     this.todoScope = scope && {...scope,session:this.agendaSession()};
@@ -20409,7 +20424,7 @@ class AuraDomu extends HTMLElement {
   todoModeLists() {
     if (!this.todoScope) return this.todoMode === 'tasks' ? this.taskLists() : this.todoLists();
     const {tab,id,session} = this.todoScope;
-    if (!this.agendaSessionMatches(session) || this.ui.page !== tab || !this.ownTabs()[tab]) return [];
+    if (!this.agendaSessionMatches(session) || !this.specialPageMatches(tab) || (OWN_TABS.includes(tab) && !this.ownTabs()[tab])) return [];
     const tc = this.tabCustom(tab), tile = tc.special?.[id];
     if (tile?.type !== 'tasks' || tc.hide.includes('tile:'+id)) return [];
     return tile.options.entities.filter(entity=>this.agendaSourceAvailable(entity) && !this.todoStore().get(entity)?.error);
@@ -26586,8 +26601,10 @@ class AuraDomu extends HTMLElement {
 
   openGroup(group) {
     if (group.startsWith('tasks:')) {
-      const [,tab,id] = group.split(':');
-      if (OWN_TABS.includes(tab) && specialId(id)) this.openTodo('tasks',{tab,id});
+      const cut = group.lastIndexOf(':'), id = group.slice(cut + 1);
+      let tab = '';
+      try { tab = decodeURIComponent(group.slice(6,cut)); } catch {}
+      if (specialId(id) && tabKeyOk(tab)) this.openTodo('tasks',{tab,id});
       return;
     }
     if (group === 'lights' && this.uiPrefs().lights_window === true && this.getModel().rows.some(row=>this.isLight(row))) { this.lightQuery = ''; this.openEditor({type:'lights'}); return; } if (group === 'server') { this.openServers(); return; } if (group === 'shopping' || group === 'tasks') { this.openTodo(group); return; } this.navigate(this.cardTab(group) || 'home'); }

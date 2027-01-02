@@ -432,7 +432,18 @@ if (q.has('valves')) {
   dev('binary_sensor.ogrod_deszcz', 'off', L('Czujnik deszczu', 'Rain sensor'), {device_class: 'moisture'});
   config.rooms.push({id: 'ogrod', floor: L('Parter', 'Ground floor'), name: L('Ogród', 'Garden')});
 }
-return {S: {...S, ...window.serverDemo}, config, hourly, daily, cal, notice, garden: L('Ogród i taras', 'Garden and patio')};
+// ?lists: shopping and chores lists for list tiles on Home (one tile per list, or several in one). Invented data.
+const todo = window.demoTodo = {};
+if (q.has('lists')) {
+  const list = (id, name, items) => { put(id, items.filter(x=>!x[1]).length, {friendly_name: name, supported_features: 119});
+    serverReg.entities[id] = {entity_id: id, device_id: null, platform: 'demo', area_id: null, hidden: false};
+    todo[id] = items.map((x,i)=>({uid: `${id}-${i}`, summary: x[0], status: x[1] ? 'completed' : 'needs_action', ...(x[2] ? {due: x[2]} : {}), ...(x[3] ? {description: x[3]} : {})})); };
+  list('todo.groceries', L('Zakupy spożywcze', 'Groceries'), [[L('Ręczniki papierowe', 'Paper towels')], [L('Jajka', 'Eggs'), false, day(1)], [L('Kawa', 'Coffee'), true]]);
+  list('todo.hardware', L('Sklep budowlany', 'Hardware store'), [[L('Śruby', 'Screws'), false, '', L('4×40 mm', '4×40 mm')], [L('Taśma', 'Tape')]]);
+  list('todo.chores_alex', L('Obowiązki: Alex', 'Chores Alex'), [[L('Wynieść kosze', 'Bins out'), false, day(0)]]);
+  list('todo.chores_sam', L('Obowiązki: Sam', 'Chores Sam'), [[L('Podlać rośliny', 'Water plants'), false, day(1)], [L('Pralka', 'Laundry')]]);
+}
+return {S: {...S, ...window.serverDemo}, config, hourly, daily, cal, notice, todo, garden: L('Ogród i taras', 'Garden and patio')};
 }
 
 const el = document.createElement('aura-domu');
@@ -468,6 +479,11 @@ if (q.get('history') === 'live') {
   Object.assign(historyTiles['t' + '2'.repeat(32)].options, {range: '6h', step: '15', live: 'on'});
 }
 const historyPrefs = {v: 1, ui: {tab_tiles: {home: {special: historyTiles, order: Object.keys(historyTiles).map(id => `tile:${id}`)}}}};
+// ?lists: a renamed groceries tile, a hardware tile named by its list, and one chores tile with both lists
+const listTiles = {['t' + '1'.repeat(32)]: {type: 'tasks', options: {entities: ['todo.groceries'], name: 'Weekly shop'}},
+  ['t' + '2'.repeat(32)]: {type: 'tasks', options: {entities: ['todo.hardware']}},
+  ['t' + '3'.repeat(32)]: {type: 'tasks', options: {entities: ['todo.chores_alex', 'todo.chores_sam'], name: 'Chores'}}};
+const listPrefs = {v: 1, ui: {tab_tiles: {home: {special: listTiles, order: Object.keys(listTiles).map(id => `tile:${id}`)}}}};
 const ownTabPrefs = () => ({v: 1, own: {own1: {name: data.garden, icon: 'mdi:flower', hero: 'covers',
   tiles: {add: ['light.kuchnia_led', 'switch.kuchnia_okap', 'cover.salon_taras', 'cover.brama', 'climate.sypialnia_klima', 'scene.wieczor', 'script.podlewanie', 'sensor.stacja_aqi', 'sensor.ogrod_wilgotnosc']}}}});
 // what TaskMate does with a tap, in short: a task or a reward waits, a parent approves or sends it back
@@ -559,6 +575,7 @@ hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, ar
       return {[id]: Array.from({length: Math.round((new Date(msg.end_time) - from) / 36e5)}, (_, i) => { const start = from + i * 36e5, h = new Date(start).getHours(), day = Math.floor(start / 864e5);
         return {start, mean: own * (1 + .05 * Math.sin((h - 13) / 24 * 2 * Math.PI) + .02 * Math.sin(day * 1.7)), change: (.18 + (h > 5 && h < 9 ? .35 : 0) + (h > 16 && h < 23 ? .55 : 0)) * (1 + .25 * Math.sin(day * 2.1))}; })};
     }
+    if (msg.type === 'todo/item/list') return {items: structuredClone(window.demoTodo?.[msg.entity_id] || [])};
     if (msg.type !== 'history/history_during_period') return {};
     if (msg.entity_ids?.[0] === 'sensor.team_tracker_northfield') return {'sensor.team_tracker_northfield': window.fbHistory};
     // przykładowa historia poboru mocy z ostatnich 3 godzin (wykres na kafelku Energia)
@@ -570,9 +587,15 @@ hass = {states: {}, entities: serverReg.entities, devices: serverReg.devices, ar
     return {[msg.entity_ids[0]]: pts};
   },
   callApi: async (method, path) => { const queue = method === 'POST' && /^config\/script\/config\/(aura_domu_watering_\w+)$/.exec(path)?.[1]; if (queue) { hass = {...hass, states: {...hass.states, [`script.${queue}`]: {entity_id: `script.${queue}`, state: 'off', attributes: {friendly_name: 'Aura'}, last_changed: iso(Date.now())}}}; el.hass = hass; return {result: 'ok'}; } const id = String(path).match(/^calendars\/([^?]+)/)?.[1]; return id ? (data.cal[id] || []) : []; },
-  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: account ? account.get() : q.has('heat_both') ? bothPrefs : q.has('bins_notice') ? {v: 1, ui: {notice_bins: true, notice_bins_at: '00:00', bins_on_top: true}} : q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('lights') ? {v: 1, ui: {lights_window: true}} : q.has('ptz') ? ptzPrefs : q.has('history') ? historyPrefs : q.has('kids') ? {v: 1, ui: {kids_on: true}} : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
+  connection: {subscribeMessage: async (cb, msg) => { setTimeout(() => cb(msg.type === 'frontend/subscribe_user_data' ? {value: account ? account.get() : q.has('heat_both') ? bothPrefs : q.has('bins_notice') ? {v: 1, ui: {notice_bins: true, notice_bins_at: '00:00', bins_on_top: true}} : q.has('own_tab') ? ownTabPrefs() : q.has('chips') ? chipPrefs : q.has('lights') ? {v: 1, ui: {lights_window: true}} : q.has('ptz') ? ptzPrefs : q.has('history') ? historyPrefs : q.has('lists') ? listPrefs : q.has('kids') ? {v: 1, ui: {kids_on: true}} : undefined} : msg.type === 'persistent_notification/subscribe' ? {type:'current', notifications:{demo:{notification_id:'demo', ...data.notice, created_at:new Date(Date.now() - 5 * 6e4).toISOString()}}} : {forecast: msg.forecast_type === 'hourly' ? data.hourly : data.daily}), 30); return () => {}; }},
   callService: async (domain, service, data = {}) => {
     if (domain === 'taskmate') return kidsDemo(service, data);
+    if (domain === 'todo') { const store = window.demoTodo ||= {}, items = store[data.entity_id] || (store[data.entity_id] = []);
+      if (service === 'add_item') items.push({uid: `demo-${Date.now()}`, summary: data.item || data.summary, status: 'needs_action', ...(data.description ? {description: data.description} : {}), ...(data.due_datetime ? {due: String(data.due_datetime).replace(' ', 'T')} : data.due_date ? {due: data.due_date} : {})});
+      if (service === 'update_item') { const x = items.find(x=>x.uid === data.item); if (x) { if (data.status) x.status = data.status; if (data.rename != null) x.summary = data.rename; if (data.description !== undefined) x.description = data.description; if (data.due_datetime) x.due = String(data.due_datetime).replace(' ', 'T'); else if (data.due_date) x.due = data.due_date; else if (data.due_date === null) delete x.due; } }
+      if (service === 'remove_item') store[data.entity_id] = items.filter(x=>x.uid !== data.item);
+      if (service === 'remove_completed_items') store[data.entity_id] = items.filter(x=>x.status !== 'completed');
+      update({[data.entity_id]: {state: store[data.entity_id].filter(x=>x.status !== 'completed').length}}); return; }
     if (domain === 'calendar' && service === 'create_event') return addEvent(data);
     // zones one after another, like the script that Aura saves in Home Assistant
     if (domain === 'script' && String(data.entity_id).startsWith('script.aura_domu_watering_')) {
