@@ -78,12 +78,12 @@ test('saving sends once, closes the window, shows the day and reads the calendar
   assert.match(said[0], /Dentist/);
 });
 
-test('when Home Assistant refuses, the window stays open with the text that was typed', async () => {
+test('when Home Assistant refuses, the pending event reverts and the draft reopens', async () => {
   const {c, h, dialog} = make();
   h.callService = async () => { throw new Error('no'); };
   const ed = c.editing = {type: 'calevent', draft: draft()};
   await c.calEditorAction('ed-cal-save');
-  assert.equal(dialog.closed, 0);
+  assert.equal(dialog.closed, 1, 'closed optimistically, then reopened'); assert.equal(c.calPending.length, 0);
   assert.equal(ed.saving, false); assert.ok(ed.error); assert.equal(ed.draft.summary, 'Dentist');
 });
 

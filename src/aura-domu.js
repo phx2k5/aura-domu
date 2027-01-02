@@ -936,7 +936,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .aura:is([data-still],[data-anim-off]) .ev-scene *{animation:none!important}@media(prefers-reduced-motion:reduce){.ev-scene *{animation:none!important}}
 .todo-list{display:grid;gap:6px;margin:10px 0}.todo-item{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:8px 12px;border-radius:14px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);text-align:left;font:inherit;color:var(--ink)}
 .todo-item:active{box-shadow:var(--sunken-sm)}.todo-box{width:20px;height:20px;flex:none;border-radius:7px;border:1.5px solid var(--muted);display:grid;place-items:center}.todo-box svg{width:14px;height:14px}
-.todo-done .todo-item{opacity:.55}.todo-done .todo-item span:last-child{text-decoration:line-through}.todo-done .todo-box{border-color:var(--accent);color:var(--accent)}
+.todo-done .todo-item{opacity:.55}.todo-done .todo-item span:last-child{text-decoration:line-through}.todo-done .todo-box{border-color:var(--accent);color:var(--accent)}.todo-item.pending{opacity:.62}.todo-saving{display:inline-block;width:max-content;padding:0 7px;border-radius:99px;font-size:11px;font-weight:600;line-height:17px;color:var(--muted);background:color-mix(in srgb,var(--accent) 14%,transparent)}.cal-row.pending{opacity:.62}
 .todo-text{display:grid;gap:2px;min-width:0;text-align:left}.todo-due{font-size:11.5px;color:var(--muted)}.todo-due.today{color:var(--accent)}.todo-due.late{color:var(--bad)}.tile small.task-late{color:var(--bad)}
 .aura-dialog .todo-head{position:sticky;top:-20px;z-index:3;margin:-20px -20px 0;padding:20px 62px 8px 20px;background:var(--convex);border-radius:22px 22px 0 0}.aura-dialog .todo-head h2{margin:0;overflow-wrap:anywhere}.aura-dialog .todo-head .pop-x{top:12px;right:12px}
 .todo-form{margin:12px 0 4px}.aura-dialog .modes+.todo-form{margin-top:10px}
@@ -2493,7 +2493,7 @@ const EN = {
   'Własna zakładka':'Custom tab','Własne zakładki':'Custom tabs','Dodaj zakładkę':'Add tab','Nowa zakładka':'New tab','Usuń zakładkę':'Delete tab','Utwórz':'Create',
   'Czujnik stanu kuli':'Orb status sensor','Własny czujnik (np. sensor.home_status ze stanem OK, WARNING, ERROR), który steruje kolorem i podpisem kuli oraz opisem po jej stuknięciu.':'Custom sensor (for example sensor.home_status with state OK, WARNING, ERROR) that controls the orb colour, caption and details when tapped.',
   'Dzisiejszy ruch z kamer':'Today’s camera motion','Dziś bez wykrytego ruchu.':'No motion detected today.',
-  'Data':'Date','Godzina':'Time','Dodaj wydarzenie':'Add event','Nowe wydarzenie':'New event','Nazwa wydarzenia':'Event name','Początek wydarzenia':'Starts','Koniec wydarzenia':'Ends','Miejsce (opcjonalnie)':'Location (optional)','Opis (opcjonalnie)':'Description (optional)','Wpisz nazwę wydarzenia.':'Enter the event name.','Koniec musi być po początku.':'The end must be after the start.','Nie udało się dodać wydarzenia. Sprawdź ten kalendarz w Home Assistant.':'Could not add the event. Check this calendar in Home Assistant.','Kalendarz dla nowych wydarzeń':'Calendar for new events','Ten kalendarz jest zaznaczony, gdy dodajesz wydarzenie w Aurze.':'This calendar is selected when you add an event in Aura.','Home Assistant nie pozwala dodawać wydarzeń do żadnego z pokazanych kalendarzy.':'Home Assistant does not allow adding events to any of the calendars shown.',
+  'Data':'Date','Godzina':'Time','Dodaj wydarzenie':'Add event','Nowe wydarzenie':'New event','Nazwa wydarzenia':'Event name','Początek wydarzenia':'Starts','Koniec wydarzenia':'Ends','Miejsce (opcjonalnie)':'Location (optional)','Opis (opcjonalnie)':'Description (optional)','Wpisz nazwę wydarzenia.':'Enter the event name.','Koniec musi być po początku.':'The end must be after the start.','Nie udało się dodać wydarzenia. Sprawdź ten kalendarz w Home Assistant.':'Could not add the event. Check this calendar in Home Assistant.','Kalendarz dla nowych wydarzeń':'Calendar for new events','Zapisywanie…':'Saving…','Ten kalendarz jest zaznaczony, gdy dodajesz wydarzenie w Aurze.':'This calendar is selected when you add an event in Aura.','Home Assistant nie pozwala dodawać wydarzeń do żadnego z pokazanych kalendarzy.':'Home Assistant does not allow adding events to any of the calendars shown.',
   'Strona startowa':'Start page','Tę zakładkę Aura pokazuje po otwarciu na tym urządzeniu i po powrocie bez dotyku.':'Aura shows this tab when you open it on this device, and when it returns by itself after a while without a touch.',
   'Powrót na stronę startową':'Return to the start tab','Po tym czasie bez dotyku Aura wraca na stronę startową, także z innego pulpitu otwartego skrótem z menu Aury. Nie przerywa kamery, alarmu ani niezapisanych zmian.':'After this time without a touch, Aura returns to the start tab, also from another dashboard opened with a shortcut in the Aura menu. It does not interrupt a camera, an alarm or unsaved changes.','Miejsce w menu':'Place in the menu','Na końcu':'At the end','Skrót stoi zaraz za wybraną zakładką.':'The shortcut comes right after the chosen tab.',
   'Skróty do innych pulpitów HA':'Shortcuts to other HA dashboards','Przyciski w menu Aury otwierające inne strony Home Assistanta (np. /lovelace/0 lub /music-assistant). Zapis: Twoje konto HA.':'Buttons in the Aura menu that open other Home Assistant pages (for example /lovelace/0 or /music-assistant). Saved to your HA account.','Dodaj skrót':'Add shortcut','Skrót do pulpitu HA':'HA dashboard shortcut','Nowy skrót w menu':'New menu shortcut','Skrót w menu':'Menu shortcut','Przycisk otwierający inny pulpit lub stronę Home Assistant':'Button that opens another Home Assistant dashboard or page','Np. Music Assistant':'For example Music Assistant','Nazwa skrótu':'Shortcut name','Ścieżka w Home Assistant':'Home Assistant path','Wpisz nazwę skrótu.':'Enter a shortcut name.','Podaj ścieżkę w Home Assistant zaczynającą się od /, np. /lovelace/0.':'Enter a Home Assistant path starting with /, for example /lovelace/0.',
@@ -20348,19 +20348,50 @@ class AuraDomu extends HTMLElement {
     if (row && this._hass?.callWS && (!c || (!c.busy && (c.state !== row.state || Date.now() - c.at >= 60000)))) void this.loadTodo(id);
     return c?.items || [];
   }
+  // optimistic writes (add/check/delete/edit) live as ops over the last server list until HA
+  // (slow list integrations can lag ~50s) returns them; reconciled ops drop out, the rest keep rendering
+  todoMerge(server,ops = []) {
+    let items = server.map(x=>({...x}));
+    for (const op of ops) {
+      if (op.kind === 'add') items.push({uid:op.uid,summary:op.summary,done:false,pending:true,...(op.description ? {description:op.description} : {}),...(op.due ? {due:op.due} : {})});
+      else if (op.kind === 'edit') items = items.map(x=>x.uid === op.uid ? {...x,summary:op.summary,...(op.description !== undefined ? {description:op.description} : {}),due:op.due || undefined,pending:true} : x);
+      else if (op.kind === 'update') items = items.map(x=>x.uid === op.uid ? {...x,done:op.done,pending:true} : x);
+      else if (op.kind === 'remove') items = items.filter(x=>!op.uids.includes(x.uid));
+    }
+    return items;
+  }
+  todoReconcile(server,ops = []) {
+    const used = new Set();
+    return ops.filter(op=>{
+      if (Date.now() - op.at > 300000) return false;
+      if (op.kind === 'add') {
+        const hit = server.find(x=>!used.has(x.uid) && !op.base.includes(x.uid) && fold(x.summary) === fold(op.summary) && (!op.description || x.description === op.description));
+        if (hit) { used.add(hit.uid); return false; }
+        return true;
+      }
+      if (op.kind === 'edit') { const x = server.find(y=>y.uid === op.uid); if (!x) return false;
+        const dueDay = v => v ? String(v).slice(0,10) : '';
+        return fold(x.summary) !== fold(op.summary) || (op.description != null && (x.description || '') !== op.description) || dueDay(x.due) !== dueDay(op.due); }
+      if (op.kind === 'update') { const x = server.find(y=>y.uid === op.uid); return Boolean(x && x.done !== op.done); }
+      return op.uids.some(uid=>server.some(x=>x.uid === uid));
+    });
+  }
   async loadTodo(id) {
     const cache = this.todoStore(), row = this.row(id), prev = cache.get(id);
-    const request = {items:prev?.items || [],state:row?.state,busy:true};
+    const request = {items:prev?.items || [],server:prev?.server || prev?.items || [],ops:prev?.ops || [],state:row?.state,busy:true};
     cache.set(id,request);
     try {
       const res = await this._hass.callWS({type:'todo/item/list',entity_id:id});
       if (cache.get(id) !== request) return;
-      const items = (Array.isArray(res?.items) ? res.items : []).filter(isObj).map(x=>({uid:String(x.uid ?? x.summary),summary:String(x.summary ?? ''),done:x.status === 'completed',...(typeof x.due === 'string' && x.due ? {due:x.due} : {})})).filter(x=>x.summary);
-      if (this.row(id)?.state === request.state) request.items = items;
+      const items = (Array.isArray(res?.items) ? res.items : []).filter(isObj).map(x=>({uid:String(x.uid ?? x.summary),summary:String(x.summary ?? ''),done:x.status === 'completed',...(typeof x.due === 'string' && x.due ? {due:x.due} : {}),...(typeof x.description === 'string' && x.description ? {description:x.description} : {})})).filter(x=>x.summary);
+      if (this.row(id)?.state === request.state || request.ops.length) {
+        request.server = items;
+        request.ops = this.todoReconcile(items,request.ops);
+        request.items = this.todoMerge(items,request.ops);
+      }
     } catch {
       if (cache.get(id) !== request) return;
-      request.items = [];
-      request.error = true;
+      if (!request.ops.length) { request.items = []; request.error = true; }
     }
     if (cache !== this.todoStore()) return;
     request.at = Date.now();
@@ -20442,7 +20473,7 @@ class AuraDomu extends HTMLElement {
     const sf = this.readOnly(id) ? 0 : Number(row.attrs.supported_features) || 0, canAdd = (sf & 1) > 0, canTick = (sf & 4) > 0, canClear = (sf & 2) > 0;
     const tabs = lists.length > 1 ? `<div class="modes">${lists.map(l=>`<button class="preset" data-act="todo-list" data-val="${escapeHTML(l)}" aria-pressed="${l === id}">${escapeHTML(this.labelFor(this.row(l)))}</button>`).join('')}</div>` : '';
     const due = x => { const d = tasks && !x.done ? this.todoDue(x.due) : null; return d ? `<small class="todo-due${d.over ? ' late' : d.day === 0 ? ' today' : ''}">${escapeHTML(d.over ? `${T('Po terminie')} · ${this.todoDueText(d)}` : this.todoDueText(d))}</small>` : ''; };
-    const item = x => `<button class="todo-item" data-act="todo-tick" data-val="${escapeHTML(x.uid)}" data-done="${x.done}" aria-pressed="${x.done}" ${canTick ? '' : 'disabled'}><span class="todo-box">${x.done ? icon('check') : ''}</span><span class="todo-text"><span>${escapeHTML(x.summary)}</span>${due(x)}</span></button>`;
+    const item = x => `<button class="todo-item${x.pending ? ' pending' : ''}" data-act="todo-tick" data-val="${escapeHTML(x.uid)}" data-done="${x.done}" aria-pressed="${x.done}" ${canTick && !x.pending ? '' : 'disabled'}><span class="todo-box">${x.done ? icon('check') : ''}</span><span class="todo-text"><span>${escapeHTML(x.summary)}</span>${due(x)}${x.pending ? `<small class="todo-saving">${escapeHTML(T('Zapisywanie…'))}</small>` : ''}</span></button>`;
     const cache = this.todoCache?.get(id);
     const doneHTML = !done.length ? '' : hideDone ? `<div class="device-actions"><button class="mini" data-act="todo-show-done">${escapeHTML(`${T(tasks ? 'Pokaż zrobione' : 'Pokaż kupione')} · ${done.length}`)}</button></div>`
       : `<p class="note-line">${T(tasks ? 'Zrobione' : 'Kupione')}</p><div class="todo-list todo-done">${done.map(item).join('')}</div>`;
@@ -20456,15 +20487,38 @@ class AuraDomu extends HTMLElement {
   todoHideDone(tasks = this.todoMode === 'tasks') { return this.uiPrefs()[tasks ? 'tasks_hide_done' : 'shopping_hide_done'] === true; }
   async todoDo(service,data) {
     const id = this.todoList, session = this.agendaSession();
-    const feature = {add_item:1,remove_completed_items:2,update_item:4}[service];
-    if (!id || !this.todoModeLists().includes(id) || this.readOnly(id) || !(this.row(id)?.attrs.supported_features & feature)) return;
-    const c = this.todoCache?.get(id);
-    // od razu na ekranie, potem odświeżenie z HA
-    if (c && service === 'update_item') c.items = c.items.map(x=>x.uid === data.item ? {...x,done:data.status === 'completed'} : x);
-    if (c && service === 'remove_completed_items') c.items = c.items.filter(x=>!x.done);
+    const feature = {add_item:1,remove_item:2,remove_completed_items:2,update_item:4}[service];
+    const sf = Number(this.row(id)?.attrs.supported_features) || 0;
+    if (!id || !this.todoModeLists().includes(id) || this.readOnly(id) || !(sf & feature)) return false;
+    const cache = this.todoStore();
+    let c = cache.get(id);
+    if (!c) { c = {items:[],server:[],ops:[],state:this.row(id)?.state}; cache.set(id,c); }
+    c.server ||= c.items.filter(x=>!x.pending); c.ops ||= [];
+    const send = {...data};
+    const op = service === 'add_item'
+      ? {kind:'add',uid:`optimistic:${Date.now()}:${Math.random().toString(36).slice(2,8)}`,summary:String(data.item || ''),description:send.description || '',due:send.due_datetime ? String(send.due_datetime).replace(' ','T') : send.due_date || '',base:c.server.map(x=>x.uid),at:Date.now()}
+      : service === 'update_item' && (data.rename != null || data.description != null || data.due_date !== undefined || data.due_datetime !== undefined)
+        ? {kind:'edit',uid:data.item,summary:String(data.rename ?? c.items.find(x=>x.uid === data.item)?.summary ?? ''),description:data.description,due:data.due_datetime ? String(data.due_datetime).replace(' ','T') : data.due_date || '',at:Date.now()}
+      : service === 'update_item' ? {kind:'update',uid:data.item,done:data.status === 'completed',at:Date.now()}
+      : {kind:'remove',uids:service === 'remove_item' ? [data.item] : c.items.filter(x=>x.done).map(x=>x.uid),at:Date.now()};
+    c.ops = [...c.ops,op];
+    c.items = this.todoMerge(c.server,c.ops);
     if (this.editing?.type === 'todo') { delete this.signatures['.aura-dialog']; this.renderEditor(); }
-    await this.call(`todo:${id}`,'todo',service,{entity_id:id,...data},'Nie udało się zmienić listy.');
-    if (this.agendaSessionMatches(session) && this.todoModeLists().includes(id)) void this.loadTodo(id);
+    this.queue();
+    const ok = await this.call(`todo:${id}`,'todo',service,{entity_id:id,...send},'Nie udało się zmienić listy.');
+    const now = cache.get(id);
+    if (!ok) {
+      if (now) { now.ops = now.ops.filter(x=>x !== op); now.items = this.todoMerge(now.server || [],now.ops); }
+      if (this.editing?.type === 'todo') { delete this.signatures['.aura-dialog']; this.renderEditor(); }
+      this.queue();
+      return false;
+    }
+    if (this.agendaSessionMatches(session)) {
+      void this.loadTodo(id);
+      // slow list integrations can take ~50s to echo the write; keep reconciling until the op drops
+      for (const wait of [5000,20000,50000]) setTimeout(()=>{ if (this.isConnected && cache.get(id)?.ops?.includes(op)) void this.loadTodo(id); },wait)?.unref?.();
+    }
+    return true;
   }
   /* ---------- Server card (#445): read-only, off by default; several servers ---------- */
   // servers known without asking: one device of a supported integration = one server
@@ -21747,14 +21801,23 @@ class AuraDomu extends HTMLElement {
     let failed = 0;
     const res = await Promise.all(ids.map((x,i)=>x.collection ? [] : this.calendarRequest(x.entity,this.calDays())
       .then(list=>(Array.isArray(list) ? list : []).map(ev=>({...ev,cal:x,ci:i}))).catch(()=>{ failed++; return []; })));
-    this.calEvents = res.flat(); this.calFailed = failed; this.calFor = key; this.calAt = Date.now(); this.calBusy = false;
+    this.calEvents = res.flat();
+    this.calPending = this.calPendingList(this.calEvents);
+    this.calFailed = failed; this.calFor = key; this.calAt = Date.now(); this.calBusy = false;
     this.calSession = session;
     this.queue();
+  }
+  calPendingList(events = []) {
+    if (!this.calPending?.length) return [];
+    if (!this.agendaSessionMatches(this.calPendingSession)) { this.calPending = []; return []; }
+    const now = Date.now(), live = this.calPending.filter(p=>now - (p.at || 0) <= 300000);
+    if (live.length !== this.calPending.length) this.calPending = live;
+    return events.length ? live.filter(p=>!events.some(ev=>ev.cal?.entity === p.cal?.entity && fold(ev.summary) === fold(p.summary) && String(ev.start?.dateTime || ev.start?.date || '').slice(0,16) === String(p.start?.dateTime || p.start?.date || '').slice(0,16))) : live;
   }
   calEventsSorted(load = true) {
     if (load) void this.loadCalendar();
     if (this.calFor !== `${this.calIds().map(x=>x.entity).join(',')}|${this.calDays()}`) return null;
-    return this.sortCalendarEvents((this.calEvents || []).concat(this.calCollectionEvents()));
+    return this.sortCalendarEvents((this.calEvents || []).concat(this.calCollectionEvents(),this.calPendingList(this.calEvents || [])));
   }
   sortCalendarEvents(events) {
     const today = this.dayKey(Date.now()), now = Date.now();
@@ -21864,7 +21927,8 @@ class AuraDomu extends HTMLElement {
     if (!got) return null;
     const grid = this.calGrid(ym), from = grid[0], to = grid.at(-1), by = new Map(grid.map(k=>[k,[]])), hide = this.calHideWords();
     const step = (k,n) => { const [y,m,d] = k.split('-').map(Number); return new Date(Date.UTC(y,m - 1,d + n)).toISOString().slice(0,10); };
-    for (const ev of [...got.events,...this.calCollectionEvents()]) {
+    const pendingCal = this.calPendingList(got.events);
+    for (const ev of [...got.events,...this.calCollectionEvents(),...pendingCal]) {
       if (hide.some(w=>fold(ev.summary || '').includes(w))) continue;
       const allDay = Boolean(ev.start?.date && !ev.start?.dateTime);
       let k0, k1, t = null, te = null;
@@ -21992,13 +22056,26 @@ class AuraDomu extends HTMLElement {
     const wrong = this.calEventError(o);
     ed.error = wrong ? T(wrong) : '';
     if (wrong) { show(); this.$('.special-error')?.focus?.(); return; }
-    ed.saving = true; show();
+    ed.saving = true;
     const failed = 'Nie udało się dodać wydarzenia. Sprawdź ten kalendarz w Home Assistant.';
-    const ok = this.calWritable().some(x=>x.entity === o.cal) && await this.call(`calevent:${o.cal}`,'calendar','create_event',this.calEventData(o),failed);
-    ed.saving = false;
-    if (!ok) { ed.error = T(failed); show(); this.$('.special-error')?.focus?.(); return; }
+    const data = this.calEventData(o);
+    const cal = this.calIds().find(x=>x.entity === o.cal) || {entity:o.cal};
+    const pending = {summary:data.summary,description:data.description || '',location:data.location || '',cal,ci:this.calIds().indexOf(cal),pending:true,at:Date.now(),
+      start:o.all ? {date:o.d0} : {dateTime:`${o.d0}T${o.t0}:00`},end:o.all ? {date:this.calStep(o.d1,1)} : {dateTime:`${o.d1}T${o.t1}:00`}};
+    const basePending = this.calPendingList();
+    this.calPendingSession = this.agendaSession();
+    this.calPending = [...basePending,pending];
     if (this.editing === ed) this.closeEditor();
     if (this.calView() === 'month' || this.ui.page === 'home') { this.calMonth = o.d0.slice(0,7); this.calSel = o.d0; }
+    this.queue();
+    const ok = this.calWritable().some(x=>x.entity === o.cal) && await this.call(`calevent:${o.cal}`,'calendar','create_event',data,failed);
+    if (!ok) {
+      this.calPending = (this.calPending || []).filter(x=>x !== pending);
+      ed.saving = false; ed.error = T(failed);
+      this.openEditor(ed); show(); this.$('.special-error')?.focus?.(); this.queue();
+      return;
+    }
+    ed.saving = false;
     this.toast(T('Dodano: {n}',{n:`${o.summary.trim()} · ${cap(this.binDate(o.d0,{weekday:'short',day:'numeric',month:'short'}))}`}));
     this.calRefresh();
     // online calendars (Google, CalDAV) show a new event a moment later
@@ -22214,7 +22291,7 @@ class AuraDomu extends HTMLElement {
     const before = day && !ev.allDay && ev.k0 < day, after = day && !ev.allDay && ev.k1 > day;
     const time = ev.allDay || before && after ? `<b>${escapeHTML(T('cały dzień'))}</b>`
       : `<b>${escapeHTML(before ? '…' : this.time(ev.t))}</b><small>${escapeHTML(after ? '…' : this.time(ev.te))}</small>`;
-    return `<div class="bin-row cal-row${live ? ' soon' : ''}"><span class="cal-time">${time}</span>${hidden ? '' : `<i class="cal-dot" style="--c:${this.calColor(ev)}"></i>`}<div><b>${escapeHTML(ev.summary || '—')}</b>${details ? `<small>${escapeHTML(details)}</small>` : ''}</div>${live ? `<span class="when">${escapeHTML(T('teraz'))}</span>` : ''}</div>`;
+    return `<div class="bin-row cal-row${live ? ' soon' : ''}${ev.pending ? ' pending' : ''}"><span class="cal-time">${time}</span>${hidden ? '' : `<i class="cal-dot" style="--c:${this.calColor(ev)}"></i>`}<div><b>${escapeHTML(ev.summary || '—')}</b>${details || ev.pending ? `<small>${escapeHTML(details)}${ev.pending ? `${details ? ' · ' : ''}${escapeHTML(T('Zapisywanie…'))}` : ''}</small>` : ''}</div>${live ? `<span class="when">${escapeHTML(T('teraz'))}</span>` : ''}</div>`;
   }
 
   /* ---------- jakość powietrza (zakładka Pogoda i ekran Dom) ---------- */
