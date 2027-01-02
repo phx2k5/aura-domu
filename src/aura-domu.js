@@ -936,10 +936,10 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .aura:is([data-still],[data-anim-off]) .ev-scene *{animation:none!important}@media(prefers-reduced-motion:reduce){.ev-scene *{animation:none!important}}
 .todo-list{display:grid;gap:6px;margin:10px 0}.todo-item{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:8px 12px;border-radius:14px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);text-align:left;font:inherit;color:var(--ink)}
 .todo-item:active{box-shadow:var(--sunken-sm)}.todo-box{width:20px;height:20px;flex:none;border-radius:7px;border:1.5px solid var(--muted);display:grid;place-items:center}.todo-box svg{width:14px;height:14px}
-.todo-done .todo-item{opacity:.55}.todo-done .todo-item span:last-child{text-decoration:line-through}.todo-done .todo-box{border-color:var(--accent);color:var(--accent)}.todo-item.pending{opacity:.62}.todo-saving{display:inline-block;width:max-content;padding:0 7px;border-radius:99px;font-size:11px;font-weight:600;line-height:17px;color:var(--muted);background:color-mix(in srgb,var(--accent) 14%,transparent)}.cal-row.pending{opacity:.62}
+.todo-done .todo-item{opacity:.55}.todo-done .todo-item span:last-child{text-decoration:line-through}.todo-done .todo-box{border-color:var(--accent);color:var(--accent)}.todo-item.pending{opacity:.62}.todo-saving{display:inline-block;width:max-content;padding:0 7px;border-radius:99px;font-size:11px;font-weight:600;line-height:17px;color:var(--muted);background:color-mix(in srgb,var(--accent) 14%,transparent)}.cal-row.pending{opacity:.62}.todo-row{display:flex;gap:6px;align-items:stretch}.todo-row .todo-item{flex:1;min-width:0}.todo-edit{flex:none;width:44px;display:grid;place-items:center;border-radius:14px;background:var(--convex);border:1px solid var(--edge);color:var(--ink);font:inherit;cursor:pointer}.todo-edit svg{width:19px;height:19px}.todo-edit:active{box-shadow:var(--sunken-sm)}.aura[data-theme=dark] .todo-due-input{color-scheme:dark}.todo-due-input::-webkit-calendar-picker-indicator{opacity:.75;cursor:pointer}.aura[data-theme=dark] .todo-due-input::-webkit-calendar-picker-indicator{filter:invert(.75);opacity:.85}.todo-reminder{display:flex;align-items:center;justify-content:space-between;gap:12px}.todo-item-form .cal-when>.modes{display:flex}
 .todo-text{display:grid;gap:2px;min-width:0;text-align:left}.todo-due{font-size:11.5px;color:var(--muted)}.todo-due.today{color:var(--accent)}.todo-due.late{color:var(--bad)}.tile small.task-late{color:var(--bad)}
 .aura-dialog .todo-head{position:sticky;top:-20px;z-index:3;margin:-20px -20px 0;padding:20px 62px 8px 20px;background:var(--convex);border-radius:22px 22px 0 0}.aura-dialog .todo-head h2{margin:0;overflow-wrap:anywhere}.aura-dialog .todo-head .pop-x{top:12px;right:12px}
-.todo-form{margin:12px 0 4px}.aura-dialog .modes+.todo-form{margin-top:10px}
+.todo-form{display:flex;gap:6px;margin:12px 0 4px}.todo-form .todo-new{flex:1;min-width:0}.todo-new-details{align-self:stretch}.aura-dialog .modes+.todo-form{margin-top:10px}
 /* okno listy zakupów/zadań samo się nie przewija: nagłówek, listy i pole „Dopisz…” stoją, przewija się tylko .todo-scroll */
 .aura-dialog[open]:has(>.todo-scroll){display:flex;flex-direction:column;overflow:hidden;padding:0}
 .aura-dialog:has(>.todo-scroll)>:not(.todo-head,.todo-scroll){flex:none;margin-left:20px;margin-right:20px}
@@ -2511,7 +2511,7 @@ const EN = {
   'Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.':'Empty group. Move tiles here with the arrows or with "Move to…".','Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.':'A header splits the tiles of this tab into groups. Saved to your HA account.',
   'Nazwa zakładki':'Tab name','Zmień nazwę':'Rename','Zmień nazwę: {n}':'Rename: {n}','Zapis: Twoje konto HA, wszystkie urządzenia. Puste pole przywraca nazwę domyślną.':'Saved to your HA account, all devices. An empty field restores the default name.',
   'Serwer':'Server','Serwery':'Servers','Procesor':'Processor','Pamięć RAM':'Memory','Dyski':'Storage','Dysk':'Disk','Dysk systemowy':'System disk','Temperatury':'Temperatures','Czas pracy':'Uptime','Działające maszyny wirtualne':'Virtual machines running','Działające kontenery':'Containers running','Lista maszyn':'List of machines','Maszyny':'Machines','Kontenery':'Containers','Maszyny i kontenery':'Machines and containers','Działa':'Running','Nie działa':'Not running','Zatrzymana':'Stopped','Nie działa: {n}':'Not running: {n}','Wszystkie działają':'All running','serwer':'server','serwery':'servers','serwerów':'servers','{a} z {b}':'{a} of {b}','CPU':'CPU','RAM':'RAM','Znaleziony sam':'Found automatically','Znaleziony sam, z Twoimi zmianami':'Found automatically, with your changes','Dodany ręcznie':'Added by you','Czujniki i nazwa':'Sensors and name','Przywróć automatyczne czujniki':'Restore automatic sensors','Pokazuj na Domu':'Show on Home','Dodaj serwer':'Add server','Nie wybrano':'None chosen','Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.':'Processor, memory, storage, temperatures and machines in one card on Home. Aura only shows the readings, it never starts or stops anything. It finds servers from the Proxmox VE, System Monitor and Glances integrations by itself. Add others by choosing their sensors.',
-  'Zadania':'Tasks','Listy zadań':'Task lists','Nie wybrano. Karta Zadania się nie pokaże.':'None chosen. The Tasks card will not show.','Wybierz listy, aby karta się pojawiła':'Choose lists to show the card','zadanie':'task','zadania':'tasks','zadań':'tasks','Wszystko zrobione':'All done','{n} po terminie':'{n} overdue','{n} na dziś':'{n} due today','Po terminie':'Overdue','Zrobione':'Done','Wyczyść zrobione':'Clear done',
+  'Zadania':'Tasks','Listy zadań':'Task lists','Nie wybrano. Karta Zadania się nie pokaże.':'None chosen. The Tasks card will not show.','Wybierz listy, aby karta się pojawiła':'Choose lists to show the card','zadanie':'task','zadania':'tasks','zadań':'tasks','Wszystko zrobione':'All done','{n} po terminie':'{n} overdue','{n} na dziś':'{n} due today','Po terminie':'Overdue','Zrobione':'Done','Wyczyść zrobione':'Clear done','Termin':'Due','Data terminu':'Due date','Godzina terminu':'Due time','Bez terminu':'No due date','Utwórz przypomnienie w kalendarzu':'Create a calendar reminder','Kalendarz przypomnienia':'Reminder calendar','Szczegóły pozycji':'Item details','Edytuj pozycję':'Edit item','Nazwa pozycji':'Item name','Opis':'Description',
   'Zakupy':'Shopping','Pokazuj kupione':'Show bought','Ukrywaj kupione':'Hide bought','Pokazuj zrobione':'Show done','Ukrywaj zrobione':'Hide done','Pokaż kupione':'Show bought','Pokaż zrobione':'Show done','Listy zakupów':'Shopping lists','Wszystkie listy z Home Assistant':'All lists from Home Assistant','Wybierz listy':'Choose lists','Wszystko kupione':'All bought','{n} listy':'{n} lists','Dopisz…':'Add…','Lista jest pusta.':'The list is empty.','Kupione':'Bought','Wyczyść kupione':'Clear bought','Nie udało się zmienić listy.':'Could not change the list.','rzecz':'item','rzeczy':'items',
   'Powitanie':'Greeting','pora dnia i imię':'time of day and name','Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.':'For example an HA template sensor that greets people by name. Useful on a tablet with a technical account.',
   'Ładowanie':'Charging','Jazda':'Driving','Cofanie':'Reversing','Naładowane':'Charge complete','Podłączone':'Plugged in','Zaparkowane':'Parked','uśpione':'asleep','Pełne za':'Full in','Limit ładowania':'Charge limit','Dodano':'Added','Ostatnie ładowanie':'Last charge','Zamki':'Locks','Tryb strażnika':'Sentry mode','Włączony':'On','Kabina':'Cabin','klimatyzacja włączona':'climate on','na zewnątrz':'outside','Opony':'Tyres','sprawdź':'check','Przebieg':'Odometer','Oprogramowanie':'Software','aktualizacja gotowa':'update ready','Przedni bagażnik':'Frunk','Bagażnik':'Boot',
@@ -8382,7 +8382,7 @@ class AuraDomu extends HTMLElement {
     this.saverKey = null;
     if (this.saverOn) { this.saverOn = false; clearInterval(this.saverClock); this.armSaver(); }
     // Enter w polu kreatora drużyn: jak „Dalej”, bez wysyłania formularza (to przeładowałoby stronę)
-    this.root.addEventListener('submit', ev => { if (ev.target.matches?.('.special-form') && this.editing?.type === 'special') { ev.preventDefault(); this.editorAction('ed-special-save'); return; } if (ev.target.closest?.('.cal-form')) { ev.preventDefault(); if (this.editing?.type === 'calevent') this.editorAction('ed-cal-save'); return; } if (ev.target.closest?.('.pin-form')) { ev.preventDefault(); void this.alarmSend(); return; } if (ev.target.closest?.('.level-form')) { ev.preventDefault(); this.editorAction('ed-level-add',''); return; } if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]') || this.$('[data-act=ed-menulink-save]') || this.$('[data-act=ed-ownsep-save]') || this.$('[data-act=ed-sectitle-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
+    this.root.addEventListener('submit', ev => { if (ev.target.matches?.('.special-form') && this.editing?.type === 'special') { ev.preventDefault(); this.editorAction('ed-special-save'); return; } if (ev.target.closest?.('.todo-item-form')) { ev.preventDefault(); void this.saveTodoItem(); return; } if (ev.target.closest?.('.cal-form')) { ev.preventDefault(); if (this.editing?.type === 'calevent') this.editorAction('ed-cal-save'); return; } if (ev.target.closest?.('.pin-form')) { ev.preventDefault(); void this.alarmSend(); return; } if (ev.target.closest?.('.level-form')) { ev.preventDefault(); this.editorAction('ed-level-add',''); return; } if (ev.target.closest?.('.todo-form')) { ev.preventDefault(); const inp = this.$('.todo-new'), v = String(inp?.value || '').trim().slice(0,200); if (v) { inp.value = ''; void this.todoDo('add_item',{item:v}); } return; } if (ev.target.closest?.('.tab-name-form')) { ev.preventDefault(); (this.$('[data-act=ed-tabname]') || this.$('[data-act=ed-owntab-save]') || this.$('[data-act=ed-menulink-save]') || this.$('[data-act=ed-ownsep-save]') || this.$('[data-act=ed-sectitle-save]'))?.click(); return; } if (!ev.target.closest?.('.tt-form')) return; ev.preventDefault(); this.$('[data-act=tt-next]')?.click(); });
     // górny pasek na komputerze: kółko myszy przewija zakładki w poziomie, strzałki pokazują się, gdy coś jest schowane
     // nasłuch na całej karcie (pasek bywa budowany od nowa po zmianie zakładek)
     this.root.addEventListener('wheel', ev => {
@@ -11110,6 +11110,7 @@ class AuraDomu extends HTMLElement {
     if (ed.type === 'teamtracker') { this.setHTML('.aura-dialog',this.ttDialog()); return; }
     if (ed.type === 'covergroup') { this.setHTML('.aura-dialog',this.cgDialog(ed)); return; }
     if (ed.type === 'todo') { this.renderTodo(); return; }
+    if (ed.type === 'todoitem') { this.setHTML('.aura-dialog',this.todoItemDialog()); return; }
     if (ed.type === 'calevent') { this.renderCalDialog(ed); return; }
     if (ed.type === 'lights') { this.renderLights(); return; }
     if (ed.type === 'server') { this.setHTML('.aura-dialog',this.serverDialog()); return; }
@@ -20472,19 +20473,76 @@ class AuraDomu extends HTMLElement {
     // funkcje listy z HA: 1 dodawanie, 2 usuwanie, 4 zmiana (odhaczanie)
     const sf = this.readOnly(id) ? 0 : Number(row.attrs.supported_features) || 0, canAdd = (sf & 1) > 0, canTick = (sf & 4) > 0, canClear = (sf & 2) > 0;
     const tabs = lists.length > 1 ? `<div class="modes">${lists.map(l=>`<button class="preset" data-act="todo-list" data-val="${escapeHTML(l)}" aria-pressed="${l === id}">${escapeHTML(this.labelFor(this.row(l)))}</button>`).join('')}</div>` : '';
-    const due = x => { const d = tasks && !x.done ? this.todoDue(x.due) : null; return d ? `<small class="todo-due${d.over ? ' late' : d.day === 0 ? ' today' : ''}">${escapeHTML(d.over ? `${T('Po terminie')} · ${this.todoDueText(d)}` : this.todoDueText(d))}</small>` : ''; };
-    const item = x => `<button class="todo-item${x.pending ? ' pending' : ''}" data-act="todo-tick" data-val="${escapeHTML(x.uid)}" data-done="${x.done}" aria-pressed="${x.done}" ${canTick && !x.pending ? '' : 'disabled'}><span class="todo-box">${x.done ? icon('check') : ''}</span><span class="todo-text"><span>${escapeHTML(x.summary)}</span>${due(x)}${x.pending ? `<small class="todo-saving">${escapeHTML(T('Zapisywanie…'))}</small>` : ''}</span></button>`;
+    const due = x => { const d = !x.done ? this.todoDue(x.due) : null; return d ? `<small class="todo-due${d.over ? ' late' : d.day === 0 ? ' today' : ''}">${escapeHTML(d.over ? `${T('Po terminie')} · ${this.todoDueText(d)}` : this.todoDueText(d))}</small>` : ''; };
+    const item = x => `<div class="todo-row"><button class="todo-item${x.pending ? ' pending' : ''}" data-act="todo-tick" data-val="${escapeHTML(x.uid)}" data-done="${x.done}" aria-pressed="${x.done}" ${canTick && !x.pending ? '' : 'disabled'}><span class="todo-box">${x.done ? icon('check') : ''}</span><span class="todo-text"><span>${escapeHTML(x.summary)}</span>${due(x)}${x.pending ? `<small class="todo-saving">${escapeHTML(T('Zapisywanie…'))}</small>` : ''}</span></button>${canTick && !x.pending ? `<button class="todo-edit" data-act="todo-edit" data-val="${escapeHTML(x.uid)}" aria-label="${escapeHTML(T('Edytuj pozycję'))}" title="${escapeHTML(T('Szczegóły pozycji'))}">${icon('pen')}</button>` : ''}</div>`;
     const cache = this.todoCache?.get(id);
     const doneHTML = !done.length ? '' : hideDone ? `<div class="device-actions"><button class="mini" data-act="todo-show-done">${escapeHTML(`${T(tasks ? 'Pokaż zrobione' : 'Pokaż kupione')} · ${done.length}`)}</button></div>`
       : `<p class="note-line">${T(tasks ? 'Zrobione' : 'Kupione')}</p><div class="todo-list todo-done">${done.map(item).join('')}</div>`;
     return `${head(this.labelFor(row))}${tabs}
-      ${canAdd ? `<form class="todo-form"><input class="ed-input todo-new" data-list="${escapeHTML(id)}" maxlength="200" placeholder="${escapeHTML(T('Dopisz…'))}" autocomplete="off" enterkeyhint="done"></form>` : ''}
+      ${canAdd ? `<form class="todo-form"><input class="ed-input todo-new" data-list="${escapeHTML(id)}" maxlength="200" placeholder="${escapeHTML(T('Dopisz…'))}" autocomplete="off" enterkeyhint="done"><button type="button" class="todo-edit todo-new-details" data-act="todo-new-details" aria-label="${escapeHTML(T('Szczegóły pozycji'))}" title="${escapeHTML(T('Szczegóły pozycji'))}">${icon('pen')}</button></form>` : ''}
       <div class="todo-scroll" data-list="${escapeHTML(id)}"><div class="todo-list">${open.length ? open.map(item).join('') : `<p class="note-line">${T(cache?.busy && !items.length ? 'Chwilę…' : 'Lista jest pusta.')}</p>`}</div>
       ${doneHTML}
       ${done.length && canClear ? `<div class="ed-actions"><button class="mini" data-act="todo-clear">${T(tasks ? 'Wyczyść zrobione' : 'Wyczyść kupione')}</button></div>` : ''}</div>`;
   }
   // Ustawienia → Dom i domownicy: osobno dla Zakupów i Zadań (konto HA)
   todoHideDone(tasks = this.todoMode === 'tasks') { return this.uiPrefs()[tasks ? 'tasks_hide_done' : 'shopping_hide_done'] === true; }
+  // item details: name, description and a due date/time picker (when the list supports
+  // them: HA todo features 16 due date, 32 due datetime, 64 description), plus an
+  // optional one-off calendar reminder for the due moment
+  openTodoItem(uid) {
+    const item = this.todoItems(this.todoList).find(x=>x.uid === uid); if (!item) return;
+    const due = this.todoDue(item.due);
+    this.openEditor({type:'todoitem',list:this.todoList,mode:this.todoMode,scope:this.todoScope,uid,
+      summary:item.summary,description:item.description || '',done:item.done,
+      // the picker shows the due time in the HA time zone, like the rest of the card
+      date:due?.key || '',time:due?.at != null ? dtf('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:this._hass?.config?.time_zone}).format(due.at) : '',reminder:false,cal:this.calDefault()?.entity || ''});
+  }
+  openTodoNew(summary = '') {
+    this.openEditor({type:'todoitem',list:this.todoList,mode:this.todoMode,scope:this.todoScope,uid:'',isNew:true,
+      summary:String(summary || '').slice(0,200),description:'',done:false,date:'',time:'',reminder:false,cal:this.calDefault()?.entity || ''});
+    requestAnimationFrame(()=>this.$('.todo-item-form [name=summary]')?.focus?.({preventScroll:true}));
+  }
+  todoItemDialog() {
+    const ed = this.editing, row = this.row(ed.list), sf = this.readOnly(ed.list) ? 0 : Number(row?.attrs.supported_features) || 0;
+    const cals = this.calWritable(), today = this.dayKey(Date.now());
+    const tomorrow = (()=>{ const [y,m,d] = today.split('-').map(Number); return new Date(Date.UTC(y,m - 1,d + 1)).toISOString().slice(0,10); })();
+    return `<h2>${escapeHTML(T('Szczegóły pozycji'))}</h2>
+      <form class="todo-item-form cal-form">
+      <label><small>${escapeHTML(T('Nazwa pozycji'))}</small><input class="ed-input" name="summary" maxlength="200" value="${escapeHTML(ed.summary)}" autocomplete="off"></label>
+      ${(sf & 64) ? `<label><small>${escapeHTML(T('Opis'))}</small><textarea class="ed-input" name="description" rows="2" maxlength="2000">${escapeHTML(ed.description)}</textarea></label>` : ''}
+      ${(sf & 48) ? `<div class="cal-when"><small>${escapeHTML(T('Termin'))}</small><div class="modes">${[['',T('Bez terminu')],[today,T('Dziś')],[tomorrow,T('Jutro')]].map(([v,l])=>`<button type="button" class="preset" data-act="todo-item-due" data-val="${v}" aria-pressed="${ed.date === v}">${escapeHTML(l)}</button>`).join('')}</div><div><input class="ed-input todo-due-input" name="date" type="date" value="${escapeHTML(ed.date)}" aria-label="${escapeHTML(T('Data terminu'))}">${(sf & 32) ? `<input class="ed-input todo-due-input" name="time" type="time" value="${escapeHTML(ed.time)}" aria-label="${escapeHTML(T('Godzina terminu'))}">` : ''}</div></div>` : ''}
+      ${cals.length ? `<div class="todo-reminder"><small>${escapeHTML(T('Utwórz przypomnienie w kalendarzu'))}</small><button type="button" class="preset" data-act="todo-item-reminder" aria-pressed="${Boolean(ed.reminder)}">${escapeHTML(T(ed.reminder ? 'Włączone' : 'Wyłączone'))}</button></div>
+      ${ed.reminder ? `<div><small>${escapeHTML(T('Kalendarz przypomnienia'))}</small><div class="modes">${cals.map(x=>`<button type="button" class="preset" data-act="todo-item-cal" data-val="${escapeHTML(x.entity)}" aria-pressed="${x.entity === ed.cal}">${escapeHTML(this.calName(x))}</button>`).join('')}</div></div>` : ''}` : ''}
+      </form>
+      <div class="ed-actions"><button class="mini" data-act="todo-item-save">${escapeHTML(T(ed.isNew ? 'Dodaj' : 'Zapisz'))}</button><button class="mini" data-act="todo-item-back">${escapeHTML(T('Zamknij'))}</button></div>`;
+  }
+  // Save dismisses immediately and writes through todoDo so slow lists keep the pending edit until confirmed.
+  async saveTodoItem() {
+    const ed = this.editing; if (ed?.type !== 'todoitem') return;
+    const form = this.$('.todo-item-form'), val = n => String(form?.querySelector(`[name=${n}]`)?.value || '').trim();
+    const summary = val('summary').slice(0,200); if (!summary) { this.toast(T('Nazwa pozycji')); return; }
+    const sf = this.readOnly(ed.list) ? 0 : Number(this.row(ed.list)?.attrs.supported_features) || 0;
+    const date = val('date'), time = val('time'), description = val('description');
+    const reminder = Boolean(ed.reminder) && Boolean(date), cal = ed.cal;
+    const data = {};
+    if (sf & 64) data.description = description;
+    if (date && time && (sf & 32)) data.due_datetime = `${date} ${time}:00`;
+    else if (date && (sf & 16)) data.due_date = date;
+    else if (!date && (sf & 48) && !ed.isNew) data.due_date = null;
+    this.todoList = ed.list; this.todoMode = ed.mode; this.todoScope = ed.scope;
+    this.openEditor({type:'todo'});
+    const ok = ed.isNew
+      ? await this.todoDo('add_item',{item:summary,...data})
+      : await this.todoDo('update_item',{item:ed.uid,rename:summary,status:ed.done ? 'completed' : 'needs_action',...data});
+    if (ok && reminder && cal) {
+      const start = time || '09:00';
+      const end = new Date(Date.parse(`${date}T${start}:00Z`) + 30 * 6e4).toISOString();
+      await this.call(`calevent:${cal}`,'calendar','create_event',{entity_id:cal,summary,
+        start_date_time:`${date} ${start}:00`,end_date_time:`${end.slice(0,10)} ${end.slice(11,16)}:00`,
+        description:this.labelFor(this.row(ed.list))},
+        'Nie udało się dodać wydarzenia. Sprawdź ten kalendarz w Home Assistant.');
+    }
+  }
   async todoDo(service,data) {
     const id = this.todoList, session = this.agendaSession();
     const feature = {add_item:1,remove_item:2,remove_completed_items:2,update_item:4}[service];
@@ -26444,6 +26502,18 @@ class AuraDomu extends HTMLElement {
     if (act === 'tt-add') void this.ttStart();
     if (act === 'todo-list' && this.todoModeLists().includes(button.dataset.val)) { this.todoList = button.dataset.val; void this.loadTodo(this.todoList); delete this.signatures['.aura-dialog']; this.renderEditor(); }
     if (act === 'todo-tick' && button.dataset.val) void this.todoDo('update_item',{item:button.dataset.val,status:button.dataset.done === 'true' ? 'needs_action' : 'completed'});
+    if (act === 'todo-edit' && button.dataset.val) this.openTodoItem(button.dataset.val);
+    if (act === 'todo-new-details') this.openTodoNew(this.$('.todo-new')?.value || '');
+    if (act === 'todo-item-cal' && this.editing?.type === 'todoitem') { this.editing.cal = button.dataset.val; delete this.signatures['.aura-dialog']; this.renderEditor(); }
+    if ((act === 'todo-item-due' || act === 'todo-item-reminder') && this.editing?.type === 'todoitem') {
+      const f = this.$('.todo-item-form'), get = n => f?.querySelector(`[name=${n}]`)?.value;
+      Object.assign(this.editing,{summary:get('summary') ?? this.editing.summary,description:get('description') ?? this.editing.description,date:get('date') ?? this.editing.date,time:get('time') ?? this.editing.time});
+      if (act === 'todo-item-due') this.editing.date = button.dataset.val || '';
+      else this.editing.reminder = !this.editing.reminder;
+      delete this.signatures['.aura-dialog']; this.renderEditor();
+    }
+    if (act === 'todo-item-save') void this.saveTodoItem();
+    if (act === 'todo-item-back') { const ed = this.editing; if (ed?.type === 'todoitem') { this.todoList = ed.list; this.todoMode = ed.mode; this.todoScope = ed.scope; } this.openEditor({type:'todo'}); this.renderEditor(); }
     if (act === 'todo-show-done') { this.todoShowDone = true; delete this.signatures['.aura-dialog']; this.renderEditor(); }
     if (act === 'todo-clear') void this.todoDo('remove_completed_items',{});
     if (act === 'tab-rename' && standardTab(button.dataset.val)) {
