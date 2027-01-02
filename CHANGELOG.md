@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.50.0
+
+- **Tasks tiles on Home and any tab:** the custom **Tasks** tile can now be added on Home, rooms and any other tab (one list per tile or several lists in one), with an optional custom name; an unnamed single-list tile uses the list's own name.
+- **Todo item details:** tap the pencil on any list item or next to the Add field to edit the name, description, due date and time (No due date / Today / Tomorrow chips plus date and time inputs), and optionally create a calendar reminder.
+- **Faster list and calendar updates:** adding, ticking, editing and clearing to-do items and adding calendar events now show right away with a "Saving…" state, survive slow list refreshes, and revert with a notice if Home Assistant refuses the change.
+- **Due tasks in Calendar (optional):** turn on **Due tasks in Calendar** under **Settings → Home and household → Calendars** to show open to-do items with a due date (pending or overdue) in Calendar and on the Home Calendar card, deduplicated against same-day reminder events.
+- **Green colour for sockets and switches that are on:** the optional **Green** setting (Settings → Menu and appearance → This screen) now also applies to sockets and switches added with **Add tile**, in their details popup, in virtual device rows, in YAML device switch buttons, and on extra blind switch buttons. Lights and switches marked as lights keep their warm colour.
+- **Wide bottom menu on tablets and desktops:** choosing **Bottom** in Settings → Menu and appearance → Menu and Home screen now shows all visible tabs in one centred bottom row on wide screens (760 px and up), instead of keeping the phone 4-tab + More layout.
+- **Grouped speaker chips on Home:** when several pinned speakers belong to the same group (such as Sonos), Home now shows one media chip for the group coordinator with the grouped rooms (e.g. `Kitchen + Living room` or `Kitchen +2`) instead of repeating the same track.
+- **Bulgarian language settings:** added the three missing Bulgarian labels for the language manager in Settings.
+- Thank you all for your suggestions, reports and fixes!
+
 ## 0.49.0
 
 - **Simplified Chinese (简体中文):** Aura now speaks 20 languages, including Simplified Chinese (`zh-Hans`, `zh-CN`, `zh-SG`).

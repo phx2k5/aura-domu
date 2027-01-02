@@ -2325,7 +2325,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Κρύφτηκε: {n}. Επαναφορά από εδώ: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "απενεργοποίηση, ενεργοποίηση, εμφάνιση, αφαίρεση καρτέλας",
     "Dzień dłuższy od najkrótszego": "Ημέρα μεγαλύτερη από τη μικρότερη",
-    "Dzień krótszy od najdłuższego": "Ημέρα μικρότερη από τη μεγαλύτερη"
+    "Dzień krótszy od najdłuższego": "Ημέρα μικρότερη από τη μεγαλύτερη",
+    "Zapisywanie…": "Αποθήκευση…",
+    "Oczekujące": "Εκκρεμεί",
+    "Zadania z terminem w Kalendarzu": "Εργασίες με προθεσμία στο Ημερολόγιο",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Εμφανίζει ανοιχτές εργασίες με προθεσμία από όλες τις ορατές λίστες στο Ημερολόγιο και στην κάρτα Ημερολόγιο στο Σπίτι.",
+    "Termin": "Προθεσμία",
+    "Data terminu": "Ημερομηνία προθεσμίας",
+    "Godzina terminu": "Ώρα προθεσμίας",
+    "Bez terminu": "Χωρίς προθεσμία",
+    "Utwórz przypomnienie w kalendarzu": "Δημιουργία υπενθύμισης στο ημερολόγιο",
+    "Kalendarz przypomnienia": "Ημερολόγιο υπενθύμισης",
+    "Szczegóły pozycji": "Λεπτομέρειες στοιχείου",
+    "Edytuj pozycję": "Επεξεργασία στοιχείου",
+    "Nazwa pozycji": "Όνομα στοιχείου",
+    "Opis": "Περιγραφή"
   },
   "demo": {
     "Sufit": "Φωτιστικό οροφής",

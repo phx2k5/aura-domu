@@ -2290,7 +2290,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Dold: {n}. Ta tillbaka den här: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "stäng av, slå på, inaktivera, visa, ta bort flik",
     "Dzień dłuższy od najkrótszego": "Dagen längre än årets kortaste",
-    "Dzień krótszy od najdłuższego": "Dagen kortare än årets längsta"
+    "Dzień krótszy od najdłuższego": "Dagen kortare än årets längsta",
+    "Zapisywanie…": "Sparar…",
+    "Oczekujące": "Förfaller",
+    "Zadania z terminem w Kalendarzu": "Uppgifter med förfallodatum i Kalender",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Visar öppna uppgifter med förfallodatum från alla synliga listor i Kalender och på Kalenderkortet på Hem.",
+    "Termin": "Förfaller",
+    "Data terminu": "Förfallodatum",
+    "Godzina terminu": "Förfallotid",
+    "Bez terminu": "Inget datum",
+    "Utwórz przypomnienie w kalendarzu": "Skapa kalenderpåminnelse",
+    "Kalendarz przypomnienia": "Påminnelsekalender",
+    "Szczegóły pozycji": "Objektdetaljer",
+    "Edytuj pozycję": "Redigera objekt",
+    "Nazwa pozycji": "Objektnamn",
+    "Opis": "Beskrivning"
   },
   "countries": {
     "Australia": "Australien",

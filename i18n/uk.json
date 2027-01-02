@@ -2330,7 +2330,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Приховано: {n}. Повернути можна тут: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "вимкнути, увімкнути, сховати, показати, прибрати вкладку",
     "Dzień dłuższy od najkrótszego": "День довший за найкоротший",
-    "Dzień krótszy od najdłuższego": "День коротший за найдовший"
+    "Dzień krótszy od najdłuższego": "День коротший за найдовший",
+    "Zapisywanie…": "Збереження…",
+    "Oczekujące": "Очікує",
+    "Zadania z terminem w Kalendarzu": "Завдання з терміном у Календарі",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Показує відкриті завдання з терміном з усіх видимих списків у Календарі та на картці Календаря на екрані Дім.",
+    "Termin": "Термін",
+    "Data terminu": "Дата терміну",
+    "Godzina terminu": "Час терміну",
+    "Bez terminu": "Без терміну",
+    "Utwórz przypomnienie w kalendarzu": "Створити нагадування в календарі",
+    "Kalendarz przypomnienia": "Календар нагадування",
+    "Szczegóły pozycji": "Деталі пункту",
+    "Edytuj pozycję": "Редагувати пункт",
+    "Nazwa pozycji": "Назва пункту",
+    "Opis": "Опис"
   },
   "demo": {
     "Sufit": "Стельове світло",

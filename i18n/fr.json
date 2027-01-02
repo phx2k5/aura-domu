@@ -2325,7 +2325,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Masqué : {n}. Pour le rétablir : {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "désactiver, activer, cacher, afficher, supprimer onglet",
     "Dzień dłuższy od najkrótszego": "Jour plus long que le plus court",
-    "Dzień krótszy od najdłuższego": "Jour plus court que le plus long"
+    "Dzień krótszy od najdłuższego": "Jour plus court que le plus long",
+    "Zapisywanie…": "Enregistrement…",
+    "Oczekujące": "À faire",
+    "Zadania z terminem w Kalendarzu": "Tâches avec échéance dans Calendrier",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Affiche les tâches ouvertes avec échéance de toutes les listes visibles dans Calendrier et sur la carte Calendrier de l’Accueil.",
+    "Termin": "Échéance",
+    "Data terminu": "Date d’échéance",
+    "Godzina terminu": "Heure d’échéance",
+    "Bez terminu": "Sans échéance",
+    "Utwórz przypomnienie w kalendarzu": "Créer un rappel dans le calendrier",
+    "Kalendarz przypomnienia": "Calendrier du rappel",
+    "Szczegóły pozycji": "Détails de l’élément",
+    "Edytuj pozycję": "Modifier l’élément",
+    "Nazwa pozycji": "Nom de l’élément",
+    "Opis": "Description"
   },
   "demo": {
     "Sufit": "Plafonnier",

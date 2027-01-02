@@ -2325,7 +2325,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "ซ่อนแล้ว: {n} นำกลับมาได้ที่: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "ปิด เปิด แสดง ลบแท็บ",
     "Dzień dłuższy od najkrótszego": "กลางวันยาวกว่าวันที่สั้นที่สุด",
-    "Dzień krótszy od najdłuższego": "กลางวันสั้นกว่าวันที่ยาวที่สุด"
+    "Dzień krótszy od najdłuższego": "กลางวันสั้นกว่าวันที่ยาวที่สุด",
+    "Zapisywanie…": "กำลังบันทึก…",
+    "Oczekujące": "ครบกำหนด",
+    "Zadania z terminem w Kalendarzu": "งานที่มีกำหนดส่งในปฏิทิน",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "แสดงงานที่ยังไม่เสร็จและมีกำหนดส่งจากรายการที่มองเห็นทั้งหมดในปฏิทินและในการ์ดปฏิทินหน้าบ้าน",
+    "Termin": "กำหนดส่ง",
+    "Data terminu": "วันที่ครบกำหนด",
+    "Godzina terminu": "เวลาครบกำหนด",
+    "Bez terminu": "ไม่มีกำหนดส่ง",
+    "Utwórz przypomnienie w kalendarzu": "สร้างการเตือนในปฏิทิน",
+    "Kalendarz przypomnienia": "ปฏิทินสำหรับการเตือน",
+    "Szczegóły pozycji": "รายละเอียดรายการ",
+    "Edytuj pozycję": "แก้ไขรายการ",
+    "Nazwa pozycji": "ชื่อรายการ",
+    "Opis": "รายละเอียด"
   },
   "demo": {
     "Sufit": "ไฟเพดาน",

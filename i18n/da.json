@@ -2325,7 +2325,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Skjult: {n}. Hent den frem igen her: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "slå fra, slå til, deaktiver, vis, fjern fane",
     "Dzień dłuższy od najkrótszego": "Dagen er længere end årets korteste",
-    "Dzień krótszy od najdłuższego": "Dagen er kortere end årets længste"
+    "Dzień krótszy od najdłuższego": "Dagen er kortere end årets længste",
+    "Zapisywanie…": "Gemmer…",
+    "Oczekujące": "Forfalder",
+    "Zadania z terminem w Kalendarzu": "Opgaver med frist i Kalender",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Viser åbne opgaver med forfaldsdato fra alle synlige lister i Kalender og på Kalender-kortet på Hjem.",
+    "Termin": "Frist",
+    "Data terminu": "Forfaldsdato",
+    "Godzina terminu": "Forfaldstid",
+    "Bez terminu": "Ingen frist",
+    "Utwórz przypomnienie w kalendarzu": "Opret kalenderpåmindelse",
+    "Kalendarz przypomnienia": "Påmindelseskalender",
+    "Szczegóły pozycji": "Detaljer for punkt",
+    "Edytuj pozycję": "Rediger punkt",
+    "Nazwa pozycji": "Navn på punkt",
+    "Opis": "Beskrivelse"
   },
   "demo": {
     "Sufit": "Loftlys",

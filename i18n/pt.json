@@ -2325,7 +2325,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Oculto: {n}. Reponha-o aqui: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "desativar, ativar, mostrar, remover separador",
     "Dzień dłuższy od najkrótszego": "Dia mais longo que o mais curto",
-    "Dzień krótszy od najdłuższego": "Dia mais curto que o mais longo"
+    "Dzień krótszy od najdłuższego": "Dia mais curto que o mais longo",
+    "Zapisywanie…": "A guardar…",
+    "Oczekujące": "Pendente",
+    "Zadania z terminem w Kalendarzu": "Tarefas com prazo no Calendário",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Mostra tarefas abertas com prazo de todas as listas visíveis no Calendário e no cartão Calendário em Casa.",
+    "Termin": "Prazo",
+    "Data terminu": "Data limite",
+    "Godzina terminu": "Hora limite",
+    "Bez terminu": "Sem prazo",
+    "Utwórz przypomnienie w kalendarzu": "Criar lembrete no calendário",
+    "Kalendarz przypomnienia": "Calendário do lembrete",
+    "Szczegóły pozycji": "Detalhes do item",
+    "Edytuj pozycję": "Editar item",
+    "Nazwa pozycji": "Nome do item",
+    "Opis": "Descrição"
   },
   "demo": {
     "Sufit": "Luz do teto",

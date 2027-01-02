@@ -2325,6 +2325,20 @@
     "Wybierz głośniki": "选择扬声器",
     "Graj razem z: {n}": "与以下设备同步播放：{n}",
     "Kolor włączonych gniazdek i przełączników": "开启时插座和开关的颜色",
-    "Światła zostają w ciepłym kolorze.": "灯光保持暖色调。"
+    "Światła zostają w ciepłym kolorze.": "灯光保持暖色调。",
+    "Zapisywanie…": "正在保存…",
+    "Oczekujące": "待办到期",
+    "Zadania z terminem w Kalendarzu": "在日历中显示到期任务",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "在日历和主页的日历卡片中显示所有可见列表中带有截止日期的未完成任务。",
+    "Termin": "截止时间",
+    "Data terminu": "截止日期",
+    "Godzina terminu": "截止时间",
+    "Bez terminu": "无截止日期",
+    "Utwórz przypomnienie w kalendarzu": "创建日历提醒",
+    "Kalendarz przypomnienia": "提醒日历",
+    "Szczegóły pozycji": "项目详情",
+    "Edytuj pozycję": "编辑项目",
+    "Nazwa pozycji": "项目名称",
+    "Opis": "描述"
   }
 }

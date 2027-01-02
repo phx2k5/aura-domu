@@ -2329,7 +2329,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Скрыто: {n}. Вернуть можно здесь: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "выключить, включить, спрятать, показать, убрать вкладку",
     "Dzień dłuższy od najkrótszego": "День длиннее самого короткого",
-    "Dzień krótszy od najdłuższego": "День короче самого длинного"
+    "Dzień krótszy od najdłuższego": "День короче самого длинного",
+    "Zapisywanie…": "Сохранение…",
+    "Oczekujące": "Ожидает",
+    "Zadania z terminem w Kalendarzu": "Задачи со сроком в Календаре",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Показывает открытые задачи со сроком из всех видимых списков в Календаре и на карточке Календаря на экране Дом.",
+    "Termin": "Срок",
+    "Data terminu": "Дата срока",
+    "Godzina terminu": "Время срока",
+    "Bez terminu": "Без срока",
+    "Utwórz przypomnienie w kalendarzu": "Создать напоминание в календаре",
+    "Kalendarz przypomnienia": "Календарь напоминания",
+    "Szczegóły pozycji": "Сведения о пункте",
+    "Edytuj pozycję": "Изменить пункт",
+    "Nazwa pozycji": "Название пункта",
+    "Opis": "Описание"
   },
   "demo": {
     "Sufit": "Потолочный свет",

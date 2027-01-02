@@ -2325,7 +2325,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Oculta: {n}. Recupérala aquí: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "desactivar, activar, mostrar, quitar pestaña",
     "Dzień dłuższy od najkrótszego": "Día más largo que el más corto",
-    "Dzień krótszy od najdłuższego": "Día más corto que el más largo"
+    "Dzień krótszy od najdłuższego": "Día más corto que el más largo",
+    "Zapisywanie…": "Guardando…",
+    "Oczekujące": "Pendiente",
+    "Zadania z terminem w Kalendarzu": "Tareas con fecha en Calendario",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Muestra las tareas pendientes con fecha de todas las listas visibles en Calendario y en la tarjeta Calendario de Inicio.",
+    "Termin": "Vencimiento",
+    "Data terminu": "Fecha de vencimiento",
+    "Godzina terminu": "Hora de vencimiento",
+    "Bez terminu": "Sin fecha",
+    "Utwórz przypomnienie w kalendarzu": "Crear un recordatorio en el calendario",
+    "Kalendarz przypomnienia": "Calendario del recordatorio",
+    "Szczegóły pozycji": "Detalles del elemento",
+    "Edytuj pozycję": "Editar elemento",
+    "Nazwa pozycji": "Nombre del elemento",
+    "Opis": "Descripción"
   },
   "demo": {
     "Sufit": "Luz del techo",

@@ -1,12 +1,12 @@
-// Aura domu — karta Home Assistanta · v0.49.0
+// Aura domu — karta Home Assistanta · v0.50.0
 // https://github.com/krystianokris/aura-domu · licencja MIT
 // Instalacja: HACS (wyszukaj „Aura domu”, kategoria Dashboard) albo ręcznie:
 //   1) skopiuj dist/aura-domu.js do /config/www/aura-domu.js
-//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.49.0 (Moduł JavaScript)
+//   2) Ustawienia → Pulpity → ⋮ → Zasoby → /local/aura-domu.js?v=0.50.0 (Moduł JavaScript)
 //   3) pulpit z widokiem „Panel” i kartą `type: custom:aura-domu`
 // Pełny przykład konfiguracji: examples/aura-domu.yaml i README.
 // shown in Settings, so everyone can see which file the browser really uses
-const AURA_VERSION = '0.49.0';
+const AURA_VERSION = '0.50.0';
 const AURA_CSS = `
 
 
@@ -169,6 +169,7 @@ button svg{flex:none}
 .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:600;letter-spacing:-.025em;font-size:18px}
 .brand-mark{width:27px;height:27px;color:var(--ink)}
 .nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--low);box-shadow:var(--sunken-sm)}.nav-ico{display:none}.nav-more{display:none}.aura:not([data-nav=bottom]) .nav .nav-more{display:none}.aura[data-nav=bottom]{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}.aura[data-nav=bottom] .nav{position:fixed;z-index:30;width:auto;margin:0;left:max(10px,calc(50% - 290px));right:max(10px,calc(50% - 290px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--base) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--raised),0 0 0 1px var(--edge);overflow:visible;-webkit-mask-image:none;mask-image:none;transition:border-radius .25s}.aura[data-nav=bottom] .nav button{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:54px;padding:7px 2px 6px;border-radius:19px;font-size:10px;line-height:1.1;white-space:nowrap}.aura[data-nav=bottom] .nav-txt{max-width:100%;overflow:hidden;text-overflow:ellipsis}.aura[data-nav=bottom] .nav-ico{display:block;line-height:0}.aura[data-nav=bottom] .nav-ico svg{width:21px;height:21px}.aura[data-nav=bottom] .nav [data-slot=more]{display:none}.aura[data-nav=bottom] .nav-more{display:grid}.aura[data-nav=bottom] .nav.open{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:4px;border-radius:28px;padding:10px 6px 6px;max-height:calc((100vh - var(--header-height,0px)) / var(--aura-zoom,1) - 28px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}.aura[data-nav=bottom] .nav.open [data-slot=more]:not([hidden]){display:grid}.aura[data-nav=bottom] .nav [aria-current=page]{background:var(--concave);box-shadow:var(--sunken-sm);border-color:transparent;color:var(--accent)}.aura[data-nav=bottom] .top{flex-wrap:nowrap;min-height:58px}.nav-scrim{position:fixed;inset:0;z-index:29;background:color-mix(in srgb,#10141a 22%,transparent);-webkit-tap-highlight-color:transparent;animation:rise .2s ease both}.nav-scrim[hidden]{display:none}
+@media (min-width:760px){.aura[data-nav=bottom] .nav,.aura[data-nav=bottom] .nav.open{left:12px;right:12px;width:fit-content;max-width:calc(100% - 24px);margin-inline:auto;display:flex;flex-wrap:nowrap;align-items:center;gap:4px;padding:6px 8px;border-radius:26px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.aura[data-nav=bottom] .nav::-webkit-scrollbar{display:none}.aura[data-nav=bottom] .nav button{flex:0 0 auto;min-width:60px;padding:7px 10px 6px}.aura[data-nav=bottom][data-nav-icons] .nav button{min-width:46px;padding:8px}.aura[data-nav=bottom] .nav [data-slot=more]:not([hidden]){display:grid}.aura[data-nav=bottom] .nav .nav-more,.aura[data-nav=bottom] .nav-scrim{display:none}}
 .nav button{padding:8px 17px;border-radius:999px;color:var(--muted);min-height:38px;border:1px solid transparent;transition:color .2s,background .2s,box-shadow .2s}
 .nav button:hover{color:var(--ink)}
 .nav [aria-current=page]{color:var(--ink);background:var(--convex);border-color:var(--edge);box-shadow:var(--raised-xs)}
@@ -9651,18 +9652,41 @@ class AuraDomu extends HTMLElement {
     return [...list.slice(0,5),open];
   }
   mediaChips() {
-    return this.mediaPins().map(id=>{
+    const pins = this.mediaPins(), pinSet = new Set(pins);
+    const seen = new Set(), items = [];
+    for (const id of pins) {
+      if (seen.has(id)) continue;
+      const row = this.row(id);
+      const raw = Array.isArray(row?.attrs.group_members) ? strList(row.attrs.group_members).filter(m=>m.startsWith('media_player.') && this.row(m)) : [];
+      const members = raw.length > 1 && raw.includes(id) ? [...new Set(raw)] : [];
+      const groupedPins = members.filter(m=>pinSet.has(m));
+      if (groupedPins.length > 1) {
+        // #500: several pinned speakers in the same group show as one chip (coordinator first)
+        groupedPins.forEach(m=>seen.add(m));
+        const leader = groupedPins.includes(members[0]) ? members[0] : groupedPins[0];
+        items.push({id:leader,members});
+      } else {
+        seen.add(id);
+        items.push({id,members});
+      }
+    }
+    return items.map(({id,members})=>{
       const row = this.row(id), m = this.mediaInfo(row), on = this.mediaOn(row), playing = row.state === 'playing', name = this.labelFor(row);
+      const others = members.filter(x=>x !== id);
+      const groupName = !others.length ? '' : others.length === 1 ? `${name} + ${this.labelFor(this.row(others[0]))}` : `${name} +${others.length}`;
+      const label = groupName || name;
       const sf = Number(row.attrs.supported_features) || 0;
       const cmd = !this.mediaWritable(row) ? '' : on ? this.mediaPlayback(row) : sf & MF.on ? 'turn_on' : '';
       const tap = T(!cmd ? 'Otwórz' : !on ? 'Włącz' : playing ? 'Wstrzymaj' : 'Graj');
-      const chip = `<button class="state-chip media-chip" data-act="${cmd ? 'media-quick' : 'media-open'}" data-ring="media" data-id="${escapeHTML(id)}" data-playing="${playing}" aria-haspopup="dialog" aria-label="${escapeHTML(`${name}: ${this.stateText(row)}. ${T('Stuknij')}: ${tap}. ${T('Przytrzymaj: menu')}`)}" ${cmd && this.pending.has(`${id}:${cmd}`) ? 'disabled' : ''}>${playing ? '' : icon(MEDIA_GLYPH[m.type])+escapeHTML(name)}<span class="media-chip-state">${icon(!cmd ? 'arrow' : playing ? 'pause' : on ? 'play' : 'power')}</span></button>`;
+      const chip = `<button class="state-chip media-chip" data-act="${cmd ? 'media-quick' : 'media-open'}" data-ring="media" data-id="${escapeHTML(id)}" data-playing="${playing}" aria-haspopup="dialog" aria-label="${escapeHTML(`${label}: ${this.stateText(row)}. ${T('Stuknij')}: ${tap}. ${T('Przytrzymaj: menu')}`)}" ${cmd && this.pending.has(`${id}:${cmd}`) ? 'disabled' : ''}>${playing ? '' : icon(MEDIA_GLYPH[m.type])+escapeHTML(label)}<span class="media-chip-state">${icon(!cmd ? 'arrow' : playing ? 'pause' : on ? 'play' : 'power')}</span></button>`;
       if (!playing) return chip;
-      const title = row.attrs.media_title || row.attrs.app_name || name;
+      const title = row.attrs.media_title || row.attrs.app_name || label;
+      const artist = row.attrs.media_artist && row.attrs.media_artist !== title ? row.attrs.media_artist : '';
+      const sub = [artist,groupName].filter(Boolean).join(' · ');
       const pictures = mediaPics(row);
       const artwork = pictures.length ? mediaArt(pictures,'',MEDIA_GLYPH[m.type]) : icon(MEDIA_GLYPH[m.type]);
       return `<span class="state-chip media-now"><button class="media-open" data-act="media-open" data-id="${escapeHTML(id)}" ${cmd ? '' : 'data-ring="media" '}aria-haspopup="dialog">
-        ${artwork}<span class="media-what"><b>${escapeHTML(title)}</b>${row.attrs.media_artist && row.attrs.media_artist !== title ? `<small>${escapeHTML(row.attrs.media_artist)}</small>` : ''}</span></button>${cmd ? chip : ''}</span>`;
+        ${artwork}<span class="media-what"><b>${escapeHTML(title)}</b>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}</span></button>${cmd ? chip : ''}</span>`;
     }).join('');
   }
   mediaCard(m,pins,{editing = this.tabEdit === 'media',manage = true} = {}) {
@@ -27088,7 +27112,7 @@ class AuraDomu extends HTMLElement {
   }
 }
 
-console.info('%c AURA-DOMU %c v0.49.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
+console.info('%c AURA-DOMU %c v0.50.0 ','background:#e68768;color:#fff;border-radius:3px 0 0 3px','background:#20252a;color:#fff;border-radius:0 3px 3px 0');
 if (!customElements.get('aura-domu')) {
   customElements.define('aura-domu',AuraDomu);
   window.customCards = window.customCards || [];

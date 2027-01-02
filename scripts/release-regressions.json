@@ -1135,6 +1135,31 @@
     ],
     "0.49.0 blind groups save from Blinds Customise and edit tile visibility": [
       "cover-group-494.test.mjs"
+    ],
+    "0.50.0 consistent green switch colour across added tiles, popups, virtual/YAML devices and blind extras": [
+      "on-color.test.mjs"
+    ],
+    "0.50.0 Bulgarian language manager labels and completeness across all languages": [
+      "language-assets.test.mjs"
+    ],
+    "0.50.0 custom Tasks tiles on Home and any tab with editable title": [
+      "tasks-widget-home.test.mjs"
+    ],
+    "0.50.0 optimistic todo and calendar UI with pending state and revert": [
+      "optimistic-ui.test.mjs",
+      "calendar-add-459.test.mjs"
+    ],
+    "0.50.0 todo item details with due picker and optional calendar reminder": [
+      "todo-item-details.test.mjs"
+    ],
+    "0.50.0 optional due to-do items in Calendar": [
+      "todo-due-calendar.test.mjs"
+    ],
+    "0.50.0 grouped Home media chips collapse into one chip for the coordinator": [
+      "media.test.mjs"
+    ],
+    "0.50.0 wide bottom navigation row on tablets and desktops": [
+      "bottom-menu-width.test.mjs"
     ]
   },
   "translationKeys": [
@@ -1476,6 +1501,11 @@
     "Brak wolnych miejsc na kopię zakładki.",
     "Kopia ma własny układ i steruje tymi samymi encjami w Home Assistant.",
     "Dzień dłuższy od najkrótszego",
-    "Dzień krótszy od najdłuższego"
+    "Dzień krótszy od najdłuższego",
+    "Zapisywanie…",
+    "Oczekujące",
+    "Zadania z terminem w Kalendarzu",
+    "Szczegóły pozycji",
+    "Bez terminu"
   ]
 }

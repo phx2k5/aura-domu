@@ -2325,7 +2325,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Nascosta: {n}. Ripristinala qui: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "disattiva, attiva, mostra, rimuovi scheda",
     "Dzień dłuższy od najkrótszego": "Giorno più lungo del più corto",
-    "Dzień krótszy od najdłuższego": "Giorno più corto del più lungo"
+    "Dzień krótszy od najdłuższego": "Giorno più corto del più lungo",
+    "Zapisywanie…": "Salvataggio…",
+    "Oczekujące": "In scadenza",
+    "Zadania z terminem w Kalendarzu": "Attività con scadenza in Calendario",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Mostra le attività aperte con scadenza da tutte le liste visibili in Calendario e nella scheda Calendario su Casa.",
+    "Termin": "Scadenza",
+    "Data terminu": "Data di scadenza",
+    "Godzina terminu": "Ora di scadenza",
+    "Bez terminu": "Nessuna scadenza",
+    "Utwórz przypomnienie w kalendarzu": "Crea un promemoria nel calendario",
+    "Kalendarz przypomnienia": "Calendario promemoria",
+    "Szczegóły pozycji": "Dettagli elemento",
+    "Edytuj pozycję": "Modifica elemento",
+    "Nazwa pozycji": "Nome elemento",
+    "Opis": "Descrizione"
   },
   "demo": {
     "Sufit": "Plafoniera",

@@ -2325,7 +2325,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Verborgen: {n}. Hier zet je het terug: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "uitschakelen, inschakelen, tonen, tabblad verwijderen",
     "Dzień dłuższy od najkrótszego": "Dag langer dan de kortste",
-    "Dzień krótszy od najdłuższego": "Dag korter dan de langste"
+    "Dzień krótszy od najdłuższego": "Dag korter dan de langste",
+    "Zapisywanie…": "Opslaan…",
+    "Oczekujące": "Vervalt",
+    "Zadania z terminem w Kalendarzu": "Taken met einddatum in Agenda",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Toont openstaande taken met einddatum uit alle zichtbare lijsten in Agenda en op de Agendakaart op Thuis.",
+    "Termin": "Einddatum",
+    "Data terminu": "Vervaldatum",
+    "Godzina terminu": "Vervaltijd",
+    "Bez terminu": "Geen einddatum",
+    "Utwórz przypomnienie w kalendarzu": "Agendaherinnering maken",
+    "Kalendarz przypomnienia": "Herinneringsagenda",
+    "Szczegóły pozycji": "Itemdetails",
+    "Edytuj pozycję": "Item bewerken",
+    "Nazwa pozycji": "Naam van item",
+    "Opis": "Beschrijving"
   },
   "demo": {
     "Sufit": "Plafondlamp",

@@ -2325,7 +2325,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Elrejtve: {n}. Itt hozhatod vissza: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "kikapcsolás, bekapcsolás, megjelenítés, lap eltávolítása",
     "Dzień dłuższy od najkrótszego": "Nappal hosszabb a legrövidebbnél",
-    "Dzień krótszy od najdłuższego": "Nappal rövidebb a leghosszabbnál"
+    "Dzień krótszy od najdłuższego": "Nappal rövidebb a leghosszabbnál",
+    "Zapisywanie…": "Mentés…",
+    "Oczekujące": "Esedékes",
+    "Zadania z terminem w Kalendarzu": "Határidős feladatok a Naptárban",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Megjeleníti az összes látható lista nyitott, határidős feladatait a Naptárban és az Otthon Naptár kártyáján.",
+    "Termin": "Határidő",
+    "Data terminu": "Határidő dátuma",
+    "Godzina terminu": "Határidő ideje",
+    "Bez terminu": "Nincs határidő",
+    "Utwórz przypomnienie w kalendarzu": "Naptári emlékeztető létrehozása",
+    "Kalendarz przypomnienia": "Emlékeztető naptára",
+    "Szczegóły pozycji": "Elem részletei",
+    "Edytuj pozycję": "Elem szerkesztése",
+    "Nazwa pozycji": "Elem neve",
+    "Opis": "Leírás"
   },
   "demo": {
     "Sufit": "Mennyezeti lámpa",

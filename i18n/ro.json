@@ -2326,7 +2326,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Ascuns: {n}. Îl readuci de aici: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "dezactivează, activează, arată, elimină fila",
     "Dzień dłuższy od najkrótszego": "Zi mai lungă decât cea mai scurtă",
-    "Dzień krótszy od najdłuższego": "Zi mai scurtă decât cea mai lungă"
+    "Dzień krótszy od najdłuższego": "Zi mai scurtă decât cea mai lungă",
+    "Zapisywanie…": "Se salvează…",
+    "Oczekujące": "De făcut",
+    "Zadania z terminem w Kalendarzu": "Sarcini cu termen în Calendar",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Afișează sarcinile deschise cu termen din toate listele vizibile în Calendar și pe cardul Calendar din Acasă.",
+    "Termin": "Termen",
+    "Data terminu": "Data termenului",
+    "Godzina terminu": "Ora termenului",
+    "Bez terminu": "Fără termen",
+    "Utwórz przypomnienie w kalendarzu": "Creează un memento în calendar",
+    "Kalendarz przypomnienia": "Calendarul mementoului",
+    "Szczegóły pozycji": "Detalii element",
+    "Edytuj pozycję": "Editează elementul",
+    "Nazwa pozycji": "Nume element",
+    "Opis": "Descriere"
   },
   "demo": {
     "Sufit": "Plafonieră",

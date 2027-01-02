@@ -2325,7 +2325,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Скрито: {n}. Върни го оттук: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "изключи, включи, скрий, покажи, премахни раздел",
     "Dzień dłuższy od najkrótszego": "Денят е по-дълъг от най-късия",
-    "Dzień krótszy od najdłuższego": "Денят е по-кратък от най-дългия"
+    "Dzień krótszy od najdłuższego": "Денят е по-кратък от най-дългия",
+    "Zapisywanie…": "Записване…",
+    "Oczekujące": "Предстоящо",
+    "Zadania z terminem w Kalendarzu": "Задачи със срок в Календар",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Показва незавършени задачи със срок от всички видими списъци в Календар и в картата Календар на Начало.",
+    "Termin": "Срок",
+    "Data terminu": "Крайна дата",
+    "Godzina terminu": "Краен час",
+    "Bez terminu": "Без срок",
+    "Utwórz przypomnienie w kalendarzu": "Създай напомняне в календара",
+    "Kalendarz przypomnienia": "Календар за напомняне",
+    "Szczegóły pozycji": "Подробности за елемента",
+    "Edytuj pozycję": "Редактирай елемента",
+    "Nazwa pozycji": "Име на елемента",
+    "Opis": "Описание"
   },
   "demo": {
     "Sufit": "Таван",

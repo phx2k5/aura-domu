@@ -414,3 +414,32 @@ test('Choose speakers: ticks join and split speakers one command at a time, also
   await p.save([]);
   assert.deepEqual(sent,[['unjoin',b,null]]);
 });
+
+test('#500: pinned players in the same group show as one chip for the coordinator, and split again when ungrouped', () => {
+  const {AuraDomu} = loadCard(), c = new AuraDomu();
+  c.config = {};
+  c._hass = makeHass({language:'en', areas:[{id:'salon', name:'Living room'},{id:'kuchnia', name:'Kitchen'},{id:'lazienka', name:'Bath'}], entities:[
+    {id:'media_player.living', name:'Living room', state:'playing', area:'salon', attrs:{media_title:'Jazz', media_artist:'Miles', supported_features:1 | 16384 | 524288, group_members:['media_player.kitchen','media_player.living']}},
+    {id:'media_player.kitchen', name:'Kitchen', state:'playing', area:'kuchnia', attrs:{media_title:'Jazz', media_artist:'Miles', supported_features:1 | 16384 | 524288, group_members:['media_player.kitchen','media_player.living']}},
+    {id:'media_player.bath', name:'Bath', state:'playing', area:'lazienka', attrs:{media_title:'Jazz', media_artist:'Miles', supported_features:1 | 16384 | 524288, group_members:['media_player.kitchen','media_player.living','media_player.bath']}},
+  ]});
+  c.applyLang();
+  c.queue = c.toast = () => {};
+  c.toggleMediaPin('media_player.living');
+  c.toggleMediaPin('media_player.kitchen');
+  const two = c.mediaChips();
+  assert.equal((two.match(/class="state-chip media-now"/g) || []).length, 1, 'two grouped pinned players collapse into one chip');
+  assert.match(two, /data-act="media-open" data-id="media_player\.kitchen"/, 'coordinator is chosen');
+  assert.match(two, /Miles · Kitchen \+ Living room/);
+  // three speakers in the group use a compact +2 suffix
+  for (const id of ['media_player.living','media_player.kitchen']) c._hass.states[id].attributes.group_members = ['media_player.kitchen','media_player.living','media_player.bath'];
+  c.invalidate();
+  const three = c.mediaChips();
+  assert.equal((three.match(/class="state-chip media-now"/g) || []).length, 1);
+  assert.match(three, /Miles · Kitchen \+2/);
+  // ungrouped: both pinned players show separately again
+  for (const id of ['media_player.living','media_player.kitchen']) c._hass.states[id].attributes.group_members = [id];
+  c.invalidate();
+  const split = c.mediaChips();
+  assert.equal((split.match(/class="state-chip media-now"/g) || []).length, 2);
+});

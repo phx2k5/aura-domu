@@ -2330,7 +2330,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Skryté: {n}. Vrátite ju tu: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "vypnúť, zapnúť, schovať, zobraziť, odstrániť kartu",
     "Dzień dłuższy od najkrótszego": "Deň dlhší ako najkratší",
-    "Dzień krótszy od najdłuższego": "Deň kratší ako najdlhší"
+    "Dzień krótszy od najdłuższego": "Deň kratší ako najdlhší",
+    "Zapisywanie…": "Ukladá sa…",
+    "Oczekujące": "Čakajúce",
+    "Zadania z terminem w Kalendarzu": "Úlohy s termínom v Kalendári",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Zobrazuje otvorené úlohy s termínom zo všetkých viditeľných zoznamov v Kalendári a na karte Kalendár na obrazovke Domov.",
+    "Termin": "Termín",
+    "Data terminu": "Dátum termínu",
+    "Godzina terminu": "Čas termínu",
+    "Bez terminu": "Bez termínu",
+    "Utwórz przypomnienie w kalendarzu": "Vytvoriť pripomienku v kalendári",
+    "Kalendarz przypomnienia": "Kalendár pripomienky",
+    "Szczegóły pozycji": "Podrobnosti položky",
+    "Edytuj pozycję": "Upraviť položku",
+    "Nazwa pozycji": "Názov položky",
+    "Opis": "Popis"
   },
   "demo": {
     "Sufit": "Stropné svetlo",

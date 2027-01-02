@@ -2325,7 +2325,21 @@
     "Ukryto: {n}. Przywrócisz tutaj: {p}": "Ausgeblendet: {n}. Hier wieder einblenden: {p}",
     "wyłącz, włącz, schowaj, pokaż, usuń zakładkę": "ausschalten, einschalten, verstecken, anzeigen, Tab entfernen",
     "Dzień dłuższy od najkrótszego": "Tag länger als der kürzeste",
-    "Dzień krótszy od najdłuższego": "Tag kürzer als der längste"
+    "Dzień krótszy od najdłuższego": "Tag kürzer als der längste",
+    "Zapisywanie…": "Wird gespeichert…",
+    "Oczekujące": "Fällig",
+    "Zadania z terminem w Kalendarzu": "Fällige Aufgaben im Kalender",
+    "Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.": "Zeigt offene Aufgaben mit Fälligkeitsdatum aus allen sichtbaren Listen im Kalender und auf der Kalender-Karte unter Zuhause.",
+    "Termin": "Fällig",
+    "Data terminu": "Fälligkeitsdatum",
+    "Godzina terminu": "Fälligkeitszeit",
+    "Bez terminu": "Kein Datum",
+    "Utwórz przypomnienie w kalendarzu": "Kalendererinnerung erstellen",
+    "Kalendarz przypomnienia": "Kalender für Erinnerung",
+    "Szczegóły pozycji": "Eintragsdetails",
+    "Edytuj pozycję": "Eintrag bearbeiten",
+    "Nazwa pozycji": "Name des Eintrags",
+    "Opis": "Beschreibung"
   },
   "demo": {
     "Sufit": "Deckenlicht",
