@@ -937,7 +937,7 @@ a.parcel-main:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .todo-list{display:grid;gap:6px;margin:10px 0}.todo-item{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:8px 12px;border-radius:14px;background:var(--convex);border:1px solid var(--edge);box-shadow:var(--raised-xs);text-align:left;font:inherit;color:var(--ink)}
 .todo-item:active{box-shadow:var(--sunken-sm)}.todo-box{width:20px;height:20px;flex:none;border-radius:7px;border:1.5px solid var(--muted);display:grid;place-items:center}.todo-box svg{width:14px;height:14px}
 .todo-done .todo-item{opacity:.55}.todo-done .todo-item span:last-child{text-decoration:line-through}.todo-done .todo-box{border-color:var(--accent);color:var(--accent)}.todo-item.pending{opacity:.62}.todo-saving{display:inline-block;width:max-content;padding:0 7px;border-radius:99px;font-size:11px;font-weight:600;line-height:17px;color:var(--muted);background:color-mix(in srgb,var(--accent) 14%,transparent)}.cal-row.pending{opacity:.62}.todo-row{display:flex;gap:6px;align-items:stretch}.todo-row .todo-item{flex:1;min-width:0}.todo-edit{flex:none;width:44px;display:grid;place-items:center;border-radius:14px;background:var(--convex);border:1px solid var(--edge);color:var(--ink);font:inherit;cursor:pointer}.todo-edit svg{width:19px;height:19px}.todo-edit:active{box-shadow:var(--sunken-sm)}.aura[data-theme=dark] .todo-due-input{color-scheme:dark}.todo-due-input::-webkit-calendar-picker-indicator{opacity:.75;cursor:pointer}.aura[data-theme=dark] .todo-due-input::-webkit-calendar-picker-indicator{filter:invert(.75);opacity:.85}.todo-reminder{display:flex;align-items:center;justify-content:space-between;gap:12px}.todo-item-form .cal-when>.modes{display:flex}
-.todo-text{display:grid;gap:2px;min-width:0;text-align:left}.todo-due{font-size:11.5px;color:var(--muted)}.todo-due.today{color:var(--accent)}.todo-due.late{color:var(--bad)}.tile small.task-late{color:var(--bad)}
+.cal-due-chip{display:inline-block;padding:0 7px;border-radius:99px;font-size:11px;font-weight:650;line-height:17px;color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}.cal-due-chip.late{color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}.todo-text{display:grid;gap:2px;min-width:0;text-align:left}.todo-due{font-size:11.5px;color:var(--muted)}.todo-due.today{color:var(--accent)}.todo-due.late{color:var(--bad)}.tile small.task-late{color:var(--bad)}
 .aura-dialog .todo-head{position:sticky;top:-20px;z-index:3;margin:-20px -20px 0;padding:20px 62px 8px 20px;background:var(--convex);border-radius:22px 22px 0 0}.aura-dialog .todo-head h2{margin:0;overflow-wrap:anywhere}.aura-dialog .todo-head .pop-x{top:12px;right:12px}
 .todo-form{display:flex;gap:6px;margin:12px 0 4px}.todo-form .todo-new{flex:1;min-width:0}.todo-new-details{align-self:stretch}.aura-dialog .modes+.todo-form{margin-top:10px}
 /* okno listy zakupów/zadań samo się nie przewija: nagłówek, listy i pole „Dopisz…” stoją, przewija się tylko .todo-scroll */
@@ -2511,7 +2511,7 @@ const EN = {
   'Pusta grupa. Przenieś tu kafelki strzałkami albo przyciskiem „Przenieś do…”.':'Empty group. Move tiles here with the arrows or with "Move to…".','Nagłówek dzieli kafelki tej zakładki na grupy. Zapis: Twoje konto HA.':'A header splits the tiles of this tab into groups. Saved to your HA account.',
   'Nazwa zakładki':'Tab name','Zmień nazwę':'Rename','Zmień nazwę: {n}':'Rename: {n}','Zapis: Twoje konto HA, wszystkie urządzenia. Puste pole przywraca nazwę domyślną.':'Saved to your HA account, all devices. An empty field restores the default name.',
   'Serwer':'Server','Serwery':'Servers','Procesor':'Processor','Pamięć RAM':'Memory','Dyski':'Storage','Dysk':'Disk','Dysk systemowy':'System disk','Temperatury':'Temperatures','Czas pracy':'Uptime','Działające maszyny wirtualne':'Virtual machines running','Działające kontenery':'Containers running','Lista maszyn':'List of machines','Maszyny':'Machines','Kontenery':'Containers','Maszyny i kontenery':'Machines and containers','Działa':'Running','Nie działa':'Not running','Zatrzymana':'Stopped','Nie działa: {n}':'Not running: {n}','Wszystkie działają':'All running','serwer':'server','serwery':'servers','serwerów':'servers','{a} z {b}':'{a} of {b}','CPU':'CPU','RAM':'RAM','Znaleziony sam':'Found automatically','Znaleziony sam, z Twoimi zmianami':'Found automatically, with your changes','Dodany ręcznie':'Added by you','Czujniki i nazwa':'Sensors and name','Przywróć automatyczne czujniki':'Restore automatic sensors','Pokazuj na Domu':'Show on Home','Dodaj serwer':'Add server','Nie wybrano':'None chosen','Procesor, pamięć, dyski, temperatury i maszyny w jednej karcie na Domu. Aura tylko pokazuje dane, niczego nie uruchamia ani nie zatrzymuje. Sama znajduje serwery z integracji Proxmox VE, Monitor systemu i Glances. Inne dodasz ręcznie, wybierając czujniki.':'Processor, memory, storage, temperatures and machines in one card on Home. Aura only shows the readings, it never starts or stops anything. It finds servers from the Proxmox VE, System Monitor and Glances integrations by itself. Add others by choosing their sensors.',
-  'Zadania':'Tasks','Listy zadań':'Task lists','Nie wybrano. Karta Zadania się nie pokaże.':'None chosen. The Tasks card will not show.','Wybierz listy, aby karta się pojawiła':'Choose lists to show the card','zadanie':'task','zadania':'tasks','zadań':'tasks','Wszystko zrobione':'All done','{n} po terminie':'{n} overdue','{n} na dziś':'{n} due today','Po terminie':'Overdue','Zrobione':'Done','Wyczyść zrobione':'Clear done','Termin':'Due','Data terminu':'Due date','Godzina terminu':'Due time','Bez terminu':'No due date','Utwórz przypomnienie w kalendarzu':'Create a calendar reminder','Kalendarz przypomnienia':'Reminder calendar','Szczegóły pozycji':'Item details','Edytuj pozycję':'Edit item','Nazwa pozycji':'Item name','Opis':'Description',
+  'Zadania':'Tasks','Listy zadań':'Task lists','Nie wybrano. Karta Zadania się nie pokaże.':'None chosen. The Tasks card will not show.','Wybierz listy, aby karta się pojawiła':'Choose lists to show the card','zadanie':'task','zadania':'tasks','zadań':'tasks','Wszystko zrobione':'All done','{n} po terminie':'{n} overdue','{n} na dziś':'{n} due today','Po terminie':'Overdue','Oczekujące':'Pending due','Zadania z terminem w Kalendarzu':'Due tasks in Calendar','Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.':'Shows open to-do items with a due date from all visible lists in Calendar and on the Home Calendar card.','Zrobione':'Done','Wyczyść zrobione':'Clear done','Termin':'Due','Data terminu':'Due date','Godzina terminu':'Due time','Bez terminu':'No due date','Utwórz przypomnienie w kalendarzu':'Create a calendar reminder','Kalendarz przypomnienia':'Reminder calendar','Szczegóły pozycji':'Item details','Edytuj pozycję':'Edit item','Nazwa pozycji':'Item name','Opis':'Description',
   'Zakupy':'Shopping','Pokazuj kupione':'Show bought','Ukrywaj kupione':'Hide bought','Pokazuj zrobione':'Show done','Ukrywaj zrobione':'Hide done','Pokaż kupione':'Show bought','Pokaż zrobione':'Show done','Listy zakupów':'Shopping lists','Wszystkie listy z Home Assistant':'All lists from Home Assistant','Wybierz listy':'Choose lists','Wszystko kupione':'All bought','{n} listy':'{n} lists','Dopisz…':'Add…','Lista jest pusta.':'The list is empty.','Kupione':'Bought','Wyczyść kupione':'Clear bought','Nie udało się zmienić listy.':'Could not change the list.','rzecz':'item','rzeczy':'items',
   'Powitanie':'Greeting','pora dnia i imię':'time of day and name','Np. czujnik szablonu z HA, który wita domowników po imieniu. Przydaje się na tablecie z kontem technicznym.':'For example an HA template sensor that greets people by name. Useful on a tablet with a technical account.',
   'Ładowanie':'Charging','Jazda':'Driving','Cofanie':'Reversing','Naładowane':'Charge complete','Podłączone':'Plugged in','Zaparkowane':'Parked','uśpione':'asleep','Pełne za':'Full in','Limit ładowania':'Charge limit','Dodano':'Added','Ostatnie ładowanie':'Last charge','Zamki':'Locks','Tryb strażnika':'Sentry mode','Włączony':'On','Kabina':'Cabin','klimatyzacja włączona':'climate on','na zewnątrz':'outside','Opony':'Tyres','sprawdź':'check','Przebieg':'Odometer','Oprogramowanie':'Software','aktualizacja gotowa':'update ready','Przedni bagażnik':'Frunk','Bagażnik':'Boot',
@@ -4078,7 +4078,7 @@ const PREF_CLEAN = {
     : id === 'cal_ahead' ? ([3,7,14].includes(v) ? v : undefined)
     : id === 'cal_add' ? (typeof v === 'string' && /^calendar\.[a-z0-9_]+$/.test(v) ? v : undefined)
     : id === 'kids_hide' ? (Array.isArray(v) && v.length <= 30 && v.every(x=>typeof x === 'string' && x && x.length <= 64) ? [...new Set(v)] : undefined)
-    : ['kids_on','setup_help','bins_in_events','bins_on_top','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
+    : ['kids_on','setup_help','bins_in_events','bins_on_top','todo_in_calendar','home_weather','room_presence','room_presence_motion','room_scenes'].includes(id) ? (typeof v === 'boolean' ? v : undefined)
     : id === 'servers' ? cleanServers(v)
     : id === 'ventilation' ? cleanHrvUnits(v)
     : id === 'watering' ? cleanWatering(v)
@@ -21793,6 +21793,31 @@ class AuraDomu extends HTMLElement {
     return withBins(Object.keys(S).filter(id=>visible(id) && !bins.has(id) && R[id]?.platform !== 'waste_collection_schedule' && !/waste_collection_schedule/.test(id)).sort().map(entity=>({entity})));
   }
   calDays() { return Math.min(60,Math.max(1,Number(this.config?.calendar?.days) || 14,(Number(this.uiPrefs().cal_ahead) || 0) + 1)); }
+  // Open to-do items with a due date, as calendar entries (optional, Settings → Home → Calendars):
+  // what is pending or overdue shows in the Calendar list, month grid and Home Calendar card.
+  // A calendar event for the same item on the due day (a reminder) dedupes it.
+  todoDueEvents(existing = []) {
+    if (this.uiPrefs().todo_in_calendar !== true) return [];
+    const lists = this.getModel().rows.filter(row=>row.domain === 'todo' && !row.hidden && this.agendaSourceAvailable(row.id));
+    const dup = ev => existing.some(x=>fold(x.summary || '') === fold(ev.summary)
+      && String(x.start?.dateTime || x.start?.date || '').slice(0,10) === ev.dueKey
+      && (!x.start?.dateTime || !ev.start?.dateTime
+        || Math.abs(Date.parse(x.start.dateTime) - Date.parse(ev.start.dateTime)) < 36e5));
+    const out = [];
+    lists.forEach((row,ci)=>{
+      const listName = this.labelFor(row);
+      for (const item of this.todoItems(row.id)) {
+        if (item.done) continue;
+        const due = this.todoDue(item.due); if (!due) continue;
+        const ev = {summary:item.summary,description:listName,
+          cal:{entity:row.id,name:listName},ci,todoDue:true,overdue:due.over,dueKey:due.key,
+          start:due.at != null ? {dateTime:new Date(due.at).toISOString()} : {date:due.key},
+          end:due.at != null ? {dateTime:new Date(due.at + 18e5).toISOString()} : {date:this.calStep(due.key,1)}};
+        if (!dup(ev)) out.push(ev);
+      }
+    });
+    return out;
+  }
   calCollectionEvents() {
     if (this.uiPrefs().bins_in_events !== true) return [];
     const src = this.binSource(), ids = this.calIds();
@@ -21875,7 +21900,8 @@ class AuraDomu extends HTMLElement {
   calEventsSorted(load = true) {
     if (load) void this.loadCalendar();
     if (this.calFor !== `${this.calIds().map(x=>x.entity).join(',')}|${this.calDays()}`) return null;
-    return this.sortCalendarEvents((this.calEvents || []).concat(this.calCollectionEvents(),this.calPendingList(this.calEvents || [])));
+    const base = (this.calEvents || []).concat(this.calCollectionEvents(),this.calPendingList(this.calEvents || []));
+    return this.sortCalendarEvents(base.concat(this.todoDueEvents(base)));
   }
   sortCalendarEvents(events) {
     const today = this.dayKey(Date.now()), now = Date.now();
@@ -21888,13 +21914,13 @@ class AuraDomu extends HTMLElement {
       if (allDay) { const k0 = String(ev.start.date).slice(0,10), ke = String(ev.end?.date || ev.start.date).slice(0,10); return {...ev,allDay,k0,k:k0 < today ? today : k0,ke,t:null}; }
       const t = Date.parse(ev.start?.dateTime), te = Date.parse(ev.end?.dateTime || ev.start?.dateTime);
       return {...ev,allDay,t,te,k:t < now ? today : this.dayKey(t)};
-    }).filter(ev=>!hide.some(w=>fold(ev.summary || '').includes(w))).filter(ev=>(ev.allDay ? ev.ke > today || ev.k0 === ev.ke && ev.k0 === today : ev.te > now && Number.isFinite(ev.t)) && this.dayDiff(ev.k) < this.calDays())
-      .sort((a,b)=>a.k.localeCompare(b.k) || (a.allDay ? -1 : b.allDay ? 1 : a.t - b.t));
+    }).filter(ev=>!hide.some(w=>fold(ev.summary || '').includes(w))).filter(ev=>(ev.todoDue || (ev.allDay ? ev.ke > today || ev.k0 === ev.ke && ev.k0 === today : ev.te > now && Number.isFinite(ev.t))) && this.dayDiff(ev.k) < this.calDays())
+      .sort((a,b)=>a.k.localeCompare(b.k) || (b.overdue ? 1 : 0) - (a.overdue ? 1 : 0) || (a.allDay ? -1 : b.allDay ? 1 : a.t - b.t));
   }
   calColor(ev) { return /^#[0-9a-f]{3,8}$/i.test(String(ev.cal?.color || '')) ? ev.cal.color : CAL_COLORS[(ev.ci || 0) % CAL_COLORS.length]; }
   calendarHomeEvents() {
     const now = Date.now();
-    return (this.calEventsSorted() || []).filter(ev=>ev.allDay ? this.dayDiff(ev.k) >= 0 : ev.te > now);
+    return (this.calEventsSorted() || []).filter(ev=>ev.todoDue || (ev.allDay ? this.dayDiff(ev.k) >= 0 : ev.te > now));
   }
   // karta „Kalendarz” na Domu: najbliższe wydarzenia z kalendarzy zakładki Kalendarz; bez wydarzeń karta się nie pokazuje
   calendarHomeCard(list = this.calendarHomeEvents(),sources = this.calIds().length,target = 'calendar') {
@@ -21905,8 +21931,8 @@ class AuraDomu extends HTMLElement {
     const dot = ev => hidden ? '' : `<i class="cal-dot" style="--c:${this.calColor(ev)}"></i>`;
     const [first,...rest] = list.slice(0,4);
     const calName = ev => this.displayText(ev.cal.name || this.row(ev.cal.entity)?.name || ev.cal.entity);
-    const sub = [when(first),hidden || sources < 2 ? '' : calName(first)].filter(Boolean).join(' · ');
-    const rows = rest.map(ev=>`<li>${dot(ev)}<span class="cal-mini-when">${escapeHTML(ev.allDay ? day(ev.k) : `${this.dayDiff(ev.k) === 0 ? '' : `${day(ev.k)} `}${this.time(ev.t)}`)}</span><span class="cal-mini-what">${escapeHTML(ev.summary || '—')}</span></li>`).join('');
+    const sub = [first.todoDue ? T(first.overdue ? 'Po terminie' : 'Oczekujące') : '',when(first),hidden || sources < 2 && !first.todoDue ? '' : calName(first)].filter(Boolean).join(' · ');
+    const rows = rest.map(ev=>`<li>${dot(ev)}<span class="cal-mini-when">${escapeHTML([ev.todoDue && ev.overdue ? T('Po terminie') : '',ev.allDay ? day(ev.k) : `${this.dayDiff(ev.k) === 0 ? '' : `${day(ev.k)} `}${this.time(ev.t)}`].filter(Boolean).join(' · '))}</span><span class="cal-mini-what">${escapeHTML(ev.summary || '—')}</span></li>`).join('');
     const body = `<span class="value cal-home-next"><span>${escapeHTML(first.summary || '—')}</span></span><small class="cal-home-when">${dot(first)}${escapeHTML(sub)}</small>${rows ? `<ul class="cal-mini">${rows}</ul>` : ''}`;
     return this.card('calendar',!first.allDay && this.dayDiff(first.k) === 0 && first.t - now < 3600e3,body,'',true,'',target);
   }
@@ -21986,7 +22012,8 @@ class AuraDomu extends HTMLElement {
     const grid = this.calGrid(ym), from = grid[0], to = grid.at(-1), by = new Map(grid.map(k=>[k,[]])), hide = this.calHideWords();
     const step = (k,n) => { const [y,m,d] = k.split('-').map(Number); return new Date(Date.UTC(y,m - 1,d + n)).toISOString().slice(0,10); };
     const pendingCal = this.calPendingList(got.events);
-    for (const ev of [...got.events,...this.calCollectionEvents(),...pendingCal]) {
+    const monthBase = [...got.events,...this.calCollectionEvents(),...pendingCal];
+    for (const ev of [...monthBase,...this.todoDueEvents(monthBase)]) {
       if (hide.some(w=>fold(ev.summary || '').includes(w))) continue;
       const allDay = Boolean(ev.start?.date && !ev.start?.dateTime);
       let k0, k1, t = null, te = null;
@@ -22022,7 +22049,9 @@ class AuraDomu extends HTMLElement {
     }).join('');
     const nd = this.dayDiff(sel);
     const dayTitle = nd === 0 ? T('Dziś') : nd === 1 ? T('Jutro') : cap(this.binDate(sel,{weekday:'long',day:'numeric',month:'long'}));
-    const evs = data?.by.get(sel) || [];
+    const dayEvs = data?.by.get(sel) || [];
+    const overdueDue = sel === today && data ? [...data.by.values()].flat().filter(ev=>ev.todoDue && ev.overdue && ev.dueKey < today) : [];
+    const evs = [...overdueDue,...dayEvs.filter(ev=>!overdueDue.includes(ev))];
     const total = this.calIds().length, warn = data?.failed ? `<p class="note-line">${escapeHTML(T('Brak odczytu: {n} z {m} kalendarzy',{n:data.failed,m:total}))}</p>` : '';
     const list = !data ? `<p class="empty">${T('Wczytuję kalendarz.')}</p>` : evs.length ? `<div class="bin-rows cal-list">${evs.map(ev=>this.calRow(ev,hidden,sel)).join('')}</div>` : `<p class="empty">${T('Brak wydarzeń tego dnia')}</p>`;
     const nav = `<div class="cal-month-head"><button class="round" data-act="cal-month" data-val="-1" aria-label="${escapeHTML(T('Poprzedni miesiąc'))}">‹</button><h3 class="cal-month-title" aria-live="polite">${escapeHTML(title)}</h3><button class="round" data-act="cal-month" data-val="1" aria-label="${escapeHTML(T('Następny miesiąc'))}">›</button>${ym === today.slice(0,7) ? '' : `<button class="mini" data-act="cal-month" data-val="0">${escapeHTML(T('Dziś'))}</button>`}</div>`;
@@ -22154,7 +22183,7 @@ class AuraDomu extends HTMLElement {
     const all = this.calEventsSorted();
     if (!all) return '';
     const list = all.filter(ev=>{ const d = this.dayDiff(ev.k); return d >= 0 && d <= n && ev.k !== day; }), rows = list.slice(0,12);
-    const body = rows.length ? `<div class="bin-rows cal-list">${rows.map(ev=>`<div class="bin-row cal-row${this.dayDiff(ev.k) <= 1 ? ' soon' : ''}"><span class="bin-date"><b>${escapeHTML(this.binDate(ev.k,{day:'numeric'}))}</b><small>${escapeHTML(this.binDate(ev.k,{month:'short'}).replace('.',''))}</small></span>${hidden ? '' : `<i class="cal-dot" style="--c:${this.calColor(ev)}"></i>`}<div><b>${escapeHTML(ev.summary || '—')}</b><small>${escapeHTML([cap(this.binDate(ev.k,{weekday:'long'})),ev.allDay ? T('cały dzień') : this.time(ev.t)].join(' · '))}</small></div><span class="when">${escapeHTML(this.binRel(this.dayDiff(ev.k)))}</span></div>`).join('')}</div>${list.length > rows.length ? `<p class="note-line">+${list.length - rows.length}</p>` : ''}`
+    const body = rows.length ? `<div class="bin-rows cal-list">${rows.map(ev=>`<div class="bin-row cal-row${this.dayDiff(ev.k) <= 1 ? ' soon' : ''}"><span class="bin-date"><b>${escapeHTML(this.binDate(ev.k,{day:'numeric'}))}</b><small>${escapeHTML(this.binDate(ev.k,{month:'short'}).replace('.',''))}</small></span>${hidden ? '' : `<i class="cal-dot" style="--c:${this.calColor(ev)}"></i>`}<div><b>${escapeHTML(ev.summary || '—')}</b><small>${escapeHTML([ev.todoDue ? T(ev.overdue ? 'Po terminie' : 'Oczekujące') : '',cap(this.binDate(ev.k,{weekday:'long'})),ev.allDay ? T('cały dzień') : this.time(ev.t)].filter(Boolean).join(' · '))}</small></div><span class="when">${escapeHTML(this.binRel(this.dayDiff(ev.k)))}</span></div>`).join('')}</div>${list.length > rows.length ? `<p class="note-line">+${list.length - rows.length}</p>` : ''}`
       : `<p class="empty">${T('Brak wydarzeń w najbliższych {d} dniach.',{d:n})}</p>`;
     return `<div class="cal-day cal-ahead"><div class="cal-day-head"><p class="cal-day-title">${escapeHTML(T('Nadchodzące dni'))}</p></div>${body}</div>`;
   }
@@ -22349,7 +22378,8 @@ class AuraDomu extends HTMLElement {
     const before = day && !ev.allDay && ev.k0 < day, after = day && !ev.allDay && ev.k1 > day;
     const time = ev.allDay || before && after ? `<b>${escapeHTML(T('cały dzień'))}</b>`
       : `<b>${escapeHTML(before ? '…' : this.time(ev.t))}</b><small>${escapeHTML(after ? '…' : this.time(ev.te))}</small>`;
-    return `<div class="bin-row cal-row${live ? ' soon' : ''}${ev.pending ? ' pending' : ''}"><span class="cal-time">${time}</span>${hidden ? '' : `<i class="cal-dot" style="--c:${this.calColor(ev)}"></i>`}<div><b>${escapeHTML(ev.summary || '—')}</b>${details || ev.pending ? `<small>${escapeHTML(details)}${ev.pending ? `${details ? ' · ' : ''}${escapeHTML(T('Zapisywanie…'))}` : ''}</small>` : ''}</div>${live ? `<span class="when">${escapeHTML(T('teraz'))}</span>` : ''}</div>`;
+    const dueChip = ev.todoDue ? `<span class="cal-due-chip${ev.overdue ? ' late' : ''}">${escapeHTML(T(ev.overdue ? 'Po terminie' : 'Oczekujące'))}</span> ` : '';
+    return `<div class="bin-row cal-row${live ? ' soon' : ''}${ev.pending ? ' pending' : ''}"><span class="cal-time">${time}</span>${hidden ? '' : `<i class="cal-dot" style="--c:${this.calColor(ev)}"></i>`}<div><b>${escapeHTML(ev.summary || '—')}</b>${details || dueChip || ev.pending ? `<small>${dueChip}${escapeHTML(details)}${ev.pending ? `${details ? ' · ' : ''}${escapeHTML(T('Zapisywanie…'))}` : ''}</small>` : ''}</div>${live ? `<span class="when">${escapeHTML(T('teraz'))}</span>` : ''}</div>`;
   }
 
   /* ---------- jakość powietrza (zakładka Pogoda i ekran Dom) ---------- */
@@ -24382,6 +24412,7 @@ class AuraDomu extends HTMLElement {
       ${line('Kalendarze',names(strList(U.calendars),entLabel,'Wszystkie kalendarze'),pickBtn('calendars',T('Wybierz kalendarze')))}
       ${!this.calIds().length ? '' : this.calWritable().length ? line('Kalendarz dla nowych wydarzeń',T('Ten kalendarz jest zaznaczony, gdy dodajesz wydarzenie w Aurze.'),pickBtn('cal_add',this.calName(this.calDefault()))) : line('Kalendarz dla nowych wydarzeń',T('Home Assistant nie pozwala dodawać wydarzeń do żadnego z pokazanych kalendarzy.'),'')}
       ${this.config?.calendar !== false && this.binSource()?.calendars.length ? line('Odbiory odpadów wśród wydarzeń','',`<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="bins_in_events" data-val="${v}" aria-pressed="${(U.bins_in_events === true) === v}">${T(l)}</button>`).join('')}</div>`) : ''}
+      ${this.config?.calendar !== false && this.getModel().rows.some(r=>r.domain === 'todo' && !r.hidden) ? line('Zadania z terminem w Kalendarzu',T('Pokazuje otwarte zadania z terminem ze wszystkich widocznych list w Kalendarzu i na karcie Kalendarza na Domu.'),`<div class="modes">${[[true,'Włączone'],[false,'Wyłączone']].map(([v,l])=>`<button class="preset" data-act="ui-flag" data-key="todo_in_calendar" data-val="${v}" aria-pressed="${(U.todo_in_calendar === true) === v}">${T(l)}</button>`).join('')}</div>`) : ''}
       ${this.kidsPref(line)}
       ${this.calIds().length ? line('Nadchodzące dni pod miesiącem',T('Lista wydarzeń z najbliższych dni pod widokiem miesiąca, np. tydzień wcześniej.'),`<div class="modes">${[['',T('Wyłączone')],...[3,7,14].map(n=>[String(n),plN(n,'dzień','dni','dni')])].map(([v,l])=>`<button class="preset" data-act="cal-ahead" data-val="${v}" aria-pressed="${String(U.cal_ahead || '') === v}">${escapeHTML(l)}</button>`).join('')}</div>`) : ''}
       ${line('Ukryj wydarzenia ze słowami',T('Np. urodziny, spotkanie. Oddziel przecinkami. Wydarzenie z którymkolwiek słowem w nazwie nie pokaże się w Aurze.'),`<div class="ui-words"><input class="ed-input cal-hide" value="${escapeHTML(U.cal_hide || '')}" maxlength="200" aria-label="${escapeHTML(T('Ukryj wydarzenia ze słowami'))}"><button class="mini" data-act="cal-hide-save">${T('Zapisz')}</button></div>`)}
@@ -26454,7 +26485,7 @@ class AuraDomu extends HTMLElement {
     if (act === 'home-rooms' && String(!this.tabCustom('home').hide.includes('home:rooms')) !== button.dataset.val) this.editTabTile('home',button.dataset.val === 'true' ? 'show' : 'hide','home:rooms');
     if (act === 'setup-help-open') { this.setupHelpOpen = !this.setupHelpOpen; if (!this.setupHelpOpen) { this.setupPlaced = null; this.setupHelpAll = false; } this.renderSetupHelp(); }
     if (act === 'setup-help-all') { this.setupHelpAll = true; this.renderSetupHelp(); }
-    if (act === 'ui-flag' && ['kids_on','setup_help','persons_address','persons_map','bins_tab','heating_tab','bins_in_events','bins_on_top','pets_hidden','pollen_web','home_weather','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
+    if (act === 'ui-flag' && ['kids_on','setup_help','persons_address','persons_map','bins_tab','heating_tab','bins_in_events','bins_on_top','todo_in_calendar','pets_hidden','pollen_web','home_weather','home_weather_details','shopping_hide_done','tasks_hide_done','lights_window'].includes(button.dataset.key)) this.setPrefs(q=>{ q.ui[button.dataset.key] = button.dataset.val === 'true'; });
     if (act === 'ui-flag' && button.dataset.key === 'setup_help') {
       this.renderSetupHelp();
       if (button.dataset.val === 'true') { const sum = this.$('#setup-help .setup-sum'); sum?.scrollIntoView({block:'center'}); sum?.focus({preventScroll:true}); }
