@@ -184,3 +184,14 @@ test('a language file loads in older browsers without AbortSignal.timeout', asyn
     assert.equal(card.languageError,'');
   }
 });
+
+test('every supported language has all three languageSettingsLabels entries, including Bulgarian', async () => {
+  const labels = loadCard().run('languageSettingsLabels');
+  for (const code of ['pl','en',...Object.keys(languages())]) {
+    assert(Array.isArray(labels[code]) && labels[code].length === 3 && labels[code].every(v=>typeof v === 'string' && v.trim()), code);
+  }
+  const {card} = start('bg');
+  await card.languageTask;
+  assert.equal(card.lang,'bg');
+  assert.match(card.renderLanguageSettings(),/<details class="language-manager"><summary>Управление на други езици/);
+});

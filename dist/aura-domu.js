@@ -590,7 +590,7 @@ button.tile:active,.tile:has(> .room-hit:active){transform:scale(.982)}
 .entity-icon svg{width:17px;height:17px}
 .entity[data-on=true] .entity-icon{color:var(--accent)}
 /* Settings → This screen: green for sockets and switches that are on; lights keep the warm colour */
-.aura[data-on-color=green] .entity[data-switch][data-on=true]{--accent:var(--on-green);--hot:var(--on-green);--wash:var(--on-green-wash)}
+.aura[data-on-color=green] :is(.entity[data-switch][data-on=true],.tile-custom.active[data-switch],.pop-ico[data-switch][data-tone=open],.pop-state[data-switch][data-tone=open],.pop-power[data-switch][aria-pressed=true],.mini[data-switch][aria-pressed=true]){--accent:var(--on-green);--hot:var(--on-green);--wash:var(--on-green-wash)}
 .entity-text{min-width:0;flex:1}
 .entity-name,.entity-state{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .entity-name{font-weight:550;font-size:13px}
@@ -2975,6 +2975,7 @@ const languageDownloads = new Map();
 const languageSettingsLabels = {
   pl:['Zarządzaj innymi językami','Instalowanie…','Aura używa angielskiego.'],
   en:['Manage more languages','Installing…','Aura is using English.'],
+  bg:['Управление на други езици','Инсталиране…','Aura ползва английски.'],
   cs:['Spravovat další jazyky','Instalace…','Aura používá angličtinu.'],
   da:['Administrer flere sprog','Installerer…','Aura bruger engelsk.'],
   de:['Weitere Sprachen verwalten','Wird installiert …','Aura verwendet Englisch.'],
@@ -7723,7 +7724,8 @@ class AuraDomu extends HTMLElement {
       : !ro && row.domain === 'button' ? `<div class="device-actions"><button class="mini" data-act="press" data-id="${escapeHTML(id)}" ${!available(row) || this.pending.has(id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(T('Start'))}</button></div>`
       : !ro && ['scene','script'].includes(row.domain) ? `<div class="device-actions"><button class="mini" data-act="scene" data-id="${escapeHTML(id)}" ${!available(row) || this.pending.has(id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(T('Start'))}</button></div>` : '';
     const artKey = this.entityTileArt(row);
-    return `<article class="tile tile-custom${isOn ? ' active' : ''}" data-entity="${escapeHTML(id)}"><span class="label">${anyIcon(glyph)}${escapeHTML(this.labelFor(row))}</span><div class="card-body"><span class="value">${escapeHTML(this.stateText(row))}</span>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}${this.tileChips(id)}${ctl}</div>${artKey ? drawing(artKey) : ''}</article>`;
+    const sw = this.isSwitchOnColor(row);
+    return `<article class="tile tile-custom${isOn ? ' active' : ''}" data-entity="${escapeHTML(id)}"${sw ? ' data-switch' : ''}><span class="label">${anyIcon(glyph)}${escapeHTML(this.labelFor(row))}</span><div class="card-body"><span class="value">${escapeHTML(this.stateText(row))}</span>${sub ? `<small>${escapeHTML(sub)}</small>` : ''}${this.tileChips(id)}${ctl}</div>${artKey ? drawing(artKey) : ''}</article>`;
   }
   // #188: chipy innych encji pod wartością (np. opóźnienie obok odjazdu); bez odczytu znikają, przy 0 opcjonalnie też
   tileChips(id) {
@@ -12484,6 +12486,9 @@ class AuraDomu extends HTMLElement {
     if (Array.isArray(this.config?.light_switches)) return this.config.light_switches.includes(row.id);
     return /light|oswietl|swiatl|lampa|lampka/.test(fold(`${row.name} ${row.id}`)) && !notLight(row);
   }
+  isSwitchOnColor(row) {
+    return Boolean(row) && ['switch','input_boolean'].includes(row.domain) && !this.isLight(row);
+  }
 
   // wynik czujnika temperatury / wilgotności jako kandydata na odczyt pokoju; null = się nie nadaje
   climateSensorScore(row,kind,ctx) {
@@ -14524,7 +14529,7 @@ class AuraDomu extends HTMLElement {
     const warn = item.warn ?? (!available(row) || (row.domain === 'binary_sensor' && row.state === 'on' && (criticalClasses.has(row.attrs.device_class) || row.attrs.device_class === 'problem')));
     const glyph = this.prefs().entities[row.id]?.icon || (securityActionIcon(item.icon) ? item.icon : '') || item.glyph || (item.type && sensorGlyph[item.type]) || classGlyph(row) || glyphFor[row.domain];
     const off = !available(row), levels = row.domain === 'light' && !ro ? this.lightLevelsHTML(row) : '';
-    const sw = ['switch','input_boolean'].includes(row.domain) && item.glyph !== 'light' && !this.isLight(row);
+    const sw = item.glyph !== 'light' && this.isSwitchOnColor(row);
     return `<article class="entity${dimmable ? ' has-dim' : ''}${levels ? ' has-levels' : ''}${item.tileClass ? ' ' + item.tileClass : ''}" data-on="${isOn}"${sw ? ' data-switch' : ''} data-warn="${Boolean(warn) && !off}" data-off="${off}"><button class="entity-main" data-act="${item.player ? 'media-open' : 'details'}" data-id="${item.open ? escapeHTML(item.open) : id}"${item.player ? ' aria-haspopup="dialog"' : ''} title="${id}">
       <span class="entity-icon">${anyIcon(glyph)}</span><span class="entity-text"><span class="entity-name">${label}</span><span class="entity-state">${escapeHTML(item.state || this.stateText(row))}</span>${item.chips || ''}</span></button>
       ${extra}${canToggle ? `<button class="toggle" data-act="toggle" data-id="${id}" aria-label="${T('Zasilanie')} · ${label}" aria-pressed="${row.state === 'on'}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button>` : ''}
@@ -15333,7 +15338,7 @@ class AuraDomu extends HTMLElement {
     const buttons = listOf(cfg.switches).map(s=>({s,r:this.row(s.entity)})).filter(({r})=>r && !this.readOnly(r.id)).map(({s,r})=>{
       const id = escapeHTML(r.id), label = escapeHTML(s.name ? this.displayText(s.name) : this.labelFor(r)), busy = this.pending.has(r.id);
       if (r.domain === 'button') { const sure = this.needsConfirm(r.id); return `<button class="mini${sure && this.lockArm === `confirm:${r.id}` ? ' arm' : ''}" data-act="press" data-id="${id}"${sure ? this.confirmAttrs(r.id) : ''} ${!available(r) || busy ? 'disabled' : ''}>${icon('arrow')}${sure ? escapeHTML(this.confirmLabel(r.id,'')) || label : label}</button>`; }
-      if (['switch','input_boolean'].includes(r.domain)) return `<button class="mini" data-act="toggle" data-id="${id}" aria-pressed="${r.state === 'on'}" ${!['on','off'].includes(r.state) || busy ? 'disabled' : ''}>${icon('power')}${label}</button>`;
+      if (['switch','input_boolean'].includes(r.domain)) return `<button class="mini" data-act="toggle" data-id="${id}" aria-pressed="${r.state === 'on'}"${this.isSwitchOnColor(r) ? ' data-switch' : ''} ${!['on','off'].includes(r.state) || busy ? 'disabled' : ''}>${icon('power')}${label}</button>`;
       return '';
     }).join('');
     const note = this.coverNote(row,item);
@@ -15879,10 +15884,10 @@ class AuraDomu extends HTMLElement {
     // pokój pod nazwą, chyba że nazwa już go zawiera („Front door · Hall”)
     return row.roomName && row.roomName !== T('Bez pokoju') && !fold(name).includes(fold(this.displayText(row.roomName))) ? this.displayText(row.roomName) : '';
   }
-  popHead(glyph,tone,name,sub = '') {
-    return `<span class="pop-ico" data-tone="${tone}">${anyIcon(glyph)}</span><div><h2>${escapeHTML(name)}</h2>${sub ? `<p class="ed-sub">${escapeHTML(sub)}</p>` : ''}</div>`;
+  popHead(glyph,tone,name,sub = '',sw = false) {
+    return `<span class="pop-ico" data-tone="${tone}"${sw ? ' data-switch' : ''}>${anyIcon(glyph)}</span><div><h2>${escapeHTML(name)}</h2>${sub ? `<p class="ed-sub">${escapeHTML(sub)}</p>` : ''}</div>`;
   }
-  popState(text,tone) { return `<div class="pop-state" data-tone="${tone}" aria-live="polite">${escapeHTML(text)}</div>`; }
+  popState(text,tone,sw = false) { return `<div class="pop-state" data-tone="${tone}"${sw ? ' data-switch' : ''} aria-live="polite">${escapeHTML(text)}</div>`; }
   popActions(row,extra = '') {
     return `<div class="ed-actions">${extra}<button class="mini" data-act="ed-close">${T('Zamknij')}</button></div>`;
   }
@@ -16028,10 +16033,11 @@ class AuraDomu extends HTMLElement {
     const alarm = d === 'binary_sensor' && isOn && (criticalClasses.has(row.attrs.device_class) || row.attrs.device_class === 'problem');
     const tone = !on || alarm ? 'bad' : isOn ? 'open' : '';
     const glyph = this.prefs().entities[row.id]?.icon || classGlyph(row) || glyphFor[d] || 'device';
+    const sw = this.isSwitchOnColor(row);
     const dimmable = d === 'light' && isOn && row.attrs.brightness != null && !(row.attrs.supported_color_modes || []).every(m=>m === 'onoff');
     const bri = dimmable ? Math.round(row.attrs.brightness / 2.55) : null;
     let visual = '', controls = '';
-    if (toggle && on) visual = `<div class="pop-power-wrap"><button class="pop-power" data-act="toggle" data-id="${id}" aria-pressed="${isOn}" aria-label="${escapeHTML(T('Zasilanie'))} · ${escapeHTML(name)}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button></div>`;
+    if (toggle && on) visual = `<div class="pop-power-wrap"><button class="pop-power" data-act="toggle" data-id="${id}" aria-pressed="${isOn}"${sw ? ' data-switch' : ''} aria-label="${escapeHTML(T('Zasilanie'))} · ${escapeHTML(name)}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}</button></div>`;
     else if (d === 'sensor' && on && Number.isFinite(Number(row.state))) visual = this.popSpark(row);
     if (dimmable) controls = `<label class="pop-dim"><span>${escapeHTML(T('Jasność'))}</span><input class="dim" type="range" min="1" max="100" value="${bri}" data-id="${id}" aria-label="${escapeHTML(T('Jasność'))} · ${escapeHTML(name)}"></label>`;
     // szybkie poziomy także przy zgaszonym świetle: stuknięcie zapala je od razu z tą jasnością
@@ -16043,8 +16049,8 @@ class AuraDomu extends HTMLElement {
     if (run && on) controls = `<div class="pop-lock-btns"><button class="mini" data-act="scene" data-id="${id}" ${this.pending.has(row.id) ? 'disabled' : ''}>${icon('play')}${escapeHTML(T(d === 'scene' ? 'Włącz' : 'Uruchom'))}</button></div>`;
     const bat = this.deviceBatteryRow(row.id);
     return {
-      head:this.popHead(glyph,tone,name,this.popRoom(row,name)),
-      state:this.popState(this.stateText(row),tone),
+      head:this.popHead(glyph,tone,name,this.popRoom(row,name),sw),
+      state:this.popState(this.stateText(row),tone,sw),
       visual:visual || null,
       controls:controls ? `<div class="pop-controls">${controls}</div>` : !on ? `<p class="note-line">${escapeHTML(T('Urządzenie jest niedostępne.'))}</p>` : null,
       info:this.popRows([
@@ -17395,7 +17401,7 @@ class AuraDomu extends HTMLElement {
       if (device.hide_unavailable && !rowAvailable) return '';
       if (row && !this.readOnly(row.id)) {
         if (toggleDomains.has(row.domain) && ['on','off'].includes(row.state)) {
-          return `<div><span>${escapeHTML(rowLabel)}</span><button class="mini vrow-ctl" data-act="toggle" data-id="${escapeHTML(row.id)}" aria-pressed="${row.state === 'on'}" aria-label="${escapeHTML(`${rowLabel}: ${this.stateText(row)}`)}" ${preview || this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(this.stateText(row))}</button></div>`;
+          return `<div><span>${escapeHTML(rowLabel)}</span><button class="mini vrow-ctl" data-act="toggle" data-id="${escapeHTML(row.id)}" aria-pressed="${row.state === 'on'}"${this.isSwitchOnColor(row) ? ' data-switch' : ''} aria-label="${escapeHTML(`${rowLabel}: ${this.stateText(row)}`)}" ${preview || this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(this.stateText(row))}</button></div>`;
         }
         if (isBtn && rowAvailable) {
           // jak przy przełącznikach (#34): przycisk, np. otwierający bramę, z włączonym potwierdzeniem działa dopiero po drugim stuknięciu
@@ -17445,7 +17451,7 @@ class AuraDomu extends HTMLElement {
       if (appliance && (viewOnly || this.readOnly(row.id))) return '';
       const id = escapeHTML(row.id), sure = appliance && key === 'stop';
       if (row.domain === 'button') return `<button class="mini${sure && this.lockArm === `confirm:${row.id}` ? ' arm' : ''}" data-act="press" data-id="${id}"${sure ? this.confirmAttrs(row.id) : ''} ${!available(row) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('arrow')}${escapeHTML(sure ? this.confirmLabel(row.id,this.displayText(name)) : this.displayText(name))}</button>`;
-      if (powerDomains.has(row.domain)) return `<button class="mini" data-act="toggle" data-id="${id}" aria-pressed="${row.state === 'on'}" ${!['on','off'].includes(row.state) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(this.displayText(name))}</button>`;
+      if (powerDomains.has(row.domain)) return `<button class="mini" data-act="toggle" data-id="${id}" aria-pressed="${row.state === 'on'}"${key !== 'light' && this.isSwitchOnColor(row) ? ' data-switch' : ''} ${!['on','off'].includes(row.state) || this.pending.has(row.id) ? 'disabled' : ''}>${icon('power')}${escapeHTML(this.displayText(name))}</button>`;
       // scena, skrypt i przycisk pomocniczy: jedno uruchomienie; o drugie stuknięcie pyta samo „scene”, gdy encja ma potwierdzenie
       if (['scene','script','input_button'].includes(row.domain) && !this.readOnly(row.id)) {
         const ask = this.actionConfirm(row.id);
